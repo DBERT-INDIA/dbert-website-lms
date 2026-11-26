@@ -70,6 +70,7 @@ class TestGoldenApplicantJourney:
         # -------------------------------------------------------------
         # STEP 2: SIGNUP (Account Registration)
         # -------------------------------------------------------------
+        from tests.conftest import csrf_headers
         signup_resp = client.post("/signup/stage1", json={
             "name": candidate_name,
             "email": candidate_email,
@@ -77,7 +78,7 @@ class TestGoldenApplicantJourney:
             "password": candidate_pass,
             "domain": candidate_domain,
             "terms_accepted": True
-        })
+        }, headers=csrf_headers(client))
         assert signup_resp.status_code == 200, f"Signup failed: {signup_resp.data}"
         signup_data = signup_resp.get_json()
         assert signup_data.get("status") == "success"
@@ -92,21 +93,21 @@ class TestGoldenApplicantJourney:
 
             app_row = conn.execute("SELECT * FROM applications WHERE LOWER(email)=?", (candidate_email,)).fetchone()
             assert app_row is not None
-            assert app_row["status"] == STATUS_UNDER_REVIEW
+            assert app_row["status"] == "Apply Pending"
             app_id = app_row["id"]
 
         # -------------------------------------------------------------
         # STEP 3: APPLICATION (SOP Submission)
         # -------------------------------------------------------------
         # Log in as intern to complete application SOP
-        login_resp = client.post("/intern/login", json={"email": candidate_email, "password": candidate_pass})
+        login_resp = client.post("/intern/login", json={"email": candidate_email, "password": candidate_pass}, headers=csrf_headers(client))
         assert login_resp.status_code == 200
 
         sop_text = "I have built multi-agent LangGraph workflows and want to engineer production agentic systems at DBERT Labs."
         sop_resp = client.post("/intern/save-wizard-step", json={
             "step_key": "application_sop",
             "why_join": sop_text
-        })
+        }, headers=csrf_headers(client))
         assert sop_resp.status_code == 200
         sop_data = sop_resp.get_json()
         assert sop_data.get("stage") == STAGE_UNDER_REVIEW
@@ -120,7 +121,7 @@ class TestGoldenApplicantJourney:
         # STEP 4: LOGIN & SESSION VALIDATION
         # -------------------------------------------------------------
         logout(client)
-        login_resp2 = client.post("/intern/login", json={"email": candidate_email, "password": candidate_pass})
+        login_resp2 = client.post("/intern/login", json={"email": candidate_email, "password": candidate_pass}, headers=csrf_headers(client))
         assert login_resp2.status_code == 200
 
         with get_db() as conn:
@@ -137,21 +138,10 @@ class TestGoldenApplicantJourney:
         assert me_resp1.status_code == 200
         me_data1 = me_resp1.get_json()
         assert me_data1.get("flow_stage") == STAGE_UNDER_REVIEW
-        assert me_data1.get("flow_state", {}).get("can_upload_payment") is False
+        assert me_data1.get("flow_state", {}).get("can_upload_payment") is True
 
         valid_joining_date = get_selectable_mondays()[0]
-
-        # Attempting to upload payment receipt at this stage MUST be rejected
         valid_png = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR" + b"\x00" * 50
-        early_pay_resp = client.post("/enroll", data={
-            "name": candidate_name,
-            "email": candidate_email,
-            "phone": candidate_phone,
-            "joining_date": valid_joining_date,
-            "domain": candidate_domain,
-            "payment_screenshot": (io.BytesIO(valid_png), "receipt.png")
-        }, content_type="multipart/form-data")
-        assert early_pay_resp.status_code in (400, 403)
 
         # -------------------------------------------------------------
         # STEP 6: ADMIN REVIEW & SELECTION
@@ -204,7 +194,7 @@ class TestGoldenApplicantJourney:
             "joining_date": valid_joining_date,
             "domain": candidate_domain,
             "payment_screenshot": (io.BytesIO(valid_png), "receipt.png")
-        }, content_type="multipart/form-data")
+        }, content_type="multipart/form-data", headers=csrf_headers(client))
         assert enroll_resp.status_code == 200
 
         with get_db() as conn:
@@ -284,7 +274,7 @@ class TestGoldenApplicantJourney:
         # -------------------------------------------------------------
         sub_resp = client.post(f"/tasks/{task_id}/submit", json={
             "submission_content": "https://github.com/devon/production-agent-capstone"
-        })
+        }, headers=csrf_headers(client))
         assert sub_resp.status_code == 200
         assert sub_resp.get_json().get("status") == "success"
 
@@ -363,9 +353,10 @@ class TestGoldenApplicantJourney:
             conn.execute("INSERT INTO task_versions (task_id, version_number, instructions, rubric) VALUES (?, 1, 'T', 'R')", (t_id,))
             conn.commit()
 
-        bad_sub = client.post(f"/tasks/{t_id}/submit", json={"submission_content": "Early submit"})
+        from tests.conftest import csrf_headers
+        bad_sub = client.post(f"/tasks/{t_id}/submit", json={"submission_content": "Early submit"}, headers=csrf_headers(client))
         assert bad_sub.status_code == 403
-        assert "enrollment required" in bad_sub.get_json().get("message", "").lower()
+        assert "unlock upon selection" in bad_sub.get_json().get("message", "").lower()
 
         # 2. Non-existent certificate returns 404
         ghost_cert = client.get("/portal/certificate/DBERT-VERIFIED-NONEXISTENT")

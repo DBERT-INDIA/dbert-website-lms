@@ -593,7 +593,7 @@ if AMBASSADOR_ENABLED and os.environ.get("FLASK_DEBUG", "false").lower() != "tru
     )
 UPI_ID           = os.environ.get("UPI_ID", "Q652429146@ybl")
 UPI_AMOUNT       = int(os.environ.get("UPI_AMOUNT", "499"))
-# Phase 12 â€” paid program (parallel product to the â‚¹499 free-track deposit).
+# Phase 12 — Paid Fellowship program (₹1,999; ₹499 security-deposit track converts via ₹1,500 balance).
 PAID_PROGRAM_AMOUNT = int(os.environ.get("PAID_PROGRAM_AMOUNT", "1999"))
 # Phase 12.5 â€” Google Analytics 4 measurement id (shared across all pages).
 GA4_ID = os.environ.get("GA4_ID", "G-MN7ME9X518")
@@ -16275,12 +16275,17 @@ def _post_required_certs(post):
 
 
 def _safe_portal_next(raw):
-    """Sanitise a post-login resume target to a RELATIVE portal path (no open
-    redirect): must start with a single '/', no scheme/host."""
+    """Sanitise a post-login resume target to a RELATIVE portal path (no open redirect)."""
+    from urllib.parse import urlsplit
     raw = (raw or "").strip()
-    if raw.startswith("/") and not raw.startswith("//") and "://" not in raw:
-        return raw
-    return None
+    if not raw or any(ch in raw for ch in ("\r", "\n", "\t", "\\")):
+        return None
+    if not raw.startswith("/") or raw.startswith("//") or raw.startswith("/@") or "://" in raw:
+        return None
+    parsed = urlsplit(raw)
+    if parsed.scheme or parsed.netloc:
+        return None
+    return raw
 
 
 def _is_live_post(post):

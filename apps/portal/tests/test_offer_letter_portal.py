@@ -1,5 +1,6 @@
 import os
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -11,10 +12,29 @@ if str(PORTAL_DIR) not in sys.path:
 os.environ["TESTING"] = "1"
 os.environ["DATABASE_URL"] = ""
 
-from app import app, get_db, create_session, get_or_create_offer_letter
+from app import app, get_db, init_db, create_session, get_or_create_offer_letter
 
 
 class TestOfferLetterPortal(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls._prev_db_file = os.environ.get("DB_FILE")
+        fd, cls._tmp_db = tempfile.mkstemp(suffix=".db")
+        os.close(fd)
+        os.environ["DB_FILE"] = cls._tmp_db
+        init_db()
+
+    @classmethod
+    def tearDownClass(cls):
+        if cls._prev_db_file is None:
+            os.environ.pop("DB_FILE", None)
+        else:
+            os.environ["DB_FILE"] = cls._prev_db_file
+        try:
+            os.unlink(cls._tmp_db)
+        except OSError:
+            pass
+
     def setUp(self):
         app.config["TESTING"] = True
         app.config["WTF_CSRF_ENABLED"] = False
@@ -30,8 +50,8 @@ class TestOfferLetterPortal(unittest.TestCase):
 
             # 1. Verified candidate (paid ₹499)
             conn.execute("""
-                INSERT INTO enrollments (id, name, email, phone, college, domain, joining_date, payment_status, amount)
-                VALUES (8801, 'Aayush Sharma', 'aayush.verified@testoffer.dbert.in', '9876543210', 'IIT Delhi', 'Data Analytics', '2026-11-09', 'Verified', 499)
+                INSERT INTO enrollments (id, timestamp, name, email, phone, college, domain, joining_date, payment_status, amount)
+                VALUES (8801, '2026-11-09 00:00:00', 'Aayush Sharma', 'aayush.verified@testoffer.dbert.in', '9876543210', 'IIT Delhi', 'Data Analytics', '2026-11-09', 'Verified', 499)
             """)
             conn.execute("""
                 INSERT INTO intern_accounts (id, name, email, domain, is_active)
@@ -40,8 +60,8 @@ class TestOfferLetterPortal(unittest.TestCase):
 
             # 2. Selected candidate (deposit pending verification)
             conn.execute("""
-                INSERT INTO enrollments (id, name, email, phone, college, domain, joining_date, payment_status, amount)
-                VALUES (8802, 'Rohan Verma', 'rohan.pending@testoffer.dbert.in', '9876543211', 'BITS Pilani', 'Python Automation', '2026-11-09', 'Pending Verification', 0)
+                INSERT INTO enrollments (id, timestamp, name, email, phone, college, domain, joining_date, payment_status, amount)
+                VALUES (8802, '2026-11-09 00:00:00', 'Rohan Verma', 'rohan.pending@testoffer.dbert.in', '9876543211', 'BITS Pilani', 'Python Automation', '2026-11-09', 'Pending Verification', 0)
             """)
             conn.execute("""
                 INSERT INTO intern_accounts (id, name, email, domain, is_active)
@@ -75,12 +95,12 @@ class TestOfferLetterPortal(unittest.TestCase):
         self.assertIn("#signin", res.headers.get("Location", ""))
 
     def test_unselected_candidate_sees_locked_view(self):
-        """Candidate in Under Review stage sees locked gate."""
+        """Candidate in Under Review stage sees locked gate / screening hub."""
         token = create_session("priya.review@testoffer.dbert.in", "intern")
         res = self.client.get("/portal/offer", headers={"X-Session-Token": token})
         self.assertEqual(res.status_code, 200)
         content = res.get_data(as_text=True)
-        self.assertIn("Official Offer Letter Gated", content)
+        self.assertIn("Under Technical Screening", content)
 
     def test_selected_unverified_candidate_signs_first_and_pdf_remains_deposit_gated(self):
         """Selected candidate can review and digitally sign offer first; PDF download is gated until deposit is verified."""
@@ -88,8 +108,8 @@ class TestOfferLetterPortal(unittest.TestCase):
         res = self.client.get("/portal/offer", headers={"X-Session-Token": token})
         self.assertEqual(res.status_code, 200)
         content = res.get_data(as_text=True)
-        self.assertIn("Appointment Terms Preview", content)
-        self.assertIn("PREVIEW ONLY", content)
+        self.assertIn("Review Appointment Terms", content)
+        self.assertIn("OFFICIAL INTERNSHIP OFFER", content)
 
         # Signing succeeds immediately in Read & Sign First model
         res_sign = self.client.post(
@@ -154,7 +174,7 @@ class TestOfferLetterPortal(unittest.TestCase):
         res_view = self.client.get("/portal/offer", headers={"X-Session-Token": token})
         self.assertEqual(res_view.status_code, 200)
         view_content = res_view.get_data(as_text=True)
-        self.assertIn("STATUS: ACCEPTED", view_content)
+        self.assertIn("Legally Accepted", view_content)
         self.assertIn("Download Official Signed PDF", view_content)
 
         # 4. Verify /portal/offer/print returns printable view
