@@ -49,39 +49,52 @@ export async function POST(request: Request) {
         enrollment = await db.enrollmentInquiry.findFirst({
           where: { id: enrollmentId, razorpayOrderId: razorpay_order_id }
         });
-        if (!enrollment) {
-          return NextResponse.json({
-            error: 'Security Mismatch: The provided enrollment does not match the payment order.'
-          }, { status: 400 });
-        }
       } else {
         enrollment = await db.enrollmentInquiry.findFirst({
           where: { razorpayOrderId: razorpay_order_id }
         });
       }
     } catch (lookupErr) {
-      console.error('Enrollment lookup error:', lookupErr);
+      console.error('CRITICAL: Enrollment lookup failed during verification:', lookupErr);
+      return NextResponse.json({
+        error: 'Payment verification unavailable: enrollment intent lookup failed.',
+        orderId: razorpay_order_id,
+        paymentId: razorpay_payment_id
+      }, { status: 500 });
+    }
+
+    if (!enrollment) {
+      return NextResponse.json({
+        error: 'Security Mismatch: No matching enrollment intent found for this payment order.'
+      }, { status: 404 });
+    }
+
+    if (enrollment.status === 'paid') {
+      return NextResponse.json({
+        success: true,
+        message: 'Payment already verified',
+        orderId: razorpay_order_id,
+        paymentId: razorpay_payment_id
+      }, { status: 200 });
     }
 
     // Durable state update (Finding DBERT-004: Never return false success on DB failure)
-    if (enrollment) {
-      try {
-        await db.enrollmentInquiry.update({
-          where: { id: enrollment.id },
-          data: {
-            razorpayPaymentId: razorpay_payment_id,
-            razorpaySignature: razorpay_signature,
-            status: 'paid'
-          }
-        });
-      } catch (dbErr) {
-        console.error('CRITICAL: Payment verified but enrollment update failed:', dbErr);
-        return NextResponse.json({
-          error: 'Payment received at gateway but database record update failed. Support has been notified for manual reconciliation.',
-          orderId: razorpay_order_id,
-          paymentId: razorpay_payment_id
-        }, { status: 500 });
-      }
+    try {
+      await db.enrollmentInquiry.update({
+        where: { id: enrollment.id },
+        data: {
+          razorpayPaymentId: razorpay_payment_id,
+          razorpaySignature: razorpay_signature,
+          status: 'paid'
+        }
+      });
+    } catch (dbErr) {
+      console.error('CRITICAL: Payment verified but enrollment update failed:', dbErr);
+      return NextResponse.json({
+        error: 'Payment received at gateway but database record update failed. Support has been notified for manual reconciliation.',
+        orderId: razorpay_order_id,
+        paymentId: razorpay_payment_id
+      }, { status: 500 });
     }
 
     return NextResponse.json({

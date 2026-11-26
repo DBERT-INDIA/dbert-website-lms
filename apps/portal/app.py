@@ -3522,6 +3522,29 @@ def init_db():
                 status TEXT DEFAULT 'processed'
             );
             CREATE INDEX IF NOT EXISTS idx_payment_events_eid ON payment_events(event_id);
+            -- QA Phase 2: Server-Authoritative Payment Intents
+            CREATE TABLE IF NOT EXISTS payment_intents (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                intent_id TEXT UNIQUE NOT NULL,
+                intern_id INTEGER,
+                application_id INTEGER,
+                email TEXT NOT NULL,
+                product_type TEXT NOT NULL,
+                product_id TEXT,
+                expected_amount_paise INTEGER NOT NULL,
+                currency TEXT DEFAULT 'INR',
+                price_version TEXT DEFAULT '2026.11',
+                provider TEXT DEFAULT 'razorpay',
+                provider_order_id TEXT UNIQUE,
+                domain TEXT,
+                joining_date TEXT,
+                status TEXT DEFAULT 'created',
+                expires_at TEXT,
+                created_at TEXT DEFAULT (datetime('now','localtime')),
+                updated_at TEXT DEFAULT (datetime('now','localtime'))
+            );
+            CREATE INDEX IF NOT EXISTS idx_payment_intents_email ON payment_intents(email, status);
+            CREATE INDEX IF NOT EXISTS idx_payment_intents_order ON payment_intents(provider_order_id);
             -- Phase 7: Enrollment Status History table
             CREATE TABLE IF NOT EXISTS enrollment_status_history (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -4222,6 +4245,9 @@ def init_db():
             ("razorpay_order_id", "TEXT"),
             ("razorpay_payment_id", "TEXT"),
             ("razorpay_signature", "TEXT"),
+            ("payment_intent_id", "TEXT"),
+            ("submission_id", "TEXT"),
+            ("utr_number", "TEXT"),
         ]:
             ensure_column(conn, "enrollments", col, defn)
 
@@ -4232,6 +4258,18 @@ def init_db():
         ]:
             ensure_column(conn, "post_hire_deposits", col, defn)
             ensure_column(conn, "course_payments", col, defn)
+
+        # QA Phase 2: Partial unique constraints preventing duplicate financial settlement
+        for _idx_sql in [
+            "CREATE UNIQUE INDEX IF NOT EXISTS idx_enrollments_rzp_pay ON enrollments(razorpay_payment_id) WHERE razorpay_payment_id IS NOT NULL AND razorpay_payment_id != ''",
+            "CREATE UNIQUE INDEX IF NOT EXISTS idx_post_hire_rzp_pay ON post_hire_deposits(razorpay_payment_id) WHERE razorpay_payment_id IS NOT NULL AND razorpay_payment_id != ''",
+            "CREATE UNIQUE INDEX IF NOT EXISTS idx_course_pay_rzp_pay ON course_payments(razorpay_payment_id) WHERE razorpay_payment_id IS NOT NULL AND razorpay_payment_id != ''",
+            "CREATE UNIQUE INDEX IF NOT EXISTS idx_enrollments_utr_unique ON enrollments(utr) WHERE utr IS NOT NULL AND utr != ''",
+        ]:
+            try:
+                conn.execute(_idx_sql)
+            except Exception as _idx_err:
+                log_error("init-payment-unique-index", _idx_err)
 
         # UP1.1: Extend courses table schema
         for col, defn in [
@@ -18769,31 +18807,53 @@ def enroll():
                 conn.execute("UPDATE intern_accounts SET domain=?, updated_at=? WHERE id=?", (chosen_domain, now_str(), acct["id"]))
                 conn.execute("UPDATE applications SET domain=?, updated_at=? WHERE id=?", (chosen_domain, now_str(), app_row["id"]))
 
-            existing = conn.execute("SELECT * FROM enrollments WHERE email=? LIMIT 1", (email,)).fetchone()
+            from services.payment_service import PaymentService
+            intent = PaymentService.create_payment_intent(
+                conn,
+                intern_id=acct["id"],
+                application_id=app_row["id"],
+                email=email,
+                product_type="security_deposit",
+                expected_amount_inr=int(UPI_AMOUNT),
+                provider="manual_upi",
+                domain=domain_to_save,
+                joining_date=joining_date,
+                status="pending",
+            )
+
+            existing = conn.execute("SELECT * FROM enrollments WHERE LOWER(email)=LOWER(?) ORDER BY id DESC LIMIT 1", (email,)).fetchone()
             saved_screenshot = filename or (existing["payment_screenshot"] if existing else f"utr_{utr_val}")
-            if existing:
-                conn.execute("""
-                    UPDATE enrollments SET application_id=?,timestamp=?,name=?,phone=?,city=?,college=?,course=?,
-                    semester=?,year_of_passing=?,domain=?,joining_date=?,batch_label=?,payment_screenshot=?,
-                    utr=COALESCE(?, utr),payment_status='Pending Verification',updated_at=? WHERE email=?
-                """, (app_row["id"], now_str(), acct["name"], acct["phone"], acct["city"], acct["college"],
-                      acct["course"], acct["semester"], acct["year_of_passing"], domain_to_save,
-                      joining_date, batch_label, saved_screenshot, utr_val, now_str(), email))
-            else:
-                conn.execute("""
-                    INSERT INTO enrollments
-                    (application_id,timestamp,name,email,phone,city,college,course,semester,
-                    year_of_passing,domain,joining_date,batch_label,payment_screenshot,utr,payment_status,product,amount,created_at,updated_at)
-                    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'free_deposit',499,?,?)
-                """, (app_row["id"], now_str(), acct["name"], email, acct["phone"], acct["city"], acct["college"],
-                      acct["course"], acct["semester"], acct["year_of_passing"], domain_to_save,
-                      joining_date, batch_label, saved_screenshot, utr_val, "Pending Verification", now_str(), now_str()))
+            try:
+                if existing:
+                    conn.execute("""
+                        UPDATE enrollments SET application_id=?,intern_id=?,timestamp=?,name=?,phone=?,city=?,college=?,course=?,
+                        semester=?,year_of_passing=?,domain=?,joining_date=?,batch_label=?,payment_screenshot=?,
+                        utr=COALESCE(?, utr),utr_number=COALESCE(?, utr_number),payment_intent_id=?,payment_status='Pending Verification',updated_at=? WHERE id=?
+                    """, (app_row["id"], acct["id"], now_str(), acct["name"], acct["phone"], acct["city"], acct["college"],
+                          acct["course"], acct["semester"], acct["year_of_passing"], domain_to_save,
+                          joining_date, batch_label, saved_screenshot, utr_val, utr_val, intent["intent_id"], now_str(), existing["id"]))
+                else:
+                    conn.execute("""
+                        INSERT INTO enrollments
+                        (application_id,intern_id,timestamp,name,email,phone,city,college,course,semester,
+                        year_of_passing,domain,joining_date,batch_label,payment_screenshot,utr,utr_number,payment_intent_id,payment_status,product,amount,created_at,updated_at)
+                        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                    """, (app_row["id"], acct["id"], now_str(), acct["name"], email, acct["phone"], acct["city"], acct["college"],
+                          acct["course"], acct["semester"], acct["year_of_passing"], domain_to_save,
+                          joining_date, batch_label, saved_screenshot, utr_val, utr_val, intent["intent_id"], "Pending Verification", "free_deposit", int(UPI_AMOUNT), now_str(), now_str()))
+            except sqlite3.IntegrityError:
+                conn.rollback()
+                return jsonify({
+                    "status": "error",
+                    "message": f"This 12-digit UTR reference ({utr_val}) has already been recorded in the admissions ledger."
+                }), 409
 
             old_status = app_row["status"]
             # SEC-007: Do not advance to STATUS_ENROLLED until payment is verified by admin.
-            # Keep as STATUS_ENROLLMENT_PENDING (or current status if already PA).
+            # Keep as STATUS_ENROLLMENT_PENDING (or current status if already Enrolled/Accepted).
+            target_app_status = old_status if old_status in (STATUS_ENROLLED, STATUS_ACCEPTED, STATUS_PAID_ENROLLED) else STATUS_ENROLLMENT_PENDING
             conn.execute("UPDATE applications SET status=?,updated_at=? WHERE id=?",
-                         (STATUS_ENROLLMENT_PENDING, now_str(), app_row["id"]))
+                         (target_app_status, now_str(), app_row["id"]))
 
             # Phase 14: Transactional Outbox Event
             try:
@@ -18803,14 +18863,14 @@ def enroll():
                     event_type=EVENT_ENROLLMENT_CREATED,
                     aggregate_type="enrollment",
                     aggregate_id=app_row["id"],
-                    payload={"name": acct["name"], "email": email, "domain": domain_to_save, "joining_date": joining_date}
+                    payload={"name": acct["name"], "email": email, "domain": domain_to_save, "joining_date": joining_date, "intent_id": intent["intent_id"]}
                 )
                 enqueue_outbox_event(
                     conn,
                     event_type=EVENT_PAYMENT_SUBMITTED,
                     aggregate_type="enrollment",
                     aggregate_id=app_row["id"],
-                    payload={"name": acct["name"], "email": email, "amount": 499, "status": "Pending Verification"}
+                    payload={"name": acct["name"], "email": email, "amount": int(UPI_AMOUNT), "status": "Pending Verification", "intent_id": intent["intent_id"]}
                 )
             except Exception as oe:
                 log_error("outbox-enroll", oe)
@@ -18819,8 +18879,8 @@ def enroll():
 
         try:
             send_enrollment_confirmation_email(acct["name"], email, domain_to_save, joining_date)
-            if old_status != STATUS_ENROLLED:
-                send_status_update_email(acct["name"], email, domain_to_save, STATUS_ENROLLED, "", joining_date)
+            if old_status != target_app_status:
+                send_status_update_email(acct["name"], email, domain_to_save, target_app_status, "", joining_date)
         except Exception as ee:
             log_error("email-enroll", ee)
 
@@ -19453,31 +19513,49 @@ def paid_enroll():
             file.save(os.path.join(app.config["UPLOAD_FOLDER"], filename))
             batch_label = make_batch_label(joining_date)
 
+            from services.payment_service import PaymentService
+            intent = PaymentService.create_payment_intent(
+                conn,
+                intern_id=acct["id"],
+                application_id=app_row["id"],
+                email=email,
+                product_type=enrolled_product,
+                expected_amount_inr=enrolled_amount,
+                provider="manual_upi",
+                domain=app_row["domain"],
+                joining_date=joining_date,
+                status="pending",
+            )
+
             is_expired_cohort, _ = compute_tenure_expiration(conn, acct["id"], email)
             existing = conn.execute("SELECT * FROM enrollments WHERE LOWER(email)=LOWER(?) ORDER BY id DESC LIMIT 1", (email,)).fetchone()
-            if existing and not is_expired_cohort:
-                conn.execute("""
-                    UPDATE enrollments SET application_id=?,timestamp=?,name=?,phone=?,city=?,college=?,course=?,
-                    semester=?,year_of_passing=?,domain=?,joining_date=?,batch_label=?,payment_screenshot=?,
-                    payment_status='Pending Verification',admin_note=?,utr=?,utr_number=?,product=?,amount=?,amount_paid=?,
-                    deposit_paid=1,balance_paid=?,updated_at=? WHERE id=?
-                """, (app_row["id"], now_str(), acct["name"], acct["phone"], acct["city"], acct["college"],
-                      acct["course"], acct["semester"], acct["year_of_passing"], app_row["domain"],
-                      joining_date, batch_label, filename, f"UTR: {utr}", utr, utr, enrolled_product,
-                      enrolled_amount, enrolled_amount, 1 if enrolled_amount >= int(PAID_PROGRAM_AMOUNT) else 0,
-                      now_str(), existing["id"]))
-            else:
-                conn.execute("""
-                    INSERT INTO enrollments
-                    (application_id,intern_id,timestamp,name,email,phone,city,college,course,semester,
-                    year_of_passing,domain,joining_date,batch_label,payment_screenshot,payment_status,
-                    admin_note,utr,utr_number,product,amount,amount_paid,deposit_paid,balance_paid,created_at,updated_at)
-                    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
-                """, (app_row["id"], acct["id"], now_str(), acct["name"], email, acct["phone"], acct["city"], acct["college"],
-                      acct["course"], acct["semester"], acct["year_of_passing"], app_row["domain"],
-                      joining_date, batch_label, filename, "Pending Verification",
-                      f"UTR: {utr}", utr, utr, enrolled_product, enrolled_amount, enrolled_amount,
-                      1, 1 if enrolled_amount >= int(PAID_PROGRAM_AMOUNT) else 0, now_str(), now_str()))
+            try:
+                if existing and not is_expired_cohort:
+                    conn.execute("""
+                        UPDATE enrollments SET application_id=?,intern_id=?,timestamp=?,name=?,phone=?,city=?,college=?,course=?,
+                        semester=?,year_of_passing=?,domain=?,joining_date=?,batch_label=?,payment_screenshot=?,
+                        payment_status='Pending Verification',admin_note=?,utr=?,utr_number=?,product=?,amount=?,amount_paid=?,
+                        deposit_paid=1,balance_paid=?,payment_intent_id=?,updated_at=? WHERE id=?
+                    """, (app_row["id"], acct["id"], now_str(), acct["name"], acct["phone"], acct["city"], acct["college"],
+                          acct["course"], acct["semester"], acct["year_of_passing"], app_row["domain"],
+                          joining_date, batch_label, filename, f"UTR: {utr}", utr, utr, enrolled_product,
+                          enrolled_amount, enrolled_amount, 1 if enrolled_amount >= int(PAID_PROGRAM_AMOUNT) else 0,
+                          intent["intent_id"], now_str(), existing["id"]))
+                else:
+                    conn.execute("""
+                        INSERT INTO enrollments
+                        (application_id,intern_id,timestamp,name,email,phone,city,college,course,semester,
+                        year_of_passing,domain,joining_date,batch_label,payment_screenshot,payment_status,
+                        admin_note,utr,utr_number,product,amount,amount_paid,deposit_paid,balance_paid,payment_intent_id,created_at,updated_at)
+                        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                    """, (app_row["id"], acct["id"], now_str(), acct["name"], email, acct["phone"], acct["city"], acct["college"],
+                          acct["course"], acct["semester"], acct["year_of_passing"], app_row["domain"],
+                          joining_date, batch_label, filename, "Pending Verification",
+                          f"UTR: {utr}", utr, utr, enrolled_product, enrolled_amount, enrolled_amount,
+                          1, 1 if enrolled_amount >= int(PAID_PROGRAM_AMOUNT) else 0, intent["intent_id"], now_str(), now_str()))
+            except sqlite3.IntegrityError:
+                conn.rollback()
+                return jsonify({"status": "error", "message": "This 12-digit UTR has already been submitted by another candidate. Please check and enter your correct UTR."}), 409
 
             conn.execute("UPDATE applications SET status=?,updated_at=? WHERE id=?",
                          (STATUS_PAID_ENROLLED, now_str(), app_row["id"]))
@@ -19508,281 +19586,10 @@ def api_payment_config():
     return jsonify(razorpay_client.get_public_config())
 
 
-@app.route("/api/payment/razorpay/create-order", methods=["POST"])
-def api_razorpay_create_order():
-    """
-    Server-side order creation for Razorpay.
-    Canonical price validation: client never dictates the payable amount.
-    """
-    try:
-        if not razorpay_client.is_razorpay_enabled():
-            return jsonify({
-                "status": "error",
-                "message": "Razorpay online payments are currently unavailable. Please use the UPI QR code fallback."
-            }), 503
+# Razorpay payment gateway endpoints (/api/payment/razorpay/create-order,
+# /api/payment/razorpay/verify-payment, /api/payment/razorpay/webhook) are
+# implemented canonically in routes/payment.py (payment_bp) — QA Phase 2.
 
-        user = require_role("intern")
-        if not user:
-            return jsonify({"status": "error", "message": "Unauthorized"}), 401
-
-        data = request.get_json(silent=True) or {}
-        product_type = clean_text(data.get("product_type", "security_deposit"))
-        product_id = data.get("product_id")
-        email = user["email"]
-
-        # Canonical price determination
-        if product_type == "security_deposit":
-            amount_inr = int(UPI_AMOUNT)
-            receipt = f"sd_{user['id']}_{int(time.time())}"
-            notes = {"intern_id": user["id"], "email": email, "product": "security_deposit"}
-        elif product_type == "paid_program":
-            amount_inr = int(PAID_PROGRAM_AMOUNT)
-            receipt = f"pp_{user['id']}_{int(time.time())}"
-            notes = {"intern_id": user["id"], "email": email, "product": "paid_program"}
-        elif product_type == "post_hire_deposit":
-            amount_inr = 499
-            receipt = f"phd_{user['id']}_{int(time.time())}"
-            notes = {"intern_id": user["id"], "email": email, "product": "post_hire_deposit", "post_application_id": product_id}
-        elif product_type == "course":
-            with get_db() as conn:
-                course = conn.execute("SELECT id, price_inr, title FROM courses WHERE id=?", (product_id,)).fetchone()
-            if not course or not course["price_inr"]:
-                return jsonify({"status": "error", "message": "Course not found or price not set"}), 400
-            amount_inr = int(course["price_inr"])
-            receipt = f"c_{user['id']}_{product_id}_{int(time.time())}"
-            notes = {"intern_id": user["id"], "email": email, "product": "course", "course_id": product_id}
-        else:
-            return jsonify({"status": "error", "message": "Invalid product type"}), 400
-
-        order = razorpay_client.create_order(
-            amount_inr=amount_inr,
-            receipt=receipt,
-            notes=notes
-        )
-        return jsonify({
-            "status": "success",
-            "order_id": order["order_id"],
-            "amount": order["amount"],
-            "currency": order["currency"],
-            "key_id": order["key_id"],
-            "product_type": product_type
-        })
-    except razorpay_client.RazorpayError as e:
-        log_error("razorpay_create_order", e)
-        return jsonify({"status": "error", "message": str(e)}), 500
-    except Exception as e:
-        log_error("razorpay_create_order", e)
-        return jsonify({"status": "error", "message": "An error occurred creating payment order"}), 500
-
-
-@app.route("/api/payment/razorpay/verify-payment", methods=["POST"])
-def api_razorpay_verify_payment():
-    """
-    Verifies HMAC signature of Razorpay payment and atomically completes business transition.
-    Idempotent: Replaying a verified payment ID returns success without double-crediting.
-    """
-    try:
-        user = require_role("intern")
-        if not user:
-            return jsonify({"status": "error", "message": "Unauthorized"}), 401
-
-        data = request.get_json(silent=True) or {}
-        order_id = clean_text(data.get("razorpay_order_id"))
-        payment_id = clean_text(data.get("razorpay_payment_id"))
-        signature = clean_text(data.get("razorpay_signature"))
-        product_type = clean_text(data.get("product_type", "security_deposit"))
-        joining_date = clean_text(data.get("joining_date"))
-        domain = clean_text(data.get("domain"))
-        req_id = request.headers.get("X-Request-ID", str(uuid.uuid4()))
-
-        if not (order_id and payment_id and signature):
-            return jsonify({"status": "error", "message": "Missing payment verification parameters"}), 400
-
-        # Verify HMAC SHA256 signature
-        is_valid = razorpay_client.verify_payment_signature(order_id, payment_id, signature)
-        if not is_valid:
-            log_abuse(get_client_ip(), "/api/payment/razorpay/verify-payment", f"sig_mismatch:{payment_id}", "invalid_signature", user["email"])
-            return jsonify({"status": "error", "message": "Payment verification failed: invalid signature"}), 400
-
-        email = user["email"]
-        with get_db() as conn:
-            # Idempotency check
-            existing_pay = conn.execute(
-                "SELECT id FROM enrollments WHERE razorpay_payment_id = ? "
-                "UNION SELECT id FROM post_hire_deposits WHERE razorpay_payment_id = ? "
-                "UNION SELECT id FROM course_payments WHERE razorpay_payment_id = ?",
-                (payment_id, payment_id, payment_id)
-            ).fetchone()
-
-            if existing_pay:
-                return jsonify({"status": "success", "message": "Payment already processed.", "redirect": "/portal"})
-
-            acct = conn.execute("SELECT * FROM intern_accounts WHERE email=? LIMIT 1", (email,)).fetchone()
-            if not acct:
-                return jsonify({"status": "error", "message": "Intern account not found."}), 404
-
-            app_row = conn.execute("SELECT * FROM applications WHERE LOWER(email)=? ORDER BY id DESC LIMIT 1", (email,)).fetchone()
-            now = now_str()
-
-            if product_type == "security_deposit":
-                batch_label = make_batch_label(joining_date) if joining_date else ""
-                domain_to_save = domain or (app_row["domain"] if app_row else "")
-                conn.execute(
-                    """
-                    INSERT INTO enrollments (
-                        application_id, timestamp, name, email, phone, city, college,
-                        course, semester, year_of_passing, domain, joining_date,
-                        batch_label, payment_screenshot, payment_status, product,
-                        amount, razorpay_order_id, razorpay_payment_id, razorpay_signature
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'razorpay_verified', 'Accepted', 'free_deposit', ?, ?, ?, ?)
-                    """,
-                    (
-                        app_row["id"] if app_row else None, now, acct["name"], email,
-                        acct["phone"], acct["city"], acct["college"], acct["course"],
-                        acct["semester"], acct["year_of_passing"], domain_to_save,
-                        joining_date, batch_label, int(UPI_AMOUNT), order_id, payment_id, signature
-                    )
-                )
-                if app_row:
-                    try:
-                        transition_application(
-                            conn=conn,
-                            application_id=app_row["id"],
-                            target_status=STATUS_ENROLLED,
-                            actor="razorpay_gateway",
-                            actor_role="system",
-                            reason="Security deposit verified online via Razorpay",
-                            request_id=req_id
-                        )
-                    except ApplicationStateMachineError as sme:
-                        log_info("state_transition_skip", f"App {app_row['id']} transition in razorpay verify: {sme}")
-
-                conn.commit()
-                send_enrollment_confirmation_email(acct["name"], email, domain_to_save, joining_date)
-                return jsonify({"status": "success", "message": "Security deposit verified! Welcome to DBERT.", "redirect": "/portal"})
-
-            elif product_type == "paid_program":
-                batch_label = make_batch_label(joining_date) if joining_date else ""
-                domain_to_save = domain or (app_row["domain"] if app_row else "")
-                conn.execute(
-                    """
-                    INSERT INTO enrollments (
-                        application_id, timestamp, name, email, phone, city, college,
-                        course, semester, year_of_passing, domain, joining_date,
-                        batch_label, payment_screenshot, payment_status, product,
-                        amount, razorpay_order_id, razorpay_payment_id, razorpay_signature
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'razorpay_verified', 'Accepted', 'paid_program', ?, ?, ?, ?)
-                    """,
-                    (
-                        app_row["id"] if app_row else None, now, acct["name"], email,
-                        acct["phone"], acct["city"], acct["college"], acct["course"],
-                        acct["semester"], acct["year_of_passing"], domain_to_save,
-                        joining_date, batch_label, int(PAID_PROGRAM_AMOUNT), order_id, payment_id, signature
-                    )
-                )
-                if app_row:
-                    try:
-                        transition_application(
-                            conn=conn,
-                            application_id=app_row["id"],
-                            target_status=STATUS_PAID_ENROLLED,
-                            actor="razorpay_gateway",
-                            actor_role="system",
-                            reason="Paid program seat confirmed online via Razorpay",
-                            request_id=req_id
-                        )
-                    except ApplicationStateMachineError as sme:
-                        log_info("state_transition_skip", f"App {app_row['id']} transition in razorpay verify: {sme}")
-
-                conn.commit()
-                send_enrollment_confirmation_email(acct["name"], email, domain_to_save, joining_date)
-                return jsonify({"status": "success", "message": "Paid program payment confirmed!", "redirect": "/portal"})
-
-            elif product_type == "post_hire_deposit":
-                post_app_id = data.get("product_id")
-                conn.execute(
-                    """
-                    INSERT INTO post_hire_deposits (
-                        post_application_id, intern_id, post_id, amount,
-                        payment_screenshot, status, admin_note,
-                        created_at, updated_at,
-                        razorpay_order_id, razorpay_payment_id, razorpay_signature
-                    ) VALUES (?, ?, ?, 499, 'razorpay_verified', 'verified', 'Auto-verified via Razorpay', ?, ?, ?, ?, ?)
-                    """,
-                    (post_app_id, acct["id"], data.get("post_id", 0), now, now, order_id, payment_id, signature)
-                )
-                conn.commit()
-                return jsonify({"status": "success", "message": "Post-hire guarantee deposit received.", "redirect": "/portal"})
-
-            elif product_type == "course":
-                course_id = data.get("product_id")
-                course = conn.execute("SELECT id, title, price_inr FROM courses WHERE id=?", (course_id,)).fetchone()
-                conn.execute(
-                    """
-                    INSERT INTO course_payments (
-                        intern_id, course_id, course_title, amount,
-                        payment_screenshot, status, admin_note,
-                        created_at, updated_at,
-                        razorpay_order_id, razorpay_payment_id, razorpay_signature
-                    ) VALUES (?, ?, ?, ?, 'razorpay_verified', 'verified', 'Auto-verified via Razorpay', ?, ?, ?, ?, ?)
-                    """,
-                    (acct["id"], course_id, course["title"] if course else "", course["price_inr"] if course else 0, now, now, order_id, payment_id, signature)
-                )
-                conn.commit()
-                return jsonify({"status": "success", "message": "Course purchase verified.", "redirect": f"/courses/{course_id}"})
-
-            return jsonify({"status": "error", "message": "Unknown product type"}), 400
-
-    except razorpay_client.RazorpayError as re:
-        log_error("razorpay_verify", re)
-        return jsonify({"status": "error", "message": str(re)}), 400
-    except Exception as e:
-        log_error("razorpay_verify", e)
-        return jsonify({"status": "error", "message": "Payment processing error"}), 500
-
-
-@app.route("/api/payment/razorpay/webhook", methods=["POST"])
-def api_razorpay_webhook():
-    """
-    Idempotent webhook endpoint for asynchronous Razorpay events.
-    Validates X-Razorpay-Signature header against RAZORPAY_WEBHOOK_SECRET.
-    """
-    try:
-        sig = request.headers.get("X-Razorpay-Signature", "")
-        raw_body = request.data
-
-        # Verify webhook signature (enforced in production - Finding R2-05)
-        _, _, webhook_sec = razorpay_client.get_razorpay_keys()
-        if not webhook_sec:
-            if not app.config.get("TESTING") and not os.environ.get("PYTEST_CURRENT_TEST") and (os.environ.get("FLASK_ENV") == "production" or os.environ.get("FLASK_DEBUG", "false").lower() != "true"):
-                log_abuse(get_client_ip(), "/api/payment/razorpay/webhook", "missing_webhook_sec", "webhook_sec_unset")
-                return jsonify({"status": "error", "message": "RAZORPAY_WEBHOOK_SECRET is not configured."}), 500
-        else:
-            if not razorpay_client.verify_webhook_signature(raw_body, sig):
-                log_abuse(get_client_ip(), "/api/payment/razorpay/webhook", "bad_webhook_sig", "signature_mismatch")
-                return jsonify({"status": "error", "message": "Invalid webhook signature"}), 400
-
-        payload = json.loads(raw_body.decode("utf-8")) if raw_body else {}
-        event_id = payload.get("event_id") or payload.get("id") or str(uuid.uuid4())
-        event_type = payload.get("event", "unknown")
-
-        with get_db() as conn:
-            # Deduplicate via payment_events
-            existing = conn.execute("SELECT id FROM payment_events WHERE event_id=?", (event_id,)).fetchone()
-            if existing:
-                return jsonify({"status": "ok", "message": "Duplicate event ignored"}), 200
-
-            conn.execute(
-                "INSERT INTO payment_events (event_id, event_type, payload) VALUES (?, ?, ?)",
-                (event_id, event_type, json.dumps(payload))
-            )
-            conn.commit()
-
-        log_info("razorpay_webhook_event", f"Processed event {event_type} id={event_id}")
-        return jsonify({"status": "ok"}), 200
-    except Exception as e:
-        log_error("razorpay_webhook", e)
-        return jsonify({"status": "error", "message": "Webhook error"}), 500
 
 
 
@@ -24902,7 +24709,18 @@ def internal_enrollment_sync():
             ensure_column(conn, "enrollments", "submission_id", "TEXT")
             ensure_column(conn, "enrollments", "intern_id", "INTEGER")
 
+            ensure_column(conn, "enrollments", "payment_intent_id", "TEXT")
+
             is_balance = (payment_type == "balance" or amount >= 1500)
+
+            # Reject cross-account UTR reuse before mutating accounts/enrollments
+            if utr:
+                dup_utr = conn.execute(
+                    "SELECT email FROM enrollments WHERE utr=? AND LOWER(email) != LOWER(?) LIMIT 1",
+                    (utr, email),
+                ).fetchone()
+                if dup_utr:
+                    return jsonify({"status": "error", "message": f"UTR {utr} already recorded for another candidate."}), 409
 
             # 1. Upsert intern_accounts
             acct = conn.execute(
@@ -24945,6 +24763,35 @@ def internal_enrollment_sync():
 
             intern_id = acct["id"]
 
+            from services.payment_service import PaymentService
+            sync_prod_type = (
+                "verification_299" if (payment_type in ("verification_299", "verification") or int(amount) == 299)
+                else ("balance_1500" if is_balance else "security_deposit")
+            )
+            sync_intent_id = f"sync_{submission_id}" if submission_id else None
+            if sync_intent_id:
+                existing_intent = PaymentService.get_intent_by_id(conn, sync_intent_id)
+                if existing_intent and existing_intent["status"] == "paid":
+                    return jsonify({
+                        "status": "success",
+                        "intern_id": intern_id,
+                        "email": email,
+                        "payment_type": payment_type,
+                        "idempotent": True,
+                    }), 200
+            sync_intent = PaymentService.create_payment_intent(
+                conn,
+                intern_id=intern_id,
+                application_id=None,
+                email=email,
+                product_type=sync_prod_type,
+                expected_amount_inr=int(amount),
+                provider="website_upi",
+                domain=acct["domain"] or domain,
+                status="paid",
+                intent_id=sync_intent_id,
+            )
+
             # 2. Check and upsert enrollments (insert fresh cohort row for new accounts or Stage 5B rejoins)
             enr = conn.execute(
                 "SELECT * FROM enrollments WHERE LOWER(email)=? ORDER BY id DESC LIMIT 1", (email,)
@@ -24972,6 +24819,7 @@ def internal_enrollment_sync():
                         deposit_paid=?,
                         balance_paid=?,
                         submission_id=COALESCE(?, submission_id),
+                        payment_intent_id=?,
                         admin_note=COALESCE(NULLIF(admin_note, ''), ?),
                         updated_at=?
                     WHERE id=?
@@ -24984,6 +24832,7 @@ def internal_enrollment_sync():
                     deposit_flag,
                     balance_flag,
                     submission_id or None,
+                    sync_intent["intent_id"],
                     f"UTR: {utr_val}" if utr_val else "",
                     now,
                     enr["id"]
@@ -25002,15 +24851,15 @@ def internal_enrollment_sync():
                     INSERT INTO enrollments
                     (intern_id, timestamp, name, email, phone, college, domain, joining_date, batch_label,
                      payment_status, product, amount, amount_paid, utr, utr_number, admin_note,
-                     deposit_paid, balance_paid, submission_id, created_at, updated_at)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'Accepted', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                     deposit_paid, balance_paid, submission_id, payment_intent_id, created_at, updated_at)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'Accepted', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """, (
                     intern_id, now, name or acct["name"], email, phone or acct["phone"],
                     college or acct["college"], acct["domain"] or domain, joining_date, batch_label,
                     new_prod, settled_amt, settled_amt, utr or None, utr or None, admin_note,
                     1 if (is_deposit or is_balance or is_rejoin) else 0,
                     1 if (is_balance or settled_amt >= int(PAID_PROGRAM_AMOUNT)) else 0,
-                    submission_id or None, now, now
+                    submission_id or None, sync_intent["intent_id"], now, now
                 ))
 
                 # Auto-enroll in updated domain courses if returning or domain switched

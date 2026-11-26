@@ -36,7 +36,7 @@ export async function POST(request: Request) {
       
       if (orderId) {
         await db.enrollmentInquiry.updateMany({
-          where: { razorpayOrderId: orderId },
+          where: { razorpayOrderId: orderId, status: { notIn: ['paid', 'refunded'] } },
           data: { status: 'paid', razorpayPaymentId: paymentEntity?.id }
         });
       }
@@ -44,11 +44,20 @@ export async function POST(request: Request) {
       const paymentEntity = event.payload?.payment?.entity;
       const orderId = paymentEntity?.order_id;
       
-      // State Guard: Stale payment.failed callback MUST NOT downgrade an already paid order
+      // State Guard: Stale payment.failed callback MUST NOT downgrade an already paid or refunded order
       if (orderId) {
         await db.enrollmentInquiry.updateMany({
-          where: { razorpayOrderId: orderId, status: { not: 'paid' } },
+          where: { razorpayOrderId: orderId, status: { notIn: ['paid', 'refunded'] } },
           data: { status: 'failed' }
+        });
+      }
+    } else if (event.event === 'payment.refunded' || event.event === 'refund.processed') {
+      const paymentEntity = event.payload?.payment?.entity;
+      const orderId = paymentEntity?.order_id;
+      if (orderId) {
+        await db.enrollmentInquiry.updateMany({
+          where: { razorpayOrderId: orderId },
+          data: { status: 'refunded' }
         });
       }
     }

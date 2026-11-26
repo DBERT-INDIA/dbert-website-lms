@@ -134,26 +134,37 @@ class TestPaymentEndpoints:
     def test_api_create_order_unauthorized(self, app_client):
         """POST /api/payment/razorpay/create-order without auth returns 401 or 503."""
         client, _ = app_client
-        res = client.post("/api/payment/razorpay/create-order", json={"product_type": "security_deposit"})
+        from tests.conftest import csrf_headers
+        res = client.post("/api/payment/razorpay/create-order", json={"product_type": "security_deposit"}, headers=csrf_headers(client))
         assert res.status_code in (401, 503)
 
     def test_api_webhook_idempotency(self, app_client, monkeypatch):
-        """POST /api/payment/razorpay/webhook ignores duplicate event IDs idempotently."""
+        """POST /api/payment/razorpay/webhook ignores duplicate event IDs idempotently and fails closed without secret."""
         client, _ = app_client
-        monkeypatch.delenv("RAZORPAY_WEBHOOK_SECRET", raising=False)
         event_payload = {
             "event_id": "evt_test_unique_123",
             "event": "payment.captured",
             "payload": {"payment": {"entity": {"id": "pay_test_1"}}}
         }
+        raw_bytes = json.dumps(event_payload).encode("utf-8")
+
+        # Fail closed when RAZORPAY_WEBHOOK_SECRET is unset (SEC-008)
+        monkeypatch.delenv("RAZORPAY_WEBHOOK_SECRET", raising=False)
+        res_unset = client.post("/api/payment/razorpay/webhook", data=raw_bytes, content_type="application/json")
+        assert res_unset.status_code == 500
+
+        # Valid signed webhook succeeds and duplicates are ignored idempotently
+        secret = "whsec_test_idempotency_secret"
+        monkeypatch.setenv("RAZORPAY_WEBHOOK_SECRET", secret)
+        sig = hmac.new(secret.encode("utf-8"), raw_bytes, hashlib.sha256).hexdigest()
 
         # First post -> 200 OK
-        res1 = client.post("/api/payment/razorpay/webhook", json=event_payload)
+        res1 = client.post("/api/payment/razorpay/webhook", data=raw_bytes, content_type="application/json", headers={"X-Razorpay-Signature": sig})
         assert res1.status_code == 200
         assert res1.get_json()["status"] == "ok"
 
         # Second post with identical event_id -> 200 OK with duplicate ignored
-        res2 = client.post("/api/payment/razorpay/webhook", json=event_payload)
+        res2 = client.post("/api/payment/razorpay/webhook", data=raw_bytes, content_type="application/json", headers={"X-Razorpay-Signature": sig})
         assert res2.status_code == 200
         assert res2.get_json()["status"] == "ok"
         assert "Duplicate event ignored" in res2.get_json()["message"]

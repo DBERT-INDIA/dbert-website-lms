@@ -80,7 +80,11 @@ export async function POST(request: Request) {
       });
       enrollmentId = enrollment.id;
     } catch (dbErr) {
-      console.warn('Enrollment DB write warning:', dbErr);
+      console.error('CRITICAL: Failed to persist enrollment intent for Razorpay order:', dbErr);
+      return NextResponse.json({
+        error: 'Unable to persist payment order intent. Please retry or use UPI fallback.',
+        orderId: order.id
+      }, { status: 500 });
     }
 
     return NextResponse.json({

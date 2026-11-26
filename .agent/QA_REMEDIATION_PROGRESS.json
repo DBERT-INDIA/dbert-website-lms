@@ -4,18 +4,18 @@
   "audit_date": "2026-11-26",
   "baseline_branch": "main",
   "baseline_sha": "3f29bf614c0b6528eaec97fd3fd1a3bc34993fac",
-  "current_phase": 2,
+  "current_phase": 3,
   "overall_status": "IN_PROGRESS",
-  "p0_open": 2,
+  "p0_open": 0,
   "p1_open": 5,
-  "last_updated": "2026-11-27T01:28:30+05:30",
+  "last_updated": "2026-11-27T01:37:30+05:30",
   "tasks": {
-    "QA-001": {"status": "VERIFIED", "priority": "P0", "phase": 1, "evidence": "Sanitized .env.production.sample & .env.example + test_qa001_no_credential_like_secrets_in_env_samples", "owner": "qa-agent", "pr": "qa/phase-1", "verified_sha": "pending-commit"},
-    "QA-002": {"status": "VERIFIED", "priority": "P0", "phase": 1, "evidence": "Aligned MAILER_ARCHITECTURE_REPORT.md & app.py with EMAIL_PROVIDER=smtp primary", "owner": "qa-agent", "pr": "qa/phase-1", "verified_sha": "pending-commit"},
-    "QA-003": {"status": "IN_PROGRESS", "priority": "P0", "phase": 2, "evidence": "apps/portal/routes/payment.py & duplicate app.py routes lack payment_intent binding; UPI_AMOUNT=1000 default", "owner": "qa-agent", "pr": "qa/phase-2", "verified_sha": null},
-    "QA-004": {"status": "IN_PROGRESS", "priority": "P0", "phase": 2, "evidence": "routes/payment.py skips ApplicationStateMachineError before commit", "owner": "qa-agent", "pr": "qa/phase-2", "verified_sha": null},
-    "QA-005": {"status": "VERIFIED", "priority": "P0", "phase": 1, "evidence": "Removed CSRF_EXEMPT_ENDPOINTS mutation in conftest.py, tightened app.py browser CSRF & test_phase1_boundaries.py", "owner": "qa-agent", "pr": "qa/phase-1", "verified_sha": "pending-commit"},
-    "QA-006": {"status": "VERIFIED", "priority": "P1", "phase": 0, "evidence": "Fixed apps/portal/deploy/nginx.conf & deploy_ec2.sh; documented docs/qa/DEPLOYMENT_TOPOLOGY.md", "owner": "qa-agent", "pr": "qa/phase-0", "verified_sha": null},
+    "QA-001": {"status": "VERIFIED", "priority": "P0", "phase": 1, "evidence": "Sanitized .env.production.sample & .env.example + test_qa001_no_credential_like_secrets_in_env_samples", "owner": "qa-agent", "pr": "qa/phase-1", "verified_sha": "340cd73"},
+    "QA-002": {"status": "VERIFIED", "priority": "P0", "phase": 1, "evidence": "Aligned MAILER_ARCHITECTURE_REPORT.md & app.py with EMAIL_PROVIDER=smtp primary", "owner": "qa-agent", "pr": "qa/phase-1", "verified_sha": "340cd73"},
+    "QA-003": {"status": "VERIFIED", "priority": "P0", "phase": 2, "evidence": "Consolidated Razorpay handlers in routes/payment.py, bound payment_intents + ownership/expiry/amount checks, fixed UPI_AMOUNT=499, bound Next.js verify/create-order routes", "owner": "qa-agent", "pr": "qa/phase-2", "verified_sha": "qa/phase-2"},
+    "QA-004": {"status": "VERIFIED", "priority": "P0", "phase": 2, "evidence": "Added payment_intents, partial unique payment/UTR constraints, rollback+reconciliation_required on invalid state transitions, fail-closed webhook + out-of-order/refund guards (22+15 tests passed)", "owner": "qa-agent", "pr": "qa/phase-2", "verified_sha": "qa/phase-2"},
+    "QA-005": {"status": "VERIFIED", "priority": "P0", "phase": 1, "evidence": "Removed CSRF_EXEMPT_ENDPOINTS mutation in conftest.py, tightened app.py browser CSRF & test_phase1_boundaries.py", "owner": "qa-agent", "pr": "qa/phase-1", "verified_sha": "340cd73"},
+    "QA-006": {"status": "VERIFIED", "priority": "P1", "phase": 0, "evidence": "Fixed apps/portal/deploy/nginx.conf & deploy_ec2.sh; documented docs/qa/DEPLOYMENT_TOPOLOGY.md", "owner": "qa-agent", "pr": "qa/phase-0", "verified_sha": "584cd52"},
     "QA-007": {"status": "INVESTIGATING", "priority": "P1", "phase": 8, "evidence": "Awaiting final frozen SHA + full Gate 8 evidence", "owner": "qa-agent", "pr": "qa/phase-8", "verified_sha": null},
     "QA-008": {"status": "IN_PROGRESS", "priority": "P1", "phase": 5, "evidence": "Marketing/terms/llms updated at 0aaef12; verify email receipts/notifications in Phase 5", "owner": "qa-agent", "pr": "qa/phase-5", "verified_sha": null},
     "QA-009": {"status": "INVESTIGATING", "priority": "P1", "phase": 5, "evidence": "Expand E2E coverage to dbert_qa_staging Postgres & UX journeys", "owner": "qa-agent", "pr": "qa/phase-5", "verified_sha": null},
@@ -25,8 +25,8 @@
   "phase_gates": {
     "0": "VERIFIED",
     "1": "VERIFIED",
-    "2": "IN_PROGRESS",
-    "3": "OPEN",
+    "2": "VERIFIED",
+    "3": "IN_PROGRESS",
     "4": "OPEN",
     "5": "OPEN",
     "6": "OPEN",
@@ -34,5 +34,5 @@
     "8": "OPEN"
   },
   "blockers": [],
-  "last_action": "Phase 0 completed cleanly on qa/phase-0; isolated Postgres restore to dbert_qa_staging succeeded with 0 errors"
+  "last_action": "Phase 2 completed & verified on qa/phase-2 (all P0s resolved; 22 financial/razorpay/concurrency tests + 15 Phase 1/stage tests passed)"
 }
