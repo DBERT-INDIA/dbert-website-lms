@@ -302,6 +302,7 @@ class TestAdminIntegrityRoutes:
         assert "IMPOSSIBLE LIFECYCLE STATES" in html.upper()
 
     def test_admin_heal_endpoint_execution(self, app_client):
+        from tests.conftest import csrf_headers
         client, db_path = app_client
         login_as_admin(client, db_path, email="admin_chief@test.com")
 
@@ -309,6 +310,7 @@ class TestAdminIntegrityRoutes:
         resp = client.post(
             "/admin/integrity/heal",
             json={"action": "expire_stale_listings", "dry_run": True},
+            headers=csrf_headers(client),
         )
         assert resp.status_code == 200
         data = resp.get_json()

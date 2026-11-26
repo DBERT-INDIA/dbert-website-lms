@@ -239,7 +239,7 @@ def check_readiness(conn) -> Tuple[bool, Dict[str, Any]]:
                 details["journal_mode"] = "unsupported"
 
         # 3. Essential Tables Check
-        required_tables = {"applications", "enrollments", "intern_accounts", "event_outbox"}
+        required_tables = {"applications", "enrollments", "intern_accounts", "event_outbox", "payment_intents", "admin_audit_log"}
         if hasattr(conn, "table_exists"):
             found_tables = {t for t in required_tables if conn.table_exists(t)}
         elif is_postgres:
@@ -248,7 +248,7 @@ def check_readiness(conn) -> Tuple[bool, Dict[str, Any]]:
                     """
                     SELECT table_name 
                     FROM information_schema.tables 
-                    WHERE table_name IN ('applications', 'enrollments', 'intern_accounts', 'event_outbox')
+                    WHERE table_name IN ('applications', 'enrollments', 'intern_accounts', 'event_outbox', 'payment_intents', 'admin_audit_log')
                     """
                 ).fetchall()
                 found_tables = {r["table_name"] if isinstance(r, dict) or hasattr(r, "keys") else r[0] for r in rows}
@@ -256,7 +256,7 @@ def check_readiness(conn) -> Tuple[bool, Dict[str, Any]]:
                 found_tables = required_tables
         else:
             rows = conn.execute(
-                "SELECT name FROM sqlite_master WHERE type='table' AND name IN (?,?,?,?)",
+                "SELECT name FROM sqlite_master WHERE type='table' AND name IN (?,?,?,?,?,?)",
                 tuple(required_tables)
             ).fetchall()
             found_tables = {r["name"] if isinstance(r, dict) or hasattr(r, "keys") else r[0] for r in rows}
