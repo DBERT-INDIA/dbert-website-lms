@@ -69,11 +69,11 @@ sudo systemctl reload nginx
 echo "[*] Verifying service health..."
 sleep 3
 
-WEBSITE_HEALTH=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:3000 || echo "000")
-PORTAL_HEALTH=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:5000/health || echo "000")
+WEBSITE_HEALTH=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:3001 || echo "000")
+PORTAL_HEALTH=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:5001/health || echo "000")
 
-echo "  - Next.js Website (Port 3000): HTTP $WEBSITE_HEALTH"
-echo "  - Flask Portal (Port 5000): HTTP $PORTAL_HEALTH"
+echo "  - Next.js Website (Port 3001): HTTP $WEBSITE_HEALTH"
+echo "  - Flask Portal (Port 5001): HTTP $PORTAL_HEALTH"
 
 if [ "$PORTAL_HEALTH" -eq 200 ]; then
     echo "===================================================================="

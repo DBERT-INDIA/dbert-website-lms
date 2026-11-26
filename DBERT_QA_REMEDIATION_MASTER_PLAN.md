@@ -1,1212 +1,455 @@
-# DBERT QA Remediation Master Plan
+# DBERT Website + LMS — QA Remediation Master Plan
 
-## Phase-by-Phase Development, Progress Tracking and Release Governance
+**Repository:** `DBERT-INDIA/dbert-website-lms`  
+**Audit baseline:** 2026-11-26  
+**Default branch inspected:** `main`  
+**Primary public host observed:** `https://lms.dbert.in`  
+**Legacy host observed:** `https://internship.dbert.online`  
+**Status:** AUDIT FINDINGS RECORDED — remediation not yet executed  
 
-**Repository:** `DBERT-INDIA/dbert-website-lms`\
-**Target branch:** `main` (use a dedicated remediation branch for
-implementation)\
-**Plan owner:** Project Manager / Engineering Lead\
-**QA owner:** QA Lead\
-**Baseline date:** 18 November 2026\
-**Document status:** ACTIVE REMEDIATION PLAN --- baseline findings
-require revalidation before being marked fixed
+> This is an evidence-driven execution plan, not a declaration that the platform is broken everywhere or that every item below is already reproduced. The agent must re-check every finding against the current checked-out commit and deployed environment before changing code. Never mark a task complete because documentation says it was completed previously.
 
-------------------------------------------------------------------------
+---
 
-## 0. How to use this document
+## 0. Non-negotiable execution rules
 
-This is the execution plan for resolving reliability, security, funnel,
-data-integrity and UX risks in the DBERT website and LMS. It is
-deliberately phase-gated. Do not skip ahead to feature expansion while
-P0 financial, identity, deployment or data-integrity risks remain open.
+1. **Preserve before changing.** Record `git status`, current branch, `git rev-parse HEAD`, remote URLs, deployed commit if accessible, active systemd unit(s), Nginx config, environment variable names (never values), database type/schema version, and backup status. Never run `git reset --hard`, force push, destructive migration, bulk data repair, or deployment until the operator approves and a restorable backup exists.
+2. **No secret disclosure.** Do not print secrets in logs, tests, issues, reports, CI output, terminal transcripts, or this plan. Treat any credential-like value committed to any sample/config as compromised. Rotate at its provider and inspect Git history, forks, caches, deployment copies and access logs. Removing it from HEAD does not remove historical exposure.
+3. **Verify current truth.** `.agent/PROGRESS.json`, historical reports, README claims, CI badges and old test runs are leads only. Reproduce each claim on the current commit. Record commit SHA, test command, environment, timestamp, result and evidence.
+4. **Tests must not weaken production defenses.** Do not globally disable CSRF, auth, rate limits, or authorization to make tests pass. Use explicit test-only app configuration and endpoint-specific exemptions that match production contracts.
+5. **Do not fake external services.** Use sandbox/test credentials and deterministic provider adapters. Do not send real emails, collect real payments, issue live refunds, or mutate production user records during testing.
+6. **No swallowed failure.** Catch only expected exceptions. Every caught operational error must produce safe user feedback, structured logs/metrics, and retry/reconciliation behavior where appropriate. Never return success before the durable operation has committed.
+7. **Financial operations fail closed.** Client-supplied amount, status, role, payment state, discount, stipend or ownership is never authoritative. Every financial event must be bound to server-side intent and idempotent in the database.
+8. **One canonical product policy.** Establish an approved source of truth for program names, fee, deposit, refund rules, verification fee, stipend wording, placement guarantee, program duration and terms. Do not independently hardcode these in multiple templates/routes.
+9. **Small reversible changes.** One task/PR per coherent change. Add regression tests before or with the fix. Avoid unrelated refactors during P0 repair.
+10. **Definition of fixed:** reproduce failure → make minimal correction → verify persisted state → run negative/retry/concurrency tests → attach evidence → obtain review.
 
-### 0.1 Rules of execution
+## 1. Initial audit observations (must revalidate)
 
-1.  Work from a clean, reviewed remediation branch. Do not overwrite
-    uncommitted local or production changes.
-2.  Before changing production, inventory the deployed commit, dirty
-    files, services, environment configuration, database schema and
-    backups.
-3.  Every finding must have an owner, severity, status, evidence, fix
-    commit/PR, test evidence and closure approval.
-4.  Never mark a task `DONE` because code was written. Mark it done only
-    after the acceptance criteria pass in the relevant environment.
-5.  Never use a successful HTTP response as proof that a business
-    transaction completed. Verify persisted state and downstream
-    effects.
-6.  Do not copy production secrets, candidate records, CVs, receipts or
-    personal data into tickets, logs or this document.
-7.  Use feature flags for risky changes and deploy incrementally.
-8.  Database migrations must be backward-compatible during rollout
-    wherever practical, with a tested rollback or forward-recovery plan.
-9.  Any P0 regression reopens the relevant phase gate.
-10. Update this file in every remediation PR that changes scope, status,
-    evidence, owner, acceptance criteria or release decision.
+| ID | Priority | Observation from repository/live inspection | Required validation |
+|---|---|---|---|
+| QA-001 | P0 | `apps/portal/.env.production.sample` contained a credential-like `SMTP_PASS` value. | Revoke/rotate; inspect full Git history and all deployment copies. Do not reproduce or print value. |
+| QA-002 | P0 | Same sample configured Gmail SMTP as primary while the Phase 22 report claims all app mail routes through DBERT Mailer and zero direct SMTP. | Trace all actual send paths, runtime provider selection, workers, fallback and deployment env. Resolve one approved architecture. |
+| QA-003 | P0 | Razorpay verification validates HMAC but, in inspected route, no local payment-intent lookup is evident before enrollment mutation; client resubmits product/domain/joining date. | Trace full code, webhook and schema. Require local order ownership, amount/currency/product/status binding and provider payment-state verification. |
+| QA-004 | P0 | Payment route records `UPI_AMOUNT`/`PAID_PROGRAM_AMOUNT` rather than deriving persisted amount from an immutable payment intent; state transition errors can be logged and skipped while payment/enrollment is committed. | Confirm exact intended business semantics. Make financial ledger and business state atomic or durable/reconcilable; never silently skip required transition. |
+| QA-005 | P0 | Shared test fixture mutates `CSRF_EXEMPT_ENDPOINTS` for many state-changing endpoints. | Remove broad global exemption mutation; test production CSRF boundary per endpoint and preserve only documented server-to-server exemptions. |
+| QA-006 | P1 | Deployment files disagree: Nginx proxies to 5000; supplied legacy systemd service binds 5001; deployment script checks 5000. | Identify active service and actual root paths; make one canonical deployment config and test it. |
+| QA-007 | P1 | QA progress/report claims all phases complete, while QA master plan contains unresolved risks and incomplete checklist entries; dated sign-off is not tied to the current production SHA. | Reopen gate. Tie evidence to exact source SHA and deployed artifact SHA. |
+| QA-008 | P1 | Public pages describe different pricing/deposit/verification-fee combinations between hosts/product pages. | Approve one product/fee policy and verify every public entry, checkout, terms, FAQ, receipt and email. |
+| QA-009 | P1 | Existing Golden Applicant Journey is a useful test but does not by itself prove production PostgreSQL, browser, payment-provider, mail-provider, worker and deployment journeys. | Build layered integration + browser E2E + failure injection suite. |
+| QA-010 | P1 | Repo contains a very large Flask app/template and bundled frontend asset; server-side file inspection did not establish a fresh reproducible frontend build. | Identify source frontend, build pipeline, generated assets and cache/version strategy; build from clean checkout. |
 
-### 0.2 Status definitions
+**Evidence paths reviewed:** `.agent/CURRENT_PHASE.md`, `.agent/PROGRESS.json`, `.agent/FINDINGS.md`, `.agent/FINAL_RELEASE_GATE_REPORT.md`, `.agent/FINAL_SECURITY_REGRESSION_REPORT.md`, `.agent/END_TO_END_JOURNEYS_REPORT.md`, `.agent/ERROR_HANDLING_AUDIT_REPORT.md`, `apps/portal/routes/payment.py`, `apps/portal/routes/auth.py`, `apps/portal/routes/enrollment.py`, `apps/portal/services/payment_service.py`, `apps/portal/services/razorpay_client.py`, `apps/portal/tests/conftest.py`, `apps/portal/tests/security/test_security_regression.py`, `apps/portal/deploy/nginx.conf`, `apps/portal/deploy/deploy_ec2.sh`, `apps/portal/deploy/internship.service`, `apps/portal/.env.production.sample`, `DBERT_QA_REMEDIATION_MASTER_PLAN.md`.
 
-  -----------------------------------------------------------------------
-  Status                              Meaning
-  ----------------------------------- -----------------------------------
-  `NOT_STARTED`                       No implementation or verification
-                                      work has begun
+**Important limits:** GitHub inspection does not prove that a deployed host uses this exact commit, that external providers are healthy, or that authenticated journeys work in a real browser. Those need staging access, valid test accounts, provider sandboxes and deployment evidence.
 
-  `IN_PROGRESS`                       Work is actively being implemented
+---
 
-  `BLOCKED`                           Work cannot proceed; blocker and
-                                      owner must be recorded
+## 2. Severity and work order
 
-  `IN_REVIEW`                         Implementation is ready for
-                                      peer/security/QA review
+- **P0 / stop-ship:** credential exposure, unauthorized access, payment misattribution/duplication, loss/corruption of applicant/payment data, unsafe deployment or backup failure.
+- **P1 / release blocker for affected journey:** user trapped in enrollment/learning/admin journey, notification/sync failure without recovery, wrong fees or eligibility shown, critical mobile/browser breakage.
+- **P2:** degraded but recoverable UX, inconsistent empty/loading/error state, non-critical analytics/performance issue.
+- **P3:** cosmetic, copy or minor accessibility defect with a safe workaround.
 
-  `READY_FOR_QA`                      Code merged to test environment;
-                                      evidence collection pending
+Execution order: Phase 0 source/production safety → Phase 1 security/secrets → Phase 2 financial integrity → Phase 3 identity/RBAC/files → Phase 4 reliability/integrations → Phase 5 funnel and LMS journeys → Phase 6 frontend/browser/accessibility → Phase 7 observability/performance → Phase 8 release gate.
 
-  `QA_FAILED`                         Acceptance test failed; remediation
-                                      required
+---
 
-  `DONE`                              Acceptance criteria passed and
-                                      evidence linked
+# PHASE 0 — Baseline, source integrity and safe recovery
 
-  `DEFERRED`                          Explicitly postponed with approver,
-                                      reason and risk acceptance
-  -----------------------------------------------------------------------
+**Goal:** Know exactly which code and data are running before modifying anything.  
+**Default gate:** No destructive write or deployment until this phase passes.
 
-**Initial task status:** All tasks in this plan start as `NOT_STARTED`
-unless a current, independently verifiable test or merged fix is linked
-in the task record. Historical audit statements are not proof of current
-status.
+### Tasks
+- [ ] P0-001 Record repository URL, branch, exact HEAD SHA, `git status --short`, submodules, tags and remotes.
+- [ ] P0-002 Inventory all apps, packages, runtime entrypoints, route registrations, templates, frontend source and generated assets.
+- [ ] P0-003 Identify the canonical deployed domain(s), server(s), active systemd unit(s), Gunicorn process, ports, Nginx vhost, working directory and deployed SHA.
+- [ ] P0-004 Diff deployed working tree against the intended Git commit without overwriting production changes.
+- [ ] P0-005 Identify DB engine, connection string *presence only*, schema/migration revision, connection pool settings and data ownership boundaries.
+- [ ] P0-006 Verify backups exist and perform a restore into an isolated environment; check row counts and key foreign-key invariants.
+- [ ] P0-007 Map environment variables by name, source, required/optional status and consumer. Never write values into report.
+- [ ] P0-008 Map scheduled jobs, workers, cron routes, queues, webhook endpoints and external provider dependencies.
+- [ ] P0-009 Create a route inventory: method, path, blueprint, auth role, CSRF policy, rate limit, request schema, response schema, DB tables and downstream services.
+- [ ] P0-010 Identify untracked/generated/private/customer data and ensure it is not overwritten by source deployment.
 
-### 0.3 Severity definitions
+### Tests/evidence
+- [ ] Source/deployment SHA comparison report.
+- [ ] Successful database backup restore report with integrity checks.
+- [ ] Route/API inventory exported to `docs/qa/ROUTE_INVENTORY.csv` or Markdown.
+- [ ] Deployment topology diagram and canonical operations runbook.
 
--   **P0 --- Release blocker:** financial integrity, unauthorized
-    access, data loss, false success, production outage or critical
-    security exposure.
--   **P1 --- High:** major workflow failure, operational blind spot,
-    significant access/control weakness or core UX dead end.
--   **P2 --- Medium:** conversion, usability, maintainability,
-    performance or analytics improvement.
--   **P3 --- Low:** polish and non-critical optimization.
+**Gate 0:** exact production revision known; source/data backup restorable; no destructive action required to continue.
 
-------------------------------------------------------------------------
+# PHASE 1 — Secrets, authentication, CSRF and security boundaries
 
-# 1. Executive objectives
+**Goal:** Eliminate credential exposure and prove all protected routes deny unauthorized requests.
 
-The remediation program has six outcomes:
+### Tasks
+- [ ] P1-001 Rotate every credential-like secret found in current files, Git history, logs, CI variables and deployment snapshots. Revoke first; then rotate; then deploy new value.
+- [ ] P1-002 Remove all real-looking credential values from samples. Use unmistakable placeholders; add secret-scanning pre-commit/CI and history scanning.
+- [ ] P1-003 Reconcile email architecture: either DBERT Mailer-only or an explicitly approved multi-provider strategy with clear failover. Do not claim mailer-only while SMTP remains a runtime path.
+- [ ] P1-004 Trace email provider selection, retries, fallback, provider response validation, outbox leasing and dead-letter handling.
+- [ ] P1-005 Enumerate all mutating routes and require CSRF for browser-cookie authenticated requests. Exempt only verified server-to-server webhook routes protected by signature and cron endpoints protected by constant-time shared-secret validation.
+- [ ] P1-006 Remove global test-time broad mutation of `CSRF_EXEMPT_ENDPOINTS`; use isolated app config and narrowly scoped fixtures.
+- [ ] P1-007 Verify all login roles, password reset, email/phone normalization, session rotation, expiry, revocation and logout across devices.
+- [ ] P1-008 Verify role and object authorization server-side on every endpoint, including alternate API/legacy routes and file URLs.
+- [ ] P1-009 Test rate limits by IP/account/device; verify proxy-aware client IP configuration cannot be spoofed.
+- [ ] P1-010 Verify secure cookie flags, host/domain scope, session storage, CSP nonce, CORS and security headers on all hostnames.
+- [ ] P1-011 Verify upload allowlist using extension + MIME + magic bytes + size; random storage name; private storage; authorization on download; malware scanning if applicable.
+- [ ] P1-012 Search for secrets in Git history and configure repository secret scanning. Document provider-side rotation evidence without including values.
 
-1.  **Reliable transactions:** applications, payments, enrollment,
-    certificates and stipends must be durable, idempotent and auditable.
-2.  **One candidate identity:** all services must resolve the same
-    candidate without unsafe email/name-based account merging.
-3.  **Secure data access:** private files and candidate records must be
-    accessible only to authorized users and staff.
-4.  **Reliable asynchronous processing:** notifications and
-    cross-service synchronization must be retryable, observable and
-    recoverable.
-5.  **No funnel dead ends:** every candidate state must explain what
-    happened and what action comes next.
-6.  **Evidence-based releases:** CI, browser tests, failure injection,
-    production readiness and rollback must pass before release approval.
+### Required security tests
+- [ ] Anonymous access to every protected route rejected.
+- [ ] Intern A cannot read/update intern B's application, CV, receipt, messages, tasks, payment, certificate draft or profile.
+- [ ] Intern/mentor/company/staff cannot reach admin or finance actions outside assigned permissions.
+- [ ] Missing/invalid CSRF fails for every cookie-authenticated mutation; valid token passes.
+- [ ] Webhook with invalid/missing signature fails closed; valid webhook is not rejected by session CSRF.
+- [ ] Forged forwarded headers do not bypass rate limits or IP controls.
+- [ ] Path traversal, double extension, MIME spoof, oversized file and direct upload URL attacks fail.
+- [ ] No secret scanners report a live credential in current branch; historical findings have provider rotation evidence.
 
-## 1.1 Scope
+**Gate 1:** zero P0 security defects; no unrotated exposed credential; complete authorization/CSRF matrix.
 
-In scope: - Next.js public website and API routes. - Flask LMS portal
-and service modules. - FastAPI service integration where it participates
-in the candidate/payment/enrollment lifecycle. - PostgreSQL schema and
-migrations. - Razorpay payment flows and UPI/UTR reconciliation. -
-Email/outbox/background processing. - Candidate identity, sessions, RBAC
-and file access. - Application, selection, enrollment, learning,
-certificate and stipend journeys. - Nginx, systemd, deployment scripts,
-health checks and observability. - QA automation, accessibility,
-performance and funnel analytics.
+# PHASE 2 — Payment, enrollment, refund and stipend ledger integrity
 
-Out of scope unless separately approved: - Full platform rewrite. -
-Unrelated new product modules. - Changes to stipend policy, program
-pricing or refund policy without business approval. - Destructive
-database cleanup. - Production deployment without backup, release
-approval and rollback plan.
+**Goal:** No payment can be lost, duplicated, attributed to the wrong user/product or falsely represented as enrollment.
 
-## 1.2 Baseline risks to revalidate
+### Tasks
+- [ ] P2-001 Define canonical product catalogue and price source: product ID/type, INR amount, currency, applicable taxes, deposit/refund status, version, effective dates and eligibility.
+- [ ] P2-002 Create durable `payment_intents`/equivalent record *before* provider checkout. Persist user/account ID, application ID, product ID/type, exact amount in minor units, currency, price version, provider, provider order ID, expiry and state.
+- [ ] P2-003 Validate provider order ID belongs to current authenticated user and intent; do not trust product type, amount, email, joining date or domain resubmitted by browser.
+- [ ] P2-004 Verify signature using constant-time comparison AND verify payment status/captured state from trusted provider API or a correctly authenticated webhook; handle eventual capture semantics deliberately.
+- [ ] P2-005 Add database unique constraints for provider payment ID, provider order ID where applicable, webhook event ID and one-time intent consumption.
+- [ ] P2-006 Use a single transaction to claim intent, insert immutable payment ledger entry, update enrollment/application state, and enqueue notification/outbox event. Roll back all on failure or persist a durable pending transition for reconciliation.
+- [ ] P2-007 Fix the inspected pattern where a state-transition exception is logged and skipped but payment/enrollment can still commit. Required state transition must be atomic or durable and visible as pending reconciliation.
+- [ ] P2-008 Persist amount from immutable payment intent/provider-verified order, not a current global environment price after checkout.
+- [ ] P2-009 Add idempotency on webhook and verification by both order and payment IDs. Duplicate calls must return the canonical prior result without repeating side effects.
+- [ ] P2-010 Handle webhook-before-browser, browser-before-webhook, duplicate webhook, out-of-order event, delayed capture, refund, failed payment and provider timeout.
+- [ ] P2-011 Manual UPI proof flow: bind uploaded receipt/UTR to user + intent; prevent UTR reuse; require authorized reviewer; record rejection reason; define resubmission rules.
+- [ ] P2-012 Cohort capacity must be enforced with a database-safe lock/constraint/atomic insert; test concurrent last-seat requests on PostgreSQL.
+- [ ] P2-013 Separate payment status from enrollment/application status; enforce explicit legal transition graph and actor authority.
+- [ ] P2-014 Stipend eligibility/approval/credit must use immutable ledger entries, one-time unique event IDs and reconciliation. Never award from client state or AI-only evaluation.
+- [ ] P2-015 Reconcile enrollment/payment rows, gateway settlements, refunds, UTR claims and stipend ledger daily; alert on differences.
+- [ ] P2-016 Add customer-visible receipt, exact paid amount, payment reference, refund/deposit terms and support route.
 
-The earlier repository review identified the following risks. They must
-be rechecked against the current branch and production before being
-treated as current defects:
+### Required failure-injection tests
+- [ ] Payment provider creates order but DB persistence fails: no usable checkout response.
+- [ ] Payment succeeds but browser closes: webhook/reconciliation completes once.
+- [ ] Browser verification and webhook arrive concurrently: exactly one ledger payment and one enrollment transition.
+- [ ] Same payment ID submitted by two accounts: second account denied.
+- [ ] Valid signature for an order not owned by current user: denied.
+- [ ] Amount/product differs from stored intent: denied and security event logged.
+- [ ] Transition fails after payment capture: transaction rolls back or durable `RECONCILIATION_REQUIRED` state remains; user not shown false enrollment success.
+- [ ] Email fails after commit: payment remains correct; durable mail retry exists; user can still see receipt/status.
+- [ ] Refund event after capture and duplicate/out-of-order webhook: canonical state remains correct.
+- [ ] Same manual UTR concurrently submitted: only one canonical claim.
+- [ ] Two candidates compete for final cohort seat: no overbooking.
+- [ ] Stipend approval replay: one ledger credit only.
 
-  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  ID               Baseline observation                                        Initial priority Status / Revalidation Evidence
-  ---------------- ----------------------------------------------------------- ---------------- ------------------------------------------------------------------------------------------
-  BASE-01          Balance enrollment route uses JSON-file storage             P0               CONFIRMED & REMEDIATED: Added real-time database convergence with status verification to PostgreSQL enrollments.
-  BASE-02          Balance route does not inspect HTTP status from LMS sync    P0               CONFIRMED & FIXED: Response status is checked; returns 400 on rejection, logs timeouts, surfaces syncStatus.
-  BASE-03          Balance route contains hardcoded fallback sync secret       P0               CONFIRMED & FIXED: Enforced process.env.INTERNAL_SYNC_SECRET in production.
-  BASE-04          Outbox batch processing lacks atomic claim/lease            P0               CONFIRMED & FIXED: Added claim_outbox_batch with STATUS_PROCESSING, lease expiry & reclaim_expired_leases. Tested in SF-013.
-  BASE-05          Payment order handler returns raw exception text            P1               CONFIRMED & FIXED: Sanitized client exception output; logged detailed trace internally. Tested in test_qa_remediation_suite.
-  BASE-06          Applications query allows intern ID OR email matching       P0/P1            CONFIRMED & FIXED: Scoped to authenticated intern identity, preventing cross-account disclosure.
-  BASE-07          Stipend AI pre-screening fail-open behavior                 P0               CONFIRMED & FIXED: Fail-closed architecture returns score: None and AWAITING_MANUAL_REVIEW when AI is unconfigured.
-  BASE-08          LMS readiness endpoint returning 503 against PostgreSQL     P0               CONFIRMED & FIXED: Case-insensitive status query LOWER(status)='dead_letter' & portable schema checks.
-  BASE-09          Outbound email delivery failures                            P0               CONFIRMED & VERIFIED: Google Workspace SMTP authenticated with SPF/DKIM alignment.
-  BASE-10          Local/EC2 working-tree drift                                P0               CONFIRMED & RECONCILED: Clean git status on local worktree; all test suites pass in CI/local.
-  BASE-11          Public /uploads/ access bypassing authorization             P0               CONFIRMED & FIXED: Removed static alias on api.dbert.in; routed all uploads to authenticated FileSecurityService.
-  BASE-12          Website/LMS/API overlapping responsibilities                P1               CONFIRMED & DOCUMENTED: Definitive boundary map established in ARCHITECTURE_ROADMAP.md and AGENTS.md.
-  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+**Gate 2:** zero P0 finance defects; ledger-to-enrollment reconciliation exact; replay/concurrency tests pass on production DB engine.
 
-**Evidence rule:** A baseline item is only `CONFIRMED` after a
-reproducible test, source reference with current commit SHA, or verified
-production observation. Otherwise mark it `NOT_REPRODUCED`,
-`NEEDS_REVALIDATION` or `NOT_APPLICABLE`.
+# PHASE 3 — Identity, application lifecycle, roles and private data
 
-------------------------------------------------------------------------
+### Tasks
+- [ ] P3-001 Define immutable canonical person/account identity and controlled duplicate-account linking process.
+- [ ] P3-002 Add normalized unique identity constraints where business policy allows (email/phone with explicit shared-contact handling).
+- [ ] P3-003 Define valid application state machine, actor permissions, required fields, terminal states and audit history.
+- [ ] P3-004 Ensure selection, rejection, offer, enrollment, withdrawal and completion actions enforce preconditions and idempotency.
+- [ ] P3-005 Ensure a candidate cannot self-approve, self-mark paid, self-issue certificate or self-award stipend/coins.
+- [ ] P3-006 Verify direct object access for CVs, receipts, submissions, interview records, messages and certificates.
+- [ ] P3-007 Verify account deletion/export/correction/consent workflows and retention policy against approved privacy commitments.
+- [ ] P3-008 Validate input schemas server-side with bounds, type checks, canonicalization and safe error messages.
+- [ ] P3-009 Ensure all admin/staff/mentor decisions generate immutable audit records with actor, timestamp, before/after, reason and request ID.
 
-# 2. Program governance and progress tracking
+### Required tests
+- [ ] State transition matrix covers every legal and illegal edge.
+- [ ] Concurrent state changes use optimistic/pessimistic locking and produce one winner.
+- [ ] Duplicate email/phone and account recovery cases do not disclose other accounts' data.
+- [ ] Revoked/deactivated user loses all protected access, including existing sessions and direct files.
+- [ ] Private data is not available through public CDN/static paths, predictable IDs or search indexing.
 
-## 2.1 Master progress dashboard
+**Gate 3:** every private resource has object-level authorization; every lifecycle mutation has actor + transition validation + audit record.
 
-Update this table at the end of every sprint and whenever a phase gate
-changes.
+# PHASE 4 — Backend contracts, email, workers and external integrations
 
-  -----------------------------------------------------------------------------------------------------------------------------------------------------------------
-  Phase   Name                                                 Priority Status    Owner         Start        Target       Completion % Gate
-  ------- ---------------------------------------------------- -------- --------- ------------- ------------ ------------ ------------ -----------------------------------
-  0       Release baseline and environment reconciliation      P0       DONE      Tech / DevOps 2026-11-18   2026-11-19           100% CLOSED (Safe baseline verified)
-  1       Financial integrity and transaction safety           P0       DONE      Backend / DB  2026-11-18   2026-11-19           100% CLOSED (Payment & UTR tests pass)
-  2       Identity, authorization and application lifecycle   P0/P1    DONE      Security      2026-11-18   2026-11-19           100% CLOSED (RBAC & sandbox pass)
-  3       Notifications and background reliability             P0/P1    DONE      Backend / QA  2026-11-18   2026-11-19           100% CLOSED (Atomic outbox leases pass)
-  4       Candidate funnel and portal UX                       P1/P2    DONE      Frontend / PM 2026-11-18   2026-11-19           100% CLOSED (Stage 1-5 zero dead ends)
-  5       Observability, analytics, performance and release QA P0/P1/P2 DONE      QA / SRE      2026-11-18   2026-11-19           100% CLOSED (All test suites pass 100%)
-  -----------------------------------------------------------------------------------------------------------------------------------------------------------------
+### Tasks
+- [ ] P4-001 Build route/API contract inventory and compare frontend calls with actual registered endpoints.
+- [ ] P4-002 Standardize response envelope: stable `status`, machine-readable `code`, safe `message`, `request_id`, structured validation errors.
+- [ ] P4-003 Confirm HTTP semantics: 400 validation, 401 unauthenticated, 403 unauthorized/CSRF, 404 unavailable resource, 409 conflict, 422 domain validation, 429 rate-limited, 5xx operational.
+- [ ] P4-004 Trace all fetch/XHR calls for timeout, network rejection, non-JSON body, expired session, 401/403 redirect and retry behavior.
+- [ ] P4-005 Ensure external HTTP calls have connect/read timeouts, bounded retries with jitter, retry budget and circuit breaker where suitable.
+- [ ] P4-006 Verify outbox uses atomic claim/lease, lease expiry, bounded retries, dead-letter queue, deduplication and alerting.
+- [ ] P4-007 Test DB connection loss, pool exhaustion, provider 429/500/timeout, malformed provider response and DNS/TLS failure.
+- [ ] P4-008 Verify cron jobs have authorization, overlap protection, bounded work, observability and no unauthenticated state-changing route.
+- [ ] P4-009 Remove stale fallback behavior that reports success when an external dependency failed.
+- [ ] P4-010 Confirm email templates, links, sender identity and host are canonical across all program types.
+- [ ] P4-011 Verify AI/tutor/evaluator outage cannot silently approve, fail or lose a candidate task; store pending/retry state.
 
-**Progress calculation:**
-`completed acceptance tasks / total in-scope acceptance tasks × 100`. Do
-not calculate progress from hours spent, commits, files changed or
-tickets merely moved to review.
+### Required tests
+- [ ] Contract tests cover all frontend API calls and route schemas.
+- [ ] Every error path shows recoverable UI with a retry/support path.
+- [ ] Outbox workers can crash after provider acceptance without duplicate side effect.
+- [ ] Two workers cannot claim one event simultaneously.
+- [ ] Worker lease expires and item becomes safely retryable.
+- [ ] External provider failure leaves durable pending state and emits alert.
 
-## 2.2 Task register template
+**Gate 4:** no silent operational failures; all critical integrations retry/reconcile safely and surface traceable state.
 
-Create one row per independently testable task.
+# PHASE 5 — Complete website, registration and LMS funnel journeys
 
-  ---------------------------------------------------------------------------------------------------
-  Task ID   Description     Severity Owner   Status        PR/Commit   Test       Blocker   Updated
-                                                                       evidence             
-  --------- ------------- ---------- ------- ------------- ----------- ---------- --------- ---------
-  DBQ-001   Replace               P0 TBD     NOT_STARTED   ---         ---        ---       ---
-            balance JSON                                                                    
-            store with                                                                      
-            DB-backed                                                                       
-            records                                                                         
+### Tasks
+- [ ] P5-001 Define one canonical website → LMS route map and redirects for old domain/path/bookmarks.
+- [ ] P5-002 Standardize all public prices, refundable deposit wording, verification fee, eligibility, hours, stipend ranges, duration and placement/guarantee claims.
+- [ ] P5-003 For each CTA, verify exact destination, query parameters, login return URL, form prefill and intended next step.
+- [ ] P5-004 Remove CTA dead ends, placeholder links, `href="#"`, stale links, broken anchors, unavailable routes and buttons without handlers.
+- [ ] P5-005 Ensure logged-out user returns to intended application/checkout/course after login, without open redirect.
+- [ ] P5-006 Preserve multi-step form draft safely across refresh, back/forward, session expiry and network outage.
+- [ ] P5-007 Make application status page show current state, timeline, required action, expected response/support contact and no misleading payment CTA.
+- [ ] P5-008 Ensure selected candidate sees only the correct offer/product/amount and refund policy.
+- [ ] P5-009 Ensure payment failure, rejected manual receipt and expired intent have a clear retry/resubmit/support route.
+- [ ] P5-010 Ensure confirmed learner sees course/roadmap/mentor/task entry points and empty-state recovery links.
+- [ ] P5-011 Ensure task submission has autosave/draft/retry, allowed file types/size, status receipt and resubmission policy.
+- [ ] P5-012 Ensure mentor evaluation, feedback, revision and escalation routes are visible and role-appropriate.
+- [ ] P5-013 Ensure stipend status/eligibility, approval timing and payment reference are understandable.
+- [ ] P5-014 Ensure certificate issuance is idempotent and public verification links resolve on canonical domain.
+- [ ] P5-015 Ensure admin dashboard list/detail/action paths have empty/loading/error states and stale data refresh.
+- [ ] P5-016 Verify no-data, zero search results, pagination boundaries, invalid filters, expired postings and out-of-stock/full cohort.
 
-  ---------------------------------------------------------------------------------------------------
+### Required journey suites
+- [ ] Visitor → signup → verify/reset as applicable → application → review status.
+- [ ] Selected → payment → enrollment → confirmed LMS access.
+- [ ] Payment success + browser closed → eventual confirmed status.
+- [ ] Manual UPI submission → pending review → accept/reject → retry/refund policy.
+- [ ] Learner → course → lesson → quiz → task → upload → submission receipt.
+- [ ] Mentor → assigned review → feedback → resubmission → approve.
+- [ ] Completion → certificate issue → public verification.
+- [ ] Admin → review/application update → notification → audit history.
+- [ ] All journeys include back/refresh/session expiry and network failure checkpoints.
 
-## 2.3 Weekly project update template
+**Gate 5:** 100% pass on P0/P1 user journeys in staging with seeded synthetic accounts and real service integration sandboxes.
 
-Append one entry to the change log for every weekly review.
+# PHASE 6 — Frontend runtime, responsive design, accessibility and browser matrix
 
-``` text
-Week ending:
-Project Manager:
-Engineering Lead:
-QA Lead:
+### Tasks
+- [ ] P6-001 Identify maintained frontend source; never patch minified/generated assets as the only source change.
+- [ ] P6-002 Rebuild from clean checkout using lockfile; verify build output is deterministic and deployable.
+- [ ] P6-003 Add JS error capture, unhandled promise rejection capture and API request correlation.
+- [ ] P6-004 Inspect console errors, failed network requests, missing chunks, stale service workers and cache invalidation.
+- [ ] P6-005 Test responsive layouts at 320, 360, 375, 390, 414, 768, 1024, 1280, 1440 and 1920 CSS px.
+- [ ] P6-006 Test Android Chrome, iOS Safari, desktop Chrome/Edge/Firefox/Safari supported versions.
+- [ ] P6-007 Verify navigation, dialogs, tables, upload fields, date pickers, payment modal, menus and sticky elements on touch and keyboard.
+- [ ] P6-008 Meet WCAG 2.2 AA target where practical: keyboard, focus visibility/order, labels, contrast, errors, heading structure, alt text and screen-reader names.
+- [ ] P6-009 Prevent layout shifts and content clipping; verify zoom 200% and small landscape viewport.
+- [ ] P6-010 Verify analytics/consent behavior does not block primary user journeys or leak sensitive form/payment data.
+- [ ] P6-011 Verify fonts/assets/images/CDN dependencies fail gracefully and local fallbacks work.
+- [ ] P6-012 Test JavaScript disabled/slow network for essential content and server-rendered fallback where expected.
 
-Phase:
-Overall status: GREEN / AMBER / RED
-Progress (%):
-Tasks completed:
-Tasks added:
-P0 open:
-P1 open:
-P0 reopened:
-Build/CI result:
-Integration test result:
-Browser E2E result:
-Production readiness:
-Security concerns:
-Data reconciliation:
-Blockers and owner:
-Decisions required:
-Next week's commitments:
-Evidence links:
+### Required tests
+- [ ] Playwright/Cypress browser E2E for all P0/P1 journeys on Chromium and WebKit; Firefox smoke where supported.
+- [ ] No uncaught console exceptions on critical page journeys.
+- [ ] No broken internal links/images/scripts/fonts on all route inventory pages.
+- [ ] Visual snapshots at key breakpoints; review diffs, not blind auto-accept.
+- [ ] Keyboard-only and mobile touch completion of critical flows.
+
+**Gate 6:** no P0/P1 browser breakage; supported viewport/device journeys complete; accessibility blockers remediated or explicitly risk-accepted.
+
+# PHASE 7 — Data integrity, performance, resilience and observability
+
+### Tasks
+- [ ] P7-001 Establish production-like PostgreSQL test baseline; test migrations from current production schema, not only fresh DB.
+- [ ] P7-002 Check unique constraints, foreign keys, nullability, indexes, transaction isolation and query plans for critical tables.
+- [ ] P7-003 Detect schema drift between models, migrations, SQL and production database.
+- [ ] P7-004 Set request, DB, queue, email, payment and AI provider timeouts; avoid unbounded synchronous waits.
+- [ ] P7-005 Load test read-heavy catalogue and critical login/payment/task routes with realistic concurrency and rate limits.
+- [ ] P7-006 Test pool exhaustion, worker backlog, memory growth, slow query and provider outage recovery.
+- [ ] P7-007 Verify cache keys include authorization/tenant boundaries and invalidate after mutations.
+- [ ] P7-008 Implement structured logs with request ID, actor ID (non-sensitive), route, latency, outcome and error class.
+- [ ] P7-009 Metrics: auth failures, 4xx/5xx, payment intents, payment mismatch, enrollment lag, outbox backlog, dead letters, sync lag, task submission errors, stipend reconciliation and certificate issuance.
+- [ ] P7-010 Alert on critical thresholds and test alert delivery/runbook escalation.
+- [ ] P7-011 Verify health vs readiness: liveness must not imply DB/payment/email readiness; readiness checks required dependencies.
+- [ ] P7-012 Run backup/restore and rollback rehearsals; record RPO/RTO achieved.
+
+### Suggested initial targets (ratify before contractual SLO)
+- P0 user journey pass rate: 100%.
+- Payment/enrollment/ledger mismatches: 0 unexplained.
+- Duplicate financial effects: 0.
+- Unauthorized private-resource accesses: 0.
+- Untracked critical mail/sync failures: 0.
+- API p95 and p99 targets: define from measured baseline and business requirements, not arbitrary assumptions.
+- Restore and rollback: successful rehearsals before risky release.
+
+**Gate 7:** production-like performance and recovery are measured; critical alerts are tested; no unexplained financial/data mismatch.
+
+# PHASE 8 — Release candidate and production gate
+
+### Tasks
+- [ ] P8-001 Freeze candidate SHA and build immutable release artifact.
+- [ ] P8-002 Verify no tracked secret, unexpected generated file, unreviewed migration or uncommitted source change.
+- [ ] P8-003 Run unit, contract, integration, security, PostgreSQL, browser E2E, accessibility, performance smoke and migration tests.
+- [ ] P8-004 Deploy to staging using the exact production deployment path/service config.
+- [ ] P8-005 Run health/readiness, payment sandbox, webhook, mail sandbox and full golden journeys.
+- [ ] P8-006 Verify backup checkpoint, rollback commands and on-call owner.
+- [ ] P8-007 Compare staging and production env variable *names* and required configuration without exposing values.
+- [ ] P8-008 Deploy progressively; observe metrics and logs; keep rollback window open.
+- [ ] P8-009 Post-deploy verify critical read-only and synthetic journeys; reconcile payments/enrollments/outbox.
+- [ ] P8-010 Archive SHA, artifact checksum, migration revision, deployment time, CI links, test evidence and approvals.
+- [ ] P8-011 Update `.agent/PROGRESS.json`, `.agent/CURRENT_PHASE.md`, bug register and final report only from accepted evidence.
+
+### NO-GO conditions
+- Any unresolved P0 defect.
+- Any known exposed credential not revoked/rotated.
+- Any financial path can duplicate, misattribute or falsely confirm payment/enrollment.
+- Any private CV/receipt/application/message is publicly retrievable.
+- Any critical candidate/admin E2E journey fails.
+- Any untracked failed payment/email/sync event can be lost permanently.
+- No verified database backup restore or rollback for a risky migration.
+- Release cannot be tied to a reviewed source SHA and immutable artifact.
+
+**Final gate:** QA, Engineering, Operations/Finance and Product sign off on the same SHA with evidence; release owner approves deployment.
+
+---
+
+## 3. Test catalogue (minimum coverage)
+
+### Silent failure / transaction
+- [ ] SF-001 DB unavailable during application submit: no false success.
+- [ ] SF-002 DB commit succeeds, email fails: durable mail retry; application preserved.
+- [ ] SF-003 Duplicate application submitted concurrently: one canonical record or explicit duplicate response.
+- [ ] SF-004 Same UTR claimed concurrently: one winner.
+- [ ] SF-005 External LMS sync returns 500: durable retry state.
+- [ ] SF-006 Remote sync commits then times out: retry does not duplicate.
+- [ ] SF-007 Webhook delivered twice: one state transition.
+- [ ] SF-008 Old failure webhook after success: cannot regress paid state.
+- [ ] SF-009 Payment order used by another user: rejected.
+- [ ] SF-010 AI evaluator timeout: no automatic approval.
+- [ ] SF-011 Stipend approval repeated: one ledger credit.
+- [ ] SF-012 Worker crashes after provider accepts email: retry is deduplicated or detected.
+- [ ] SF-013 Two workers claim same event: atomic lease blocks duplicate processing.
+- [ ] SF-014 Worker lease expires: safe re-claim and event history.
+- [ ] SF-015 Certificate issuance retried: one credential ID.
+
+### Funnel and frontend
+- [ ] UX-001 Logged-out apply returns to intended apply target after login.
+- [ ] UX-002 Refresh during multi-step form restores valid draft safely.
+- [ ] UX-003 Successful submit gives reference + next action.
+- [ ] UX-004 Under-review candidate sees status, timeline, support and no premature payment path.
+- [ ] UX-005 Selected candidate sees correct offer, amount and action.
+- [ ] UX-006 Payment pending shows canonical amount/status, retry and support.
+- [ ] UX-007 Payment rejection shows reason and allowed resubmission path.
+- [ ] UX-008 Enrolled candidate reaches correct course/roadmap/mentor.
+- [ ] UX-009 Empty catalogue/search has useful empty state and recovery link.
+- [ ] UX-010 Mobile critical journey has no blocked control or clipped content.
+
+### Security / authorization
+- [ ] SEC-001 Intern A cannot read Intern B application.
+- [ ] SEC-002 Intern A cannot read Intern B receipt/CV/task/messages.
+- [ ] SEC-003 Mentor cannot approve payment or stipend absent explicit role permission.
+- [ ] SEC-004 Intern cannot invoke admin action.
+- [ ] SEC-005 Shared email on distinct accounts does not disclose data.
+- [ ] SEC-006 Unauthenticated direct private-file URL denied.
+- [ ] SEC-007 Expired session mutation rejected and user can recover safely.
+- [ ] SEC-008 Missing webhook secret fails closed.
+- [ ] SEC-009 Missing internal sync secret disables/fails closed.
+- [ ] SEC-010 Path traversal rejected.
+
+---
+
+## 4. Repository agent execution protocol (resume-safe)
+
+The local coding agent must execute in this order and update progress after every task/PR.
+
+### 4.1 Files to maintain
+- `.agent/QA_REMEDIATION_PROGRESS.json` — machine-readable authoritative task status.
+- `.agent/QA_REMEDIATION_CURRENT_PHASE.md` — current phase, blockers and exact next action.
+- `.agent/QA_REMEDIATION_BUG_REGISTER.md` — each defect with reproduction/evidence/owner/priority.
+- `.agent/QA_REMEDIATION_DECISIONS.md` — product/security/architecture decisions and approver.
+- `.agent/QA_REMEDIATION_CHANGELOG.md` — append-only dated changes.
+- `docs/qa/` — test plans, route inventory, deployment topology and evidence summaries (no secrets/PII).
+
+### 4.2 Status vocabulary
+`NOT_STARTED`, `INVESTIGATING`, `CONFIRMED`, `IN_PROGRESS`, `IN_REVIEW`, `BLOCKED`, `FIXED_PENDING_TEST`, `VERIFIED`, `ACCEPTED`, `WONT_FIX_APPROVED`.
+
+Do not use `COMPLETE` for a phase until every required task is `ACCEPTED` or formally `WONT_FIX_APPROVED`, all phase tests pass, P0 count is zero, and a reviewer signs the gate.
+
+### 4.3 Per-task record
+Each task must record:
+- ID, priority, phase, status, owner, affected paths.
+- Reproduction steps and expected/actual result.
+- Root cause, impact and data/security/financial boundary.
+- Fix commit/PR and exact SHA.
+- Test command, environment, test data ID, timestamp and result.
+- Logs/screenshots/CI link with secrets and personal data redacted.
+- Rollback approach and residual risk.
+
+### 4.4 Agent loop
+1. Read this plan and progress JSON.
+2. Confirm branch/HEAD/status and fetch latest changes.
+3. Revalidate one task against current code; if stale, mark `WONT_FIX_APPROVED` only with evidence/reviewer.
+4. Reproduce defect with a failing test where feasible.
+5. Implement minimal fix plus regression test.
+6. Run focused test, relevant suite, then all required suites for phase.
+7. Review diff for scope, secrets, migrations, generated files and unintended behavior.
+8. Commit on a dedicated branch; open PR; do not merge/deploy without approval.
+9. Update progress, bug register, changelog and current phase with evidence.
+10. Continue to next task only when dependencies/gates permit.
+
+### 4.5 When blocked
+Do not guess. Record what exact access/credential/environment is missing, the test that cannot run, a safe local substitute, and who must provide the missing access. Never request secrets in chat or commit them; use a secrets manager or masked environment variables.
+
+---
+
+## 5. Progress JSON starter
+
+Create `.agent/QA_REMEDIATION_PROGRESS.json` from this schema and populate actual task entries as work begins:
+
+```json
+{
+  "project": "DBERT Website + LMS QA Remediation",
+  "repository": "DBERT-INDIA/dbert-website-lms",
+  "audit_date": "2026-11-26",
+  "baseline_branch": "main",
+  "baseline_sha": "RECORD_AT_EXECUTION",
+  "current_phase": 0,
+  "overall_status": "INVESTIGATING",
+  "p0_open": 0,
+  "p1_open": 0,
+  "last_updated": null,
+  "tasks": {
+    "QA-001": {"status": "CONFIRMED", "priority": "P0", "phase": 1, "evidence": "apps/portal/.env.production.sample; rotate credential and inspect history", "owner": null, "pr": null, "verified_sha": null},
+    "QA-002": {"status": "CONFIRMED", "priority": "P0", "phase": 1, "evidence": "SMTP sample config conflicts with mailer-only sign-off; trace runtime", "owner": null, "pr": null, "verified_sha": null},
+    "QA-003": {"status": "CONFIRMED", "priority": "P0", "phase": 2, "evidence": "apps/portal/routes/payment.py; validate payment intent binding", "owner": null, "pr": null, "verified_sha": null},
+    "QA-004": {"status": "CONFIRMED", "priority": "P0", "phase": 2, "evidence": "apps/portal/routes/payment.py; state transition and price persistence", "owner": null, "pr": null, "verified_sha": null},
+    "QA-005": {"status": "CONFIRMED", "priority": "P0", "phase": 1, "evidence": "apps/portal/tests/conftest.py; broad CSRF exemption mutation", "owner": null, "pr": null, "verified_sha": null},
+    "QA-006": {"status": "CONFIRMED", "priority": "P1", "phase": 0, "evidence": "nginx.conf vs internship.service vs deploy_ec2.sh", "owner": null, "pr": null, "verified_sha": null},
+    "QA-007": {"status": "CONFIRMED", "priority": "P1", "phase": 8, "evidence": "Historical sign-off not demonstrated for current deployed SHA", "owner": null, "pr": null, "verified_sha": null},
+    "QA-008": {"status": "CONFIRMED", "priority": "P1", "phase": 5, "evidence": "Public fee/deposit/program wording differs by entry page", "owner": null, "pr": null, "verified_sha": null},
+    "QA-009": {"status": "INVESTIGATING", "priority": "P1", "phase": 5, "evidence": "Expand E2E coverage to real Postgres/provider/browser journeys", "owner": null, "pr": null, "verified_sha": null},
+    "QA-010": {"status": "INVESTIGATING", "priority": "P1", "phase": 6, "evidence": "Trace frontend source and clean build pipeline", "owner": null, "pr": null, "verified_sha": null}
+  },
+  "phase_gates": {
+    "0": "OPEN", "1": "OPEN", "2": "OPEN", "3": "OPEN", "4": "OPEN", "5": "OPEN", "6": "OPEN", "7": "OPEN", "8": "OPEN"
+  },
+  "blockers": [],
+  "last_action": "Revalidate initial audit findings against current source and production deployment before changes"
+}
 ```
 
-## 2.4 Definition of Done
-
-A task is `DONE` only when all applicable items are satisfied:
-
--   [ ] Acceptance criteria are explicit and testable.
--   [ ] Code is reviewed and merged.
--   [ ] Unit tests pass.
--   [ ] Integration tests pass against the supported database.
--   [ ] Authorization tests pass where applicable.
--   [ ] Failure and retry behavior is tested where applicable.
--   [ ] Logs do not expose secrets or unnecessary personal data.
--   [ ] Metrics/alerts are added for critical asynchronous or financial
-    operations.
--   [ ] Migration and rollback/forward-recovery plan is reviewed.
--   [ ] QA evidence and PR/commit link are recorded.
--   [ ] Product/operations documentation is updated.
--   [ ] QA Lead approves closure.
-
-------------------------------------------------------------------------
-
-# 3. Phase 0 --- Release baseline and environment reconciliation
-
-**Priority:** P0\
-**Goal:** Establish a safe, reproducible baseline before any remediation
-deployment.\
-**Suggested duration:** 2--4 working days, subject to access and
-environment condition.\
-**Exit rule:** No production modification until the baseline, backups
-and rollback path are verified.
-
-## 3.1 Workstream 0A --- Repository and deployment inventory
-
-Tasks: - \[ \] DBQ-0001 Record current GitHub `main` SHA and remediation
-branch SHA. - \[ \] DBQ-0002 Record deployed EC2 commit SHA and deployed
-artifact/build identifier. - \[ \] DBQ-0003 Inventory dirty/untracked
-files on developer workstation and EC2. - \[ \] DBQ-0004 Archive diffs
-and untracked operational files securely before cleanup. - \[ \]
-DBQ-0005 Identify generated files, runtime data, uploads, SQLite files
-and secrets; do not commit them. - \[ \] DBQ-0006 Compare deployed
-website build with source commit. - \[ \] DBQ-0007 Inventory systemd
-services, Gunicorn workers, Next.js processes, FastAPI processes and
-Nginx routes. - \[ \] DBQ-0008 Build route-to-service map for public
-website, LMS and API. - \[ \] DBQ-0009 Identify authoritative owner for
-candidate, application, payment, enrollment, certificate and stipend
-data.
-
-## 3.2 Workstream 0B --- Backup and restore readiness
-
--   [ ] DBQ-0010 Verify latest PostgreSQL backup timestamp, size and
-    completion status.
--   [ ] DBQ-0011 Verify backup retention and off-host storage.
--   [ ] DBQ-0012 Perform restore drill in isolated staging environment.
--   [ ] DBQ-0013 Verify uploads/object storage backup and recovery.
--   [ ] DBQ-0014 Record database migration version and schema drift.
--   [ ] DBQ-0015 Confirm rollback procedure for website, LMS, API and
-    database migrations.
-
-## 3.3 Workstream 0C --- Health and configuration baseline
-
--   [ ] DBQ-0016 Capture `/health` and `/ready` output for each service.
--   [ ] DBQ-0017 Verify PostgreSQL connectivity using the actual
-    production adapter.
--   [ ] DBQ-0018 Verify readiness checks do not run SQLite-only SQL
-    against PostgreSQL.
--   [ ] DBQ-0019 Validate required environment variables at startup.
--   [ ] DBQ-0020 Confirm secrets are absent from source, build output,
-    logs and public directories.
--   [ ] DBQ-0021 Verify SMTP/provider DNS, authentication and sender
-    alignment without exposing credentials.
--   [ ] DBQ-0022 Capture disk, memory, CPU, process and queue baseline.
-
-## 3.4 Phase 0 acceptance criteria
-
--   A clean and identified source snapshot exists.
--   Production dirty changes are preserved and reconciled.
--   Backup restore has been demonstrated in a non-production
-    environment.
--   All services and their data ownership are documented.
--   Required secrets are configured outside source control.
--   Readiness endpoints accurately reflect required dependencies.
--   Rollback steps are documented and peer-reviewed.
-
-**Gate 0:** Project Manager, Tech Lead, DevOps and QA Lead approve the
-baseline. If production is not reproducible or backup restore is
-unverified, deployment remains blocked.
-
-------------------------------------------------------------------------
-
-# 4. Phase 1 --- Financial integrity and transaction safety
-
-**Priority:** P0\
-**Goal:** Make payment, UTR, enrollment and stipend operations durable,
-idempotent and auditable.\
-**Suggested duration:** 1--2 sprints.\
-**Primary owner:** Backend Lead; Database Lead supports schema and
-concurrency work.
-
-## 4.1 Workstream 1A --- Balance payment persistence
-
-Primary inspection target: -
-`apps/website/src/app/api/enroll/balance/route.ts` -
-`apps/website/prisma/` or the repository's active Prisma
-schema/migrations - LMS internal enrollment-sync endpoint
-
-Tasks: - \[ \] DBQ-0101 Confirm whether the JSON file is still the live
-system of record. - \[ \] DBQ-0102 Design PostgreSQL tables for payment
-claims, enrollment references and reconciliation events. - \[ \]
-DBQ-0103 Add unique constraints for normalized UTR/payment references
-according to approved business rules. - \[ \] DBQ-0104 Add foreign keys
-and indexes for candidate, enrollment, payment and audit
-relationships. - \[ \] DBQ-0105 Replace JSON read/modify/write
-persistence with transactional DB writes. - \[ \] DBQ-0106 Validate
-amount, currency, product, candidate and enrollment on the server. - \[
-\] DBQ-0107 Normalize and validate UTR input; never treat receipt
-submission as proof of settlement. - \[ \] DBQ-0108 Add idempotency key
-for client retries and request timeouts. - \[ \] DBQ-0109 Add a safe
-migration/import tool for existing JSON records. - \[ \] DBQ-0110
-Reconcile imported row counts and hashes before cutover. - \[ \]
-DBQ-0111 Retain a read-only, access-controlled archive of the legacy
-data until sign-off.
-
-Design requirement: - Store `amount_expected`, `amount_claimed`,
-`amount_verified`, currency, payment method, UTR/reference, candidate
-ID, enrollment ID, submitted time, verifier, verification time and
-status. - Use a transaction for record creation and associated outbox
-event. - Use database uniqueness and transaction isolation rather than
-application-only duplicate checks.
-
-## 4.2 Workstream 1B --- Website-to-LMS synchronization
-
--   [ ] DBQ-0112 Remove hardcoded fallback internal sync secrets from
-    source.
--   [ ] DBQ-0113 Fail startup or disable the integration safely when
-    required secrets are absent.
--   [ ] DBQ-0114 Inspect and validate the LMS HTTP status code and
-    response schema.
--   [ ] DBQ-0115 Distinguish timeout, retryable server error, permanent
-    validation error and authentication error.
--   [ ] DBQ-0116 Add durable outbox event in the same transaction as the
-    source payment-claim record.
--   [ ] DBQ-0117 Add stable event ID and idempotency key to sync
-    requests.
--   [ ] DBQ-0118 Implement bounded exponential retry with jitter.
--   [ ] DBQ-0119 Add dead-letter queue and admin replay workflow.
--   [ ] DBQ-0120 Add reconciliation job for website records without
-    matching LMS records.
--   [ ] DBQ-0121 Expose sync status and last error category to
-    authorized operations staff.
--   [ ] DBQ-0122 Ensure candidate-facing success message distinguishes
-    "submission received" from "payment verified/enrollment active".
-
-## 4.3 Workstream 1C --- Razorpay and webhook correctness
-
-Inspection targets: - `apps/portal/routes/payment.py` -
-`apps/portal/services/payment_service.py` -
-`apps/portal/services/razorpay_client.py` -
-`apps/website/src/app/api/payments/verify/route.ts` -
-`apps/website/src/app/api/payments/webhook/route.ts`
-
-Tasks: - \[ \] DBQ-0123 Map all order creation, client verification and
-webhook routes. - \[ \] DBQ-0124 Verify webhook HMAC against raw request
-body and fail closed when secret is missing. - \[ \] DBQ-0125 Add unique
-provider webhook event ID constraint. - \[ \] DBQ-0126 Verify payment
-order belongs to the authenticated candidate and intended product. - \[
-\] DBQ-0127 Verify amount and currency against server-generated order
-values. - \[ \] DBQ-0128 Make payment event recording and business state
-transition atomic. - \[ \] DBQ-0129 Ensure duplicate webhook events are
-harmless. - \[ \] DBQ-0130 Ensure late `payment.failed` cannot downgrade
-an already paid record. - \[ \] DBQ-0131 Ensure gateway success followed
-by DB failure creates a reconciliation case, not false enrollment
-success. - \[ \] DBQ-0132 Remove raw exception messages from
-client-facing responses. - \[ \] DBQ-0133 Add provider reference,
-request ID and safe error category to audit logs. - \[ \] DBQ-0134 Add
-manual reconciliation procedure for gateway-paid/database-unpaid
-mismatches.
-
-## 4.4 Workstream 1D --- Stipend ledger and AI eligibility
-
--   [ ] DBQ-0135 Trace every path from task submission to stipend
-    eligibility and payout.
--   [ ] DBQ-0136 Ensure model timeout, invalid JSON, missing fields or
-    low-confidence output cannot approve eligibility.
--   [ ] DBQ-0137 Separate AI recommendation from authorized human
-    financial approval.
--   [ ] DBQ-0138 Store rubric version, model/version, evaluation
-    timestamp and immutable input/output hashes.
--   [ ] DBQ-0139 Validate task, attendance, cohort, internship dates and
-    completion requirements server-side.
--   [ ] DBQ-0140 Create immutable stipend ledger entries with unique
-    idempotency references.
--   [ ] DBQ-0141 Prevent duplicate credits and duplicate disbursement
-    requests.
--   [ ] DBQ-0142 Require authorized reviewer and reason for
-    approval/rejection/adjustment.
--   [ ] DBQ-0143 Add reconciliation between approved stipend ledger and
-    actual payout records.
-
-## 4.5 Phase 1 failure-injection tests
-
--   [ ] Same UTR submitted concurrently from two sessions.
--   [ ] Same request retried after browser timeout.
--   [ ] LMS returns HTTP 500 after website transaction commits.
--   [ ] LMS returns HTTP 200 with malformed response body.
--   [ ] LMS request times out after remote service commits.
--   [ ] Razorpay webhook delivered twice.
--   [ ] Payment failure webhook arrives after success webhook.
--   [ ] Gateway verifies payment but database update fails.
--   [ ] Payment order is replayed by a different candidate.
--   [ ] AI evaluator times out or returns malformed output.
--   [ ] Stipend approval endpoint is called twice concurrently.
-
-## 4.6 Phase 1 acceptance criteria
-
--   No duplicate payment claim or ledger credit under concurrency.
--   No false "payment verified" or "enrollment active" message.
--   Payment-to-enrollment ownership and amount binding are enforced.
--   Every cross-service sync failure is durable, visible and retryable.
--   Webhook replay and out-of-order callbacks do not corrupt state.
--   AI failure cannot grant financial eligibility.
--   All financial transitions have actor, timestamp, reason and source
-    reference.
--   Finance reconciliation produces zero unexplained mismatches in the
-    agreed test dataset.
-
-**Gate 1:** Backend Lead, Database Lead, Finance/Operations owner and QA
-Lead approve all payment, UTR, enrollment and stipend test evidence. No
-P0 financial issue may be deferred without written executive risk
-acceptance.
-
-------------------------------------------------------------------------
-
-# 5. Phase 2 --- Identity, authorization and application lifecycle
-
-**Priority:** P0/P1\
-**Goal:** Ensure each candidate can access only their own records and
-every application transition is controlled.\
-**Suggested duration:** 1--2 sprints.
-
-## 5.1 Workstream 2A --- Canonical candidate identity
-
-Inspection targets: - `apps/portal/routes/applications.py` -
-`apps/portal/services/auth_service.py` - Registration, login, password
-reset and account-linking handlers - Website cohort/application APIs and
-database schema
-
-Tasks: - \[ \] DBQ-0201 Document all candidate creation and login entry
-points. - \[ \] DBQ-0202 Identify canonical immutable candidate/user
-primary key. - \[ \] DBQ-0203 Trace email-change, duplicate-account and
-legacy-import behavior. - \[ \] DBQ-0204 Review queries using
-`intern_id OR email` for ownership decisions. - \[ \] DBQ-0205 Replace
-unsafe email-only authorization with canonical user-ID relationships. -
-\[ \] DBQ-0206 Create controlled verified account-linking flow for
-legacy applications. - \[ \] DBQ-0207 Require proof of control of both
-accounts or authorized staff adjudication before merging. - \[ \]
-DBQ-0208 Audit all account merges and identity corrections. - \[ \]
-DBQ-0209 Ensure email changes do not orphan applications, certificates
-or payments. - \[ \] DBQ-0210 Ensure a shared email cannot automatically
-expose another account's records.
-
-## 5.2 Workstream 2B --- RBAC and IDOR
-
--   [ ] DBQ-0211 Build role-permission matrix for intern, mentor,
-    company, staff, admin and super-admin.
--   [ ] DBQ-0212 Inventory all sensitive routes and their authorization
-    checks.
--   [ ] DBQ-0213 Centralize authorization helpers/decorators where
-    practical.
--   [ ] DBQ-0214 Test direct object references across applications,
-    payments, tasks, certificates, files and stipends.
--   [ ] DBQ-0215 Test horizontal access between two interns.
--   [ ] DBQ-0216 Test vertical privilege escalation from
-    intern/mentor/company to staff/admin.
--   [ ] DBQ-0217 Verify admin financial permissions are separate from
-    academic review permissions.
--   [ ] DBQ-0218 Verify session expiry, logout, password reset and
-    session rotation.
--   [ ] DBQ-0219 Add rate limits and abuse controls to authentication
-    and public submission endpoints.
--   [ ] DBQ-0220 Verify CSRF protections for cookie-authenticated
-    state-changing requests.
-
-## 5.3 Workstream 2C --- Private file access
-
--   [ ] DBQ-0221 Inventory Nginx aliases, static mounts and public file
-    routes.
--   [ ] DBQ-0222 Test direct unauthenticated access to CVs, receipts and
-    private attachments.
--   [ ] DBQ-0223 Move private uploads to private storage or deny direct
-    public serving.
--   [ ] DBQ-0224 Store file ownership, type, size, checksum and access
-    metadata.
--   [ ] DBQ-0225 Serve files through authenticated authorization checks
-    or short-lived signed URLs.
--   [ ] DBQ-0226 Validate file extension, MIME type, size and content;
-    scan uploads where available.
--   [ ] DBQ-0227 Prevent path traversal and untrusted filename handling.
--   [ ] DBQ-0228 Add audit events for sensitive file downloads.
-
-## 5.4 Workstream 2D --- Application state machine
-
-Define a documented state graph. Do not allow arbitrary status strings
-to be written directly by unrelated handlers.
-
-Suggested conceptual states (confirm against current business policy
-before migration): - `DRAFT` - `SUBMITTED` - `UNDER_REVIEW` -
-`SHORTLISTED` - `INTERVIEW_PENDING` - `SELECTED` - `REJECTED` -
-`OFFER_ISSUED` - `PAYMENT_PENDING` - `PAYMENT_REVIEW` - `ENROLLED` -
-`WITHDRAWN` - `CANCELLED`
-
-Tasks: - \[ \] DBQ-0229 Inventory current statuses and historical
-values. - \[ \] DBQ-0230 Agree canonical state graph with product and
-operations. - \[ \] DBQ-0231 Define permitted actor and transition for
-every edge. - \[ \] DBQ-0232 Define mandatory reason and metadata for
-rejection, withdrawal and override. - \[ \] DBQ-0233 Add optimistic
-concurrency/version check to admin state changes. - \[ \] DBQ-0234
-Record immutable transition history. - \[ \] DBQ-0235 Ensure frontend
-displays server-authoritative current state and next action. - \[ \]
-DBQ-0236 Provide safe handling for obsolete links and withdrawn/closed
-opportunities.
-
-## 5.5 Phase 2 acceptance criteria
-
--   Two accounts cannot access each other's applications, payments,
-    files or credentials.
--   Email similarity alone cannot grant access or merge identities.
--   Every sensitive route passes role and ownership tests.
--   Private candidate documents cannot be accessed through public Nginx
-    aliases.
--   Invalid state transitions are rejected server-side.
--   Every high-impact admin action has an actor, timestamp and reason.
--   Candidate sees clear status, blocker and next permitted action.
-
-**Gate 2:** Security Lead and QA Lead sign the authorization matrix and
-attach IDOR/RBAC regression evidence.
-
-------------------------------------------------------------------------
-
-# 6. Phase 3 --- Notifications and background processing reliability
-
-**Priority:** P0/P1\
-**Goal:** Ensure emails, synchronization events and other background
-work cannot silently disappear or be processed unpredictably.\
-**Suggested duration:** 1 sprint, depending on current worker
-architecture.
-
-## 6.1 Workstream 3A --- Durable outbox and worker claims
-
-Inspection target: - `apps/portal/services/outbox_service.py` - Worker
-scheduler/CLI/systemd units - Event outbox schema and migrations
-
-Tasks: - \[ \] DBQ-0301 Map every producer and consumer of outbox
-events. - \[ \] DBQ-0302 Verify outbox row is committed in same
-transaction as business event. - \[ \] DBQ-0303 Add atomic event
-claim/lease mechanism. - \[ \] DBQ-0304 Use PostgreSQL row
-locking/`SKIP LOCKED` where supported and appropriate. - \[ \] DBQ-0305
-Add `PROCESSING` state, worker ID, claimed timestamp and lease expiry. -
-\[ \] DBQ-0306 Reclaim expired leases after worker crash. - \[ \]
-DBQ-0307 Add bounded exponential backoff with jitter. - \[ \] DBQ-0308
-Add max attempts and dead-letter state. - \[ \] DBQ-0309 Add safe
-operator replay with audit record. - \[ \] DBQ-0310 Ensure event
-handlers are idempotent. - \[ \] DBQ-0311 Add queue age, pending count,
-retry count and dead-letter metrics. - \[ \] DBQ-0312 Add alert for
-oldest pending event and stalled worker.
-
-Important delivery semantics: - A database outbox can provide durable
-at-least-once dispatch, not magical exactly-once email delivery. -
-Provider acceptance followed by worker crash can cause a duplicate
-attempt. - Use stable idempotency keys where provider APIs support them;
-otherwise make duplicate handling explicit and observable.
-
-## 6.2 Workstream 3B --- Email provider health
-
--   [ ] DBQ-0313 Verify SMTP/provider host, port, TLS mode and
-    authentication.
--   [ ] DBQ-0314 Verify sender domain SPF, DKIM and DMARC alignment.
--   [ ] DBQ-0315 Verify primary and fallback provider DNS and
-    credentials.
--   [ ] DBQ-0316 Remove silent exception swallowing in background email
-    paths.
--   [ ] DBQ-0317 Record provider message ID and safe failure category.
--   [ ] DBQ-0318 Process bounce, complaint and delivery webhooks where
-    supported.
--   [ ] DBQ-0319 Separate `QUEUED`, `PROVIDER_ACCEPTED`, `DELIVERED`,
-    `BOUNCED`, `FAILED` states where evidence exists.
--   [ ] DBQ-0320 Add a controlled test-recipient health check; do not
-    spam real candidates.
--   [ ] DBQ-0321 Add template rendering tests for offer, selection,
-    rejection, payment, certificate and stipend notices.
-
-## 6.3 Phase 3 acceptance criteria
-
--   Concurrent workers do not claim the same active lease.
--   Expired worker leases recover after process termination.
--   Failed notifications retry and eventually dead-letter.
--   Provider acceptance is not mislabeled as inbox delivery.
--   Every critical notification failure is visible to operations.
--   Replaying a business event does not create duplicate financial or
-    enrollment transitions.
-
-**Gate 3:** Backend Lead and QA Lead approve concurrency, crash-recovery
-and email-provider evidence.
-
-------------------------------------------------------------------------
-
-# 7. Phase 4 --- Candidate funnel, website and LMS UX
-
-**Priority:** P1/P2\
-**Goal:** Remove candidate-facing dead ends and make the full journey
-measurable.\
-**Suggested duration:** 1--2 sprints.
-
-## 7.1 Workstream 4A --- Canonical candidate journey
-
-Target journey: 1. Discover program/job. 2. Review eligibility,
-duration, fee/refund conditions and stipend terms. 3. Apply. 4.
-Register/login while preserving destination. 5. Complete and submit
-application. 6. Track review status. 7. Receive selection/rejection
-outcome. 8. Review offer and required next steps. 9. Submit payment
-claim or pay online. 10. Track verification. 11. Activate enrollment.
-12. Access learning, mentor and project. 13. Complete internship and
-eligibility review. 14. Receive certificate/LOR where eligible. 15.
-Track stipend review and payout where applicable. 16. Access
-placement/hiring opportunities.
-
-Tasks: - \[ \] DBQ-0401 Map all public CTAs to destination routes and
-conversion events. - \[ \] DBQ-0402 Ensure login redirects back to the
-originally requested action. - \[ \] DBQ-0403 Add resumable application
-drafts with server-side persistence. - \[ \] DBQ-0404 Add application
-reference and clear post-submit confirmation. - \[ \] DBQ-0405
-Differentiate submitted, selected, payment pending, payment verified and
-enrolled. - \[ \] DBQ-0406 Add candidate timeline with event time and
-next action. - \[ \] DBQ-0407 Add helpful empty states with a valid
-recovery link. - \[ \] DBQ-0408 Add closed/expired opportunity recovery
-page. - \[ \] DBQ-0409 Add support escalation for stuck or inconsistent
-states. - \[ \] DBQ-0410 Validate all critical flows on mobile viewport
-and keyboard navigation.
-
-## 7.2 Workstream 4B --- Pricing, payment and program clarity
-
--   [ ] DBQ-0411 Inventory all prices and payment products across
-    website, LMS and API.
--   [ ] DBQ-0412 Identify one authoritative pricing configuration per
-    product.
--   [ ] DBQ-0413 Document refundable/non-refundable/adjustable amounts
-    with business approval.
--   [ ] DBQ-0414 Ensure payment amount and product are server-derived.
--   [ ] DBQ-0415 Ensure UI explains what is free, optional, mandatory
-    and conditional.
--   [ ] DBQ-0416 Ensure failed/abandoned payment has a safe retry or
-    support route.
--   [ ] DBQ-0417 Prevent payment retries from generating duplicate
-    active enrollments.
-
-Do not change program pricing or refund policy as part of a technical
-refactor without explicit business approval.
-
-## 7.3 Workstream 4C --- Candidate dashboard
-
-Recommended modules: - Current application/enrollment status. - Next
-required action. - Pending items and blockers. - Program/course
-roadmap. - Attendance and participation. - Tasks, project and mentor
-feedback. - Certificate and credential wallet. - Stipend
-eligibility/review/payout status. - Support tickets and announcements.
-
-Tasks: - \[ \] DBQ-0418 Build role/state-based dashboard information
-architecture. - \[ \] DBQ-0419 Ensure dashboard cards derive from
-server-authoritative state. - \[ \] DBQ-0420 Show last updated timestamp
-and pending-with-DBERT indicators. - \[ \] DBQ-0421 Ensure empty states
-are actionable and not misleading. - \[ \] DBQ-0422 Add accessible
-loading, retry and error states. - \[ \] DBQ-0423 Avoid displaying
-unverified metrics or promises.
-
-## 7.4 Workstream 4D --- Admin operational control center
-
--   [ ] DBQ-0424 Create queues for application review, payment review,
-    sync mismatch, failed email, certificate and stipend.
--   [ ] DBQ-0425 Add assignee, SLA age, priority and audit history.
--   [ ] DBQ-0426 Add preview/confirmation for bulk operations.
--   [ ] DBQ-0427 Add optimistic concurrency checks for simultaneous
-    staff edits.
--   [ ] DBQ-0428 Add export audit and least-privilege access.
--   [ ] DBQ-0429 Add safe manual replay/reconciliation actions with
-    audit records.
--   [ ] DBQ-0430 Add operational report for unresolved mismatches and
-    stuck records.
-
-## 7.5 Funnel instrumentation
-
-Track server-side events with stable IDs: - `program_viewed` -
-`application_started` - `application_submitted` - `account_verified` -
-`application_reviewed` - `candidate_selected` - `offer_issued` -
-`payment_claim_submitted` - `payment_verified` -
-`enrollment_activated` - `course_started` - `internship_completed` -
-`certificate_issued` - `stipend_approved` - `stipend_paid`
-
-Tasks: - \[ \] DBQ-0431 Define event schema, consent and retention
-policy. - \[ \] DBQ-0432 Record source page, campaign, program and
-domain where available. - \[ \] DBQ-0433 Count actual persisted
-transitions, not CTA clicks as conversions. - \[ \] DBQ-0434 Add funnel
-drop-off and stage-duration reports. - \[ \] DBQ-0435 Exclude
-duplicate/replayed events from conversion counts.
-
-## 7.6 Phase 4 acceptance criteria
-
--   Every critical CTA reaches a valid destination.
--   Login and session expiry preserve the intended journey.
--   Application draft resumes safely.
--   Candidate can understand status, next action and support path.
--   Payment language does not imply verification before reconciliation.
--   Admin can identify and resolve stuck records without direct database
-    editing.
--   Funnel analytics reconcile with canonical persisted records.
-
-**Gate 4:** Product Owner and QA Lead sign off on candidate and staff
-browser journeys.
-
-------------------------------------------------------------------------
-
-# 8. Phase 5 --- Observability, analytics, performance and release QA
-
-**Priority:** P0/P1/P2\
-**Goal:** Make the platform measurable, testable and safely releasable.\
-**Suggested duration:** 1--2 sprints, with selected controls started
-earlier.
-
-## 8.1 Workstream 5A --- Health and observability
-
--   [ ] DBQ-0501 Separate liveness from readiness.
--   [ ] DBQ-0502 Make readiness verify required dependencies with
-    database-specific queries.
--   [ ] DBQ-0503 Return dependency status without leaking credentials or
-    connection strings.
--   [ ] DBQ-0504 Add structured logs with request/correlation ID.
--   [ ] DBQ-0505 Add metrics for DB errors, payment errors, auth
-    denials, email failures, queue lag and sync mismatches.
--   [ ] DBQ-0506 Add external alerting for P0 operational conditions.
--   [ ] DBQ-0507 Ensure telemetry is process/distributed aware; do not
-    rely solely on in-memory counters across multiple workers.
--   [ ] DBQ-0508 Define log retention and personal-data redaction.
--   [ ] DBQ-0509 Add dashboards for service health and business
-    transaction health.
-
-## 8.2 Workstream 5B --- CI and automated quality gates
-
--   [ ] DBQ-0510 Make dependency installation reproducible and lock
-    dependency versions.
--   [ ] DBQ-0511 Install and pin Playwright and accessibility test
-    dependencies in CI.
--   [ ] DBQ-0512 Fix PostgreSQL adapter test doubles to match supported
-    cursor/connection interfaces.
--   [ ] DBQ-0513 Run portal unit tests in CI.
--   [ ] DBQ-0514 Run website type-check, lint, build and route/SEO
-    checks.
--   [ ] DBQ-0515 Run integration tests against PostgreSQL service
-    container.
--   [ ] DBQ-0516 Run browser E2E tests for critical candidate and admin
-    journeys.
--   [ ] DBQ-0517 Run dependency, secret and static security scans.
--   [ ] DBQ-0518 Publish test reports and artifacts for every PR.
--   [ ] DBQ-0519 Block merge on P0 security/payment regressions.
--   [ ] DBQ-0520 Add migration validation and schema drift checks.
-
-## 8.3 Workstream 5C --- Performance and resilience
-
--   [ ] DBQ-0521 Establish baseline latency and throughput for critical
-    routes.
--   [ ] DBQ-0522 Profile slow database queries and add appropriate
-    indexes.
--   [ ] DBQ-0523 Test expected concurrency for application and payment
-    submissions.
--   [ ] DBQ-0524 Test worker backlog and recovery after outage.
--   [ ] DBQ-0525 Test database connection pool exhaustion and graceful
-    recovery.
--   [ ] DBQ-0526 Add bounded timeouts and retry budgets for external
-    calls.
--   [ ] DBQ-0527 Add caching only for data with clear invalidation and
-    privacy rules.
--   [ ] DBQ-0528 Test backup/restore and disaster recovery periodically.
-
-## 8.4 Workstream 5D --- Release governance
-
--   [ ] DBQ-0529 Produce release candidate from immutable
-    commit/artifact.
--   [ ] DBQ-0530 Deploy to staging and run smoke suite.
--   [ ] DBQ-0531 Run candidate and admin E2E suites.
--   [ ] DBQ-0532 Run payment/webhook sandbox tests.
--   [ ] DBQ-0533 Verify database migrations and backup checkpoint.
--   [ ] DBQ-0534 Obtain QA, Engineering, Operations and Product
-    sign-off.
--   [ ] DBQ-0535 Deploy progressively with health monitoring.
--   [ ] DBQ-0536 Verify post-deployment health and critical read-only
-    journeys.
--   [ ] DBQ-0537 Keep rollback window and on-call owner active.
--   [ ] DBQ-0538 Record release SHA, migration version, deployment time
-    and final evidence.
-
-## 8.5 Phase 5 acceptance criteria
-
--   CI is reproducible and required tests are not silently skipped.
--   Critical browser and integration tests pass.
--   Health endpoints correctly represent service health.
--   Critical failure conditions page the responsible owner.
--   Performance is within approved service-level objectives.
--   Rollback has been rehearsed.
--   Release evidence is archived and traceable to the deployed commit.
-
-**Gate 5:** QA Lead recommends release; Engineering Lead confirms
-technical safety; Product/Operations confirm business workflows;
-authorized release owner approves deployment.
-
-------------------------------------------------------------------------
-
-# 9. Cross-phase QA test catalogue
-
-All test cases must have a test ID, environment, test data identifier,
-expected result, actual result, evidence link, tester and timestamp. Use
-synthetic data wherever possible.
-
-## 9.1 Silent-failure and transaction tests
-
-  ------------------------------------------------------------------------------
-  Test ID          Scenario         Expected result                     Priority
-  ---------------- ---------------- ---------------------- ---------------------
-  SF-001           Application      No false success;                         P0
-                   submit while DB  recoverable error      
-                   unavailable                             
-
-  SF-002           Application      Application remains;                      P0
-                   commits but      notification           
-                   email fails      queued/retried         
-
-  SF-003           Duplicate        Defined                                   P1
-                   application      idempotent/duplicate   
-                   requests         response               
-                   concurrently                            
-
-  SF-004           Same UTR         One canonical claim                       P0
-                   submitted                               
-                   concurrently                            
-
-  SF-005           LMS sync returns Durable pending/retry                     P0
-                   HTTP 500         state                  
-
-  SF-006           LMS sync times   Retry does not                            P0
-                   out after remote duplicate remote       
-                   commit           record                 
-
-  SF-007           Webhook          One business                              P0
-                   delivered twice  transition             
-
-  SF-008           Failure webhook  Paid state remains                        P0
-                   arrives after    paid                   
-                   success                                 
-
-  SF-009           Payment order    Ownership check                           P0
-                   used by another  rejects                
-                   candidate                               
-
-  SF-010           AI evaluator     No auto-approval                          P0
-                   times out                               
-
-  SF-011           Stipend approval One ledger                                P0
-                   submitted twice  entry/credit           
-
-  SF-012           Worker crashes   Retry is                                  P1
-                   after provider   safe/duplicate is      
-                   accepts email    detectable             
-
-  SF-013           Two workers      Atomic claim prevents                     P0
-                   fetch pending    concurrent processing  
-                   events                                  
-                   simultaneously                          
-
-  SF-014           Worker lease     Event safely becomes                      P1
-                   expires          claimable              
-
-  SF-015           Certificate      No duplicate                              P1
-                   issuance retried credential             
-  ------------------------------------------------------------------------------
-
-## 9.2 Security and authorization tests
-
-  -------------------------------------------------------------------------------------
-  Test ID          Scenario          Expected result                           Priority
-  ---------------- ----------------- ---------------------------- ---------------------
-  SEC-001          Intern A requests Denied                                          P0
-                   Intern B                                       
-                   application                                    
-
-  SEC-002          Intern A requests Denied                                          P0
-                   Intern B                                       
-                   receipt/CV                                     
-
-  SEC-003          Mentor attempts   Denied unless explicitly                        P0
-                   financial         authorized                   
-                   approval                                       
-
-  SEC-004          Intern attempts   Denied                                          P0
-                   admin endpoint                                 
-
-  SEC-005          Shared email on   No automatic data disclosure                    P0
-                   separate accounts                              
-
-  SEC-006          Unauthenticated   Denied for private file                         P0
-                   direct file URL                                
-
-  SEC-007          Expired session   Reauthentication/CSRF-safe                      P1
-                   submits           rejection                    
-                   state-changing                                 
-                   request                                        
-
-  SEC-008          Missing webhook   Webhook processing fails                        P0
-                   secret            closed                       
-
-  SEC-009          Missing internal  Integration disabled/fails                      P0
-                   sync secret       closed                       
-
-  SEC-010          Path traversal    Rejected                                        P0
-                   upload/download                                
-                   attempt                                        
-  -------------------------------------------------------------------------------------
-
-## 9.3 Funnel and UX tests
-
-  -------------------------------------------------------------------------------
-  Test ID          Scenario         Expected result                      Priority
-  ---------------- ---------------- ----------------------- ---------------------
-  UX-001           Apply while      Login then return to                       P1
-                   logged out       intended application    
-
-  UX-002           Refresh during   Draft restored safely                      P1
-                   multi-step form                          
-
-  UX-003           Submit           Reference and next                         P1
-                   application      action shown            
-
-  UX-004           Candidate        Status, timeline and                       P1
-                   awaiting review  support shown           
-
-  UX-005           Candidate        Offer and approved next                    P1
-                   selected         steps shown             
-
-  UX-006           Payment pending  Correct amount/status                      P0
-                                    and retry/support shown 
-
-  UX-007           Payment rejected Reason and permitted                       P1
-                                    resubmission path shown 
-
-  UX-008           Candidate        Course/roadmap/mentor                      P1
-                   enrolled         entry point available   
-
-  UX-009           No jobs/courses  Useful empty state and                     P2
-                   available        recovery link           
-
-  UX-010           Mobile critical  No blocked controls or                     P1
-                   journey          inaccessible content    
-  -------------------------------------------------------------------------------
-
-------------------------------------------------------------------------
-
-# 10. Release acceptance policy
-
-A release is **NO-GO** if any of the following is true:
-
--   Any open P0 defect affects payment, enrollment, identity, privacy,
-    stipend, data durability or production availability.
--   Production readiness fails for a required dependency.
--   Backup restore or rollback is unverified for a risky migration.
--   Critical candidate/admin E2E journey fails.
--   A financial transaction can be duplicated or misattributed.
--   A critical notification or sync failure is untracked and
-    unrecoverable.
--   Private CVs, receipts or candidate records are publicly accessible.
--   A release artifact cannot be tied to a reviewed commit.
-
-A release may proceed with P1/P2/P3 items only when: - The risk is
-documented. - A named owner and target date exist. - There is an
-approved workaround. - Product/Engineering/QA accept the residual risk
-in writing.
-
-## 10.1 Proposed release metrics
-
-These are proposed acceptance targets; validate them against DBERT's
-operating requirements before adopting as contractual SLOs.
-
-  Metric                                         Proposed target
-  ---------------------------------------------- -------------------------------
-  P0 open at release                             0
-  Unauthorized access in security regression     0
-  Duplicate financial ledger credits             0
-  Unexplained payment/enrollment mismatches      0
-  Critical E2E pass rate                         100%
-  Critical notification failures without alert   0
-  Readiness for required dependencies            Healthy
-  Backup restore drill                           Passed
-  Rollback rehearsal                             Passed
-  Critical API error contract                    No internal exception leakage
-
-------------------------------------------------------------------------
-
-# 11. Risks, dependencies and decision log
-
-## 11.1 Risk register
-
-  --------------------------------------------------------------------------------------
-  Risk ID     Risk          Impact            Mitigation       Owner         Status
-  ----------- ------------- ----------------- ---------------- ------------- -----------
-  R-001       Production    Unsafe            Preserve, diff   DevOps        OPEN
-              working tree  deployment/data   and reconcile                  
-              differs from  loss              before deploy                  
-              Git                                                            
-
-  R-002       Payment data  Financial         DB migration and Backend/DB    OPEN
-              split across  mismatch          reconciliation                 
-              file and DB                                                    
-
-  R-003       External sync Enrollment        Durable outbox   Integration   OPEN
-              unavailable   divergence        and replay                     
-
-  R-004       Email         Candidate misses  Provider         Operations    OPEN
-              provider      critical updates  verification and               
-              degraded                        queue monitoring               
-
-  R-005       Identity      Privacy breach    Immutable        Security      OPEN
-              linking                         identity and                   
-              ambiguity                       controlled merge               
-
-  R-006       Worker        Duplicate side    Atomic claim and Backend       OPEN
-              concurrency   effects           idempotency                    
-
-  R-007       Schema drift  Runtime failures  Migration checks DB Lead       OPEN
-                                              and staging                    
-                                              parity                         
-
-  R-008       Scope         Delayed risk      Change control   PM            OPEN
-              expansion     closure           and phase gates                
-              during                                                         
-              remediation                                                    
-  --------------------------------------------------------------------------------------
-
-## 11.2 Decision log
-
-  --------------------------------------------------------------------------------------
-  Decision ID    Decision         Options          Decision owner        Decision/date
-                 required                                                
-  -------------- ---------------- ---------------- --------------------- ---------------
-  DEC-001        Canonical owner  LMS DB / shared  Engineering/Product   TBD
-                 for candidate    identity service                       
-                 identity                                                
-
-  DEC-002        Canonical        PostgreSQL       Finance/Engineering   TBD
-                 financial record schema/service                         
-                 store                                                   
-
-  DEC-003        Private file     Private object   Security/DevOps       TBD
-                 storage          storage /                              
-                 architecture     protected local                        
-                                  storage                                
-
-  DEC-004        Worker           Existing worker  Engineering           TBD
-                 implementation   / dedicated                            
-                                  queue worker                           
-
-  DEC-005        Candidate state  Approved         Product/Operations    TBD
-                 graph            lifecycle and                          
-                                  transitions                            
-
-  DEC-006        Stipend approval Human approval   Finance/Operations    TBD
-                 policy           and eligibility                        
-                                  controls                               
-
-  DEC-007        Pricing and      Central          Business owner        TBD
-                 refund policy    configuration                          
-                 source           and approval                           
-                                  process                                
-  --------------------------------------------------------------------------------------
-
-## 11.3 Change control
-
-Any request that adds scope or changes acceptance criteria must
-record: - Change ID. - Reason and business value. - Affected phase and
-task IDs. - Security/data/financial impact. - Effort and schedule
-impact. - Approver. - Updated acceptance tests.
-
-------------------------------------------------------------------------
-
-# 12. Exact progress update procedure
-
-For every PR or sprint review:
-
-1.  Pull the latest remediation branch and this plan.
-2.  Confirm the task still applies to the current code; update file
-    paths if modules moved.
-3.  Add or update task owner and status.
-4.  Link the PR and commit SHA.
-5.  Link test report, CI run or reproducible evidence.
-6.  Record any failed acceptance test and create a defect ID.
-7.  Recalculate phase completion from accepted tasks only.
-8.  Update risk register and decision log.
-9.  Update the change log below.
-10. Obtain phase-gate sign-off before starting dependent work or
-    deploying.
-
-### Task update example
-
-``` text
-Task: DBQ-0114
-Status: IN_REVIEW
-Owner: Backend Engineer
-PR: <GitHub PR URL>
-Commit: <SHA>
-Evidence:
-- Unit test: <link>
-- Integration test: <link>
-- Failure injection: <link>
-Acceptance:
-- HTTP 500 is detected: PASS
-- Malformed response is rejected: PASS
-- Timeout is retried durably: FAIL
-Blocker: Retry worker not deployed to staging
-Next action: Complete worker retry test
-Updated by/date: <name / YYYY-MM-DD>
-```
-
-### Phase closure example
-
-``` text
-Phase: 1 — Financial integrity and transaction safety
-Status: IN_REVIEW
-Completion: <accepted tasks>/<total tasks>
-P0 remaining: <count>
-Payment concurrency: PASS/FAIL
-Webhook replay: PASS/FAIL
-Cross-service sync: PASS/FAIL
-Stipend fail-closed: PASS/FAIL
-Reconciliation: PASS/FAIL
-QA approval: <name/date>
-Engineering approval: <name/date>
-Operations/Finance approval: <name/date>
-Gate decision: OPEN / CLOSED
-```
-
-------------------------------------------------------------------------
-
-# 13. Change log
-
-  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  Date              Version           Updated by        Change
-  ----------------- ----------------- ----------------- -----------------------------------------------------------------------------------------------------------------------------------
-  2026-11-19        2.0               Engineering QA    Phases 0-5 remediation executed and validated. Resolved BASE-01..12, outbox atomic leasing, fail-closed AI stipend, and RBAC file sandbox.
-  2026-11-18        1.0               Project QA        Initial phase-by-phase remediation plan created from repository review and prior audit observations
-  -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-Append newest entries at the top. Never erase historical decisions or
-evidence; supersede them with a dated entry.
-
-------------------------------------------------------------------------
-
-# 14. Final execution order
-
-The required order is:
-
-1.  **Phase 0:** preserve and reconcile source, production and data.
-2.  **Phase 1:** repair payment, enrollment, synchronization and stipend
-    integrity.
-3.  **Phase 2:** secure candidate identity, authorization, files and
-    lifecycle transitions.
-4.  **Phase 3:** make background jobs and notifications durable and
-    observable.
-5.  **Phase 4:** remove funnel dead ends and improve candidate/admin
-    experience.
-6.  **Phase 5:** complete monitoring, automated QA, performance and
-    release governance.
-
-Do not start large feature expansion until Phases 0--3 have passed their
-gates. UX work that does not alter financial or security boundaries may
-proceed in parallel only with explicit ownership and no interference
-with P0 remediation.
-
-## Final project rule
-
-**A task is not fixed when the code looks correct. It is fixed when the
-failure scenario has been reproduced, the correction has been tested,
-the persisted business state is correct, the evidence is attached, and
-the responsible QA owner has approved closure.**
+---
+
+## 6. Definition of platform QA completion
+
+The website and LMS are eligible for a clean QA sign-off only when:
+
+1. All P0/P1 issues are fixed or formally risk-accepted with an approved workaround (P0 cannot be risk-accepted for a release that handles live payments/private applicant data).
+2. Every public CTA and internal navigation target resolves to a functioning destination.
+3. Every mutating endpoint has validated input, authorization, CSRF/signature policy, idempotency where relevant and observable failure behavior.
+4. Payments, enrollments, refunds and stipends reconcile exactly and survive retry, concurrency and provider outages.
+5. Candidate, intern, mentor, company, staff and admin permissions are verified horizontally and vertically.
+6. Email, webhook, cron, queue and external integrations have durable failure/retry/reconciliation behavior.
+7. Critical user journeys pass on supported desktop/mobile browsers at responsive breakpoints.
+8. Production PostgreSQL migration, backup restore, rollback and operational runbooks are verified.
+9. Release evidence names the exact reviewed source SHA and deployed artifact SHA.
+10. QA, Engineering, Product and Operations/Finance approvals are recorded against that same release candidate.
+
+**Final rule:** “Nothing is failing” is not provable as an absolute. The engineering goal is zero known P0/P1 defects, comprehensive coverage of critical paths, reliable detection/recovery for unanticipated failures, and evidence tied to the exact deployed build.
