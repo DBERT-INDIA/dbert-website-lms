@@ -272,6 +272,7 @@ class TestBusinessTransactionFailureIsolation:
 
         email = "unbreakable_candidate@example.com"
 
+        from tests.conftest import csrf_headers
         # Mock send_application_received_email to crash with connection error
         with patch("app.send_application_received_email", side_effect=ConnectionRefusedError("SMTP server down: port 587")):
             resp = client.post("/apply", json={
@@ -286,7 +287,7 @@ class TestBusinessTransactionFailureIsolation:
                 "domain": "AI Agent Development",
                 "why_join": "I am deeply passionate about building resilient distributed multi-agent systems and mission-critical cloud infrastructure.",
                 "password": "Password123!"
-            })
+            }, headers=csrf_headers(client))
 
             # Business transaction MUST NOT fail
             assert resp.status_code == 200

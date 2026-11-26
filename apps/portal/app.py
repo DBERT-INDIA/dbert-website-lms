@@ -14827,12 +14827,12 @@ def cohort_enroll(cohort_id):
     return jsonify({"status": "success", "meeting_url": c["meeting_url"]})
 
 
-@app.route("/cron/cohort-reminders", methods=["POST", "GET"])
+@app.route("/cron/cohort-reminders", methods=["POST"])
 def cron_cohort_reminders():
     """Send a one-time reminder ~1h before a cohort starts. CRON_SECRET-gated."""
-    key = request.headers.get("X-Cron-Key") or request.args.get("key", "")
-    if not CRON_SECRET or key != CRON_SECRET:
-        return jsonify({"status": "error", "message": "Forbidden"}), 403
+    key = (request.headers.get("X-Cron-Key") or request.args.get("key") or "").strip()
+    if not CRON_SECRET or not secrets.compare_digest(key, CRON_SECRET):
+        return jsonify({"status": "error", "message": "Unauthorized"}), 401
     sent = 0
     with get_db() as conn:
         now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -14988,9 +14988,9 @@ def api_public_courses():
 def cron_expire_posts():
     """Daily cron: flip live posts past their 30-day window to 'expired'.
     Protected by CRON_SECRET (header X-Cron-Key or ?key=), like the other crons."""
-    key = request.headers.get("X-Cron-Key") or request.args.get("key", "")
-    if not CRON_SECRET or key != CRON_SECRET:
-        return jsonify({"status": "error", "message": "Forbidden"}), 403
+    key = (request.headers.get("X-Cron-Key") or request.args.get("key") or "").strip()
+    if not CRON_SECRET or not secrets.compare_digest(key, CRON_SECRET):
+        return jsonify({"status": "error", "message": "Unauthorized"}), 401
     with get_db() as conn:
         # Capture which posts expire so we can de-index them (URL_DELETED) below.
         rows = conn.execute(

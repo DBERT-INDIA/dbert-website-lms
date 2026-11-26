@@ -146,24 +146,36 @@ def claim_outbox_batch(
 
     claimed = []
     for r in rows:
+        claim_cur = conn.execute(
+            """
+            UPDATE event_outbox
+            SET status = ?, locked_by = ?, lock_expires_at = ?, updated_at = ?
+            WHERE id = ?
+              AND status IN (?, ?)
+              AND (next_retry_at IS NULL OR next_retry_at <= ?)
+            """,
+            (
+                STATUS_PROCESSING,
+                worker_id,
+                expires_str,
+                now_str,
+                r["id"],
+                STATUS_PENDING,
+                STATUS_RETRYING,
+                now_str,
+            ),
+        )
+        if getattr(claim_cur, "rowcount", 0) != 1:
+            continue
         item = dict(r)
+        item["status"] = STATUS_PROCESSING
+        item["locked_by"] = worker_id
+        item["lock_expires_at"] = expires_str
         try:
             item["payload"] = json.loads(item.get("payload_json") or "{}")
         except Exception:
             item["payload"] = {}
         claimed.append(item)
-
-    ids = [item["id"] for item in claimed]
-    if ids:
-        placeholders = ",".join("?" for _ in ids)
-        conn.execute(
-            f"""
-            UPDATE event_outbox
-            SET status = ?, locked_by = ?, lock_expires_at = ?, updated_at = ?
-            WHERE id IN ({placeholders})
-            """,
-            [STATUS_PROCESSING, worker_id, expires_str, now_str] + ids
-        )
 
     return claimed
 
