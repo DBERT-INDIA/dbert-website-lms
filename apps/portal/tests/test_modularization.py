@@ -153,23 +153,27 @@ class TestModularBlueprints:
         assert res.status_code == 401
 
     def test_marketplace_blueprint_endpoints_unauthorized(self, app_client):
+        from tests.conftest import csrf_headers
         client, db_path = app_client
-        res = client.post("/company/posts", json={"title": "Test"})
+        res = client.post("/company/posts", json={"title": "Test"}, headers=csrf_headers(client))
         assert res.status_code == 401
 
     def test_mentor_blueprint_endpoints_unauthorized(self, app_client):
+        from tests.conftest import csrf_headers
         client, db_path = app_client
-        res = client.post("/mentors/slots/1/book")
+        res = client.post("/mentors/slots/1/book", headers=csrf_headers(client))
         assert res.status_code == 401
 
     def test_company_blueprint_endpoints_unauthorized(self, app_client):
+        from tests.conftest import csrf_headers
         client, db_path = app_client
-        res = client.post("/company/applications/1/status", json={"status": "Selected"})
+        res = client.post("/company/applications/1/status", json={"status": "Selected"}, headers=csrf_headers(client))
         assert res.status_code == 401
 
     def test_enrollment_blueprint_endpoints_unauthorized(self, app_client):
+        from tests.conftest import csrf_headers
         client, db_path = app_client
-        res = client.post("/cohort/1/enroll")
+        res = client.post("/cohort/1/enroll", headers=csrf_headers(client))
         assert res.status_code == 401
 
     def test_applications_blueprint_endpoints_unauthorized(self, app_client):
