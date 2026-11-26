@@ -207,10 +207,10 @@
     <!-- Stats Grid -->
     <div class="stats-grid">
       <div class="stat-card">
-        <div class="stat-val">{{ applications|length }}</div>
+        <div class="stat-val">{{ (applications or [])|length }}</div>
         <div class="stat-lbl">Total Applications</div>
       </div>
-      {% for st, count in status_counts.items() %}
+      {% for st, count in (status_counts or {}).items() %}
       <div class="stat-card">
         <div class="stat-val">{{ count }}</div>
         <div class="stat-lbl">{{ st }}</div>

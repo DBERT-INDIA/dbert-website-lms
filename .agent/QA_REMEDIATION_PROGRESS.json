@@ -4,11 +4,11 @@
   "audit_date": "2026-11-26",
   "baseline_branch": "main",
   "baseline_sha": "3f29bf614c0b6528eaec97fd3fd1a3bc34993fac",
-  "current_phase": 6,
+  "current_phase": 7,
   "overall_status": "IN_PROGRESS",
   "p0_open": 0,
-  "p1_open": 3,
-  "last_updated": "2026-11-27T01:51:00+05:30",
+  "p1_open": 2,
+  "last_updated": "2026-11-27T01:59:00+05:30",
   "tasks": {
     "QA-001": {"status": "VERIFIED", "priority": "P0", "phase": 1, "evidence": "Sanitized .env.production.sample & .env.example + test_qa001_no_credential_like_secrets_in_env_samples", "owner": "qa-agent", "pr": "qa/phase-1", "verified_sha": "340cd73"},
     "QA-002": {"status": "VERIFIED", "priority": "P0", "phase": 1, "evidence": "Aligned MAILER_ARCHITECTURE_REPORT.md & app.py with EMAIL_PROVIDER=smtp primary", "owner": "qa-agent", "pr": "qa/phase-1", "verified_sha": "340cd73"},
@@ -19,7 +19,7 @@
     "QA-007": {"status": "INVESTIGATING", "priority": "P1", "phase": 8, "evidence": "Awaiting final frozen SHA + full Gate 8 evidence", "owner": "qa-agent", "pr": "qa/phase-8", "verified_sha": null},
     "QA-008": {"status": "VERIFIED", "priority": "P1", "phase": 5, "evidence": "Verified /llms.txt, index.html, /terms, transactional UTR emails, and offer letter templates (`LMS Cohort Access` instead of `Fellowship Program Fee: ₹0`) have zero Free Track ambiguity (`test_phase5_funnel_ux.py`)", "owner": "qa-agent", "pr": "qa/phase-5", "verified_sha": "qa/phase-5"},
     "QA-009": {"status": "VERIFIED", "priority": "P1", "phase": 5, "evidence": "Fixed _safe_portal_next open-redirect vectors, verified empty/404 UX states, fixed golden journey & isolated offer letter suite; 22 journey/offer/lifecycle/pricing tests passed", "owner": "qa-agent", "pr": "qa/phase-5", "verified_sha": "qa/phase-5"},
-    "QA-010": {"status": "INVESTIGATING", "priority": "P1", "phase": 6, "evidence": "Deterministic build + Playwright matrix & challenger CSP fix pending", "owner": "qa-agent", "pr": "qa/phase-6", "verified_sha": null},
+    "QA-010": {"status": "VERIFIED", "priority": "P1", "phase": 6, "evidence": "Next.js npx tsc --noEmit & npm run build clean (968 routes); fixed test_challenger_m3_2.py CSP nav intercept & admin_job_applications/stipend_tasks contexts; 14/14 Playwright modal/CSP/viewport tests (320..1920px) passed", "owner": "qa-agent", "pr": "qa/phase-6", "verified_sha": "qa/phase-6"},
     "QA-011": {"status": "CONFIRMED", "priority": "P1", "phase": 7, "evidence": "dbert_user permission denied on intern_articles_backup_20261114 during pg_dump", "owner": "qa-agent", "pr": "qa/phase-7", "verified_sha": null}
   },
   "phase_gates": {
@@ -29,10 +29,10 @@
     "3": "VERIFIED",
     "4": "VERIFIED",
     "5": "VERIFIED",
-    "6": "IN_PROGRESS",
-    "7": "OPEN",
+    "6": "VERIFIED",
+    "7": "IN_PROGRESS",
     "8": "OPEN"
   },
   "blockers": [],
-  "last_action": "Phase 5 completed & verified on qa/phase-5 (QA-008 & QA-009 closed; 22 funnel/offer/pricing/lifecycle tests passed)"
+  "last_action": "Phase 6 completed & verified on qa/phase-6 (QA-010 closed: Next.js build 968 routes clean + 14/14 Playwright modal/CSP/10-viewport tests passed)"
 }

@@ -43,8 +43,12 @@ BUILTINS = {
 }
 
 def setup_browser_routes(page, html, endpoint="/"):
-    def route_static(route):
+    def route_lms(route):
         url = route.request.url
+        path_only = url.split("https://lms.dbert.in")[-1].split("?")[0]
+        if path_only == endpoint and route.request.is_navigation_request():
+            route.fulfill(status=200, body=html, content_type="text/html")
+            return
         if "/static/" in url:
             path = url.split("/static/")[1].split("?")[0]
             file_path = STATIC_DIR / path
@@ -53,11 +57,16 @@ def setup_browser_routes(page, html, endpoint="/"):
                 mime = "text/css" if path.endswith(".css") else ("application/javascript" if path.endswith(".js") else "text/plain")
                 route.fulfill(status=200, body=content, content_type=mime)
                 return
-        route.fulfill(status=404)
+        if url.endswith("/apply-token"):
+            route.fulfill(status=200, body='{"token":"dummy"}', content_type="application/json")
+            return
+        if route.request.is_navigation_request():
+            # Prevent unmocked auth/redirect scripts (e.g. /#signin or /admin-login) from tearing down execution context
+            route.abort()
+            return
+        route.fulfill(status=200, body="{}", content_type="application/json")
 
-    page.route("https://lms.dbert.in/static/**", route_static)
-    page.route(f"https://lms.dbert.in{endpoint}", lambda route: route.fulfill(status=200, body=html, content_type="text/html"))
-    page.route("https://lms.dbert.in/apply-token", lambda route: route.fulfill(status=200, body='{"token":"dummy"}', content_type="application/json"))
+    page.route("https://lms.dbert.in/**", route_lms)
     page.route("https://cdnjs.cloudflare.com/**", lambda route: route.fulfill(status=200, body='', content_type="text/css"))
     page.route("https://fonts.googleapis.com/**", lambda route: route.fulfill(status=200, body='', content_type="text/css"))
     page.route("https://cdn.onesignal.com/**", lambda route: route.fulfill(status=200, body='', content_type="application/javascript"))
@@ -382,6 +391,15 @@ class TestCSPActionDelegationResolution:
         # Custom render contexts
         contexts = {
             "account_gemini_key.html": {"fallback_used": False, "fallback_limit": 100, "masked_key": "AIza***", "configured": True},
+            "admin_job_applications.html": {"status_counts": {}, "applications": [], "apps": [], "stats": {}},
+            "admin_stipend_funnel.html": {"stats": {"total_candidates": 0}, "candidates": []},
+            "stipend_tasks.html": {
+                "ver_info": {"status": "provisional", "tier": "provisional", "verified": False},
+                "comp_info": {"is_completed": False, "days_remaining": 30, "maturation_date": "2026-12-03", "completed_at": None},
+                "submissions": [], "tasks": [], "is_locked_pre_payment": False, "is_graduated": False,
+                "has_upi": False, "linkedin_verified": False, "has_linkedin": False, "payout": {},
+                "stipend_payout": {"status": "none"}
+            },
             "admin_cohorts.html": {"counts": {"active": 1, "completed": 0}, "cohorts": []},
             "admin_integrity_dashboard.html": {
                 "metrics": {
