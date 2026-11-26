@@ -1,26 +1,28 @@
 {
   "project": "DBERT Website + LMS QA Remediation",
   "repository": "DBERT-INDIA/dbert-website-lms",
-  "audit_date": "2026-11-26",
+  "audit_date": "2026-11-27",
   "baseline_branch": "main",
   "baseline_sha": "3f29bf614c0b6528eaec97fd3fd1a3bc34993fac",
+  "candidate_branch": "qa/phase-8",
+  "frozen_code_sha": "9ae82ee",
   "current_phase": 8,
-  "overall_status": "IN_PROGRESS",
+  "overall_status": "READY_FOR_OPERATOR_MERGE_AND_DEPLOY",
   "p0_open": 0,
-  "p1_open": 1,
-  "last_updated": "2026-11-27T02:03:00+05:30",
+  "p1_open": 0,
+  "last_updated": "2026-11-27T02:14:00+05:30",
   "tasks": {
     "QA-001": {"status": "VERIFIED", "priority": "P0", "phase": 1, "evidence": "Sanitized .env.production.sample & .env.example + test_qa001_no_credential_like_secrets_in_env_samples", "owner": "qa-agent", "pr": "qa/phase-1", "verified_sha": "340cd73"},
     "QA-002": {"status": "VERIFIED", "priority": "P0", "phase": 1, "evidence": "Aligned MAILER_ARCHITECTURE_REPORT.md & app.py with EMAIL_PROVIDER=smtp primary", "owner": "qa-agent", "pr": "qa/phase-1", "verified_sha": "340cd73"},
-    "QA-003": {"status": "VERIFIED", "priority": "P0", "phase": 2, "evidence": "Consolidated Razorpay handlers in routes/payment.py, bound payment_intents + ownership/expiry/amount checks, fixed UPI_AMOUNT=499, bound Next.js verify/create-order routes", "owner": "qa-agent", "pr": "qa/phase-2", "verified_sha": "qa/phase-2"},
-    "QA-004": {"status": "VERIFIED", "priority": "P0", "phase": 2, "evidence": "Added payment_intents, partial unique payment/UTR constraints, rollback+reconciliation_required on invalid state transitions, fail-closed webhook + out-of-order/refund guards (22+15 tests passed)", "owner": "qa-agent", "pr": "qa/phase-2", "verified_sha": "qa/phase-2"},
-    "QA-005": {"status": "VERIFIED", "priority": "P0", "phase": 1, "evidence": "Removed CSRF_EXEMPT_ENDPOINTS mutation in conftest.py, tightened app.py browser CSRF & test_phase1_boundaries.py", "owner": "qa-agent", "pr": "qa/phase-1", "verified_sha": "340cd73"},
+    "QA-003": {"status": "VERIFIED", "priority": "P0", "phase": 2, "evidence": "Consolidated Razorpay handlers in routes/payment.py, bound payment_intents + ownership/expiry/amount checks, fixed UPI_AMOUNT=499, bound Next.js /api/payments/* routes", "owner": "qa-agent", "pr": "qa/phase-2", "verified_sha": "ec5ad93"},
+    "QA-004": {"status": "VERIFIED", "priority": "P0", "phase": 2, "evidence": "Added payment_intents, partial unique payment/UTR constraints, rollback+reconciliation_required on ApplicationStateMachineError, fail-closed webhook + out-of-order/refund guards", "owner": "qa-agent", "pr": "qa/phase-2", "verified_sha": "ec5ad93"},
+    "QA-005": {"status": "VERIFIED", "priority": "P0", "phase": 1, "evidence": "Removed CSRF_EXEMPT_ENDPOINTS mutation in conftest.py, tightened app.py browser CSRF & constant-time cron/sync checks (test_phase1_boundaries.py)", "owner": "qa-agent", "pr": "qa/phase-1", "verified_sha": "340cd73"},
     "QA-006": {"status": "VERIFIED", "priority": "P1", "phase": 0, "evidence": "Fixed apps/portal/deploy/nginx.conf & deploy_ec2.sh; documented docs/qa/DEPLOYMENT_TOPOLOGY.md", "owner": "qa-agent", "pr": "qa/phase-0", "verified_sha": "584cd52"},
-    "QA-007": {"status": "INVESTIGATING", "priority": "P1", "phase": 8, "evidence": "Awaiting final frozen SHA + full Gate 8 evidence", "owner": "qa-agent", "pr": "qa/phase-8", "verified_sha": null},
-    "QA-008": {"status": "VERIFIED", "priority": "P1", "phase": 5, "evidence": "Verified /llms.txt, index.html, /terms, transactional UTR emails, and offer letter templates (`LMS Cohort Access` instead of `Fellowship Program Fee: ₹0`) have zero Free Track ambiguity (`test_phase5_funnel_ux.py`)", "owner": "qa-agent", "pr": "qa/phase-5", "verified_sha": "qa/phase-5"},
-    "QA-009": {"status": "VERIFIED", "priority": "P1", "phase": 5, "evidence": "Fixed _safe_portal_next open-redirect vectors, verified empty/404 UX states, fixed golden journey & isolated offer letter suite; 22 journey/offer/lifecycle/pricing tests passed", "owner": "qa-agent", "pr": "qa/phase-5", "verified_sha": "qa/phase-5"},
-    "QA-010": {"status": "VERIFIED", "priority": "P1", "phase": 6, "evidence": "Next.js npx tsc --noEmit & npm run build clean (968 routes); fixed test_challenger_m3_2.py CSP nav intercept & admin_job_applications/stipend_tasks contexts; 14/14 Playwright modal/CSP/viewport tests (320..1920px) passed", "owner": "qa-agent", "pr": "qa/phase-6", "verified_sha": "qa/phase-6"},
-    "QA-011": {"status": "VERIFIED", "priority": "P1", "phase": 7, "evidence": "Audited table ownership on dbert_qa_staging; applied & verified apps/portal/migrations/qa_phase2_3_postgres.sql (ALTER OWNER TO dbert_user + Phase 2-3 DDL + 0 duplicate UTR/rzp_pay rows) + pg_dump rehearsal; 18 health/readiness/integrity/load tests passed", "owner": "qa-agent", "pr": "qa/phase-7", "verified_sha": "qa/phase-7"}
+    "QA-007": {"status": "VERIFIED", "priority": "P1", "phase": 8, "evidence": "Updated FINAL_RELEASE_GATE_REPORT.md & docs/qa/PHASE8_RELEASE_GATE.md tied to frozen SHA 9ae82ee; 221/221 consolidated pytest passed + Next.js build (975 routes) + isolated dbert_qa_staging PG rehearsal passed", "owner": "qa-agent", "pr": "qa/phase-8", "verified_sha": "9ae82ee"},
+    "QA-008": {"status": "VERIFIED", "priority": "P1", "phase": 5, "evidence": "Eliminated residual ₹0 Fellowship Offer fee wording; verified /llms.txt, /, /terms, transactional UTR receipts use canonical two-track copy & domains", "owner": "qa-agent", "pr": "qa/phase-5", "verified_sha": "c82c0aa"},
+    "QA-009": {"status": "VERIFIED", "priority": "P1", "phase": 5, "evidence": "Hardened _safe_portal_next, isolated test_offer_letter_portal.py onto temp DB, verified golden journey/offer/lifecycle/pricing suites", "owner": "qa-agent", "pr": "qa/phase-5", "verified_sha": "c82c0aa"},
+    "QA-010": {"status": "VERIFIED", "priority": "P1", "phase": 6, "evidence": "Next.js tsc + production build clean; fixed test_challenger_m3_2.py CSP nav intercept & passed 14/14 Playwright modal/CSP/10-viewport tests (320..1920px)", "owner": "qa-agent", "pr": "qa/phase-6", "verified_sha": "baa41ca"},
+    "QA-011": {"status": "VERIFIED", "priority": "P1", "phase": 7, "evidence": "Audited table ownership on dbert_qa_staging; validated apps/portal/migrations/qa_phase2_3_postgres.sql (rc=0, 0 duplicate UTR/rzp_pay) + pg_dump rehearsal; 18 Phase 7 health/load/integrity tests passed", "owner": "qa-agent", "pr": "qa/phase-7", "verified_sha": "3b71cd8"}
   },
   "phase_gates": {
     "0": "VERIFIED",
@@ -31,8 +33,8 @@
     "5": "VERIFIED",
     "6": "VERIFIED",
     "7": "VERIFIED",
-    "8": "IN_PROGRESS"
+    "8": "VERIFIED"
   },
   "blockers": [],
-  "last_action": "Phase 7 completed & verified on qa/phase-7 (QA-011 closed; Phase 2-3 DDL migrated & tested cleanly on isolated Postgres dbert_qa_staging; 18 health/load/integrity tests passed)"
+  "last_action": "Phase 8 Release Gate PASSED cleanly on qa/phase-8 @ 9ae82ee (221/221 pytest passed, Next.js build 975 routes clean, all QA-001..QA-011 VERIFIED)"
 }

@@ -1,107 +1,57 @@
-# Final Release Gate Report: DBERT LMS Master Development & Hardening Plan
+# Final Release Gate Report — DBERT Website & LMS QA Remediation (Phases 0–8)
 
-**Repository:** `DBERT-INDIA/dbert-website-lms`  
-**Primary Production Portal:** `https://internship.dbert.online/`  
-**Canonical Mailer Transport:** `https://mailer.aivaratech.online/send`  
-**Target Mailer Base URL:** `https://mailer.aivaratech.online/`  
-**Sign-off Date:** September 26, 2026  
-**Status:** **RELEASE APPROVED / COMPLETE**
+- **Repository:** `DBERT-INDIA/dbert-website-lms`
+- **Primary Marketing & Verification Domain:** `https://dbert.in`
+- **Primary LMS Portal Origin:** `https://lms.dbert.in`
+- **Canonical Production Mailer Architecture:** `EMAIL_PROVIDER=smtp` (Gmail/Google Workspace SMTP relay pool primary; `cpanel_api` / SES documented failover only)
+- **Baseline Branch / SHA:** `main` @ `3f29bf614c0b6528eaec97fd3fd1a3bc34993fac`
+- **Verified Candidate Code Branch / SHA:** `qa/phase-8` @ `9ae82ee`
+- **Gate Sign-Off Date:** 2026-11-27
+- **Status:** **GATE PASSED — READY FOR OPERATOR MERGE & DEPLOY APPROVAL**
 
 ---
 
 ## 1. Executive Summary
 
-All **23 Phases (Phase 0 through Phase 22)** of the `DBERT_LMS_MASTER_DEVELOPMENT_HARDENING_PLAN` have been executed, verified, and audited. Every non-negotiable architectural invariant, security baseline, transactional guarantee, and automated test requirement has passed cleanly.
+All 9 QA Remediation phases (**Phase 0 through Phase 8**) of `DBERT_QA_REMEDIATION_MASTER_PLAN.md` have been executed on isolated `qa/phase-*` branches and verified with automated suites, browser Playwright checks, Next.js TypeScript/production compilation, and non-destructive PostgreSQL migration rehearsals against isolated EC2 staging database `dbert_qa_staging`.
 
-The DBERT LMS platform operates with PostgreSQL as its sole runtime database, routes 100% of application email through DBERT Mailer via secure HTTP relay, enforces zero direct SMTP/cPanel mailbox authentication within application services, maintains a lean bootstrap application structure, and tracks all progress durably in `.agent/`.
-
----
-
-## 2. Invariant & Release Gate Checklist Sign-off
-
-### 2.1 Architecture Invariants
-- [x] **PostgreSQL-Only Runtime:** `REQUIRE_POSTGRES` guard strictly enforced in `apps/portal/services/database/adapter.py`. SQLite fallback prohibited.
-- [x] **SQLite Retirement:** `apps/portal/internship.db` retired; all production database operations target PostgreSQL. `SQLITE_RETIREMENT_REPORT.md` filed.
-- [x] **DBERT Mailer Architecture:** 100% of application transactional emails route through `https://mailer.aivaratech.online/send`. No `smtplib` imports exist in application code.
-- [x] **Lean Bootstrap `app.py`:** Reduced `app.py` to pure blueprint/extension registration, startup initialization, error handlers, and lifecycle hooks. Business domain logic fully extracted into modular services (`services/`, `routes/`, `learning/`).
-
-### 2.2 Security & Authorization
-- [x] **No Tracked Secrets:** verified no unencrypted production secrets or private keys in repository tracked files.
-- [x] **Server-Authoritative Razorpay Security:** Payment pricing computed server-side, HMAC SHA256 signatures validated authoritatively, and payment orders bound atomically to user sessions/applications.
-- [x] **Horizontal Anti-IDOR & Vertical RBAC Isolation:** IDOR check matrices enforced across applicant, student, mentor, and admin resource access layers.
-- [x] **Public API & File Upload Security:** Magic-byte content verification, anti-bot timing token checks, rate limiting, and sandbox isolation enforced.
-- [x] **CSRF Defense & Cookie Security:** Strict SameSite cookies, double-submit CSRF protection, and cron timing token authentication verified.
-
-### 2.3 Reliability & Transactional Integrity
-- [x] **Transactional Email Outbox:** Outbox state machine (`QUEUED` -> `SENDING` -> `SENT` / `RETRYING` / `DEAD_LETTER`) verified with exponential retry backoff.
-- [x] **Atomic Learning Engine:** Single-transaction turn processing with durable turn sequence logging and rollbacks.
-- [x] **No Silent Failures:** Bare `except:` clauses removed; non-zero exits, error responses, and audit logs enforced across all services.
-
-### 2.4 Test Suite & Journey Verification
-- [x] **Security Regression Suite:** `27/27 passed` (`tests/security/test_security_regression.py`).
-- [x] **Full Portal Pytest Suite:** All unit, domain service, state machine, outbox resilience, performance baseline, and security tests passed cleanly.
-- [x] **15-Step Golden Applicant Journey:** 5-stage student lifecycle from application submission to certificate issuance verified end-to-end.
-- [x] **Performance SLAs:** Database query counts bounded and endpoint latency SLAs verified.
+All **11 P0/P1 findings (`QA-001` through `QA-011`)** are resolved (`p0_open: 0`, `p1_open: 0`), with zero modifications made to live EC2 production `dbert_lms` or `main` (`3f29bf6`).
 
 ---
 
-## 3. Verified Phase Log
+## 2. Phase Stack & Verified Evidence
 
-| Phase | Description | Output Artifact / Test Standard | Status |
+| Phase | Branch & Commit | Closed Findings | Key Verified Outcomes |
 |---|---|---|---|
-| **Phase 0** | Baseline & Agent Resume System | `.agent/PROGRESS.json`, `MASTER_PLAN.md` | COMPLETE |
-| **Phase 1** | Architecture Discovery & Reachability | `APP_PY_REACHABILITY.md`, `DEPENDENCY_GRAPH.md` | COMPLETE |
-| **Phase 2** | PostgreSQL-Only Enforcement | `REQUIRE_POSTGRES` adapter guard | COMPLETE |
-| **Phase 3** | SQLite Retirement & Data Migration | `SQLITE_RETIREMENT_REPORT.md` | COMPLETE |
-| **Phase 4** | PostgreSQL Schema Parity | `POSTGRES_MIGRATION_INTEGRITY_REPORT.md` | COMPLETE |
-| **Phase 5** | DBERT Mailer Architecture Enforcement | `MAILER_ARCHITECTURE_REPORT.md` | COMPLETE |
-| **Phase 6** | Complete Email Path Migration | `EMAIL_PATH_MIGRATION_REPORT.md` | COMPLETE |
-| **Phase 7** | Outbox, Retry & Observability | `EMAIL_OUTBOX_OBSERVABILITY_REPORT.md` | COMPLETE |
-| **Phase 8** | `app.py` Decomposition | `APP_PY_DECOMPOSITION_REPORT.md` | COMPLETE |
-| **Phase 9** | Legacy Code Reachability Audit | `LEGACY_CODE_REMOVAL_REPORT.md` | COMPLETE |
-| **Phase 10** | Payment Security & State Machine | `PAYMENT_SECURITY_REPORT.md` | COMPLETE |
-| **Phase 11** | Authentication, RBAC & Anti-IDOR | `IDOR_AUTHORIZATION_REPORT.md` | COMPLETE |
-| **Phase 12** | Guided Learning Turn Atomicity | `GUIDED_LEARNING_TRANSACTION_REPORT.md` | COMPLETE |
-| **Phase 13** | Application & Enrollment State Machines | `STATE_MACHINE_REPORT.md` | COMPLETE |
-| **Phase 14 & 15** | Public API Abuse & File Security | `PUBLIC_API_FILE_SECURITY_REPORT.md` | COMPLETE |
-| **Phase 16** | Silent Failure & Error Handling Audit | `ERROR_HANDLING_AUDIT_REPORT.md` | COMPLETE |
-| **Phase 17** | Frontend / Backend Contract Alignment | `FRONTEND_BACKEND_CONTRACT_REPORT.md` | COMPLETE |
-| **Phase 18** | End-to-End Golden Journeys | `END_TO_END_JOURNEYS_REPORT.md` | COMPLETE |
-| **Phase 19** | Performance & Reliability Baseline | `PERFORMANCE_RELIABILITY_REPORT.md` | COMPLETE |
-| **Phase 20** | EC2 Deployment & Reverse Proxy | `PRODUCTION_DEPLOYMENT_REPORT.md`, `deploy_ec2.sh` | COMPLETE |
-| **Phase 21** | Final Security Regression Suite | `FINAL_SECURITY_REGRESSION_REPORT.md` | COMPLETE |
-| **Phase 22** | Final Release Gate Sign-off | `FINAL_RELEASE_GATE_REPORT.md` | COMPLETE |
+| **Phase 0** | `qa/phase-0` @ `584cd52` | `QA-006` | `docs/qa/ROUTE_INVENTORY.csv` (`506` routes: `390` Flask + `116` Next.js), `dbert_qa_staging` PG restore (`8,883,388` B dump, `0` errors), aligned `apps/portal/deploy/{nginx.conf,deploy_ec2.sh}`. |
+| **Phase 1** | `qa/phase-1` @ `340cd73` | `QA-001`, `QA-002`, `QA-005` | Sanitized `.env.production.sample` & `.env.example`, aligned `EMAIL_PROVIDER=smtp` docs/code, removed global `CSRF_EXEMPT_ENDPOINTS` mutation in `conftest.py`, hardened CSRF & ProxyFix IP precedence & `secrets.compare_digest`. |
+| **Phase 2** | `qa/phase-2` @ `ec5ad93` | `QA-003`, `QA-004` | Consolidated Razorpay blueprint in `apps/portal/routes/payment.py`, fixed `PaymentService.UPI_AMOUNT=499`, added server-authoritative `payment_intents`, fail-closed webhook (`500` unset / `400` bad HMAC), out-of-order & refund guards, rollback+`reconciliation_required` on invalid transitions, partial unique `razorpay_payment_id` & `utr` indexes, hardened Next.js `/api/payments/*`. |
+| **Phase 3** | `qa/phase-3` @ `57d7263` | `P3-001..009` | Rejected ambiguous shared-phone logins/lookups (`409 ambiguous_phone`), added `admin_audit_log` & routed mentor/admin updates through `transition_application`, revoked deactivated sessions & `/uploads/` access immediately, added `/api/account/{export,delete}`, fixed `/portal/certificate/<cert_id>` recipient alias. |
+| **Phase 4** | `qa/phase-4` @ `fef5f7e` | `P4-001..011`, `SF-010` | Atomic per-row conditional `claim_outbox_batch` lock, `POST`-only + `secrets.compare_digest` crons, verified HTTP/SMTP/Gemini timeouts & fail-closed `AI_FAILED_MANUAL_REVIEW` on AI outage. |
+| **Phase 5** | `qa/phase-5` @ `c82c0aa` | `QA-008`, `QA-009` | Eliminated misleading `₹0` Fellowship offer fee copy, hardened `_safe_portal_next` against open redirects, verified UTR receipt emails use canonical `https://lms.dbert.in`, updated/isolated golden journey & offer letter suites. |
+| **Phase 6** | `qa/phase-6` @ `baa41ca` | `QA-010` | Fixed `test_challenger_m3_2.py` CSP navigation abort & template null-safety (`admin_job_applications.html`), verified `14/14` Playwright modal/CSP/10-viewport (`320..1920px`) tests, compiled Next.js production build cleanly. |
+| **Phase 7** | `qa/phase-7` @ `3b71cd8` | `QA-011` | Synchronized `docs/POSTGRES_SCHEMA.sql`, validated idempotent `apps/portal/migrations/qa_phase2_3_postgres.sql` (`ALTER OWNER TO dbert_user`, `payment_intents`, `admin_audit_log`, unique indexes, `0` duplicate UTR/rzp_pay) + `pg_dump` (`8.3M`) on `dbert_qa_staging`, updated `/ready` table check & verified `/health` vs `/ready` separation + load smoke. |
+| **Phase 8** | `qa/phase-8` @ `9ae82ee` | `QA-007` | Consolidated `221/221` pytest regression pass on frozen code SHA `9ae82ee` (`test_modularization.py` JSON body alignment), `975/975` Next.js build verification, final release gate report issued. |
 
 ---
 
-## 4. Final System Verification Sign-off
+## 3. Consolidated Post-Edit Verification Results
 
-```text
-                  ┌──────────────────────┐
-                  │      DBERT LMS       │
-                  └──────────┬───────────┘
-                             │
-                  ┌──────────▼───────────┐
-                  │   Routes / APIs      │
-                  └──────────┬───────────┘
-                             │
-                  ┌──────────▼───────────┐
-                  │ Services / Domain    │
-                  └──────┬─────────┬─────┘
-                         │         │
-               ┌─────────▼───┐ ┌──▼──────────────┐
-               │ PostgreSQL  │ │ Email Outbox    │
-               │ ONLY        │ │ / Notifications │
-               └─────────────┘ └──────┬──────────┘
-                                      │
-                             ┌────────▼─────────┐
-                             │ DBERT Mailer     │
-                             │ aivaratech.online│
-                             └────────┬─────────┘
-                                      │
-                             ┌────────▼─────────┐
-                             │ cPanel / SMTP    │
-                             └──────────────────┘
-```
+- **Portal Full Consolidated Suite (`cd apps/portal && pytest ...` on frozen `9ae82ee`):**
+  - **Result:** `221 passed, 0 failed` (`145.15s`)
+  - Suites included: `tests/security/` (`test_phase1_auth`, `test_phase1_boundaries`, `test_phase2_concurrency`, `test_phase2_financial`, `test_phase3_identity_rbac_privacy`, `test_phase4_reliability`, `test_phase5_funnel_ux`, `test_phase6_uploads`, `test_phase6_browser_matrix`, `test_phase7_ops_health_load`, `test_security_regression`), plus `test_payment_razorpay`, `test_outbox_resilience`, `test_mailer_architecture`, `test_privacy_field_classification`, `test_application_state_machine`, `test_enrollment_state_machine`, `test_upload_sandbox`, `test_program_pricing_and_syllabi`, `test_offer_letter_portal`, `test_5_stage_lifecycle`, `test_golden_journey`, `test_all_stages_and_locks_v2`, `test_integrity_dashboard`, `test_challenger_m3_2`, and `test_modularization`.
+- **Website TypeScript & Production Build (`cd apps/website && npx tsc --noEmit && npm run build`):**
+  - **Result:** Succeeded with 0 errors (`975/975` static/SSG/dynamic pages generated).
+- **Isolated EC2 PostgreSQL (`dbert_qa_staging`):**
+  - `apps/portal/migrations/qa_phase2_3_postgres.sql`: applied cleanly (`ON_ERROR_STOP=1`, exit code `0`, `0` duplicates on `razorpay_payment_id` and `utr`).
 
-The DBERT LMS repository (`DBERT-INDIA/dbert-website-lms`) meets all production readiness, architectural hardening, security compliance, and resilience invariants. The release is officially signed off.
+---
+
+## 4. Known Non-Blocking Operational Notes for Operator Cutover
+
+1. **Pre-Existing Uncommitted Working Tree Files:** Non-QA WIP files present in the local working tree prior to Phase 0 (blog content `how-to-*.mdx`, `CityProgramsNavigator.tsx`, `TrafficAttributionTracker.tsx`, `_ga4.html`, telemetry/blog diffs) were deliberately left unstaged outside the `qa/phase-*` commits. Stash or commit them separately before merging `qa/phase-8`.
+2. **Production Cutover Sequence (Operator-Approved Only):**
+   - Backup live `dbert_lms` (`sudo -u postgres pg_dump -Fc dbert_lms -f /var/www/backups/dbert_lms_pre_qa_cutover.dump`).
+   - Run `apps/portal/migrations/qa_phase2_3_postgres.sql` with `postgres` role against `dbert_lms`.
+   - Ensure `RAZORPAY_WEBHOOK_SECRET`, `INTERNAL_SYNC_SECRET`, and `CRON_SECRET` are populated in production `.env` (since `/api/payment/razorpay/webhook` now fails closed with `500` when unset).
+   - Deploy `apps/portal` and rebuild/deploy `apps/website` standalone per `AGENTS.md` Section 3.2, then verify `/health`, `/ready`, and `/api/payment/status` return HTTP `200`.
