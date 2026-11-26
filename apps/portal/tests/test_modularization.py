@@ -161,7 +161,7 @@ class TestModularBlueprints:
     def test_mentor_blueprint_endpoints_unauthorized(self, app_client):
         from tests.conftest import csrf_headers
         client, db_path = app_client
-        res = client.post("/mentors/slots/1/book", headers=csrf_headers(client))
+        res = client.post("/mentors/slots/1/book", json={}, headers=csrf_headers(client))
         assert res.status_code == 401
 
     def test_company_blueprint_endpoints_unauthorized(self, app_client):
