@@ -20,14 +20,13 @@ def app():
 
 @pytest.fixture(scope="function")
 def app_client():
+    import secrets as _secrets
     db_fd, db_path = tempfile.mkstemp(suffix=".db")
+    prev_db_file = os.environ.get("DB_FILE")
     _app.config["TESTING"] = True
+    _app.config["WTF_CSRF_ENABLED"] = True
     _app.config["DATABASE"] = db_path
     os.environ["DB_FILE"] = db_path
-    
-    # Disable CSRF globally during tests by adding everything to exempt list
-    from app import CSRF_EXEMPT_ENDPOINTS
-    CSRF_EXEMPT_ENDPOINTS.update(["intern_login", "company_login", "forgot_password", "reset_password", "check_email", "admin_reset_intern_password", "intern_book_slot", "cohort_enroll", "staff_project_decision", "staff_login", "admin_login", "mentor_login", "logout", "api_razorpay_create_order", "api_razorpay_verify_payment", "api_razorpay_webhook", "apply", "signup_stage1", "company_signup", "portal_cv_save", "task_submit", "intern_update_profile", "messages_send", "enroll", "intern_save_wizard_step", "company_post_save", "company_post_publish", "company_post_unpublish", "company_post_delete", "admin_company_approve", "admin_company_suspend", "post_apply", "company_app_status", "admin_integrity_heal"])
 
     with _app.app_context():
         init_db()
@@ -38,13 +37,27 @@ def app_client():
 
     with _app.test_client() as client:
         yield client, db_path
-        
+
     _app.config.pop("DATABASE", None)
+    if prev_db_file is None:
+        os.environ.pop("DB_FILE", None)
+    else:
+        os.environ["DB_FILE"] = prev_db_file
     os.close(db_fd)
     try:
         os.unlink(db_path)
     except OSError:
         pass
+
+
+def csrf_headers(client):
+    """Ensure the test client session holds a real CSRF token and return X-CSRF-Token header."""
+    import secrets as _secrets
+    tok = _secrets.token_urlsafe(32)
+    with client.session_transaction() as sess:
+        tok = sess.get("_csrf") or tok
+        sess["_csrf"] = tok
+    return {"X-CSRF-Token": tok}
 
 
 def seed_intern(db_path, email="test_intern99@test.com", password="TestPass123", name="Test Intern", status="Accepted"):
@@ -80,14 +93,14 @@ def seed_company(db_path, email="test_comp99@test.com", password="CompPass123", 
 
 def login_as_intern(client, db_path, email="test_intern99@test.com", password="TestPass123", name="Test Intern"):
     seed_intern(db_path, email, password, name)
-    resp = client.post("/intern/login", json={"email": email, "password": password})
+    resp = client.post("/intern/login", json={"email": email, "password": password}, headers=csrf_headers(client))
     assert resp.status_code == 200, f"login_as_intern failed {resp.status_code}: {resp.data}"
     return resp
 
 
 def login_as_company(client, db_path, email="test_comp99@test.com", password="CompPass123", name="Test Corp"):
     seed_company(db_path, email, password, name)
-    resp = client.post("/company/login", json={"email": email, "password": password})
+    resp = client.post("/company/login", json={"email": email, "password": password}, headers=csrf_headers(client))
     assert resp.status_code == 200, f"login_as_company failed {resp.status_code}: {resp.data}"
     return resp
 
@@ -147,13 +160,13 @@ def seed_staff(db_path, email="test_staff99@test.com", password="StaffPass123", 
 
 def login_as_staff(client, db_path, email="test_staff99@test.com", password="StaffPass123", name="Test Staff", roles=None):
     seed_staff(db_path, email, password, name, roles)
-    resp = client.post("/staff/login", json={"email": email, "password": password})
+    resp = client.post("/staff/login", json={"email": email, "password": password}, headers=csrf_headers(client))
     assert resp.status_code in (200, 302), f"login_as_staff failed {resp.status_code}: {resp.data}"
     return resp
 
 def login_as_admin(client, db_path, email="test_admin99@test.com", password="AdminPass123", name="Test Admin"):
     seed_staff(db_path, email, password, name)
-    resp = client.post("/admin/login", json={"email": email, "password": password})
+    resp = client.post("/admin/login", json={"email": email, "password": password}, headers=csrf_headers(client))
     assert resp.status_code in (200, 302), f"login_as_admin failed {resp.status_code}: {resp.data}"
     return resp
 
@@ -169,7 +182,7 @@ def seed_mentor(db_path, email="test_mentor99@test.com", password="MentorPass123
 
 def login_as_mentor(client, db_path, email="test_mentor99@test.com", password="MentorPass123", name="Test Mentor", domain="AI Agent Development"):
     seed_mentor(db_path, email, password, name, domain)
-    resp = client.post("/mentor/login", json={"email": email, "password": password})
+    resp = client.post("/mentor/login", json={"email": email, "password": password}, headers=csrf_headers(client))
     assert resp.status_code == 200, f"login_as_mentor failed {resp.status_code}: {resp.data}"
     return resp
 

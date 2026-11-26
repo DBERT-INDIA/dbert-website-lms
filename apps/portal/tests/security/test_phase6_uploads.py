@@ -33,6 +33,14 @@ def test_task_submit_rejects_spoofed_file(app_client):
     intern_id = seed_intern(db_path, "test_upload@test.com", "Pass123", "Intern")
     
     with get_db() as conn:
+        from datetime import datetime
+        now_s = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        today_s = datetime.now().strftime("%Y-%m-%d")
+        conn.execute("UPDATE intern_accounts SET signup_stage=5 WHERE id=?", (intern_id,))
+        conn.execute(
+            "INSERT INTO enrollments (intern_id, timestamp, name, email, domain, joining_date, payment_status, product, amount, amount_paid, created_at, updated_at) VALUES (?, ?, 'Intern', 'test_upload@test.com', 'AI Agent Development', ?, 'Verified', 'paid_program', 1999, 1999, ?, ?)",
+            (intern_id, now_s, today_s, now_s, now_s)
+        )
         conn.execute("INSERT INTO tasks (title, description, is_active) VALUES ('T1', 'Desc', 1)")
         conn.commit()
         task_id = conn.execute("SELECT id FROM tasks").fetchone()["id"]

@@ -73,8 +73,8 @@ def _login_session(client, email):
 
 
 def test_new_application_flow_lands_at_stage2_and_does_not_bounce(app_client):
+    from tests.conftest import csrf_headers
     client, db_path = app_client
-    portal_app.CSRF_EXEMPT_ENDPOINTS.update(["signup_stage1", "signup_stage2", "signup_stage3"])
     r1 = client.post("/signup/stage1", json={
         "name": "Fresh Applicant",
         "email": "fresh_app@gmail.com",
@@ -82,7 +82,7 @@ def test_new_application_flow_lands_at_stage2_and_does_not_bounce(app_client):
         "password": "Password123!",
         "domain": "Full Stack Web Development",
         "terms_accepted": True,
-    })
+    }, headers=csrf_headers(client))
     assert r1.status_code in (200, 201), r1.get_data(as_text=True)
 
     r2 = client.post("/signup/stage2", json={
@@ -91,13 +91,13 @@ def test_new_application_flow_lands_at_stage2_and_does_not_bounce(app_client):
         "course": "B.Tech",
         "semester": "6th Semester",
         "year_of_passing": "2026",
-    })
+    }, headers=csrf_headers(client))
     assert r2.status_code == 200, r2.get_data(as_text=True)
 
     r3 = client.post("/signup/stage3", json={
         "why_join": "Build production software",
         "portfolio": "https://github.com/example",
-    })
+    }, headers=csrf_headers(client))
     assert r3.status_code == 200, r3.get_data(as_text=True)
 
     conn = sqlite3.connect(db_path)
@@ -108,7 +108,7 @@ def test_new_application_flow_lands_at_stage2_and_does_not_bounce(app_client):
     assert row["application_id"] is not None
 
     # Logging in again must NOT bounce back to /#signup
-    r_login = client.post("/intern/login", json={"email": "fresh_app@gmail.com", "password": "Password123!"})
+    r_login = client.post("/intern/login", json={"email": "fresh_app@gmail.com", "password": "Password123!"}, headers=csrf_headers(client))
     assert r_login.status_code == 200
     assert r_login.get_json().get("redirect") != "/#signup"
 

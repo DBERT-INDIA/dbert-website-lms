@@ -1098,10 +1098,12 @@ def clean_text(v):
     return str(v).strip()
 
 def get_client_ip():
-    # Phase 8.0: trust X-Real-IP (set by Nginx to the true client) first, then the
-    # ProxyFix-corrected remote_addr. Do NOT read X-Forwarded-For directly (forgeable).
-    xri = request.headers.get("X-Real-IP", "").strip()
-    return xri or (request.remote_addr or "")
+    # Phase 8.0 / P1-009: ProxyFix(x_for=1) resolves request.remote_addr from the trusted Nginx hop.
+    # Prefer ProxyFix-validated remote_addr so forged X-Real-IP headers cannot bypass rate limits.
+    addr = (request.remote_addr or "").strip()
+    if addr:
+        return addr
+    return request.headers.get("X-Real-IP", "").strip()
 
 
 # â”€â”€ Phase 8.1: shared SQLite rate-limit core (consistent across Gunicorn workers) â”€â”€
@@ -5094,9 +5096,8 @@ CSRF_SAFE_METHODS = {"GET", "HEAD", "OPTIONS", "TRACE"}
 # there is a genuine server-to-server caller — every browser-originated POST
 # must be protected. RFC 8058 one-click unsubscribe is authenticated via HMAC signature.
 CSRF_EXEMPT_ENDPOINTS = {
-    "scraped_lead_click_track", "unsubscribe", "api_tools_ats_checker", 
-    "internal_enrollment_sync", "intern_select_domain",
-    "api_intern_profile_update", "api_account_change_password"
+    "scraped_lead_click_track", "unsubscribe", "api_tools_ats_checker",
+    "internal_enrollment_sync"
 }
 
 
@@ -5132,9 +5133,9 @@ def _enforce_csrf():
     if request.path.startswith("/api/payment/razorpay/webhook") or request.path.startswith("/api/tools/ats-checker") or ep in CSRF_EXEMPT_ENDPOINTS or ep_short in CSRF_EXEMPT_ENDPOINTS:
         return None
 
-    # P0-7: Server-to-server CSRF exemption with strong auth
+    # P0-7: Server-to-server CSRF exemption with constant-time shared-secret auth
     cron_key = request.headers.get("X-Cron-Key") or request.args.get("key", "")
-    if request.path.startswith("/cron/") and CRON_SECRET and cron_key == CRON_SECRET:
+    if request.path.startswith("/cron/") and CRON_SECRET and secrets.compare_digest(cron_key, CRON_SECRET):
         return None
 
     expected = session.get("_csrf")
@@ -5725,7 +5726,7 @@ def send_email_async(to_email, subject, html_body, name="", campaign="transactio
                     err_msg = None
             else:
                 provider_used = "cpanel_api"
-                # Default to DBERT Mailer microservice (https://mailer.aivaratech.online/send)
+                # Explicit HTTP relay provider / documented failover endpoint
                 _cpanel_api_send(msg, to_email)
         except Exception as e:
             sent = "NO"
@@ -20265,9 +20266,9 @@ def track_visit():
                     referrer     = excluded.referrer,
                     is_return_visit = 1,
                     visit_count  = device_profiles.visit_count + 1,
-                    time_on_page = excluded.time_on_page,
-                    intent_score = excluded.intent_score,
-                    path         = excluded.path,
+                    time_on_page = CASE WHEN excluded.time_on_page > 0 THEN device_profiles.time_on_page + excluded.time_on_page ELSE device_profiles.time_on_page END,
+                    intent_score = CASE WHEN excluded.intent_score > device_profiles.intent_score THEN excluded.intent_score ELSE device_profiles.intent_score END,
+                    path         = COALESCE(NULLIF(excluded.path, ''), device_profiles.path),
                     last_seen    = excluded.last_seen
             """, (
                 visitor_id,
@@ -23192,8 +23193,8 @@ def admin_screenshot(filename):
                 return resp
 
         from flask import send_file
-        resp = make_response(send_file(resolved_path, as_attachment=False))
-        resp.headers["Content-Disposition"] = "inline"
+        resp = make_response(send_file(resolved_path, as_attachment=True))
+        resp.headers["Content-Disposition"] = "attachment"
         resp.headers["X-Content-Type-Options"] = "nosniff"
         resp.headers["Cache-Control"] = "private, no-cache, no-store, must-revalidate"
         return resp
@@ -23566,7 +23567,7 @@ def cron_enrollment_reminders():
     (NOT admin session): requires header X-Cron-Key or ?key= to equal CRON_SECRET.
     Stops at 6 reminders per application; drops out once enrolled."""
     key = request.headers.get("X-Cron-Key", "").strip() or request.args.get("key", "").strip()
-    if not CRON_SECRET or key != CRON_SECRET:
+    if not CRON_SECRET or not secrets.compare_digest(key, CRON_SECRET):
         return jsonify({"status": "error", "message": "Unauthorized"}), 401
     try:
         # Skip anyone reminded within the last ~20 hours so same-day re-runs don't double-count.
@@ -23602,7 +23603,7 @@ def cron_enrollment_reminders():
 def cron_clean_tokens():
     """Automated token cleanup cron endpoint. Protected by CRON_SECRET or X-Cron-Key."""
     key = request.headers.get("X-Cron-Key", "").strip() or request.args.get("key", "").strip()
-    if not CRON_SECRET or key != CRON_SECRET:
+    if not CRON_SECRET or not secrets.compare_digest(key, CRON_SECRET):
         return jsonify({"status": "error", "message": "Unauthorized"}), 401
     try:
         with get_db() as conn:
@@ -23614,11 +23615,11 @@ def cron_clean_tokens():
         return jsonify({"status": "error", "message": str(e)}), 500
 
 
-@app.route("/cron/process-outbox", methods=["POST", "GET"])
+@app.route("/cron/process-outbox", methods=["POST"])
 def cron_process_outbox():
     """Processes the transactional event outbox for notifications and emails."""
     key = request.headers.get("X-Cron-Key", "").strip() or request.args.get("key", "").strip()
-    if not CRON_SECRET or key != CRON_SECRET:
+    if not CRON_SECRET or not secrets.compare_digest(key, CRON_SECRET):
         return jsonify({"status": "error", "message": "Unauthorized"}), 401
     try:
         from services.outbox_service import process_outbox_batch
@@ -23829,8 +23830,7 @@ def _security_headers(resp):
     # Set inline disposition so previews render directly in modals/tabs; never force attachment on errors.
     if request.path.startswith("/admin/screenshot/"):
         resp.headers["X-Content-Type-Options"] = "nosniff"
-        if resp.status_code < 400 and not resp.headers.get("Content-Disposition"):
-            resp.headers["Content-Disposition"] = "inline"
+        resp.headers["Content-Disposition"] = "attachment"
 
     # Anti-back-button leakage: ensure sensitive authenticated paths are never cached by the browser
     if any(request.path.startswith(p) for p in ("/portal", "/admin", "/staff", "/company", "/mentor", "/intern")):
@@ -24865,7 +24865,7 @@ def internal_enrollment_sync():
     Validates internal bearer secret, upserts intern_accounts and enrollments tables.
     """
     token = request.headers.get("X-DBERT-Internal-Secret") or ""
-    if not token or token != INTERNAL_SYNC_SECRET:
+    if not token or not INTERNAL_SYNC_SECRET or not secrets.compare_digest(token, INTERNAL_SYNC_SECRET):
         return jsonify({"status": "error", "message": "Unauthorized internal call."}), 401
 
     data = request.get_json(force=True, silent=True) or {}
@@ -24910,7 +24910,6 @@ def internal_enrollment_sync():
             ).fetchone()
             is_currently_expired = False
             if not acct:
-                import secrets
                 from werkzeug.security import generate_password_hash
                 rand_pwd = secrets.token_urlsafe(10)
                 pwd_hash = generate_password_hash(rand_pwd)

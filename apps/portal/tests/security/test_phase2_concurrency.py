@@ -20,6 +20,15 @@ def phase2_setup(app_client):
     
     # Create test data
     with get_db() as conn:
+        from datetime import datetime
+        now_s = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        today_s = datetime.now().strftime("%Y-%m-%d")
+        conn.execute("UPDATE intern_accounts SET signup_stage=5 WHERE id IN (?, ?)", (i1, i2))
+        for _iid, _em, _nm in ((i1, "intern1@test.com", "Intern 1"), (i2, "intern2@test.com", "Intern 2")):
+            conn.execute(
+                "INSERT OR REPLACE INTO enrollments (intern_id, timestamp, name, email, domain, joining_date, payment_status, product, amount, amount_paid, created_at, updated_at) VALUES (?, ?, ?, ?, 'AI Agent Development', ?, 'Verified', 'paid_program', 1999, 1999, ?, ?)",
+                (_iid, now_s, _nm, _em, today_s, now_s, now_s)
+            )
         conn.execute("INSERT OR IGNORE INTO companies (id, name, email) VALUES (1, 'Test Company', 'comp@test.com')")
         # Mentor slot
         conn.execute("INSERT OR REPLACE INTO mentor_availability_slots (id, mentor_staff_id, is_booked, start_time, end_time) VALUES (999, 1, 0, '2026-01-01 10:00:00', '2026-01-01 11:00:00')")
@@ -41,36 +50,37 @@ def phase2_setup(app_client):
 
 def test_pay001_mentor_slot_atomic_booking(phase2_setup):
     client, db_path = phase2_setup
-    from tests.conftest import login_as_intern
+    from tests.conftest import login_as_intern, csrf_headers
     
     # Intern 1 books the slot
     login_as_intern(client, db_path, "intern1@test.com", "TestPass123")
-    resp1 = client.post("/mentors/slots/999/book")
+    resp1 = client.post("/mentors/slots/999/book", headers=csrf_headers(client))
     assert resp1.status_code == 200, f"First booking should succeed: {resp1.get_data(as_text=True)}"
     
     # Intern 2 tries to book the same slot
     login_as_intern(client, db_path, "intern2@test.com", "TestPass123")
-    resp2 = client.post("/mentors/slots/999/book")
+    resp2 = client.post("/mentors/slots/999/book", headers=csrf_headers(client))
     assert resp2.status_code == 400, "Second booking should fail with 400"
     assert "no longer available" in resp2.get_json()["message"]
 
 def test_pay002_cohort_capacity_atomic_enrollment(phase2_setup):
     client, db_path = phase2_setup
-    from tests.conftest import login_as_intern
+    from tests.conftest import login_as_intern, csrf_headers
     
     # Intern 1 enrolls in cohort (capacity 1)
     login_as_intern(client, db_path, "intern1@test.com", "TestPass123")
-    resp1 = client.post("/cohorts/888/enroll")
+    resp1 = client.post("/cohorts/888/enroll", headers=csrf_headers(client))
     assert resp1.status_code == 200, f"First enrollment should succeed: {resp1.status_code} {resp1.get_data(as_text=True)}"
     
     # Intern 2 tries to enroll in same cohort
     login_as_intern(client, db_path, "intern2@test.com", "TestPass123")
-    resp2 = client.post("/cohorts/888/enroll")
+    resp2 = client.post("/cohorts/888/enroll", headers=csrf_headers(client))
     assert resp2.status_code == 409, "Second enrollment should fail with 409"
     assert "full" in resp2.get_json()["message"]
 
 def test_data001_project_submission_atomic_review(phase2_setup):
     client, db_path = phase2_setup
+    from tests.conftest import csrf_headers
     
     from app import create_session
     import os
@@ -80,9 +90,9 @@ def test_data001_project_submission_atomic_review(phase2_setup):
         sess["staff_id"] = 1
         sess["role"] = "admin"
         
-    resp1 = client.post("/staff/projects/777/decision", json={"decision": "approved"})
+    resp1 = client.post("/staff/projects/777/decision", json={"decision": "approved"}, headers=csrf_headers(client))
     assert resp1.status_code in (200, 302, 201), f"First review failed: {resp1.get_data(as_text=True)}"
     
-    resp2 = client.post("/staff/projects/777/decision", json={"decision": "approved"})
+    resp2 = client.post("/staff/projects/777/decision", json={"decision": "approved"}, headers=csrf_headers(client))
     assert resp2.status_code == 400, "DATA-001: Second review should be rejected"
     assert "already processed" in resp2.get_json()["message"]

@@ -40,7 +40,7 @@ from app import (
     app as flask_app, get_db, CSRF_EXEMPT_ENDPOINTS, CSRF_HEADER, CSRF_FIELD,
     CRON_SECRET, AUTH_COOKIE, LEGACY_AUTH_COOKIE
 )
-from tests.conftest import seed_intern, login_as_intern
+from tests.conftest import seed_intern, login_as_intern, csrf_headers
 
 
 # =====================================================================
@@ -173,7 +173,7 @@ class TestSessionFixationAndCookieSecurity:
         client, db_path = app_client
         seed_intern(db_path, "attr_user@test.com", "SecurePass123!")
         
-        resp = client.post("/intern/login", json={"email": "attr_user@test.com", "password": "SecurePass123!"})
+        resp = client.post("/intern/login", json={"email": "attr_user@test.com", "password": "SecurePass123!"}, headers=csrf_headers(client))
         assert resp.status_code == 200
 
         cookies = resp.headers.getlist("Set-Cookie")
@@ -193,11 +193,11 @@ class TestSessionFixationAndCookieSecurity:
         client, db_path = app_client
         seed_intern(db_path, "rotate_user@test.com", "RotatePass123!")
 
-        resp1 = client.post("/intern/login", json={"email": "rotate_user@test.com", "password": "RotatePass123!"})
+        resp1 = client.post("/intern/login", json={"email": "rotate_user@test.com", "password": "RotatePass123!"}, headers=csrf_headers(client))
         assert resp1.status_code == 200
         token1 = client.get_cookie(AUTH_COOKIE).value
 
-        resp2 = client.post("/intern/login", json={"email": "rotate_user@test.com", "password": "RotatePass123!"})
+        resp2 = client.post("/intern/login", json={"email": "rotate_user@test.com", "password": "RotatePass123!"}, headers=csrf_headers(client))
         assert resp2.status_code == 200
         token2 = client.get_cookie(AUTH_COOKIE).value
 
@@ -207,7 +207,7 @@ class TestSessionFixationAndCookieSecurity:
         """Logout must delete the session token from the database and wipe client cookies."""
         client, db_path = app_client
         seed_intern(db_path, "logout_user@test.com", "LogoutPass123!")
-        client.post("/intern/login", json={"email": "logout_user@test.com", "password": "LogoutPass123!"})
+        client.post("/intern/login", json={"email": "logout_user@test.com", "password": "LogoutPass123!"}, headers=csrf_headers(client))
         token = client.get_cookie(AUTH_COOKIE).value
 
         # Confirm session is valid in DB
@@ -220,7 +220,7 @@ class TestSessionFixationAndCookieSecurity:
         assert me_resp.status_code == 200
 
         # Perform logout
-        logout_resp = client.post("/logout")
+        logout_resp = client.post("/logout", headers=csrf_headers(client))
         assert logout_resp.status_code in (200, 302)
 
         # Verify session token removed from database

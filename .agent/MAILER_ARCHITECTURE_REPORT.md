@@ -1,24 +1,21 @@
-# DBERT Mailer Architecture Enforcement Report
+# DBERT Mailer Architecture Specification (`QA-002`)
 
-**Date:** 2026-09-25  
+**Date:** 2026-11-27  
 **Project:** DBERT LMS  
-**Target:** DBERT Mailer Architecture Enforcement
+**Canonical Transport:** Google Workspace SMTP Pool (`EMAIL_PROVIDER=smtp`) + Explicit Relay Failover
 
 ---
 
-## 1. Canonical Endpoint Configuration
+## 1. Canonical Endpoint & Transport Configuration
 
-- **Target Endpoint URL:** `https://mailer.aivaratech.online/send`
-- **Default Email Provider:** `cpanel_api` (routes pre-built HTML MIME messages over HTTP JSON POST)
-- **App Configuration Default (`apps/portal/app.py`):**
+- **Canonical Primary Transport:** `EMAIL_PROVIDER=smtp` (`smtp.gmail.com:465` + `SMTP_ACCOUNTS_JSON` via `services/delivery_service.py` / `_smtp_send_raw`).
+- **Documented Failover Relay:** `cpanel_api` (`https://mailer.aivaratech.online/send`) and AWS SES (`EMAIL_PROVIDER=ses`) exist solely as explicit fallback/configured alternatives when SMTP pool capacity is exhausted or configured per-environment.
+- **App Configuration (`apps/portal/app.py`):**
+  - `EMAIL_PROVIDER` defaults to `"smtp"`.
   - `CPANEL_EMAIL_API_URL` defaults to `https://mailer.aivaratech.online/send`.
-  - `EMAIL_PROVIDER` defaults to `cpanel_api`.
 
 ---
 
-## 2. Unit Verification
+## 2. Unit & Regression Verification
 
-- Unit test suite (`tests/test_mailer_architecture.py`):
-  - Verified default `CPANEL_EMAIL_API_URL` setting.
-  - Verified HTTP payload dispatch format to `https://mailer.aivaratech.online/send`.
-  - Status: **2 passed in 0.05s**.
+- Unit test suite (`tests/test_mailer_architecture.py`) validates both the `smtp` canonical provider default and the HTTP failover payload dispatch to `https://mailer.aivaratech.online/send`.

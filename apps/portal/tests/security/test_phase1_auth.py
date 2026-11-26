@@ -14,7 +14,7 @@ import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent.parent.parent))
 from tests.conftest import (
     seed_intern, seed_company, login_as_intern, login_as_company,
-    inject_reset_token, get_latest_reset_token_hash
+    inject_reset_token, get_latest_reset_token_hash, csrf_headers
 )
 
 
@@ -31,7 +31,7 @@ class TestSEC001RoleCorrectReset:
             "token": raw_token,
             "password": "NewPass456!",
             "confirm_password": "NewPass456!"
-        })
+        }, headers=csrf_headers(client))
         data = resp.get_json()
         assert resp.status_code == 200, f"Expected 200, got {resp.status_code}: {data}"
         assert data["status"] == "success"
@@ -57,7 +57,7 @@ class TestSEC001RoleCorrectReset:
             "token": raw_token,
             "password": "NewPass456!",
             "confirm_password": "NewPass456!"
-        })
+        }, headers=csrf_headers(client))
         data = resp.get_json()
         assert resp.status_code == 200, f"Expected 200, got {resp.status_code}: {data}"
         assert data["status"] == "success"
@@ -93,7 +93,7 @@ class TestSEC001RoleCorrectReset:
             conn.commit()
         resp = client.post("/reset-password", json={
             "token": raw, "password": "NewPass456!", "confirm_password": "NewPass456!"
-        })
+        }, headers=csrf_headers(client))
         assert resp.status_code == 400
 
     def test_used_token_rejected(self, app_client):
@@ -104,11 +104,11 @@ class TestSEC001RoleCorrectReset:
         # Use the token once
         client.post("/reset-password", json={
             "token": raw, "password": "NewPass456!", "confirm_password": "NewPass456!"
-        })
+        }, headers=csrf_headers(client))
         # Attempt replay
         resp = client.post("/reset-password", json={
             "token": raw, "password": "AnotherPass789!", "confirm_password": "AnotherPass789!"
-        })
+        }, headers=csrf_headers(client))
         assert resp.status_code == 400, "Replayed token must be rejected"
 
     def test_nonexistent_token_rejected(self, app_client):
@@ -118,7 +118,7 @@ class TestSEC001RoleCorrectReset:
             "token": "totallyfaketoken123",
             "password": "NewPass456!",
             "confirm_password": "NewPass456!"
-        })
+        }, headers=csrf_headers(client))
         assert resp.status_code == 400
 
     def test_old_sessions_revoked_after_reset(self, app_client):
@@ -138,7 +138,7 @@ class TestSEC001RoleCorrectReset:
         raw = inject_reset_token(db_path, "revoke@test.com", "intern")
         client.post("/reset-password", json={
             "token": raw, "password": "NewPass456!", "confirm_password": "NewPass456!"
-        })
+        }, headers=csrf_headers(client))
 
         with get_db() as conn:
             after_old = conn.execute(
@@ -152,7 +152,7 @@ class TestSEC001RoleCorrectReset:
         """password_resets rows must store account_type, not email|role encoding."""
         client, db_path = app_client
         seed_intern(db_path, "encoding@test.com")
-        resp = client.post("/forgot-password", json={"email": "encoding@test.com"})
+        resp = client.post("/forgot-password", json={"email": "encoding@test.com"}, headers=csrf_headers(client))
         assert resp.status_code == 200
 
         from app import get_db
@@ -202,8 +202,8 @@ class TestSEC002NoTokenLeakage:
         client, db_path = app_client
         seed_intern(db_path, "exists@test.com")
 
-        resp_found = client.post("/forgot-password", json={"email": "exists@test.com"})
-        resp_notfound = client.post("/forgot-password", json={"email": "nobody@test.com"})
+        resp_found = client.post("/forgot-password", json={"email": "exists@test.com"}, headers=csrf_headers(client))
+        resp_notfound = client.post("/forgot-password", json={"email": "nobody@test.com"}, headers=csrf_headers(client))
 
         # Both must return 200 with the same neutral message
         assert resp_found.status_code == 200
@@ -238,7 +238,7 @@ class TestAUTH002Enumeration:
     def test_forgot_password_neutral_for_unknown_email(self, app_client):
         """Unknown email must return 200 neutral, not 404 email_not_found."""
         client, db_path = app_client
-        resp = client.post("/forgot-password", json={"email": "nobody@test.com"})
+        resp = client.post("/forgot-password", json={"email": "nobody@test.com"}, headers=csrf_headers(client))
         assert resp.status_code == 200, \
             f"AUTH-002: must return 200 for unknown email, got {resp.status_code}"
         data = resp.get_json()
@@ -255,7 +255,7 @@ class TestAUTH002Enumeration:
         """
         client, db_path = app_client
         seed_intern(db_path, "checkme@test.com")
-        resp = client.post("/check-email", json={"email": "checkme@test.com"})
+        resp = client.post("/check-email", json={"email": "checkme@test.com"}, headers=csrf_headers(client))
         assert resp.status_code in (200, 429)
 
     def test_forgot_password_indistinguishable_intern_company_unknown(self, app_client):
@@ -266,9 +266,9 @@ class TestAUTH002Enumeration:
         seed_intern(db_path, "i@test.com")
         seed_company(db_path, "c@test.com")
 
-        ri = client.post("/forgot-password", json={"email": "i@test.com"})
-        rc = client.post("/forgot-password", json={"email": "c@test.com"})
-        ru = client.post("/forgot-password", json={"email": "unknown@test.com"})
+        ri = client.post("/forgot-password", json={"email": "i@test.com"}, headers=csrf_headers(client))
+        rc = client.post("/forgot-password", json={"email": "c@test.com"}, headers=csrf_headers(client))
+        ru = client.post("/forgot-password", json={"email": "unknown@test.com"}, headers=csrf_headers(client))
 
         assert ri.status_code == rc.status_code == ru.status_code == 200
         assert ri.get_json().get("message") == rc.get_json().get("message") == \
@@ -285,7 +285,7 @@ class TestAUTH003DebugSecurity:
         monkeypatch.setattr(flask_app, "debug", True)
         client, db_path = app_client
         seed_intern(db_path, "debugleak@test.com")
-        resp = client.post("/forgot-password", json={"email": "debugleak@test.com"})
+        resp = client.post("/forgot-password", json={"email": "debugleak@test.com"}, headers=csrf_headers(client))
         body = resp.get_json()
         assert "reset_url" not in body, \
             "AUTH-003: reset_url must not be returned even when app.debug=True"
