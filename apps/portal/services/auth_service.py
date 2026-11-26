@@ -103,7 +103,7 @@ class AuthService:
 
     @staticmethod
     def get_current_user(conn) -> dict:
-        """Resolves active user session dict or None."""
+        """Resolves active user session dict or None (enforces backing account is_active=1)."""
         token = AuthService.get_session_token_from_request()
         if not token:
             return None
@@ -112,7 +112,34 @@ class AuthService:
             "SELECT * FROM user_sessions WHERE session_token=? AND expires_at>?",
             (token, now)
         ).fetchone()
-        return dict(row) if row else None
+        if not row:
+            return None
+        sess = dict(row)
+        role = (sess.get("role") or "").lower()
+        email = (sess.get("email") or "").strip().lower()
+        table_map = {
+            "intern": "intern_accounts",
+            "company": "companies",
+            "mentor": "mentors",
+        }
+        if role in table_map:
+            acct = conn.execute(
+                f"SELECT id, is_active FROM {table_map[role]} WHERE LOWER(email)=LOWER(?) LIMIT 1",  # nosec B608
+                (email,),
+            ).fetchone()
+            if not acct or int(acct["is_active"] or 0) != 1:
+                return None
+            sess["user_id"] = acct["id"]
+        elif role in ("staff", "admin", "superadmin"):
+            staff = conn.execute(
+                "SELECT id, is_active FROM staff_accounts WHERE LOWER(email)=LOWER(?) LIMIT 1",
+                (email,),
+            ).fetchone()
+            if staff and int(staff["is_active"] or 0) != 1:
+                return None
+            if staff:
+                sess["user_id"] = staff["id"]
+        return sess
 
     @staticmethod
     def require_role(conn, role):

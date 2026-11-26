@@ -58,14 +58,21 @@ def intern_login():
 
         with get_db() as conn:
             if is_valid_phone(input_cred):
-                user = conn.execute(
-                    "SELECT * FROM intern_accounts WHERE phone=? AND is_active=1 LIMIT 1", (input_cred,)
-                ).fetchone()
+                matches = conn.execute(
+                    "SELECT * FROM intern_accounts WHERE phone=? AND is_active=1 LIMIT 2", (input_cred,)
+                ).fetchall()
+                if len(matches) > 1:
+                    return jsonify({
+                        "status": "error",
+                        "code": "ambiguous_phone",
+                        "message": "Multiple accounts share this mobile number. Please sign in with your registered email address."
+                    }), 409
+                user = matches[0] if matches else None
                 if user:
                     email = user["email"].lower()
             else:
                 user = conn.execute(
-                    "SELECT * FROM intern_accounts WHERE email=? AND is_active=1 LIMIT 1", (email,)
+                    "SELECT * FROM intern_accounts WHERE LOWER(email)=LOWER(?) AND is_active=1 LIMIT 1", (email,)
                 ).fetchone()
 
             locked, _ = login_locked(email)

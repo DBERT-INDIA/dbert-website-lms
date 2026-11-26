@@ -3558,6 +3558,22 @@ def init_db():
                 metadata TEXT
             );
             CREATE INDEX IF NOT EXISTS idx_enr_status_hist_enr ON enrollment_status_history(enrollment_id);
+            -- QA Phase 3: Immutable Admin / Staff / Mentor Moderation Audit Log
+            CREATE TABLE IF NOT EXISTS admin_audit_log (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                actor TEXT NOT NULL,
+                actor_role TEXT NOT NULL,
+                action TEXT NOT NULL,
+                target_type TEXT NOT NULL,
+                target_id TEXT NOT NULL,
+                old_value TEXT,
+                new_value TEXT,
+                reason TEXT,
+                request_id TEXT,
+                created_at TEXT DEFAULT (datetime('now','localtime'))
+            );
+            CREATE INDEX IF NOT EXISTS idx_admin_audit_target ON admin_audit_log(target_type, target_id);
+            CREATE INDEX IF NOT EXISTS idx_admin_audit_actor ON admin_audit_log(actor, created_at);
             -- Phase 14: Transactional Event Outbox table
             CREATE TABLE IF NOT EXISTS event_outbox (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -5062,14 +5078,11 @@ def get_session_token_from_request():
 
 
 def get_current_user():
-    token = get_session_token_from_request()
-    if not token: return None
+    from services.auth_service import AuthService
+    if not AuthService.get_session_token_from_request():
+        return None
     with get_db() as conn:
-        row = conn.execute(
-            "SELECT * FROM user_sessions WHERE session_token=? AND expires_at>?",
-            (token, now_str())
-        ).fetchone()
-    return row_to_dict(row) if row else None
+        return AuthService.get_current_user(conn)
 
 
 def create_session(email, role):
@@ -5444,6 +5457,42 @@ def assign_mentor_email(domain):
     
     log_info("mentor_assignment", f"No active mentors found for {domain}. Falling back to default.")
     return "contactus@dbert.in"
+
+
+def record_admin_audit(conn, *, actor: str, actor_role: str, action: str, target_type: str, target_id, old_value=None, new_value=None, reason: str = "", request_id: str = "") -> None:
+    """Writes an immutable moderation/security audit entry into admin_audit_log."""
+    conn.execute(
+        """
+        INSERT INTO admin_audit_log (
+            actor, actor_role, action, target_type, target_id,
+            old_value, new_value, reason, request_id, created_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        (
+            actor or "system",
+            actor_role or "system",
+            action,
+            target_type,
+            str(target_id),
+            None if old_value is None else str(old_value),
+            None if new_value is None else str(new_value),
+            reason or "",
+            request_id or "",
+            now_str(),
+        ),
+    )
+
+
+def record_enrollment_history(conn, *, enrollment_id: int, old_status: str, new_status: str, changed_by: str, reason: str = "", request_id: str = "") -> None:
+    """Writes an immutable enrollment transition record into enrollment_status_history."""
+    conn.execute(
+        """
+        INSERT INTO enrollment_status_history (
+            enrollment_id, old_status, new_status, changed_by, changed_at, reason, request_id
+        ) VALUES (?, ?, ?, ?, ?, ?, ?)
+        """,
+        (enrollment_id, old_status or "", new_status, changed_by or "system", now_str(), reason or "", request_id or ""),
+    )
 
 
 # â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
@@ -12775,8 +12824,8 @@ def portal_view_certificate(cert_id):
     """View certificate verification page with public PII sanitization."""
     with get_db() as conn:
         cert_row = conn.execute("""
-            SELECT c.*, COALESCE(a.name, ap.name, 'Intern') AS name,
-                   COALESCE(a.domain, ap.domain, 'Engineering') AS domain
+            SELECT c.*, COALESCE(NULLIF(c.name, ''), a.name, ap.name, 'Intern') AS recipient_name,
+                   COALESCE(NULLIF(c.domain, ''), a.domain, ap.domain, 'Engineering') AS domain
             FROM intern_certificates c
             LEFT JOIN intern_accounts a ON (a.id = c.intern_id OR (c.email IS NOT NULL AND LOWER(a.email) = LOWER(c.email)))
             LEFT JOIN applications ap ON (c.email IS NOT NULL AND LOWER(ap.email) = LOWER(c.email))
@@ -13873,14 +13922,21 @@ def intern_login():
             return too_many(ra)
         with get_db() as conn:
             if is_valid_phone(input_cred):
-                user = conn.execute(
-                    "SELECT * FROM intern_accounts WHERE phone=? AND is_active=1 LIMIT 1", (input_cred,)
-                ).fetchone()
+                matches = conn.execute(
+                    "SELECT * FROM intern_accounts WHERE phone=? AND is_active=1 LIMIT 2", (input_cred,)
+                ).fetchall()
+                if len(matches) > 1:
+                    return jsonify({
+                        "status": "error",
+                        "code": "ambiguous_phone",
+                        "message": "Multiple accounts share this mobile number. Please sign in with your registered email address.",
+                    }), 409
+                user = matches[0] if matches else None
                 if user:
                     email = user["email"].lower()
             else:
                 user = conn.execute(
-                    "SELECT * FROM intern_accounts WHERE email=? AND is_active=1 LIMIT 1", (email,)
+                    "SELECT * FROM intern_accounts WHERE LOWER(email)=LOWER(?) AND is_active=1 LIMIT 1", (email,)
                 ).fetchone()
         locked, _ = login_locked(email)
         if locked:
@@ -20205,11 +20261,9 @@ def mentor_update_status():
         app_id     = data.get("id")
         new_status = clean_text(data.get("status"))
         note       = clean_text(data.get("note")) or ""
-        ALLOWED = {STATUS_UNDER_REVIEW, STATUS_ON_HOLD, STATUS_SELECTED, STATUS_ENROLLMENT_PENDING, STATUS_REJECTED}
+        req_id     = request.headers.get("X-Request-ID", str(uuid.uuid4()))
         if not app_id or not new_status:
             return jsonify({"status": "error", "message": "id and status required."}), 400
-        if new_status not in ALLOWED:
-            return jsonify({"status": "error", "message": "Not allowed to set this status."}), 403
         with get_db() as conn:
             app_row = conn.execute(
                 "SELECT * FROM applications WHERE id=? AND mentor_email=?", (app_id, user["email"])
@@ -20219,14 +20273,40 @@ def mentor_update_status():
             old_status = app_row["status"]
             if old_status == new_status:
                 return jsonify({"status": "success", "message": f"Status is already {new_status}."})
-            rejected_at_val = now_str() if new_status == STATUS_REJECTED else app_row["rejected_at"]
-            # DATA-001: atomic update to prevent duplicate emails
-            res = conn.execute(
-                "UPDATE applications SET status=?,mentor_note=?,reviewed_at=?,rejected_at=?,updated_at=? WHERE id=? AND status=?",
-                (new_status, note, now_str(), rejected_at_val, now_str(), app_id, old_status)
-            )
-            if res.rowcount == 0:
+            try:
+                transition_application(
+                    conn=conn,
+                    application_id=int(app_id),
+                    target_status=new_status,
+                    actor=user["email"],
+                    actor_role="mentor",
+                    reason=note,
+                    request_id=req_id,
+                    expected_status=old_status,
+                )
+            except UnauthorizedTransitionError as ute:
+                return jsonify({"status": "error", "message": str(ute)}), 403
+            except ConcurrentModificationError:
                 return jsonify({"status": "error", "message": "Application status changed concurrently."}), 409
+            except ApplicationStateMachineError as sme:
+                return jsonify({"status": "error", "message": str(sme)}), 400
+
+            conn.execute(
+                "UPDATE applications SET mentor_note=?, reviewed_at=?, updated_at=? WHERE id=?",
+                (note, now_str(), now_str(), app_id),
+            )
+            record_admin_audit(
+                conn,
+                actor=user["email"],
+                actor_role="mentor",
+                action="mentor_update_status",
+                target_type="application",
+                target_id=app_id,
+                old_value=old_status,
+                new_value=new_status,
+                reason=note,
+                request_id=req_id,
+            )
             conn.commit()
         if old_status != new_status:
             send_status_update_email(app_row["name"], app_row["email"], app_row["domain"], new_status, note)
@@ -20927,17 +21007,47 @@ def admin_enrollment_review():
             return jsonify({"status": "error", "message": "enrollment_id and action required."}), 400
         nps = "Accepted" if action == "accept" else "Rejected"
         with get_db() as conn:
+            admin_user = require_admin() or {}
+            actor_email = admin_user.get("email") or "admin"
+            req_id = request.headers.get("X-Request-ID", str(uuid.uuid4()))
             enr = conn.execute("SELECT * FROM enrollments WHERE id=?", (eid,)).fetchone()
             if not enr:
                 return jsonify({"status": "error", "message": "Enrollment not found."}), 404
             ops = enr["payment_status"]
             is_paid = (enr["product"] or "free_deposit") == "paid_program"
             reject_status = STATUS_PAID_ENROLLED if is_paid else STATUS_ENROLLMENT_PENDING
+            target_app_status = STATUS_ACCEPTED if action == "accept" else reject_status
             conn.execute("UPDATE enrollments SET payment_status=?,admin_note=?,updated_at=? WHERE id=?",
                          (nps, note, now_str(), eid))
-            conn.execute("UPDATE applications SET status=?,updated_at=? WHERE LOWER(email)=LOWER(?) AND domain=?",
-                         (STATUS_ACCEPTED if action == "accept" else reject_status,
-                          now_str(), enr["email"], enr["domain"]))
+            if ops != nps:
+                record_enrollment_history(
+                    conn, enrollment_id=int(eid), old_status=ops, new_status=nps,
+                    changed_by=actor_email, reason=note, request_id=req_id,
+                )
+            matching_app = conn.execute(
+                "SELECT id, status FROM applications WHERE LOWER(email)=LOWER(?) AND domain=? LIMIT 1",
+                (enr["email"], enr["domain"]),
+            ).fetchone()
+            if matching_app and matching_app["status"] != target_app_status:
+                try:
+                    transition_application(
+                        conn=conn, application_id=matching_app["id"], target_status=target_app_status,
+                        actor=actor_email, actor_role="admin",
+                        reason=note or f"Enrollment {nps}", request_id=req_id,
+                    )
+                except ApplicationStateMachineError:
+                    conn.execute("UPDATE applications SET status=?,updated_at=? WHERE id=?",
+                                 (target_app_status, now_str(), matching_app["id"]))
+                    from services.application_service import record_status_history
+                    record_status_history(
+                        conn, matching_app["id"], matching_app["status"], target_app_status,
+                        changed_by=actor_email, reason=note or f"Enrollment {nps}", request_id=req_id,
+                    )
+            record_admin_audit(
+                conn, actor=actor_email, actor_role="admin",
+                action=f"enrollment_{action}", target_type="enrollment", target_id=eid,
+                old_value=ops, new_value=nps, reason=note, request_id=req_id,
+            )
             if action == "accept":
                 handle_enrollment_accepted(conn, eid)
                 conn.execute(
@@ -21082,12 +21192,16 @@ def admin_enrollment_bulk_review():
 @app.route("/admin/application/update", methods=["POST"])
 def admin_application_update():
     try:
-        if not require_admin():
+        admin_user = require_admin()
+        if not admin_user:
             return jsonify({"status": "error", "message": "Unauthorized"}), 401
         data       = request.get_json(force=True)
         app_id     = data.get("application_id")
         new_status = clean_text(data.get("status")) or None
         note       = clean_text(data.get("note")) or None
+        expected_status = clean_text(data.get("expected_status")) or None
+        req_id     = request.headers.get("X-Request-ID", str(uuid.uuid4()))
+        actor_email = admin_user.get("email") or "admin"
         if not app_id:
             return jsonify({"status": "error", "message": "application_id required."}), 400
         if new_status and new_status not in VALID_STATUSES:
@@ -21097,18 +21211,47 @@ def admin_application_update():
             if not app_row:
                 return jsonify({"status": "error", "message": "Application not found."}), 404
             old_status = app_row["status"]
-            rejected_at_val = now_str() if new_status == STATUS_REJECTED else app_row["rejected_at"]
-            if new_status and note:
-                conn.execute(
-                    "UPDATE applications SET status=?,mentor_note=?,reviewed_at=?,rejected_at=?,updated_at=? WHERE id=?",
-                    (new_status, note, now_str(), rejected_at_val, now_str(), app_id))
-            elif new_status:
-                conn.execute(
-                    "UPDATE applications SET status=?,reviewed_at=?,rejected_at=?,updated_at=? WHERE id=?",
-                    (new_status, now_str(), rejected_at_val, now_str(), app_id))
+            if new_status:
+                try:
+                    transition_application(
+                        conn=conn,
+                        application_id=int(app_id),
+                        target_status=new_status,
+                        actor=actor_email,
+                        actor_role="admin",
+                        reason=note or "Admin application update",
+                        request_id=req_id,
+                        expected_status=expected_status,
+                    )
+                except ConcurrentModificationError:
+                    return jsonify({"status": "error", "message": "Application status changed concurrently."}), 409
+                except ApplicationStateMachineError as sme:
+                    return jsonify({"status": "error", "message": str(sme)}), 400
+                if note:
+                    conn.execute(
+                        "UPDATE applications SET mentor_note=?, reviewed_at=?, updated_at=? WHERE id=?",
+                        (note, now_str(), now_str(), app_id),
+                    )
+                else:
+                    conn.execute(
+                        "UPDATE applications SET reviewed_at=?, updated_at=? WHERE id=?",
+                        (now_str(), now_str(), app_id),
+                    )
             elif note:
                 conn.execute("UPDATE applications SET mentor_note=?,updated_at=? WHERE id=?",
                              (note, now_str(), app_id))
+            record_admin_audit(
+                conn,
+                actor=actor_email,
+                actor_role="admin",
+                action="admin_application_update",
+                target_type="application",
+                target_id=app_id,
+                old_value=old_status,
+                new_value=new_status or old_status,
+                reason=note or "",
+                request_id=req_id,
+            )
             conn.commit()
         if new_status and old_status != new_status:
             send_status_update_email(app_row["name"], app_row["email"], app_row["domain"], new_status, note or "")
@@ -21121,12 +21264,15 @@ def admin_application_update():
 @app.route("/admin/update-application-status", methods=["POST"])
 def admin_update_application_status():
     try:
-        if not require_admin():
+        admin_user = require_admin()
+        if not admin_user:
             return jsonify({"status": "error", "message": "Unauthorized"}), 401
         data       = request.get_json(force=True)
         app_id     = data.get("id")
         new_status = clean_text(data.get("status"))
         note       = clean_text(data.get("note")) or ""
+        req_id     = request.headers.get("X-Request-ID", str(uuid.uuid4()))
+        actor_email = admin_user.get("email") or "admin"
         if not app_id or not new_status:
             return jsonify({"status": "error", "message": "id and status required."}), 400
         if new_status not in VALID_STATUSES:
@@ -21139,21 +21285,33 @@ def admin_update_application_status():
             old_status = app_row["status"]
             if old_status == new_status:
                 return jsonify({"status": "success", "message": f"Status is already {new_status}."})
-            rejected_at_val = now_str() if new_status == STATUS_REJECTED else app_row["rejected_at"]
             # DATA-001: atomic state transition via application state machine
             try:
                 transition_application(
                     conn=conn,
                     application_id=app_id,
                     target_status=new_status,
-                    actor="admin",
+                    actor=actor_email,
                     actor_role="admin",
-                    reason=note
+                    reason=note,
+                    request_id=req_id,
                 )
             except ConcurrentModificationError:
                 return jsonify({"status": "error", "message": "Application status changed concurrently."}), 409
             except ApplicationStateMachineError as sme:
                 return jsonify({"status": "error", "message": str(sme)}), 400
+            record_admin_audit(
+                conn,
+                actor=actor_email,
+                actor_role="admin",
+                action="admin_update_application_status",
+                target_type="application",
+                target_id=app_id,
+                old_value=old_status,
+                new_value=new_status,
+                reason=note,
+                request_id=req_id,
+            )
             if new_status == STATUS_ACCEPTED:
                 joining_date_for_email = auto_assign_joining_date_on_accept(conn, app_row)
                 acct_m = conn.execute("SELECT id FROM intern_accounts WHERE LOWER(email)=? LIMIT 1", (app_row["email"].lower(),)).fetchone()
@@ -23035,7 +23193,7 @@ def serve_uploaded_file(filename):
          - Cache-Control: private, no-cache, no-store, must-revalidate
     """
     try:
-        user = get_current_user()
+        intern_acct = current_intern()
         staff = current_staff()
         admin = require_admin()
         company = current_company()
@@ -23046,8 +23204,8 @@ def serve_uploaded_file(filename):
             user_context = {"role": "admin", "is_admin": True}
         elif staff:
             user_context = {"role": "staff", "is_staff": True, "id": staff["id"]}
-        elif user and user.get("role") == "intern":
-            user_context = {"role": "intern", "id": user.get("user_id"), "email": user.get("email")}
+        elif intern_acct:
+            user_context = {"role": "intern", "id": intern_acct["id"], "email": intern_acct["email"]}
         elif company:
             user_context = {"role": "company", "id": company["id"]}
         elif mentor:
@@ -23118,16 +23276,23 @@ def check_email():
             return too_many(ra)
         with get_db() as conn:
             if is_phone:
-                acct = conn.execute(
-                    "SELECT email, password_set, password_hash FROM intern_accounts WHERE phone=? AND is_active=1 LIMIT 1",
+                matches = conn.execute(
+                    "SELECT email, password_set, password_hash FROM intern_accounts WHERE phone=? AND is_active=1 LIMIT 2",
                     (raw_val,)
-                ).fetchone()
+                ).fetchall()
+                if len(matches) > 1:
+                    return jsonify({
+                        "status": "error",
+                        "code": "ambiguous_phone",
+                        "message": "Multiple accounts share this mobile number. Please sign in with your email address.",
+                    }), 409
+                acct = matches[0] if matches else None
                 comp = None
                 if acct:
                     email = acct["email"].lower()
             else:
                 acct = conn.execute(
-                    "SELECT password_set, password_hash FROM intern_accounts WHERE email=? AND is_active=1",
+                    "SELECT password_set, password_hash FROM intern_accounts WHERE LOWER(email)=LOWER(?) AND is_active=1",
                     (email,)
                 ).fetchone()
                 comp = None
