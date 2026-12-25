@@ -3,6 +3,8 @@ import Link from 'next/link';
 import DemoRequestForm from '@/components/ui/DemoRequestForm';
 import PricingNotice from '@/components/ui/PricingNotice';
 import FAQAccordion from '@/components/ui/FAQAccordion';
+import VentureProjectTeamSection from '@/components/ui/VentureProjectTeamSection';
+import ProductInteractiveDemo from '@/components/r3-pages/ProductInteractiveDemo';
 import { pageMetadata } from '@/lib/seo';
 import s from '../../ai-solutions.module.css';
 import { Shield, Cpu, Lock, Workflow, Terminal, Layers } from 'lucide-react';
@@ -120,6 +122,10 @@ export default function DBERTChatPage() {
         </div>
       </div>
 
+      <div className="container pb-10">
+        <ProductInteractiveDemo slug="dbert-chat" />
+      </div>
+
       {/* Code Simulator Block (Secondary BG) - How It Works */}
       <div className="section-band border-t border-b border-line">
         <div className={`container ${s.codeWrap}`}>
@@ -206,13 +212,13 @@ export default function DBERTChatPage() {
 
         <div className="grid gap-6 md:grid-cols-2 my-4">
           <div className="card p-6 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-2">Zero Token Training Leaks</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">Zero Token Training Leaks</h3>
             <p className="text-xs text-muted">
               We contractually and technically enforce that zero incoming operational prompts, document payloads, or generated completion summaries are ever routed to model training clusters or third-party behavioral aggregation algorithms.
             </p>
           </div>
           <div className="card p-6 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-2">Role-Based Access Control (RBAC)</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">Role-Based Access Control (RBAC)</h3>
             <p className="text-xs text-muted">
               Integrate directly with enterprise Single Sign-On (SSO) and LDAP identity providers. Enforce strict collection-level read and write permissions ensuring interns and executives only retrieve documentation commensurate with their security clearance.
             </p>
@@ -245,7 +251,7 @@ export default function DBERTChatPage() {
           <div className="card p-6 bg-card border border-line flex flex-col justify-between">
             <div>
               <span className="font-mono text-xs text-muted uppercase">Startup Managed Cloud</span>
-              <div className="text-2xl font-mono font-bold text-white mt-2 mb-1">₹45,000 <span className="text-xs text-muted font-normal">/ month</span></div>
+              <div className="text-2xl font-mono font-bold text-[var(--text-primary)] mt-2 mb-1">₹45,000 <span className="text-xs text-muted font-normal">/ month</span></div>
               <p className="text-xs text-muted mt-2">Hosted inside dedicated Indian region VPCs with automated backups and 50 team seat licenses.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>Up to 500,000 document embedding queries/mo</li>
@@ -257,10 +263,10 @@ export default function DBERTChatPage() {
           </div>
 
           <div className="card p-6 bg-card border-2 border-accent relative flex flex-col justify-between">
-            <div className="absolute -top-3 right-4 bg-accent text-zinc-950 font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded">Popular Choice</div>
+            <div className="absolute -top-3 right-4 bg-[var(--accent)] text-white font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded">Popular Choice</div>
             <div>
               <span className="font-mono text-xs text-accent uppercase">Enterprise Air-Gapped</span>
-              <div className="text-2xl font-mono font-bold text-emerald-400 mt-2 mb-1">₹1,20,000 <span className="text-xs text-muted font-normal">/ month</span></div>
+              <div className="text-2xl font-mono font-bold text-[var(--ok)] mt-2 mb-1">₹1,20,000 <span className="text-xs text-muted font-normal">/ month</span></div>
               <p className="text-xs text-muted mt-2">Deployed directly to your corporate bare-metal servers or secure local cloud hardware with zero telemetry.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>Unlimited local inference &amp; embedding volume</li>
@@ -274,7 +280,7 @@ export default function DBERTChatPage() {
           <div className="card p-6 bg-card border border-line flex flex-col justify-between">
             <div>
               <span className="font-mono text-xs text-muted uppercase">Venture Studio Custom</span>
-              <div className="text-2xl font-mono font-bold text-white mt-2 mb-1">Custom Scope</div>
+              <div className="text-2xl font-mono font-bold text-[var(--text-primary)] mt-2 mb-1">Custom Scope</div>
               <p className="text-xs text-muted mt-2">Tailored multi-agent operational orchestration and custom domain fine-tuning for specialized industrial workflows.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>Custom model fine-tuning on domain corpora</li>
@@ -285,6 +291,11 @@ export default function DBERTChatPage() {
             <Link href="/about/contact" className="btn btn-outline w-full mt-4">Discuss Custom Scope &rarr;</Link>
           </div>
         </div>
+      </div>
+
+      {/* Live Product Venture Engineering Team */}
+      <div className="container pad-block border-t border-line">
+        <VentureProjectTeamSection projectSlug="dbert-chat" projectName="DBERT Chat" />
       </div>
 
       {/* Frequently Asked Questions Section */}
@@ -302,17 +313,17 @@ export default function DBERTChatPage() {
         <h2 className="section-title mb-4">Explore Complementary DBERT Platforms</h2>
         <div className="grid gap-4 md:grid-cols-3">
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Document AI Extraction</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Document AI Extraction</h3>
             <p className="text-xs text-muted mb-3">Convert messy corporate PDFs, scanned invoices, and forms directly into structured JSON schemas.</p>
             <Link href="/ai-solutions/products/document-ai" className="accent-link text-xs">View Document AI &rarr;</Link>
           </div>
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Private LLM Hosting</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Private LLM Hosting</h3>
             <p className="text-xs text-muted mb-3">Review transparent hardware architecture and bare-metal server infrastructure in Indian datacenters.</p>
             <Link href="/ai-solutions/llm-training/private-hosting" className="accent-link text-xs">View Private Hosting &rarr;</Link>
           </div>
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Hiring Automation Suite</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Hiring Automation Suite</h3>
             <p className="text-xs text-muted mb-3">Audit candidate codebases, run resume scoring pipelines, and streamline technical recruiting.</p>
             <Link href="/ai-solutions/products/hiring-automation-suite" className="accent-link text-xs">View Hiring Suite &rarr;</Link>
           </div>

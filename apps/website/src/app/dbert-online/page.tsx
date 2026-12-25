@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Script from 'next/script';
 import { pageMetadata } from '@/lib/seo';
 import FAQAccordion from '@/components/ui/FAQAccordion';
+import { DomainMigrationChecker } from '@/components/r3-pages/WaveUtilities';
 import s from './dbert-online.module.css';
 
 export const metadata = pageMetadata('/dbert-online');
@@ -121,6 +122,8 @@ export default function DbertOnlineMigrationPage() {
           </div>
         </div>
       </section>
+
+      <DomainMigrationChecker />
 
       {/* ── DESTINATIONS BENTO GRID ── */}
       <section>

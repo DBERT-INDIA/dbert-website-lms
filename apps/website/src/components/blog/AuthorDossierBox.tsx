@@ -44,20 +44,20 @@ export default function AuthorDossierBox({
 
   return (
     <div className="author-dossier-wrap my-8" style={{
-      background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(22, 29, 51, 0.95) 100%)',
+      background: 'linear-gradient(135deg, var(--surface-card) 0%, var(--surface-raised) 100%)',
       border: '1px solid rgba(99, 102, 241, 0.35)',
       borderRadius: '16px',
       padding: '1.75rem',
-      boxShadow: '0 12px 32px rgba(0, 0, 0, 0.4), 0 0 20px rgba(99, 102, 241, 0.1)',
+      boxShadow: 'var(--elev-card)',
     }}>
       {/* 1. Header with Author and Verified Pill */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', paddingBottom: '1.25rem', marginBottom: '1.25rem' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '1.25rem', marginBottom: '1.25rem' }}>
         <div>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.75rem', fontWeight: 700, color: '#A5B4FC', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.35rem' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.75rem', fontWeight: 700, color: 'var(--accent-purple)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.35rem' }}>
             <Sparkles size={13} /> DBERT Verified Contributor Dossier
           </div>
-          <h3 style={{ fontSize: '1.35rem', color: '#fff', margin: 0, fontWeight: 800 }}>{name}</h3>
-          <p style={{ color: '#94A3B8', fontSize: '0.875rem', margin: '0.2rem 0 0' }}>{role} &bull; {domain || 'AI & Full Stack Engineering'}</p>
+          <h3 style={{ fontSize: '1.35rem', color: 'var(--text-primary)', margin: 0, fontWeight: 800 }}>{name}</h3>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem', margin: '0.2rem 0 0' }}>{role} &bull; {domain || 'AI & Full Stack Engineering'}</p>
         </div>
 
         {certId && (
@@ -71,7 +71,7 @@ export default function AuthorDossierBox({
               border: '1px solid rgba(16, 185, 129, 0.4)',
               borderRadius: '9999px',
               padding: '0.4rem 0.9rem',
-              color: '#34D399',
+              color: 'var(--ok)',
               fontSize: '0.8125rem',
               fontWeight: 700,
               textDecoration: 'none',
@@ -94,11 +94,11 @@ export default function AuthorDossierBox({
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.5rem',
-              background: 'rgba(255, 255, 255, 0.08)',
+              background: 'var(--surface-tint-hover)',
               border: '1px solid rgba(255, 255, 255, 0.18)',
               borderRadius: '8px',
               padding: '0.55rem 0.95rem',
-              color: '#F8FAFC',
+              color: 'var(--text-primary)',
               fontSize: '0.8125rem',
               fontWeight: 700,
               textDecoration: 'none',
@@ -122,7 +122,7 @@ export default function AuthorDossierBox({
               border: '1px solid rgba(56, 189, 248, 0.4)',
               borderRadius: '8px',
               padding: '0.55rem 0.95rem',
-              color: '#38BDF8',
+              color: 'var(--accent)',
               fontSize: '0.8125rem',
               fontWeight: 700,
               textDecoration: 'none',
@@ -143,7 +143,7 @@ export default function AuthorDossierBox({
               border: '1px solid rgba(245, 158, 11, 0.4)',
               borderRadius: '8px',
               padding: '0.55rem 0.95rem',
-              color: '#FBBF24',
+              color: 'var(--signal)',
               fontSize: '0.8125rem',
               fontWeight: 700,
             }}
@@ -162,7 +162,7 @@ export default function AuthorDossierBox({
               border: '1px solid rgba(56, 189, 248, 0.4)',
               borderRadius: '8px',
               padding: '0.55rem 0.95rem',
-              color: '#38BDF8',
+              color: 'var(--accent)',
               fontSize: '0.8125rem',
               fontWeight: 700,
             }}
@@ -177,11 +177,11 @@ export default function AuthorDossierBox({
             display: 'inline-flex',
             alignItems: 'center',
             gap: '0.45rem',
-            background: 'rgba(99, 102, 241, 0.15)',
-            border: '1px solid rgba(99, 102, 241, 0.4)',
+            background: 'var(--accent-purple-soft)',
+            border: '1px solid var(--border-subtle)',
             borderRadius: '8px',
             padding: '0.55rem 0.95rem',
-            color: '#A5B4FC',
+            color: 'var(--accent-purple)',
             fontSize: '0.8125rem',
             fontWeight: 700,
           }}
@@ -192,8 +192,8 @@ export default function AuthorDossierBox({
 
       {/* 3. Conversion Lead Magnet Banner */}
       <div style={{
-        background: 'rgba(0, 0, 0, 0.35)',
-        border: '1px solid rgba(255, 255, 255, 0.08)',
+        background: 'var(--surface-raised)',
+        border: '1px solid var(--border-subtle)',
         borderRadius: '12px',
         padding: '1.25rem 1.5rem',
         display: 'flex',
@@ -203,11 +203,11 @@ export default function AuthorDossierBox({
         gap: '1rem',
       }}>
         <div style={{ maxWidth: '540px' }}>
-          <h4 style={{ color: '#fff', fontSize: '0.95rem', margin: '0 0 0.25rem', fontWeight: 700 }}>
+          <h4 style={{ color: 'var(--text-primary)', fontSize: '0.95rem', margin: '0 0 0.25rem', fontWeight: 700 }}>
             Want to build production projects like {name}?
           </h4>
-          <p style={{ color: '#94A3B8', fontSize: '0.8125rem', margin: 0, lineHeight: 1.5 }}>
-            Work 1:1 with practicing engineers, build verified GitHub codebases, and secure 100% Guaranteed Production Internship with Dedicated Placement Assistance.
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.8125rem', margin: 0, lineHeight: 1.5 }}>
+            Work 1:1 with practicing engineers, build verified GitHub codebases, and secure Live Production Repo Assignment & Dedicated Placement Support.
           </p>
         </div>
 
@@ -220,11 +220,11 @@ export default function AuthorDossierBox({
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.4rem',
-              background: 'rgba(255, 255, 255, 0.06)',
+              background: 'var(--surface-tint)',
               border: '1px solid rgba(255, 255, 255, 0.15)',
               borderRadius: '8px',
               padding: '0.6rem 0.95rem',
-              color: '#CBD5E1',
+              color: 'var(--text-secondary)',
               fontSize: '0.8125rem',
               fontWeight: 600,
               textDecoration: 'none',
@@ -243,7 +243,7 @@ export default function AuthorDossierBox({
               border: 'none',
               borderRadius: '8px',
               padding: '0.6rem 1.25rem',
-              color: '#fff',
+              color: 'var(--text-primary)',
               fontSize: '0.8125rem',
               fontWeight: 700,
               textDecoration: 'none',

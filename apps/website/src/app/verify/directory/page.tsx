@@ -57,7 +57,12 @@ const recruiterFaqs = [
 
 export default function DirectoryPage() {
   const verifiedCandidates = (directoryData as CandidateDirectoryItem[])
-    .filter((c) => !c.isProvisional && (c.status?.toUpperCase() === 'VERIFIED' || c.verified === true))
+    .filter(
+      (c) =>
+        !c.isProvisional &&
+        (c.status?.toUpperCase() === 'VERIFIED' || c.verified === true) &&
+        !String(c.certId || '').toUpperCase().startsWith('DBERT-C')
+    )
     .sort((a, b) => (b.score || 0) - (a.score || 0) || a.holderName.localeCompare(b.holderName) || a.certId.localeCompare(b.certId));
 
   // 1. ItemList Schema for Candidate Dossiers
@@ -141,14 +146,15 @@ export default function DirectoryPage() {
       <DirectoryClient candidates={verifiedCandidates} />
 
       {/* Recruiter Hiring & FAQ Add-On Section */}
-      <section className="container pad-block" style={{ borderTop: '1px solid var(--border-subtle, #1E293B)', marginTop: '40px' }}>
+      <section className="container pad-block" style={{ borderTop: '1px solid var(--border-subtle)', marginTop: '40px' }}>
         <div className="measure-lg" style={{ maxWidth: '1100px', margin: '0 auto' }}>
           
           {/* Executive B2B Banner */}
           <div style={{
-            background: 'linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.9) 100%)',
-            border: '1px solid rgba(200, 153, 69, 0.25)',
-            borderRadius: '16px',
+            background: 'var(--surface-raised)',
+            border: '1px solid var(--border-strong)',
+            borderRadius: 'var(--r-md)',
+            boxShadow: 'var(--elev-card)',
             padding: '28px 32px',
             marginBottom: '48px',
             display: 'flex',
@@ -158,13 +164,13 @@ export default function DirectoryPage() {
             flexWrap: 'wrap'
           }}>
             <div>
-              <span style={{ fontSize: '12px', fontWeight: 800, color: 'var(--gold, #C89945)', textTransform: 'uppercase', letterSpacing: '0.08em', display: 'block', marginBottom: '6px' }}>
-                ⭐ Need A Dedicated Engineering Squad?
+              <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.08em', display: 'block', marginBottom: '6px' }}>
+                Dedicated Engineering Squads
               </span>
-              <h2 style={{ fontSize: '22px', fontWeight: 800, color: '#FFFFFF', margin: '0 0 8px 0', lineHeight: 1.25 }}>
+              <h2 style={{ fontSize: '22px', fontWeight: 700, color: 'var(--text-primary)', margin: '0 0 8px 0', lineHeight: 1.25 }}>
                 Deploy pre-vetted AI &amp; Full Stack engineers in 48 hours
               </h2>
-              <p style={{ fontSize: '14.5px', color: '#94A3B8', margin: 0, maxWidth: '650px', lineHeight: 1.5 }}>
+              <p style={{ fontSize: '14.5px', color: 'var(--text-secondary)', margin: 0, maxWidth: '650px', lineHeight: 1.5 }}>
                 Skip months of screening. Our engineers are pre-evaluated on production pull requests, Turnitin originality, and live system architectures with a 14-day risk-free trial.
               </p>
             </div>
@@ -174,14 +180,14 @@ export default function DirectoryPage() {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
-                background: 'linear-gradient(135deg, #C89945 0%, #D4AF37 100%)',
-                color: '#0F172A',
-                fontWeight: 800,
+                background: 'var(--accent)',
+                color: '#ffffff',
+                fontWeight: 600,
                 fontSize: '14.5px',
                 padding: '12px 24px',
-                borderRadius: '10px',
+                borderRadius: 'var(--r-sm)',
                 textDecoration: 'none',
-                boxShadow: '0 4px 14px rgba(200, 153, 69, 0.35)',
+                boxShadow: 'var(--elev-btn-primary)',
                 whiteSpace: 'nowrap'
               }}
             >
@@ -192,13 +198,13 @@ export default function DirectoryPage() {
           {/* Recruiter FAQ Accordion */}
           <div>
             <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-              <span style={{ fontSize: '12px', fontWeight: 800, color: '#38BDF8', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+              <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
                 Hiring Intelligence &amp; Verification
               </span>
-              <h2 style={{ fontSize: '24px', fontWeight: 800, color: '#FFFFFF', marginTop: '6px', marginBottom: '8px' }}>
+              <h2 style={{ fontSize: '24px', fontWeight: 700, color: 'var(--text-primary)', marginTop: '6px', marginBottom: '8px' }}>
                 Frequently Asked Questions by Technical Recruiters
               </h2>
-              <p style={{ fontSize: '14.5px', color: '#94A3B8', maxWidth: '680px', margin: '0 auto' }}>
+              <p style={{ fontSize: '14.5px', color: 'var(--text-muted)', maxWidth: '680px', margin: '0 auto' }}>
                 Everything you need to know about candidate evaluation rubrics, code dossiers, and LMS direct messaging.
               </p>
             </div>
@@ -208,17 +214,18 @@ export default function DirectoryPage() {
                 <div
                   key={i}
                   style={{
-                    background: 'rgba(15, 23, 42, 0.6)',
-                    border: '1px solid rgba(255, 255, 255, 0.08)',
-                    borderRadius: '12px',
+                    background: 'var(--surface-card)',
+                    border: '1px solid var(--border-subtle)',
+                    borderRadius: 'var(--r-md)',
+                    boxShadow: 'var(--elev-card)',
                     padding: '20px 24px'
                   }}
                 >
-                  <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#F8FAFC', margin: '0 0 8px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <HelpCircle style={{ width: '18px', height: '18px', color: 'var(--gold, #C89945)', flexShrink: 0 }} />
+                  <h3 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-primary)', margin: '0 0 8px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <HelpCircle style={{ width: '18px', height: '18px', color: 'var(--accent)', flexShrink: 0 }} />
                     {faq.q}
                   </h3>
-                  <p style={{ fontSize: '14px', color: '#94A3B8', margin: 0, lineHeight: 1.6, paddingLeft: '26px' }}>
+                  <p style={{ fontSize: '14px', color: 'var(--text-secondary)', margin: 0, lineHeight: 1.6, paddingLeft: '26px' }}>
                     {faq.a}
                   </p>
                 </div>

@@ -72,7 +72,7 @@ export default function InvestorNetworkPage() {
           <div className="doclabel">
             § 01 — INVESTOR DEAL FLOW NETWORK <span className="rev">rev: 2026.2</span>
           </div>
-          <h1 className="text-4xl font-mono font-bold text-white mb-3">
+          <h1 className="text-4xl font-mono font-bold text-[var(--text-primary)] mb-3">
             The DBERT Investor Network &mdash; Vetted Deal Flow
           </h1>
           <p className="intro-copy text-base text-muted max-w-3xl leading-relaxed">
@@ -83,7 +83,7 @@ export default function InvestorNetworkPage() {
         {/* Born-From Origin Section (Operational Provenance) */}
         <section className="mb-12 pt-6 border-t border-line">
           <div className="doclabel mb-2">§ 02 — OPERATIONAL PROVENANCE &amp; ORIGIN</div>
-          <h2 className="text-2xl font-mono font-bold text-white mb-3">
+          <h2 className="text-2xl font-mono font-bold text-[var(--text-primary)] mb-3">
             Built to Eliminate Technical Blindness in Venture Investing
           </h2>
           <p className="prose-sm text-muted leading-relaxed mb-6 max-w-3xl">
@@ -109,18 +109,18 @@ export default function InvestorNetworkPage() {
           <div className="bento-grid-2">
             <div className={`card ${s.reasonsCard} bg-card border border-line p-8 flex flex-col justify-between`}>
               <div>
-                <h2 className="display-heading text-2xl font-mono font-bold text-white mb-6">Why Source from DBERT?</h2>
+                <h2 className="display-heading text-2xl font-mono font-bold text-[var(--text-primary)] mb-6">Why Source from DBERT?</h2>
                 <ul className={`${s.reasonList} space-y-6`}>
                   <li className="border-b border-line/50 pb-4">
-                    <strong className={`${s.reasonTitle} text-emerald-400 font-mono text-sm block mb-1`}>1. Exhaustive Technical Validation</strong>
+                    <strong className={`${s.reasonTitle} text-[var(--ok)] font-mono text-sm block mb-1`}>1. Exhaustive Technical Validation</strong>
                     <span className="text-xs text-muted leading-relaxed">Every single startup in our curated portfolio has had their core system architecture, local open-weights LLM pipelines, Docker containers, and PostgreSQL pgvector RAG database schemas built or rigorously audited by our senior venture engineers.</span>
                   </li>
                   <li className="border-b border-line/50 pb-4">
-                    <strong className={`${s.reasonTitle} text-emerald-400 font-mono text-sm block mb-1`}>2. Execution Risk Mitigated</strong>
+                    <strong className={`${s.reasonTitle} text-[var(--ok)] font-mono text-sm block mb-1`}>2. Execution Risk Mitigated</strong>
                     <span className="text-xs text-muted leading-relaxed">We provide the technical squad and architectural mentorship. Startups do not collapse due to developmental bottlenecks or exorbitant recruiting agency commissions because they directly leverage the DBERT developer ecosystem.</span>
                   </li>
                   <li>
-                    <strong className={`${s.reasonTitle} text-emerald-400 font-mono text-sm block mb-1`}>3. Proprietary Early Access</strong>
+                    <strong className={`${s.reasonTitle} text-[var(--ok)] font-mono text-sm block mb-1`}>3. Proprietary Early Access</strong>
                     <span className="text-xs text-muted leading-relaxed">Our accredited investor network receives first-look access to validated artificial intelligence MVPs operating with verified institutional customers before they are formally marketed to public VC forums or Demo Days.</span>
                   </li>
                 </ul>
@@ -130,8 +130,8 @@ export default function InvestorNetworkPage() {
               </div>
             </div>
             
-            <div id="booking-form" className={`card ${s.formCard} bg-zinc-900 border border-line p-8 rounded-lg`}>
-              <h3 className="card-title-tight text-xl font-mono font-bold text-white mb-2">Request Deal Flow Access</h3>
+            <div id="booking-form" className={`card ${s.formCard} bg-[var(--surface-card)] border border-line p-8 rounded-lg`}>
+              <h3 className="card-title-tight text-xl font-mono font-bold text-[var(--text-primary)] mb-2">Request Deal Flow Access</h3>
               <p className={`${s.formCardCopy} text-xs text-muted mb-6`}>Detail your institution&apos;s funding stage preferences and AI investment thesis; our venture engineering directors will curate direct coinvestor introductions.</p>
               
               <InvestorForm />
@@ -142,7 +142,7 @@ export default function InvestorNetworkPage() {
         {/* Security Rigor & Due Diligence Methodology */}
         <section className="mb-14 pt-8 border-t border-line">
           <div className="doclabel mb-2">§ 04 — TECHNICAL DUE DILIGENCE RIGOR</div>
-          <h2 className="text-2xl font-mono font-bold text-white mb-3">
+          <h2 className="text-2xl font-mono font-bold text-[var(--text-primary)] mb-3">
             Our Automated Architectural Due Diligence Standards
           </h2>
           <p className="prose-sm text-muted leading-relaxed mb-6 max-w-3xl">
@@ -151,19 +151,19 @@ export default function InvestorNetworkPage() {
 
           <div className="grid gap-6 md:grid-cols-3 my-6">
             <div className="card p-6 bg-card border border-line">
-              <h3 className="font-mono text-sm font-bold text-white mb-2">1. Unit Compute Economics</h3>
+              <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">1. Unit Compute Economics</h3>
               <p className="text-xs text-muted leading-relaxed">
                 We verify that model inference velocities and token execution invoices scale linearly—rejecting startups reliant on unhedged public cloud commercial API billing that deteriorates structural operating margins.
               </p>
             </div>
             <div className="card p-6 bg-card border border-line">
-              <h3 className="font-mono text-sm font-bold text-white mb-2">2. IP &amp; Weight Ownership</h3>
+              <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">2. IP &amp; Weight Ownership</h3>
               <p className="text-xs text-muted leading-relaxed">
                 We confirm complete corporate legal and statutory ownership over compiled GGUF/AWQ model weight checkpoints, proprietary historical training datasets, and automated deployment scripts.
               </p>
             </div>
             <div className="card p-6 bg-card border border-line">
-              <h3 className="font-mono text-sm font-bold text-white mb-2">3. Zero-Trust Cyber Zoning</h3>
+              <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">3. Zero-Trust Cyber Zoning</h3>
               <p className="text-xs text-muted leading-relaxed">
                 We audit end-to-end security posture, verifying containerized Nginx rate-limiting proxy gateways, encrypted PostgreSQL storage buffers, and strict compliance with global digital personal data protection mandates.
               </p>
@@ -174,7 +174,7 @@ export default function InvestorNetworkPage() {
         {/* Coinvestment Commercial Structures */}
         <section className="mb-14 pt-8 border-t border-line">
           <div className="doclabel mb-2">§ 05 — COINVESTMENT &amp; SYNDICATE TIERS</div>
-          <h2 className="text-2xl font-mono font-bold text-white mb-2">
+          <h2 className="text-2xl font-mono font-bold text-[var(--text-primary)] mb-2">
             Structured Venture Collaboration Models
           </h2>
           <p className="prose-sm text-muted leading-relaxed mb-6 max-w-3xl">
@@ -184,7 +184,7 @@ export default function InvestorNetworkPage() {
             <div className="card p-6 bg-card border border-line flex flex-col justify-between">
               <div>
                 <span className="font-mono text-xs text-accent uppercase font-bold">Angel &amp; Micro-Syndicates</span>
-                <div className="text-2xl font-mono font-bold text-emerald-400 mt-2 mb-1">₹25L &ndash; ₹1Cr <span className="text-xs text-muted font-normal">ticket size</span></div>
+                <div className="text-2xl font-mono font-bold text-[var(--ok)] mt-2 mb-1">₹25L &ndash; ₹1Cr <span className="text-xs text-muted font-normal">ticket size</span></div>
                 <p className="text-xs text-muted leading-relaxed mt-2">
                   Direct introductions to pre-seed founders immediately following our 90-day technical MVP co-development sprint and initial user deployment.
                 </p>
@@ -198,10 +198,10 @@ export default function InvestorNetworkPage() {
             </div>
 
             <div className="card p-6 bg-card border-2 border-accent relative flex flex-col justify-between">
-              <div className="absolute -top-3 right-4 bg-accent text-zinc-950 font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded">Strategic Coinvestor</div>
+              <div className="absolute -top-3 right-4 bg-[var(--accent)] text-white font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded">Strategic Coinvestor</div>
               <div>
                 <span className="font-mono text-xs text-accent uppercase font-bold">Institutional Seed VC</span>
-                <div className="text-2xl font-mono font-bold text-white mt-2 mb-1">₹1Cr &ndash; ₹10Cr <span className="text-xs text-muted font-normal">expansion</span></div>
+                <div className="text-2xl font-mono font-bold text-[var(--text-primary)] mt-2 mb-1">₹1Cr &ndash; ₹10Cr <span className="text-xs text-muted font-normal">expansion</span></div>
                 <p className="text-xs text-muted leading-relaxed mt-2">
                   Curated deal flow briefings covering post-revenue AI portfolio scaling ventures requiring institutional expansion capital and private server hosting expansion.
                 </p>
@@ -217,7 +217,7 @@ export default function InvestorNetworkPage() {
             <div className="card p-6 bg-card border border-line flex flex-col justify-between">
               <div>
                 <span className="font-mono text-xs text-muted uppercase font-bold">VC Portfolio Referral</span>
-                <div className="text-2xl font-mono font-bold text-white mt-2 mb-1">Intervention Sprint</div>
+                <div className="text-2xl font-mono font-bold text-[var(--text-primary)] mt-2 mb-1">Intervention Sprint</div>
                 <p className="text-xs text-muted leading-relaxed mt-2">
                   VC partners can refer non-technical portfolio companies into DBERT Incubation to optimize compute costs and build local AI infrastructure.
                 </p>
@@ -235,7 +235,7 @@ export default function InvestorNetworkPage() {
         {/* FAQ Accordion Section */}
         <section className="mb-14 pt-8 border-t border-line">
           <div className="doclabel mb-2">§ 06 — INVESTOR KNOWLEDGE BASE</div>
-          <h2 className="text-2xl font-mono font-bold text-white mb-4">Frequently Asked Investor Questions</h2>
+          <h2 className="text-2xl font-mono font-bold text-[var(--text-primary)] mb-4">Frequently Asked Investor Questions</h2>
           <div className="measure">
             <FAQAccordion items={faqs} />
           </div>
@@ -244,20 +244,20 @@ export default function InvestorNetworkPage() {
         {/* Related Venture Studio Mesh */}
         <section className="mb-12 pt-8 border-t border-line">
           <div className="doclabel mb-2">§ 07 — RELATED STUDIO DIVISIONS &amp; LEGAL FRAMEWORKS</div>
-          <h2 className="text-2xl font-mono font-bold text-white mb-4">Explore Definitive Venture Resources</h2>
+          <h2 className="text-2xl font-mono font-bold text-[var(--text-primary)] mb-4">Explore Definitive Venture Resources</h2>
           <div className="grid gap-4 md:grid-cols-3">
             <div className="card p-4 bg-card border border-line">
-              <h3 className="font-mono text-sm font-bold text-white mb-1">Services-Against-Equity Track</h3>
+              <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Services-Against-Equity Track</h3>
               <p className="text-xs text-muted mb-3">Review how we invest senior software engineering squads in exchange for milestone corporate equity.</p>
               <Link href="/startups/services/equity" className="accent-link text-xs">Explore Equity Model &rarr;</Link>
             </div>
             <div className="card p-4 bg-card border border-line">
-              <h3 className="font-mono text-sm font-bold text-white mb-1">Compute Funding &amp; Micro-Grants</h3>
+              <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Compute Funding &amp; Micro-Grants</h3>
               <p className="text-xs text-muted mb-3">Discover our non-dilutive milestone compute server grants up to ₹5,00,000 designed to preserve cash runway.</p>
               <Link href="/startups/services/funding" className="accent-link text-xs">View Compute Grants &rarr;</Link>
             </div>
             <div className="card p-4 bg-card border border-line">
-              <h3 className="font-mono text-sm font-bold text-white mb-1">Active Venture Portfolio</h3>
+              <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Active Venture Portfolio</h3>
               <p className="text-xs text-muted mb-3">Browse our active commercial startups operating inside the DBERT Labs incubator ecosystem.</p>
               <Link href="/startups/portfolio" className="accent-link text-xs">Browse Startup Portfolio &rarr;</Link>
             </div>
@@ -267,8 +267,8 @@ export default function InvestorNetworkPage() {
         {/* Bottom Call to Action */}
         <section className="pt-8 border-t border-line">
           <div className="doclabel mb-2">§ 08 — JOIN THE NETWORK</div>
-          <div className="bento-card callout p-8 bg-zinc-900 border border-line text-center rounded-lg">
-            <h2 className="text-3xl font-mono font-bold text-white mb-2">Ready to Gain Access to Technically Validated Deal Flow?</h2>
+          <div className="bento-card callout p-8 bg-[var(--surface-card)] border border-line text-center rounded-lg">
+            <h2 className="text-3xl font-mono font-bold text-[var(--text-primary)] mb-2">Ready to Gain Access to Technically Validated Deal Flow?</h2>
             <p className="text-sm text-muted max-w-2xl mx-auto mb-6">
               Partner with DBERT Labs to invest in resilient, sovereign artificial intelligence ventures backed by verified code repositories and dedicated industrial engineering squads.
             </p>

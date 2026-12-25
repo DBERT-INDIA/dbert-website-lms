@@ -496,7 +496,7 @@ export const LAUNCHPAD_DOMAINS: Record<string, LaunchpadDomain> = {
         topics: [
           'OWASP Top 10: exploiting and remediating SQL Injection, Cross-Site Scripting (XSS), BOLA/IDOR, and SSRF flaws.',
           'Proxy intercept tools: auditing HTTP traffic, fuzzing parameters, and testing authentication flows with Burp Suite.',
-          'SOC monitoring: triaging alerts, analyzing security logs in SIEM (Splunk/Elastic), and following incident response playbooks.',
+          'SOC monitoring: triaging alerts, analyzing security logs in Wazuh SIEM / Elastic, and following incident response playbooks.',
           'Capstone Shipment: Conducting a full-scope penetration test on a test environment and drafting a CVSS-scored remediation report.'
         ]
       }

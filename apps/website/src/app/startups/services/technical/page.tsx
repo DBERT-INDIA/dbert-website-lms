@@ -145,7 +145,7 @@ export default function TechnicalServicePage() {
         </h2>
         <div className="bento-grid-3">
           <div className="bento-card">
-            <h3 className="block-title font-mono text-sm uppercase text-white mb-2">
+            <h3 className="block-title font-mono text-sm uppercase text-[var(--text-primary)] mb-2">
               1. Framework &amp; Agent Design
             </h3>
             <p className="prose-sm text-muted">
@@ -159,7 +159,7 @@ export default function TechnicalServicePage() {
           </div>
 
           <div className="bento-card">
-            <h3 className="block-title font-mono text-sm uppercase text-white mb-2">
+            <h3 className="block-title font-mono text-sm uppercase text-[var(--text-primary)] mb-2">
               2. Vector Index Optimization
             </h3>
             <p className="prose-sm text-muted">
@@ -173,7 +173,7 @@ export default function TechnicalServicePage() {
           </div>
 
           <div className="bento-card">
-            <h3 className="block-title font-mono text-sm uppercase text-white mb-2">
+            <h3 className="block-title font-mono text-sm uppercase text-[var(--text-primary)] mb-2">
               3. MLOps &amp; CI/CD Pipelines
             </h3>
             <p className="prose-sm text-muted">
@@ -198,13 +198,13 @@ export default function TechnicalServicePage() {
 
         <div className="grid gap-6 md:grid-cols-2 my-4">
           <div className="card p-6 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-2">Zero Public Training Vulnerability</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">Zero Public Training Vulnerability</h3>
             <p className="text-xs text-muted">
               By routing analytical pipelines through hardened on-premise Ollama or vLLM container endpoints, we guarantee that zero corporate customer queries or proprietary databases ever inadvertently feed commercial third-party training datasets.
             </p>
           </div>
           <div className="card p-6 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-2">Automated Resilience Testing</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">Automated Resilience Testing</h3>
             <p className="text-xs text-muted">
               We subject your backend API microservices and database read/write replicas to automated simulated load bursts—ensuring graceful degradation, predictive throttling, and zero memory exhaustion during abrupt traffic surges.
             </p>
@@ -224,7 +224,7 @@ export default function TechnicalServicePage() {
           <div className="card p-6 bg-card border border-line flex flex-col justify-between">
             <div>
               <span className="font-mono text-xs text-muted uppercase">Equity Incubation</span>
-              <div className="text-2xl font-mono font-bold text-white mt-2 mb-1">2% &ndash; 6% <span className="text-xs text-muted font-normal">Equity</span></div>
+              <div className="text-2xl font-mono font-bold text-[var(--text-primary)] mt-2 mb-1">2% &ndash; 6% <span className="text-xs text-muted font-normal">Equity</span></div>
               <p className="text-xs text-muted mt-2">Designed for pre-seed Indian AI startups requiring full technical co-development without draining seed capital reserves.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>Dedicated senior full-stack AI engineering squad</li>
@@ -236,10 +236,10 @@ export default function TechnicalServicePage() {
           </div>
 
           <div className="card p-6 bg-card border-2 border-accent relative flex flex-col justify-between">
-            <div className="absolute -top-3 right-4 bg-accent text-zinc-950 font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded">Fastest Velocity</div>
+            <div className="absolute -top-3 right-4 bg-[var(--accent)] text-white font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded">Fastest Velocity</div>
             <div>
               <span className="font-mono text-xs text-accent uppercase">Sprint Co-Development</span>
-              <div className="text-2xl font-mono font-bold text-emerald-400 mt-2 mb-1">₹95,000 <span className="text-xs text-muted font-normal">/ sprint</span></div>
+              <div className="text-2xl font-mono font-bold text-[var(--ok)] mt-2 mb-1">₹95,000 <span className="text-xs text-muted font-normal">/ sprint</span></div>
               <p className="text-xs text-muted mt-2">Two-week intensive code execution sprints for established venture teams building specialized RAG or LLM integrations.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>Dedicated paired engineering &amp; PR reviews</li>
@@ -253,7 +253,7 @@ export default function TechnicalServicePage() {
           <div className="card p-6 bg-card border border-line flex flex-col justify-between">
             <div>
               <span className="font-mono text-xs text-muted uppercase">Architecture Audit</span>
-              <div className="text-2xl font-mono font-bold text-white mt-2 mb-1">₹45,000 <span className="text-xs text-muted font-normal">flat fee</span></div>
+              <div className="text-2xl font-mono font-bold text-[var(--text-primary)] mt-2 mb-1">₹45,000 <span className="text-xs text-muted font-normal">flat fee</span></div>
               <p className="text-xs text-muted mt-2">Comprehensive 7-day technical evaluation, database schema review, and latency remediation blueprint.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>Complete repository AST &amp; schema audit</li>
@@ -292,17 +292,17 @@ export default function TechnicalServicePage() {
         <h2 className="section-title mb-4">Explore Complementary Venture Services</h2>
         <div className="grid gap-4 md:grid-cols-3">
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Cloud &amp; AI Infrastructure</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Cloud &amp; AI Infrastructure</h3>
             <p className="text-xs text-muted mb-3">Provision private GPU clusters, local Ollama runtime registries, and secure virtual private network configurations.</p>
             <Link href="/startups/services/infrastructure" className="accent-link text-xs">View Infrastructure Service &rarr;</Link>
           </div>
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Hiring &amp; Team Support</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Hiring &amp; Team Support</h3>
             <p className="text-xs text-muted mb-3">Access DBERT Labs directory of 1,500+ vetted AI engineering fellows trained on real production codebases.</p>
             <Link href="/startups/services/hiring" className="accent-link text-xs">View Hiring Support &rarr;</Link>
           </div>
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">DBERT Chat Product</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">DBERT Chat Product</h3>
             <p className="text-xs text-muted mb-3">Deploy air-gapped conversational agent interfaces running over your proprietary operational database registers.</p>
             <Link href="/ai-solutions/products/dbert-chat" className="accent-link text-xs">View DBERT Chat &rarr;</Link>
           </div>

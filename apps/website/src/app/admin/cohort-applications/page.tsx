@@ -42,6 +42,9 @@ export default async function CohortApplicationsPage() {
           </p>
         </div>
         <div className={s.headActions}>
+          <Link href="/admin/recruitment" className="btn btn-outline btn-sm">
+            Recruitment CRM
+          </Link>
           <Link href="/admin/leads" className="btn btn-outline btn-sm">
             ← Leads Dashboard
           </Link>

@@ -3,10 +3,19 @@ import Link from 'next/link';
 import { pageMetadata } from '@/lib/seo';
 import Reveal from '@/components/ui/Reveal';
 import HandNote from '@/components/ui/HandNote';
+import InternshipsBoardClient from '@/components/r3-pages/InternshipsBoardClient';
+import { fetchLmsOpportunities } from '@/lib/lmsOpportunities';
 
+export const revalidate = 300;
 export const metadata = pageMetadata('/internships');
 
-export default function InternshipsHubPage() {
+export default async function InternshipsHubPage() {
+  const liveFeed = await fetchLmsOpportunities({ type: 'internship', source: 'post', limit: 9 });
+  const liveDomainTotals = new Map(
+    (liveFeed?.domain_totals || []).map((dt) => [dt.slug, dt.total_openings])
+  );
+  const totalPortalOpenings = (liveFeed?.domain_totals || []).reduce((acc, d) => acc + (d.total_openings || 0), 0);
+  const liveInternships = liveFeed?.items || [];
   const domains = [
     {
       slug: 'full-stack-development',
@@ -14,7 +23,7 @@ export default function InternshipsHubPage() {
       badge: 'Most Popular',
       desc: 'Build production web apps with React 19, Next.js App Router, TypeScript, and PostgreSQL with pgvector indexing.',
       openings: '1,420+ Live Openings',
-      placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+      placement: 'Live Production Repo Sprint & Dedicated Placement Support',
       citySlugs: [
         { slug: 'remote', label: 'Remote' },
         { slug: 'bengaluru', label: 'Bengaluru' },
@@ -28,7 +37,7 @@ export default function InternshipsHubPage() {
       badge: 'Trending #1',
       desc: 'Construct autonomous AI workflow agents with LangGraph, CrewAI tool-calling loops, and local vLLM / Ollama runtimes.',
       openings: '890+ Live Openings',
-      placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+      placement: 'Live Production Repo Sprint & Dedicated Placement Support',
       citySlugs: [
         { slug: 'remote', label: 'Remote' },
         { slug: 'bengaluru', label: 'Bengaluru' },
@@ -42,7 +51,7 @@ export default function InternshipsHubPage() {
       badge: 'High Demand',
       desc: 'Engineer SQL query pipelines, programmatically normalise datasets with Pandas, and construct interactive Metabase/Power BI dashboards.',
       openings: '1,150+ Live Openings',
-      placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+      placement: 'Live Production Repo Sprint & Dedicated Placement Support',
       citySlugs: [
         { slug: 'remote', label: 'Remote' },
         { slug: 'delhi-ncr', label: 'Delhi NCR' },
@@ -56,7 +65,7 @@ export default function InternshipsHubPage() {
       badge: 'Fast-Track',
       desc: 'Write concurrent Playwright scrapers, configure Celery/Redis task workers, and automate high-throughput data extraction.',
       openings: '740+ Live Openings',
-      placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+      placement: 'Live Production Repo Sprint & Dedicated Placement Support',
       citySlugs: [
         { slug: 'remote', label: 'Remote' },
         { slug: 'pune', label: 'Pune' },
@@ -70,7 +79,7 @@ export default function InternshipsHubPage() {
       badge: 'Infrastructure',
       desc: 'Deploy Docker microservices, configure Kubernetes clusters, build automated GitHub Actions CI/CD pipelines, and manage AWS EC2/VPC.',
       openings: '620+ Live Openings',
-      placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+      placement: 'Live Production Repo Sprint & Dedicated Placement Support',
       citySlugs: [
         { slug: 'remote', label: 'Remote' },
         { slug: 'bengaluru', label: 'Bengaluru' },
@@ -84,7 +93,7 @@ export default function InternshipsHubPage() {
       badge: 'Design Track',
       desc: 'Design component libraries, auto-layout tokens, UX research journeys, and interactive high-fidelity prototypes in Figma.',
       openings: '580+ Live Openings',
-      placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+      placement: 'Live Production Repo Sprint & Dedicated Placement Support',
       citySlugs: [
         { slug: 'remote', label: 'Remote' },
         { slug: 'mumbai', label: 'Mumbai' },
@@ -98,7 +107,7 @@ export default function InternshipsHubPage() {
       badge: 'High Security',
       desc: 'Audit web endpoints for OWASP Top 10 vulnerabilities, conduct network pen-testing with Burp Suite, and implement SOC log pipelines.',
       openings: '490+ Live Openings',
-      placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+      placement: 'Live Production Repo Sprint & Dedicated Placement Support',
       citySlugs: [
         { slug: 'remote', label: 'Remote' },
         { slug: 'bengaluru', label: 'Bengaluru' },
@@ -112,7 +121,7 @@ export default function InternshipsHubPage() {
       badge: 'Cross-Platform',
       desc: 'Develop native-grade cross-platform apps with Flutter, Dart, Riverpod state management, and SQLite offline synchronization.',
       openings: '520+ Live Openings',
-      placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+      placement: 'Live Production Repo Sprint & Dedicated Placement Support',
       citySlugs: [
         { slug: 'remote', label: 'Remote' },
         { slug: 'delhi-ncr', label: 'Delhi NCR' },
@@ -126,7 +135,7 @@ export default function InternshipsHubPage() {
       badge: 'Deep Tech',
       desc: 'Fine-tune open-weights LLMs with LoRA/QLoRA, construct dense vector search with Reciprocal Rank Fusion, and deploy vLLM.',
       openings: '680+ Live Openings',
-      placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+      placement: 'Live Production Repo Sprint & Dedicated Placement Support',
       citySlugs: [
         { slug: 'remote', label: 'Remote' },
         { slug: 'bengaluru', label: 'Bengaluru' },
@@ -140,7 +149,7 @@ export default function InternshipsHubPage() {
       badge: 'Growth Track',
       desc: 'Execute technical SEO, schema optimization, GA4 funnel attribution, and high-intent conversion optimization across products.',
       openings: '460+ Live Openings',
-      placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+      placement: 'Live Production Repo Sprint & Dedicated Placement Support',
       citySlugs: [
         { slug: 'remote', label: 'Remote' },
         { slug: 'bengaluru', label: 'Bengaluru' },
@@ -180,19 +189,19 @@ export default function InternshipsHubPage() {
             Remote Internships Across India
           </h1>
           <HandNote tone="amber">
-            live client repos · 100% Guaranteed Production Internship with Dedicated Placement Assistance ✎
+            live client repos · Dedicated Placement Support across 11 Tracks ✎
           </HandNote>
         </div>
         <p className="lede-wide">
-          Explore over 10,000 verified internship opportunities and startup engineering sprints. Build production software under senior review, secure 100% Guaranteed Production Internship with Dedicated Placement Assistance, and graduate with cryptographic MSME credentials.
+          Explore curated India-eligible internship opportunities and 11 applied engineering sprints. Build production software under senior review, earn verifiable milestone credentials, and receive structured placement support.
         </p>
 
         <div className="flex justify-center gap-3 flex-wrap mt-4">
           <span className="proof-mark proof-mark-signal">
-            <span>⚡ 6,700+ Internships on Portal</span>
+            <span>⚡ {totalPortalOpenings > 0 ? `${totalPortalOpenings.toLocaleString('en-IN')} Curated` : 'Curated'} Internships on Portal</span>
           </span>
           <span className="proof-mark">
-            <span>100% Guaranteed Production Internship with Dedicated Placement Assistance</span>
+            <span>Live Client Repo Sprints &amp; Dedicated Placement Support</span>
           </span>
           <span className="proof-mark">
             <span>✓ Turnitin Originality Rubrics</span>
@@ -218,23 +227,29 @@ export default function InternshipsHubPage() {
               rel="noopener noreferrer"
               className="btn btn-primary btn-lg"
             >
-              Browse 6,700+ Internships on LMS Portal ↗
+              Browse Free External Internships &amp; Jobs ↗
             </a>
-            <a
-              href="https://lms.dbert.in/#signup"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/ojt"
               className="btn btn-outline btn-lg"
             >
-              Apply for Next Cohort (Starts Monday) ↗
-            </a>
+              120h College OJT &amp; Fellowship →
+            </Link>
+            <Link
+              href="/outcomes"
+              className="btn btn-outline btn-lg"
+            >
+              Verified Outcomes →
+            </Link>
           </div>
         </div>
       </div>
 
-      {/* Domain Tracks Grid */}
+      {/* Domain Tracks Grid & Interactive Filterable Listings */}
       <div className="container pad-block">
-        <div className="doclabel mb-2">§ 03 — SPECIALIZED TECHNICAL DOMAINS</div>
+        <InternshipsBoardClient items={liveInternships} fetchError={!liveFeed} />
+
+        <div className="doclabel mb-2" style={{ marginTop: '40px' }}>§ 03 — SPECIALIZED TECHNICAL DOMAINS</div>
         <h2 className="section-title">
           Explore Internships by Domain
         </h2>
@@ -244,10 +259,10 @@ export default function InternshipsHubPage() {
               <div className="card p-6 bg-card border border-line flex flex-col justify-between h-full group hover:border-accent transition-colors">
                 <div>
                   <div className="flex justify-between items-center mb-3">
-                    <span className="tag-chip text-xs font-mono">{domain.badge}</span>
-                    <span className="text-xs font-mono text-emerald-400 font-semibold">{domain.placement}</span>
+                    <span className="tag-chip text-xs font-mono">{liveDomainTotals.get(domain.slug) ? `${liveDomainTotals.get(domain.slug)}+ Live` : domain.badge}</span>
+                    <span className="text-xs font-mono text-[var(--ok)] font-semibold">{domain.placement}</span>
                   </div>
-                  <h3 className="font-mono text-xl font-bold text-white group-hover:text-accent transition-colors mb-2">
+                  <h3 className="font-mono text-xl font-bold text-[var(--text-primary)] group-hover:text-accent transition-colors mb-2">
                     {domain.title}
                   </h3>
                   <p className="text-xs leading-relaxed mb-4 text-[var(--text-secondary)]">
@@ -293,6 +308,12 @@ export default function InternshipsHubPage() {
                     >
                       Inspect 8-Week Course Syllabus &rarr;
                     </Link>
+                  <Link
+                    href={`/remote-internships/${domain.slug}`}
+                    className="text-[11px] font-mono text-center text-accent hover:underline pt-1"
+                  >
+                    Explore Remote Internships by City &rarr;
+                  </Link>
                   </div>
                 </div>
               </div>
@@ -338,6 +359,14 @@ export default function InternshipsHubPage() {
           </div>
         </div>
       </div>
+      <section className="container pad-block">
+        <div className="bento-card p-6 text-center">
+          <h2 className="section-title">Find remote internships by domain and city</h2>
+          <p className="body-copy mb-4">Explore remote internship guidance and current listings for candidates across India.</p>
+          <Link href="/remote-internships" className="btn btn-primary">Browse the Remote Internship Directory →</Link>
+          <Link href="/remote-jobs" className="btn btn-outline ml-3">Explore Remote Jobs →</Link>
+        </div>
+      </section>
     </div>
   );
 }

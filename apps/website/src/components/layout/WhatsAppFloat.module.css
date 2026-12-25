@@ -9,50 +9,35 @@
 /* Floating Bubble */
 .whatsappBubble {
   position: relative;
-  width: 58px;
-  height: 58px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #25D366, #128C7E);
-  border: none;
+  background: var(--ok);
+  border: 1px solid var(--border-strong);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
-  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+  box-shadow: var(--elev-panel);
+  transition: background-color 0.15s var(--ease), transform 0.12s var(--ease);
   outline: none;
 }
 
 .whatsappBubble:hover {
-  transform: scale(1.08);
-  box-shadow: 0 8px 26px rgba(37, 211, 102, 0.6);
+  opacity: 0.94;
 }
 
 .bubbleActive {
-  transform: scale(0.95);
+  transform: scale(0.96);
 }
 
 .bubbleIcon {
   flex-shrink: 0;
-  transition: transform 0.2s ease;
 }
 
-.whatsappBubble:hover .bubbleIcon {
-  transform: rotate(-8deg) scale(1.05);
-}
-
-/* Pulse Ring Animation */
+/* Pulse Ring removed to avoid looping non-live motion */
 .pulseRing {
-  position: absolute;
-  top: -4px;
-  left: -4px;
-  right: -4px;
-  bottom: -4px;
-  border-radius: 50%;
-  border: 2px solid #25D366;
-  opacity: 0;
-  animation: waPulse 2.4s infinite cubic-bezier(0.24, 0, 0.38, 1);
-  pointer-events: none;
+  display: none;
 }
 
 @keyframes waPulse {
@@ -76,15 +61,15 @@
   right: 68px;
   top: 50%;
   transform: translateY(-50%) translateX(6px);
-  background: rgba(15, 23, 42, 0.95);
-  color: #ffffff;
+  background: var(--surface-card);
+  color: var(--text-primary);
   padding: 6px 12px;
   border-radius: 8px;
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: var(--elev-card);
+  border: 1px solid var(--border-strong);
   opacity: 0;
   visibility: hidden;
   transition: all 0.2s ease;
@@ -104,10 +89,10 @@
   right: 0;
   width: 350px;
   max-width: calc(100vw - 32px);
-  background: #0B1120;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--surface-card);
+  border: 1px solid var(--border-strong);
   border-radius: 18px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 1px rgba(255, 255, 255, 0.2);
+  box-shadow: var(--elev-panel);
   overflow: hidden;
   animation: popoverFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   transform-origin: bottom right;
@@ -199,7 +184,7 @@
 }
 
 .sectionLabel {
-  color: #94A3B8;
+  color: var(--text-muted);
   font-size: 11.5px;
   font-weight: 600;
   text-transform: uppercase;
@@ -219,10 +204,10 @@
   align-items: center;
   gap: 8px;
   padding: 8px 12px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-tint);
+  border: 1px solid var(--border-subtle);
   border-radius: 8px;
-  color: #CBD5E1;
+  color: var(--text-secondary);
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
@@ -231,15 +216,15 @@
 }
 
 .topicChip:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
+  background: var(--surface-tint-hover);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
 }
 
 .topicChipActive {
-  background: rgba(37, 211, 102, 0.12) !important;
-  border-color: #25D366 !important;
-  color: #4ADE80 !important;
+  background: var(--ok-soft) !important;
+  border-color: var(--ok) !important;
+  color: var(--ok) !important;
   font-weight: 600;
 }
 
@@ -254,7 +239,7 @@
 
 .fieldLabel {
   display: block;
-  color: #94A3B8;
+  color: var(--text-muted);
   font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
@@ -265,10 +250,10 @@
 .queryTextarea {
   width: 100%;
   box-sizing: border-box;
-  background: rgba(15, 23, 42, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-strong);
   border-radius: 10px;
-  color: #F8FAFC;
+  color: var(--text-primary);
   padding: 10px 12px;
   font-size: 12.5px;
   line-height: 1.5;
@@ -279,20 +264,20 @@
 }
 
 .queryTextarea:focus {
-  border-color: #25D366;
-  box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.2);
+  border-color: var(--ok);
+  box-shadow: 0 0 0 3px var(--ok-soft);
 }
 
 .pageContextPill {
   display: flex;
   align-items: center;
   gap: 6px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--surface-tint);
+  border: 1px solid var(--border-subtle);
   border-radius: 6px;
   padding: 6px 10px;
   font-size: 11px;
-  color: #94A3B8;
+  color: var(--text-muted);
   margin-bottom: 14px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -310,7 +295,7 @@
 }
 
 .contextText strong {
-  color: #E2E8F0;
+  color: var(--text-primary);
 }
 
 .sendBtn {

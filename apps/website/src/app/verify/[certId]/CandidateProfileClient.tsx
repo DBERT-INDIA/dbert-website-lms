@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import s from '../verify.module.css';
 import CertificatePreviewFrame from '../CertificatePreviewFrame';
@@ -8,6 +8,7 @@ import { normalizeDomainToSlug, CANONICAL_DOMAINS } from '@/data/domains.config'
 import type { ProjectRepoInfo } from '@/lib/verification';
 import publishedArticles from '@/data/published_articles.json';
 import { generate9RubricMarks, getGradeTier } from '@/lib/grading';
+import { fetchVentureTeams, type VentureTeamMember } from '@/lib/ventureTeams';
 
 export interface RegistryRecord {
   certId: string;
@@ -51,6 +52,19 @@ export default function CandidateProfileClient({
   whatsAppUrl,
 }: CandidateProfileClientProps) {
   const [activeTab, setActiveTab] = useState<'project' | 'rubrics' | 'endorsement'>('project');
+  const [placement, setPlacement] = useState<VentureTeamMember | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetchVentureTeams().then((data) => {
+      if (!active || !data?.by_cert_id || !cert.certId) return;
+      const hit = data.by_cert_id[cert.certId.toUpperCase()] || null;
+      if (hit) setPlacement(hit);
+    });
+    return () => {
+      active = false;
+    };
+  }, [cert.certId]);
 
   const domainSlug = cert.domain ? normalizeDomainToSlug(cert.domain) : '';
   const domainMeta = domainSlug ? CANONICAL_DOMAINS[domainSlug] : null;
@@ -73,17 +87,17 @@ export default function CandidateProfileClient({
       {/* Top Breadcrumb Hierarchy */}
       <div style={{ marginBottom: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem' }}>
-          <Link href="/verify" style={{ color: '#8A9AB5', textDecoration: 'none' }}>
+          <Link href="/verify" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>
             &larr; Credential Search
           </Link>
-          <span style={{ color: '#475569' }}>/</span>
-          <Link href="/verify/directory" style={{ color: '#8A9AB5', textDecoration: 'none' }}>
+          <span style={{ color: 'var(--text-faint)' }}>/</span>
+          <Link href="/verify/directory" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>
             Pre-Vetted Directory
           </Link>
           {domainMeta && (
             <>
-              <span style={{ color: '#475569' }}>/</span>
-              <Link href={`/verify/directory/${domainMeta.slug}`} style={{ color: '#38BDF8', textDecoration: 'none', fontWeight: 600 }}>
+              <span style={{ color: 'var(--text-faint)' }}>/</span>
+              <Link href={`/verify/directory/${domainMeta.slug}`} style={{ color: 'var(--accent)', textDecoration: 'none', fontWeight: 600 }}>
                 {domainMeta.shortName}
               </Link>
             </>
@@ -91,7 +105,7 @@ export default function CandidateProfileClient({
         </div>
 
         {isVerified && (
-          <Link href="/hire/pre-vetted-engineers" style={{ fontSize: '0.82rem', fontWeight: 600, color: '#C89945', textDecoration: 'none' }}>
+          <Link href="/hire/pre-vetted-engineers" style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--accent-warm)', textDecoration: 'none' }}>
             Learn about DBERT 4-Stage Vetting &rarr;
           </Link>
         )}
@@ -163,8 +177,19 @@ export default function CandidateProfileClient({
                   <span>RECORD ON FILE &middot; SPRINTS IN PROGRESS</span>
                 </div>
               ) : (
-                <div className={s.domainPill} style={{ background: 'rgba(56, 189, 248, 0.12)', borderColor: '#38BDF8', color: '#38BDF8' }}>
-                  <span>●</span> Pre-Vetted {cert.domain || 'Software'} Engineer
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
+                  <div className={s.domainPill}>
+                    <span>●</span> Pre-Vetted {cert.domain || 'Software'} Engineer
+                  </div>
+                  {placement && (
+                    <Link
+                      href={placement.projectPageUrl}
+                      className={s.domainPill}
+                      style={{ background: 'var(--ok-soft)', borderColor: 'var(--ok-border)', color: 'var(--ok)', textDecoration: 'none' }}
+                    >
+                      <span>🚀</span> Company Partner · {placement.positionTitle} @ {placement.projectTitle} &rarr;
+                    </Link>
+                  )}
                 </div>
               )}
 
@@ -185,9 +210,9 @@ export default function CandidateProfileClient({
                   {cert.isProvisional && <span className={s.provisionalLockBadge}>Locked</span>}
                 </span>
                 <span className={s.tileValue}>
-                  {scoreNum}<span style={{ fontSize: '0.75rem', fontWeight: 500, color: '#94a3b8' }}>/100</span>
+                  {scoreNum}<span style={{ fontSize: '0.75rem', fontWeight: 500, color: 'var(--text-muted)' }}>/100</span>
                 </span>
-                <span className={s.tileSub} style={{ color: '#34d399' }}>
+                <span className={s.tileSub} style={{ color: 'var(--ok)' }}>
                   {displayGrade}
                 </span>
               </div>
@@ -197,16 +222,16 @@ export default function CandidateProfileClient({
                   Program Tenure
                   {cert.isProvisional && <span className={s.provisionalLockBadge}>Pending Form</span>}
                 </span>
-                <span className={s.tileValue} style={{ fontSize: '1rem', color: '#fcd34d' }}>2 Months</span>
-                <span className={s.tileSub} style={{ color: '#94a3b8' }}>
+                <span className={s.tileValue} style={{ fontSize: '1rem', color: 'var(--signal)' }}>2 Months</span>
+                <span className={s.tileSub} style={{ color: 'var(--text-muted)' }}>
                   {cert.duration || 'August to October 2026'}
                 </span>
               </div>
 
               <div className={`${s.metricTile} ${s.metricTileCyan}`}>
                 <span className={s.tileLabel}>Plagiarism Index</span>
-                <span className={s.tileValue} style={{ fontSize: '1rem', color: '#38bdf8' }}>&lt; 3.0%</span>
-                <span className={s.tileSub} style={{ color: '#94a3b8' }}>Turnitin Authenticated</span>
+                <span className={s.tileValue} style={{ fontSize: '1rem', color: 'var(--accent)' }}>&lt; 3.0%</span>
+                <span className={s.tileSub} style={{ color: 'var(--text-muted)' }}>Turnitin Authenticated</span>
               </div>
             </div>
 
@@ -238,7 +263,7 @@ export default function CandidateProfileClient({
 
               <div className={s.metaRow}>
                 <span className={s.metaColLabel}>Permanent Intern ID</span>
-                <span className={s.codeVal} style={{ color: '#cbd5e1' }}>{cert.internId || 'DBERT-INT'}</span>
+                <span className={s.codeVal} style={{ color: 'var(--text-secondary)' }}>{cert.internId || 'DBERT-INT'}</span>
               </div>
 
               <div className={s.metaRow}>
@@ -306,9 +331,9 @@ export default function CandidateProfileClient({
                         alignItems: 'center',
                         justifyContent: 'center',
                         gap: '6px',
-                        background: '#0F1E19',
+                        background: 'var(--ok-soft)',
                         border: '1px solid rgba(16, 185, 129, 0.4)',
-                        color: '#34D399',
+                        color: 'var(--ok)',
                         fontWeight: 700,
                         fontSize: '12.5px',
                         padding: '10px 14px',
@@ -379,7 +404,7 @@ export default function CandidateProfileClient({
                       gap: '6px',
                       background: 'rgba(16, 185, 129, 0.15)',
                       border: '1px solid rgba(16, 185, 129, 0.35)',
-                      color: '#34D399',
+                      color: 'var(--ok)',
                       fontWeight: 600,
                       fontSize: '12.5px',
                       padding: '8px 14px',
@@ -420,7 +445,7 @@ export default function CandidateProfileClient({
                     <rect x="3" y="11" width="18" height="11" rx="2" ry="2" strokeWidth="2"/>
                     <path d="M7 11V7a5 5 0 0 1 10 0v4" strokeWidth="2"/>
                   </svg>
-                  <span style={{ color: '#fbbf24', fontWeight: 600 }}>Status: Provisional · Sprints in Progress</span>
+                  <span style={{ color: 'var(--signal)', fontWeight: 600 }}>Status: Provisional · Sprints in Progress</span>
                 </>
               ) : (
                 <>
@@ -499,7 +524,7 @@ export default function CandidateProfileClient({
             {matchingArticle && (
               <div style={{
                 gridColumn: '1 / -1',
-                background: 'linear-gradient(135deg, rgba(226, 185, 111, 0.12) 0%, rgba(15, 23, 42, 0.95) 100%)',
+                background: 'linear-gradient(135deg, var(--accent-warm-soft) 0%, var(--surface-card) 100%)',
                 border: '1.5px solid rgba(226, 185, 111, 0.4)',
                 borderRadius: '12px',
                 padding: '1.25rem 1.5rem',
@@ -510,13 +535,13 @@ export default function CandidateProfileClient({
                 gap: '1rem',
               }}>
                 <div>
-                  <div style={{ color: '#E2B96F', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.25rem' }}>
+                  <div style={{ color: 'var(--accent-warm)', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.25rem' }}>
                     ★ Published Peer-Reviewed Case Study
                   </div>
-                  <div style={{ color: '#F8FAFC', fontSize: '1.05rem', fontWeight: 700 }}>
+                  <div style={{ color: 'var(--text-primary)', fontSize: '1.05rem', fontWeight: 700 }}>
                     {matchingArticle.title}
                   </div>
-                  <div style={{ color: '#94A3B8', fontSize: '0.8125rem', marginTop: '0.2rem' }}>
+                  <div style={{ color: 'var(--text-muted)', fontSize: '0.8125rem', marginTop: '0.2rem' }}>
                     Published on DBERT Sovereign Engineering Journal &bull; Verified Turnitin Clearance
                   </div>
                 </div>
@@ -587,7 +612,7 @@ export default function CandidateProfileClient({
         {/* TAB 3: OFFICIAL RECOMMENDATION */}
         {activeTab === 'endorsement' && (
           <div className={s.endorsementCard}>
-            <div style={{ fontFamily: 'var(--font-m)', fontSize: '0.74rem', color: '#38bdf8', fontWeight: 700, textTransform: 'uppercase' }}>
+            <div style={{ fontFamily: 'var(--font-m)', fontSize: '0.74rem', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase' }}>
               Institutional Letter of Recommendation &amp; Performance Appraisal
             </div>
             <p className={s.endorseQuote}>
@@ -603,8 +628,8 @@ export default function CandidateProfileClient({
       {/* Recruiter Guarantee Card (Shown for verified candidates) */}
       {isVerified && (
         <div style={{
-          background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
-          border: '1px solid #334155',
+          background: 'linear-gradient(135deg, var(--surface-card) 0%, var(--surface-raised) 100%)',
+          border: '1px solid var(--border-strong)',
           borderRadius: '14px',
           padding: '24px 28px',
           marginTop: '32px',
@@ -615,13 +640,13 @@ export default function CandidateProfileClient({
           gap: '20px',
         }}>
           <div>
-            <span style={{ fontSize: '11px', fontWeight: 800, color: '#C89945', textTransform: 'uppercase', letterSpacing: '0.08em', display: 'block', marginBottom: '4px' }}>
+            <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--accent-warm)', textTransform: 'uppercase', letterSpacing: '0.08em', display: 'block', marginBottom: '4px' }}>
               ⭐ Hiring Guarantee for Employers
             </span>
-            <h4 style={{ margin: '0 0 6px 0', fontSize: '17px', fontWeight: 800, color: '#FFFFFF' }}>
+            <h4 style={{ margin: '0 0 6px 0', fontSize: '17px', fontWeight: 800, color: 'var(--text-primary)' }}>
               14-Day Risk-Free Trial &amp; Zero Placement Fees
             </h4>
-            <p style={{ margin: 0, fontSize: '13px', color: '#94A3B8', maxWidth: '600px', lineHeight: 1.5 }}>
+            <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-muted)', maxWidth: '600px', lineHeight: 1.5 }}>
               Evaluate this candidate directly in your repository. If they aren’t the right fit, pay nothing during the trial period. Zero recruitment commissions.
             </p>
           </div>

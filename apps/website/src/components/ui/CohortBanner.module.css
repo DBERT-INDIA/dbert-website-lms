@@ -2,7 +2,7 @@
 
 .banner {
   background-color: var(--accent);
-  color: #fff;
+  color: var(--text-on-accent);
   padding: 12px 20px;
   text-align: center;
   font-weight: 600;

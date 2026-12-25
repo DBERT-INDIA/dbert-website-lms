@@ -72,3 +72,13 @@ export type ProjectContributor = Prisma.ProjectContributorModel
  * 
  */
 export type CohortApplication = Prisma.CohortApplicationModel
+/**
+ * Model CareerJobApplication
+ * 
+ */
+export type CareerJobApplication = Prisma.CareerJobApplicationModel
+/**
+ * Model InstitutePartnershipInquiry
+ * 
+ */
+export type InstitutePartnershipInquiry = Prisma.InstitutePartnershipInquiryModel

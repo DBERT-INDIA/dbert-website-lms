@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import DirectoryClient, { type CandidateDirectoryItem } from '../DirectoryClient';
+import DomainEcosystemMesh from '@/components/programs/DomainEcosystemMesh';
 import directoryData from '@/data/directory_candidates.json';
 import {
   CANONICAL_DOMAINS,
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: DomainPageProps): Promise<Met
   const domain = getDomainBySlug(domainSlug);
   if (!domain) {
     return {
-      title: 'Domain Directory | DBERT Pre-Vetted Talent',
+      title: 'Domain Directory — Pre-Vetted Talent',
       description: 'Search DBERT verified software engineers and AI developers with audited production code and evaluation dossiers.',
     };
   }
@@ -167,8 +168,8 @@ export default async function DomainDirectoryPage({ params }: DomainPageProps) {
       <section style={{ maxWidth: '1200px', margin: '48px auto 64px', padding: '0 16px' }}>
         <div
           style={{
-            background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
-            border: '1px solid #334155',
+            background: 'linear-gradient(135deg, var(--surface-card) 0%, var(--surface-raised) 100%)',
+            border: '1px solid var(--border-strong)',
             borderRadius: '14px',
             padding: '28px 32px',
             marginBottom: '48px',
@@ -184,7 +185,7 @@ export default async function DomainDirectoryPage({ params }: DomainPageProps) {
               style={{
                 fontSize: '12px',
                 fontWeight: 800,
-                color: 'var(--gold, #C89945)',
+                color: 'var(--accent-warm)',
                 textTransform: 'uppercase',
                 letterSpacing: '0.08em',
                 display: 'block',
@@ -197,7 +198,7 @@ export default async function DomainDirectoryPage({ params }: DomainPageProps) {
               style={{
                 fontSize: '22px',
                 fontWeight: 800,
-                color: '#FFFFFF',
+                color: 'var(--text-primary)',
                 margin: '0 0 8px 0',
                 lineHeight: 1.25,
               }}
@@ -207,7 +208,7 @@ export default async function DomainDirectoryPage({ params }: DomainPageProps) {
             <p
               style={{
                 fontSize: '14.5px',
-                color: '#94A3B8',
+                color: 'var(--text-muted)',
                 margin: 0,
                 maxWidth: '650px',
                 lineHeight: 1.5,
@@ -247,7 +248,7 @@ export default async function DomainDirectoryPage({ params }: DomainPageProps) {
               style={{
                 fontSize: '12px',
                 fontWeight: 800,
-                color: '#38BDF8',
+                color: 'var(--accent)',
                 textTransform: 'uppercase',
                 letterSpacing: '0.08em',
               }}
@@ -258,7 +259,7 @@ export default async function DomainDirectoryPage({ params }: DomainPageProps) {
               style={{
                 fontSize: '24px',
                 fontWeight: 800,
-                color: '#FFFFFF',
+                color: 'var(--text-primary)',
                 margin: '6px 0 0 0',
               }}
             >
@@ -278,8 +279,8 @@ export default async function DomainDirectoryPage({ params }: DomainPageProps) {
               <div
                 key={idx}
                 style={{
-                  background: '#0F172A',
-                  border: '1px solid #1E293B',
+                  background: 'var(--surface-card)',
+                  border: '1px solid var(--border-subtle)',
                   borderRadius: '12px',
                   padding: '20px 24px',
                 }}
@@ -288,20 +289,20 @@ export default async function DomainDirectoryPage({ params }: DomainPageProps) {
                   style={{
                     fontSize: '16px',
                     fontWeight: 700,
-                    color: '#F8FAFC',
+                    color: 'var(--text-primary)',
                     margin: '0 0 8px 0',
                     display: 'flex',
                     alignItems: 'center',
                     gap: '10px',
                   }}
                 >
-                  <span style={{ color: 'var(--gold, #C89945)', fontSize: '18px' }}>Q:</span>
+                  <span style={{ color: 'var(--accent-warm)', fontSize: '18px' }}>Q:</span>
                   {faq.question}
                 </h3>
                 <p
                   style={{
                     fontSize: '14px',
-                    color: '#94A3B8',
+                    color: 'var(--text-muted)',
                     lineHeight: 1.6,
                     margin: 0,
                     paddingLeft: '28px',
@@ -313,6 +314,11 @@ export default async function DomainDirectoryPage({ params }: DomainPageProps) {
             ))}
           </div>
         </div>
+        {/* Ecosystem Pathways & 18-City Corridor */}
+        <DomainEcosystemMesh
+          domainSlug={domain.slug === 'ai-machine-learning' ? 'machine-learning' : domain.slug}
+          currentSurface="directory"
+        />
       </section>
     </>
   );

@@ -5,39 +5,41 @@
  * merchant UPI coordinates, and contact hotlines across the DBERT Next.js website.
  */
 
+import catalog from '../../public/program-catalog.json';
+
 export const PRICING_CONFIG = {
   // Canonical 3-Program Tuition Schedule (INR) — All Programs Unified to 2 Months (8 Weeks)
-  launchpadFee: 7999,
-  accelerateFee: 4999,
-  fellowshipFee: 1999,
+  launchpadFee: catalog.launchpad,
+  accelerateFee: catalog.accelerate,
+  fellowshipFee: catalog.fellowship,
   programDurationLabel: '2 Months (8 Weeks)',
 
-  // Fellowship (₹1,999) internal 2-step ledger & statutory verification
-  cautionDeposit: 499,
-  balancePayable: 1500,
-  totalProgramFee: 1999,
-  verificationFee: 299,
+  // Fellowship (₹1,999) & Security Deposit (₹499 -> ₹1,500 upgrade) track coordinates
+  cautionDeposit: catalog.deposit,
+  balancePayable: catalog.balance,
+  totalProgramFee: catalog.fellowship,
+  legacyVerificationRetired: true,
 
   programs: {
     launchpad: {
       name: 'DBERT Launchpad',
       level: 'Beginner · 0-to-1 Foundations',
       duration: '2 Months (8 Weeks)',
-      fee: 7999,
+      fee: catalog.launchpad,
       href: '/learners/launchpad',
     },
     accelerate: {
       name: 'DBERT Accelerate',
       level: 'Intermediate · Applied Industrial Sprints',
       duration: '2 Months (8 Weeks)',
-      fee: 4999,
+      fee: catalog.accelerate,
       href: '/learners/accelerate',
     },
     fellowship: {
       name: 'DBERT Fellowship',
       level: 'Production · Live Client Repo Internship',
       duration: '2 Months (8 Weeks)',
-      fee: 1999,
+      fee: catalog.fellowship,
       href: '/learners/courses',
     },
   },
@@ -65,19 +67,35 @@ export function formatINR(amount: number): string {
   }).format(amount);
 }
 
+export type CheckoutMode = 'direct_1999' | 'upgrade_1500' | 'deposit_499';
+
+export function resolveCheckoutAmount(mode: CheckoutMode = 'direct_1999'): number {
+  if (mode === 'upgrade_1500') return PRICING_CONFIG.balancePayable;
+  if (mode === 'deposit_499') return PRICING_CONFIG.cautionDeposit;
+  return PRICING_CONFIG.totalProgramFee;
+}
+
 /**
  * Generates standard UPI payment URL for 1-tap mobile checkout.
  */
 export function buildUpiUri(params: {
   amount?: number;
+  mode?: CheckoutMode;
   note?: string;
   vpa?: string;
   payeeName?: string;
 }): string {
   const vpa = params.vpa || PRICING_CONFIG.merchantVpa;
   const name = params.payeeName || PRICING_CONFIG.merchantName;
-  const amount = params.amount ?? PRICING_CONFIG.balancePayable;
-  const note = params.note || 'DBERT-BALANCE-1500';
+  const mode = params.mode || 'direct_1999';
+  const amount = params.amount ?? resolveCheckoutAmount(mode);
+  const defaultNote =
+    mode === 'upgrade_1500'
+      ? 'DBERT-UPGRADE-1500'
+      : mode === 'deposit_499'
+        ? 'DBERT-DEPOSIT-499'
+        : 'DBERT-FELLOWSHIP-1999';
+  const note = params.note || defaultNote;
 
   const query = new URLSearchParams({
     pa: vpa,

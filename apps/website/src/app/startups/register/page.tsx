@@ -9,7 +9,7 @@ export const metadata = pageMetadata('/startups/register');
 export default function StartupRegisterPage() {
   return (
     <>
-      <CohortBanner deadlineDate="August 1st, 2026" />
+      <CohortBanner deadlineDate="Rolling 2026/2027 Cohort" />
       <div className="container pad-block">
         <div className="mb-lg center">
           <div className="doclabel justify-center">

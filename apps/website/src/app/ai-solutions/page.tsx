@@ -4,6 +4,7 @@ import StudioInPractice from '@/components/ui/StudioInPractice';
 import AudienceDoors, { type Door } from '@/components/ui/AudienceDoors';
 import FAQAccordion from '@/components/ui/FAQAccordion';
 import TrackedLink from '@/components/ui/TrackedLink';
+import StarsAmbient from '@/components/home-r3/StarsAmbient';
 import { pageMetadata } from '@/lib/seo';
 import s from './ai-solutions.module.css';
 import { Bot, Briefcase, Monitor, ShieldCheck, Cpu } from 'lucide-react';
@@ -103,7 +104,8 @@ export default function AISolutionsLandingPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* ══════════ SECTION 1: HERO (2-COLUMN GRID) ══════════ */}
-      <section className="section-subpage-hero">
+      <section className="section-subpage-hero" style={{ overflow: 'hidden' }}>
+        <StarsAmbient />
         <div className="wrap subpage-hero-grid">
           <div>
             <div className="doclabel">

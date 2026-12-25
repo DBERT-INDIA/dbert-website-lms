@@ -148,16 +148,16 @@ export default function TeamPage() {
 
             {/* Domain Practice Leads */}
             <div className="section-breath">
-              <div className="doclabel mb-2">§ 06 — CORE PRACTICE LEADS</div>
-              <h2>Specialized Domain Mentors</h2>
+              <div className="doclabel mb-2">§ 06 — CORE PRACTICE LEADS &amp; REVIEW SIGN-OFF</div>
+              <h2>Specialized Domain Mentors &amp; Published Capacity</h2>
               <p className="body-copy mb-4">
-                Fellows and incubated startups work directly under senior domain leads who supervise code quality, pull request audits, and architectural milestones.
+                Every fellow&apos;s pull requests across all 11 domains are reviewed and signed off by Principal Architect <strong>Abhinav Sharma</strong> (<a href="https://github.com/ainabhinavsharma" target="_blank" rel="noopener noreferrer" className="ink-link">@ainabhinavsharma</a>) alongside our <strong>4 active domain mentor leads</strong> providing <strong>71 weekly availability slots</strong> across capped cohorts (<strong>Max 15 fellows per mentored domain squad</strong>, ~12:1 active ratio on live venture codebases including <code>Gayatri-Demo#15</code> and <code>Internshipportal#16</code>). Live transparency telemetry: <Link href="/outcomes" className="ink-link">/outcomes</Link>.
               </p>
-              <div className="bento-grid-3">
+              <div className="bento-grid-2">
                 <div className="card card-lift">
                   <span className="tag-chip mb-2">AI Systems</span>
                   <h3 className="card-title text-base mb-1">Agent Architecture &amp; RAG</h3>
-                  <p className="text-xs text-muted">Directs multi-agent workflows, tool routing, fast vector embeddings, and LangChain/LlamaIndex production implementations.</p>
+                  <p className="text-xs text-muted">Directs multi-agent workflows, tool routing, fast vector embeddings, and LangChain/LangGraph production implementations.</p>
                 </div>
                 <div className="card card-lift">
                   <span className="tag-chip mb-2">Full Stack</span>
@@ -168,6 +168,11 @@ export default function TeamPage() {
                   <span className="tag-chip mb-2">Data &amp; Quant</span>
                   <h3 className="card-title text-base mb-1">Data Pipelines &amp; Conformal ML</h3>
                   <p className="text-xs text-muted">Supervises calibration layers, feature engineering, walk-forward validation gates, and compliance monitoring across financial models.</p>
+                </div>
+                <div className="card card-lift">
+                  <span className="tag-chip mb-2">Cybersecurity &amp; AppSec</span>
+                  <h3 className="card-title text-base mb-1">OWASP Top 10, Wazuh SIEM &amp; Remediation PRs</h3>
+                  <p className="text-xs text-muted">Led by Abhinav Sharma &amp; DBERT SecOps reviewers: supervises authorized OWASP Top 10 audits, Burp/Wireshark analysis, Wazuh SIEM sandbox logs, and code-level XSS/upload security PRs (distinct from proprietary Splunk/Sentinel SOC centers).</p>
                 </div>
               </div>
             </div>

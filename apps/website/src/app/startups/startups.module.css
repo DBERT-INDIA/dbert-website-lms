@@ -35,14 +35,14 @@
 }
 
 .serviceCard:hover {
-  border-color: rgba(0, 229, 255, 0.4);
+  border-color: var(--border-accent);
   transform: translateY(-2px);
 }
 
 /* ── Rejection Manifesto (Why We Say No) ──── */
 .sayNoSection {
   background: var(--card);
-  border: 1px solid rgba(255, 180, 84, 0.3);
+  border: 1px solid var(--signal-border);
   border-radius: var(--r-md);
   padding: var(--space-6);
   margin-bottom: var(--space-12);
@@ -161,7 +161,7 @@
 }
 
 .productCard:hover {
-  border-color: rgba(0, 229, 255, 0.35);
+  border-color: var(--border-accent);
   transform: translateY(-2px);
 }
 
@@ -204,7 +204,7 @@
 }
 
 .portfolioCard:hover {
-  border-color: rgba(0, 229, 255, 0.35);
+  border-color: var(--border-accent);
 }
 
 .portfolioTop {
@@ -254,8 +254,8 @@
 }
 
 .metricBar {
-  background-color: rgba(0, 229, 255, 0.08);
-  border: 1px solid rgba(0, 229, 255, 0.2);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--border-accent);
   padding: 10px;
   border-radius: var(--r-sm);
   text-align: center;

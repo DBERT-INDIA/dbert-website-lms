@@ -15,13 +15,13 @@
 }
 
 .faqItem:hover {
-  border-color: rgba(0, 242, 254, 0.35);
-  box-shadow: 0 4px 20px rgba(0, 242, 254, 0.05);
+  border-color: var(--border-accent);
+  box-shadow: var(--elev-card);
 }
 
 .open {
   border-color: var(--accent) !important;
-  box-shadow: 0 8px 24px rgba(0, 242, 254, 0.08) !important;
+  box-shadow: var(--elev-card-hover) !important;
 }
 
 .faqQuestion {

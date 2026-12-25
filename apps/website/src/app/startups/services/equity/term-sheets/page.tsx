@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import FAQAccordion from '@/components/ui/FAQAccordion';
 import { pageMetadata } from '@/lib/seo';
+import { TermSheetClauseExplorer } from '@/components/r3-pages/WaveUtilities';
 import s from '../../../startups.module.css';
 
 export const metadata = pageMetadata('/startups/services/equity/term-sheets');
@@ -85,11 +86,13 @@ export default function TermSheetsPage() {
 
         {/* Disclaimer Warning Card */}
         <div className={`card ${s.disclaimerCard} mb-6 border-l-4 border-amber-500`}>
-          <strong className={`${s.disclaimerTitle} text-amber-400 font-mono text-xs uppercase block mb-1`}>Statutory Legal Disclaimer &amp; Notice</strong>
+          <strong className={`${s.disclaimerTitle} text-[var(--signal)] font-mono text-xs uppercase block mb-1`}>Statutory Legal Disclaimer &amp; Notice</strong>
           <p className={`${s.disclaimerCopy} text-sm text-muted`}>
             The technical equity specifications, annotated contractual clauses, and downloadable reference term sheet templates published below are curated for structural transparency, educational analysis, and startup collaboration modeling. They do not constitute formal binding legal advice. Startup founders must independently consult qualified Indian corporate legal counsel before formally incorporating agreements or legally modifying share capital tables under the Companies Act (2013).
           </p>
         </div>
+
+        <TermSheetClauseExplorer />
 
         {/* The 2% - 8% Co-Development Tier Breakdown */}
         <section className="mb-lg">
@@ -102,7 +105,7 @@ export default function TermSheetsPage() {
             <div className="card p-5 bg-card border border-line flex flex-col justify-between">
               <div>
                 <span className="font-mono text-xs text-accent uppercase tracking-wider">Tier 1 &middot; Advisory Level</span>
-                <h3 className="card-heading-lg mt-1 mb-2 text-white">2% &ndash; 3% Advisory Equity</h3>
+                <h3 className="card-heading-lg mt-1 mb-2 text-[var(--text-primary)]">2% &ndash; 3% Advisory Equity</h3>
                 <p className="text-xs text-muted leading-relaxed mb-4">
                   Targeted at technical founders who possess active internal code execution squads but require experienced senior enterprise systems architecture oversite to avoid scaling bottlenecks and infrastructure security misconfigurations.
                 </p>
@@ -117,10 +120,10 @@ export default function TermSheetsPage() {
             </div>
             
             <div className="card p-5 bg-card border-2 border-accent flex flex-col justify-between relative">
-              <div className="absolute -top-3 right-4 bg-accent text-zinc-950 font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded">Most Deployed</div>
+              <div className="absolute -top-3 right-4 bg-[var(--accent)] text-white font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded">Most Deployed</div>
               <div>
                 <span className="font-mono text-xs text-accent uppercase tracking-wider">Tier 2 &middot; Co-Development</span>
-                <h3 className="card-heading-lg mt-1 mb-2 text-white">4% &ndash; 5% Sprint Equity</h3>
+                <h3 className="card-heading-lg mt-1 mb-2 text-[var(--text-primary)]">4% &ndash; 5% Sprint Equity</h3>
                 <p className="text-xs text-muted leading-relaxed mb-4">
                   Designed for pre-seed founders and domain experts who need complete zero-to-production execution of their initial minimum viable commercial AI product without spending capital on external software development agency invoices.
                 </p>
@@ -137,7 +140,7 @@ export default function TermSheetsPage() {
             <div className="card p-5 bg-card border border-line flex flex-col justify-between">
               <div>
                 <span className="font-mono text-xs text-accent uppercase tracking-wider">Tier 3 &middot; Venture Partner</span>
-                <h3 className="card-heading-lg mt-1 mb-2 text-white">6% &ndash; 8% Venture Equity</h3>
+                <h3 className="card-heading-lg mt-1 mb-2 text-[var(--text-primary)]">6% &ndash; 8% Venture Equity</h3>
                 <p className="text-xs text-muted leading-relaxed mb-4">
                   A deeply integrated structural co-founding partnership. DBERT embeds an elite, specialized applied engineering squad managed directly by senior technical leadership to operate as your acting external AI technology organization.
                 </p>
@@ -164,12 +167,12 @@ export default function TermSheetsPage() {
           <div className="space-y-6">
             
             {/* Clause 1 */}
-            <div className="p-5 bg-zinc-900/60 rounded-lg border border-line">
+            <div className="p-5 bg-[var(--surface-card)] rounded-lg border border-line">
               <div className="flex justify-between align-start mb-2">
-                <h3 className="font-mono text-sm text-white font-bold">Clause 1: Milestone-Gated IP &amp; Code Assignment</h3>
+                <h3 className="font-mono text-sm text-[var(--text-primary)] font-bold">Clause 1: Milestone-Gated IP &amp; Code Assignment</h3>
                 <span className="badge badge-accent font-mono text-xs">Founder Protection</span>
               </div>
-              <p className="font-mono text-xs text-zinc-400 bg-zinc-950 p-3 rounded border border-zinc-800 mb-3 leading-relaxed">
+              <p className="font-mono text-xs text-[var(--text-secondary)] bg-[var(--surface-raised)] p-3 rounded border border-[var(--border-subtle)] mb-3 leading-relaxed">
                 &quot;All intellectual property, proprietary source code commits, custom model weight embeddings, and algorithmic documentation authored by DBERT technical squads under this agreement shall be automatically, irrevocably, and exclusively assigned to the Startup corporate entity immediately upon validation and integration of each designated sprint milestone deliverable into the official main source control branch.&quot;
               </p>
               <p className="text-xs text-muted leading-relaxed">
@@ -178,12 +181,12 @@ export default function TermSheetsPage() {
             </div>
 
             {/* Clause 2 */}
-            <div className="p-5 bg-zinc-900/60 rounded-lg border border-line">
+            <div className="p-5 bg-[var(--surface-card)] rounded-lg border border-line">
               <div className="flex justify-between align-start mb-2">
-                <h3 className="font-mono text-sm text-white font-bold">Clause 2: Anti-Clawback &amp; Shared Execution Risk</h3>
+                <h3 className="font-mono text-sm text-[var(--text-primary)] font-bold">Clause 2: Anti-Clawback &amp; Shared Execution Risk</h3>
                 <span className="badge badge-emerald font-mono text-xs">Zero Financial Risk</span>
               </div>
-              <p className="font-mono text-xs text-zinc-400 bg-zinc-950 p-3 rounded border border-zinc-800 mb-3 leading-relaxed">
+              <p className="font-mono text-xs text-[var(--text-secondary)] bg-[var(--surface-raised)] p-3 rounded border border-[var(--border-subtle)] mb-3 leading-relaxed">
                 &quot;In the event that the Startup commercial venture is formally concluded, restructured, or commercially unsuccessful prior to the realization of a liquidity event or public offering, DBERT expressly waives any right, option, or claim to financial recovery, retrospective labor fee conversion, or cash reimbursement for engineering development sprints rendered.&quot;
               </p>
               <p className="text-xs text-muted leading-relaxed">
@@ -192,12 +195,12 @@ export default function TermSheetsPage() {
             </div>
 
             {/* Clause 3 */}
-            <div className="p-5 bg-zinc-900/60 rounded-lg border border-line">
+            <div className="p-5 bg-[var(--surface-card)] rounded-lg border border-line">
               <div className="flex justify-between align-start mb-2">
-                <h3 className="font-mono text-sm text-white font-bold">Clause 3: Non-Interfering Governance &amp; Pro-Rata Dilution</h3>
+                <h3 className="font-mono text-sm text-[var(--text-primary)] font-bold">Clause 3: Non-Interfering Governance &amp; Pro-Rata Dilution</h3>
                 <span className="badge badge-blue font-mono text-xs">Cap Table Cleanliness</span>
               </div>
-              <p className="font-mono text-xs text-zinc-400 bg-zinc-950 p-3 rounded border border-zinc-800 mb-3 leading-relaxed">
+              <p className="font-mono text-xs text-[var(--text-secondary)] bg-[var(--surface-raised)] p-3 rounded border border-[var(--border-subtle)] mb-3 leading-relaxed">
                 &quot;Advisory Shares issued under this agreement shall constitute standard voting or non-voting common stock equivalents carrying zero blocking rights, veto authority, or preferred operational governance mandates over executive corporate decision-making. Upon the execution of subsequent priced financing rounds, DBERT equity shall subject itself to proportional pro-rata dilution identical to founding common shareholders.&quot;
               </p>
               <p className="text-xs text-muted leading-relaxed">
@@ -209,9 +212,9 @@ export default function TermSheetsPage() {
         </section>
 
         {/* Downloadable Reference Asset Section */}
-        <section className={`card ${s.downloadCard} mb-lg bg-zinc-900 border-2 border-line p-6 text-center`}>
+        <section className={`card ${s.downloadCard} mb-lg bg-[var(--surface-card)] border-2 border-line p-6 text-center`}>
           <div className="doclabel mb-1">§ 04 — OPEN REFERENCE RESOURCE</div>
-          <h3 className="card-title text-xl font-bold text-white mb-2">Download Standard India FAST Term Sheet (.PDF)</h3>
+          <h3 className="card-title text-xl font-bold text-[var(--text-primary)] mb-2">Download Standard India FAST Term Sheet (.PDF)</h3>
           <p className={`${s.downloadCopy} text-sm text-muted max-w-xl mx-auto mb-6`}>
             Access our open-source, non-binding reference template containing explicit vesting schedules (2-year vesting with a standard 6-month cliff), IP assignment schedules, and statutory corporate Indian definitions.
           </p>
@@ -242,7 +245,7 @@ export default function TermSheetsPage() {
         {/* Call to Action Footer */}
         <div className="card bg-card p-8 rounded-lg border border-line text-center">
           <div className="doclabel mb-1">§ 06 — INITIALIZE COLLABORATION</div>
-          <h2 className="card-title text-xl font-bold text-white mb-2">Ready to Build With Aligned Technical Leadership?</h2>
+          <h2 className="card-title text-xl font-bold text-[var(--text-primary)] mb-2">Ready to Build With Aligned Technical Leadership?</h2>
           <p className="text-sm text-muted max-w-lg mx-auto mb-6">
             Submit your pitch deck and architecture summary today. Our senior engineering leadership evaluates incoming proposals on a weekly rolling basis.
           </p>

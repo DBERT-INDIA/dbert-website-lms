@@ -48,6 +48,9 @@ export default async function AdminLeadsPage() {
           <h1 className={s.pageTitle}>DBERT Admin Dashboard</h1>
         </div>
         <div className={s.headActions}>
+          <Link href="/admin/recruitment" className="btn btn-outline btn-sm">
+            Recruitment CRM
+          </Link>
           <Link href="/admin/cohort-applications" className="btn btn-primary btn-sm">
             Aivara Cohort ({pendingCohorts})
           </Link>

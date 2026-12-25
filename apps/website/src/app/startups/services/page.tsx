@@ -241,7 +241,7 @@ export default function StartupServicesHubPage() {
           {/* Frequently Asked Questions Section */}
           <Reveal className="my-12 pt-8 border-t border-line" as="div">
             <div className="doclabel mb-2">§ 05 — INCUBATION KNOWLEDGE BASE</div>
-            <h2 className="text-2xl font-mono font-bold text-white mb-4">Frequently Asked Questions</h2>
+            <h2 className="text-2xl font-mono font-bold text-[var(--text-primary)] mb-4">Frequently Asked Questions</h2>
             <div className="measure">
               <FAQAccordion items={faqs} />
             </div>
@@ -250,20 +250,20 @@ export default function StartupServicesHubPage() {
           {/* Related Solutions Mesh */}
           <Reveal className="my-12 pt-8 border-t border-line" as="div">
             <div className="doclabel mb-2">§ 06 — RELATED ACADEMY SOLUTIONS &amp; HUBS</div>
-            <h2 className="text-2xl font-mono font-bold text-white mb-4">Explore Complementary DBERT Divisions</h2>
+            <h2 className="text-2xl font-mono font-bold text-[var(--text-primary)] mb-4">Explore Complementary DBERT Divisions</h2>
             <div className="grid gap-4 md:grid-cols-3">
               <div className="card p-4 bg-card border border-line">
-                <h3 className="font-mono text-sm font-bold text-white mb-1">Industrial AI Training</h3>
+                <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Industrial AI Training</h3>
                 <p className="text-xs text-muted mb-3">Explore our core apprentice training cohorts where engineers construct production RAG and LLM infrastructures.</p>
                 <Link href="/learners" className="accent-link text-xs">Explore Learners Hub &rarr;</Link>
               </div>
               <div className="card p-4 bg-card border border-line">
-                <h3 className="font-mono text-sm font-bold text-white mb-1">Commercial AI Solutions</h3>
+                <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Commercial AI Solutions</h3>
                 <p className="text-xs text-muted mb-3">Deploy air-gapped enterprise product tools including DBERT Chat, Document AI, and Hiring Automation Suite.</p>
                 <Link href="/ai-solutions/products" className="accent-link text-xs">View Products Suite &rarr;</Link>
               </div>
               <div className="card p-4 bg-card border border-line">
-                <h3 className="font-mono text-sm font-bold text-white mb-1">Private LLM Hosting</h3>
+                <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Private LLM Hosting</h3>
                 <p className="text-xs text-muted mb-3">Inspect physical bare-metal hardware enterprise arrays designed for mathematical customer operational secrecy.</p>
                 <Link href="/ai-solutions/llm-training/private-hosting" className="accent-link text-xs">View Private Hosting &rarr;</Link>
               </div>
@@ -273,8 +273,8 @@ export default function StartupServicesHubPage() {
           {/* CTA Block */}
           <Reveal className="mt-12 pt-8 border-t border-line">
             <div className="doclabel mb-2">§ 07 — INITIATE INCUBATION APPLICATION</div>
-            <div className="bento-card callout p-8 bg-zinc-900 border border-line text-center rounded-lg">
-              <h2 className="text-3xl font-mono font-bold text-white mb-3">Build Together. Launch Faster. Own the Outcome.</h2>
+            <div className="bento-card callout p-8 bg-[var(--surface-card)] border border-line text-center rounded-lg">
+              <h2 className="text-3xl font-mono font-bold text-[var(--text-primary)] mb-3">Build Together. Launch Faster. Own the Outcome.</h2>
               <p className="text-sm text-muted max-w-2xl mx-auto mb-6">
                 Ready to partner with senior AI engineering squads, bypass early cash-burn barriers, unlock non-dilutive compute grants, and ship a production MVP in 90 days? Apply for DBERT Venture Incubation today.
               </p>

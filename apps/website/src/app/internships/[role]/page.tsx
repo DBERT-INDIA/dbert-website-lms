@@ -6,20 +6,27 @@ import {
   GEO_CITIES,
   GEO_ROLES,
   GEO_SHORT_DOMAIN_LABELS,
+  PRIMARY_HUB_CITY_SLUGS,
   buildGeoInternshipDescription,
   buildGeoInternshipTitle,
   generateCityHeadline,
+  isIndexableTierCity,
 } from '@/data/geo_domains.config';
 import TrackLeadCaptureForm from '@/components/forms/TrackLeadCaptureForm';
+import DomainEcosystemMesh from '@/components/programs/DomainEcosystemMesh';
+import { resolveDirectoryTarget } from '@/lib/domainCrossLinks';
 import { MapPin, Briefcase, Award, ShieldCheck, CheckCircle2, ArrowRight, Building, GraduationCap, Banknote } from 'lucide-react';
 import s from '../../learners/learners.module.css';
+
+export const dynamicParams = true;
+export const revalidate = 86400;
 
 interface PageProps {
   params: Promise<{ role: string }>;
 }
 
 export async function generateStaticParams() {
-  const cityParams = Object.keys(GEO_CITIES).map((role) => ({ role }));
+  const cityParams = PRIMARY_HUB_CITY_SLUGS.filter((c) => Boolean(GEO_CITIES[c])).map((role) => ({ role }));
   const roleParams = Object.keys(GEO_ROLES).map((role) => ({ role }));
   return [...cityParams, ...roleParams];
 }
@@ -30,12 +37,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   // Case 1: City Slug
   if (GEO_CITIES[slug]) {
     const city = GEO_CITIES[slug];
+    const indexable = isIndexableTierCity(slug);
+    const canonical = slug === 'remote' ? 'https://dbert.in/remote-internships' : `https://dbert.in/internships/${slug}`;
     const title = `Tech & AI Internships in ${city.shortName} (2027)`;
     const description = `Apply for verified 2-month AI and software internships in ${city.shortName}. Ship client PRs with 1:1 mentor reviews, MSME credentials, and placement support.`;
     return {
       title,
       description,
-      alternates: { canonical: `https://dbert.in/internships/${slug}` },
+      robots: indexable ? undefined : { index: false, follow: true },
+      alternates: {
+        canonical,
+        types: { 'text/markdown': `https://dbert.in/md/internships/${slug}` },
+      },
       openGraph: {
         title: `${title} | DBERT`,
         description,
@@ -49,11 +62,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (GEO_ROLES[slug]) {
     const roleShort = GEO_SHORT_DOMAIN_LABELS[slug] || GEO_ROLES[slug].title;
     const title = `${roleShort} Internships in India (2027)`;
-    const description = `Apply for 2-month ${roleShort} production internships across 18 Indian cities and remote hubs. Ship live PRs with mentor reviews and verified MSME certs.`;
+    const description = `Apply for 2-month ${roleShort} production internships across 223 Indian cities and remote hubs. Ship live PRs with mentor reviews and verified MSME certs.`;
     return {
       title,
       description,
-      alternates: { canonical: `https://dbert.in/internships/${slug}` },
+      alternates: {
+        canonical: `https://dbert.in/internships/${slug}`,
+        types: { 'text/markdown': `https://dbert.in/md/internships/${slug}` },
+      },
       openGraph: {
         title: `${title} | DBERT`,
         description,
@@ -75,7 +91,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       return {
         title,
         description,
-        alternates: { canonical: `https://dbert.in/internships/${slug}` },
+        alternates: {
+        canonical: `https://dbert.in/internships/${slug}`,
+        types: { 'text/markdown': `https://dbert.in/md/internships/${slug}` },
+      },
         openGraph: {
           title: `${title} | DBERT`,
           description,
@@ -127,8 +146,8 @@ export default async function InternshipSlugDispatcher({ params }: PageProps) {
     : `${roleData?.title} Internships`;
 
   const pageSubtitle = cityData
-    ? `Verified venture squad internships across ${cityData.locality}, ${cityData.region}. Build production features, pass Turnitin evaluations, and secure 100% Guaranteed Production Internship with Dedicated Placement Assistance.`
-    : `Verified engineering sprint internships across 18 tech hubs. Build production codebases with senior code reviews and 100% Guaranteed Production Internship with Dedicated Placement Assistance.`;
+    ? `Verified venture squad internships across ${cityData.locality}, ${cityData.region}. Build production features, pass Turnitin evaluations, and secure Live Production Repo Assignment & Dedicated Placement Support.`
+    : `Verified engineering sprint internships across 223 Indian cities. Build production codebases with senior code reviews and Live Production Repo Assignment & Dedicated Placement Support.`;
 
   const headline = isCombined && roleData && cityData
     ? generateCityHeadline(roleData.title, cityData.name)
@@ -136,46 +155,37 @@ export default async function InternshipSlugDispatcher({ params }: PageProps) {
     ? generateCityHeadline('Engineering & AI Internships', cityData.name)
     : roleData
     ? generateCityHeadline(roleData.title, 'Pan-India')
-    : 'Engineering & AI Internships — 100% Guaranteed Production Internship with Dedicated Placement Assistance';
+    : 'Engineering & AI Internships — Live Production Repo Assignment & Dedicated Placement Support';
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'JobPosting',
-        '@id': `https://dbert.in/internships/${slug}#job`,
-        title: pageTitle,
-        description: `<p>${pageSubtitle}</p><p><strong>Outcome:</strong> ${headline}.</p>`,
-        datePosted: '2026-11-01T00:00:00+05:30',
-        validThrough: '2027-06-30T23:59:59+05:30',
-        employmentType: 'INTERN',
-        hiringOrganization: {
-          '@type': 'Organization',
+        '@type': ['EducationalOccupationalProgram', 'Course'],
+        '@id': `https://dbert.in/internships/${slug}#program`,
+        name: pageTitle,
+        description: `${pageSubtitle} ${headline}.`,
+        educationalProgramMode: 'online',
+        timeToComplete: 'P8W',
+        provider: {
+          '@type': 'EducationalOrganization',
           '@id': 'https://dbert.in/#organization',
           name: 'DBERT Technical Council & Venture Studio',
           url: 'https://dbert.in'
         },
-        jobLocation: cityData && cityData.slug !== 'remote'
-          ? {
-              '@type': 'Place',
-              address: {
-                '@type': 'PostalAddress',
-                streetAddress: cityData.street,
-                addressLocality: cityData.locality,
-                addressRegion: cityData.region,
-                postalCode: cityData.postalCode,
-                addressCountry: 'IN'
-              }
-            }
-          : undefined,
-        jobLocationType: (!cityData || cityData.slug === 'remote') ? 'TELECOMMUTE' : undefined,
-
+        offers: {
+          '@type': 'Offer',
+          name: 'DBERT Applied Incubation Fellowship (2 Months)',
+          price: 1999,
+          priceCurrency: 'INR',
+          url: 'https://dbert.in/enroll/1999',
+        },
       }
     ]
   };
 
   return (
-    <div className={s.pageWrapper} style={{ background: '#0a0a0f', minHeight: '100vh', color: '#f8fafc' }}>
+    <div className={s.pageWrapper} style={{ background: 'var(--surface-base)', minHeight: '100vh', color: 'var(--text-primary)' }}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -183,36 +193,36 @@ export default async function InternshipSlugDispatcher({ params }: PageProps) {
 
       <div style={{ maxWidth: 1200, margin: '0 auto', padding: '60px 20px 80px' }}>
         {/* Breadcrumb Navigation */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.85rem', color: '#94a3b8', marginBottom: 24 }}>
-          <Link href="/" style={{ color: '#94a3b8', textDecoration: 'none' }}>Home</Link>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: 24 }}>
+          <Link href="/" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>Home</Link>
           <span>/</span>
-          <Link href="/internships" style={{ color: '#94a3b8', textDecoration: 'none' }}>Internships</Link>
+          <Link href="/internships" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>Internships</Link>
           <span>/</span>
-          <span style={{ color: '#38bdf8', fontWeight: 600 }}>{pageTitle}</span>
+          <span style={{ color: 'var(--accent)', fontWeight: 600 }}>{pageTitle}</span>
         </div>
 
         {/* Hero Section */}
-        <div style={{ marginBottom: 40, borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: 32 }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '4px 12px', background: 'rgba(56,189,248,0.1)', border: '1px solid rgba(56,189,248,0.2)', borderRadius: 20, color: '#38bdf8', fontSize: '0.8rem', fontWeight: 600, marginBottom: 16 }}>
+        <div style={{ marginBottom: 40, borderBottom: '1px solid var(--border-subtle)', paddingBottom: 32 }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '4px 12px', background: 'var(--accent-soft)', border: '1px solid var(--border-accent)', borderRadius: 20, color: 'var(--accent)', fontSize: '0.8rem', fontWeight: 600, marginBottom: 16 }}>
             <ShieldCheck size={14} /> Official DBERT Venture Studio Internship Track
           </div>
-          <h1 style={{ fontSize: '2.5rem', fontWeight: 800, letterSpacing: '-0.02em', marginBottom: 12, color: '#ffffff' }}>
+          <h1 style={{ fontSize: '2.5rem', fontWeight: 800, letterSpacing: '-0.02em', marginBottom: 12, color: 'var(--text-primary)' }}>
             {pageTitle}
           </h1>
-          <p style={{ fontSize: '1.05rem', color: '#94a3b8', maxWidth: 800, lineHeight: 1.6 }}>
+          <p style={{ fontSize: '1.05rem', color: 'var(--text-muted)', maxWidth: 800, lineHeight: 1.6 }}>
             {pageSubtitle}
           </p>
 
           {cityData && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginTop: 20, fontSize: '0.85rem', color: '#cbd5e1' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginTop: 20, fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
               <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <MapPin size={16} style={{ color: '#38bdf8' }} /> {cityData.locality}, {cityData.region}
+                <MapPin size={16} style={{ color: 'var(--accent)' }} /> 100% Remote Cohort · Serving {cityData.locality}, {cityData.region}
               </span>
               <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <Building size={16} style={{ color: '#10b981' }} /> {cityData.street}
+                <Building size={16} style={{ color: 'var(--ok)' }} /> HQ: Delhi NCR (No physical {cityData.shortName} office)
               </span>
               <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <Briefcase size={16} style={{ color: '#10b981' }} /> {headline}
+                <Briefcase size={16} style={{ color: 'var(--ok)' }} /> {headline}
               </span>
             </div>
           )}
@@ -224,31 +234,31 @@ export default async function InternshipSlugDispatcher({ params }: PageProps) {
           {/* Left Column: Curricular & Sprint Details */}
           <div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 28 }}>
-              <div style={{ padding: 16, background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.06)', borderRadius: 8 }}>
-                <div style={{ fontSize: '0.75rem', color: '#38bdf8', fontWeight: 700, textTransform: 'uppercase' }}>Program Duration</div>
-                <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#ffffff', marginTop: 2 }}>2 Months (8 Weeks)</div>
-                <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: 4 }}>10.0 hrs/week logged with senior architect code reviews</div>
+              <div style={{ padding: 16, background: 'var(--surface-tint)', border: '1px solid var(--border-subtle)', borderRadius: 8 }}>
+                <div style={{ fontSize: '0.75rem', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase' }}>Program Duration</div>
+                <div style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: 2 }}>2 Months (8 Weeks)</div>
+                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: 4 }}>10.0 hrs/week logged with senior architect code reviews</div>
               </div>
-              <div style={{ padding: 16, background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.06)', borderRadius: 8 }}>
+              <div style={{ padding: 16, background: 'var(--surface-tint)', border: '1px solid var(--border-subtle)', borderRadius: 8 }}>
                 <div style={{ fontSize: '0.75rem', color: '#a855f7', fontWeight: 700, textTransform: 'uppercase' }}>Verifiable Credentials</div>
-                <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#ffffff', marginTop: 2 }}>3-Doc Packet</div>
-                <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: 4 }}>Cryptographic UUID verifiable on dbert.in/verify</div>
+                <div style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: 2 }}>3-Doc Packet</div>
+                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: 4 }}>Cryptographic UUID verifiable on dbert.in/verify</div>
               </div>
             </div>
 
             {/* Role Technical Highlights & Multi-City Hubs if Role is selected */}
             {roleData && (
               <>
-                <div style={{ padding: 20, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 10, marginBottom: 24 }}>
-                  <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#ffffff', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <Briefcase size={16} style={{ color: '#10b981' }} /> Role Competencies &amp; Skills Required
-                  </h3>
-                  <p style={{ fontSize: '0.85rem', color: '#cbd5e1', lineHeight: 1.5, marginBottom: 12 }}>
+                <div style={{ padding: 20, background: 'var(--surface-tint)', border: '1px solid var(--border-subtle)', borderRadius: 10, marginBottom: 24 }}>
+                  <h2 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <Briefcase size={16} style={{ color: 'var(--ok)' }} /> Role Competencies &amp; Skills Required
+                  </h2>
+                  <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.5, marginBottom: 12 }}>
                     {roleData.desc}
                   </p>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                     {roleData.skills.map((skill) => (
-                      <span key={skill} style={{ fontSize: '0.75rem', fontFamily: 'monospace', background: 'rgba(56,189,248,0.1)', border: '1px solid rgba(56,189,248,0.25)', padding: '3px 8px', borderRadius: 4, color: '#7dd3fc' }}>
+                      <span key={skill} style={{ fontSize: '0.75rem', fontFamily: 'monospace', background: 'var(--accent-soft)', border: '1px solid var(--border-accent)', padding: '3px 8px', borderRadius: 4, color: 'var(--accent)', fontWeight: 600 }}>
                         {skill}
                       </span>
                     ))}
@@ -256,16 +266,16 @@ export default async function InternshipSlugDispatcher({ params }: PageProps) {
                 </div>
 
                 {/* ₹1,999 Tiered Value Ladder Fast-Track Card */}
-                <div style={{ padding: 20, background: 'linear-gradient(135deg, rgba(245,158,11,0.12), rgba(15,23,42,0.9))', border: '1.5px solid rgba(245,158,11,0.35)', borderRadius: 10, marginBottom: 24 }}>
-                  <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#fbbf24', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 6 }}>
+                <div style={{ padding: 20, background: 'linear-gradient(135deg, var(--signal-soft), var(--surface-card))', border: '1.5px solid rgba(245,158,11,0.35)', borderRadius: 10, marginBottom: 24 }}>
+                  <div style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--signal)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 6 }}>
                     ₹1,999 Incubation Fast-Track · 2027 Cohort
                   </div>
-                  <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#ffffff', marginBottom: 8 }}>
-                    Verified Certificate &rarr; ₹5,000 Stipend (5,000 Coins) &rarr; 100% Placement Assistance
-                  </h3>
-                  <ul style={{ fontSize: '0.82rem', color: '#e2e8f0', lineHeight: 1.6, margin: '0 0 14px 18px', padding: 0 }}>
-                    <li>Verified Certificate, Scorecard &amp; Recommendation Letter on <code>/verify</code></li>
-                    <li>₹5,000 Stipend (5,000 Coins via UPI): Unlocked after 2-month completion (10 hrs/wk, 2 certifications, 75 tasks &amp; approved capstone) + up to ₹18,000 Ambassador bonus</li>
+                  <h2 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: 8 }}>
+                    Verified Certificate &rarr; Live Venture PRs &rarr; Live Production Repo Assignment
+                  </h2>
+                  <ul style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.6, margin: '0 0 14px 18px', padding: 0 }}>
+                    <li>Verified Certificate, Scorecard &amp; Recommendation Letter on <code>/verify</code> (included in ₹1,999)</li>
+                    <li>Performance-indexed internal LMS milestone bounties across 4 verification gates on <code>lms.dbert.in</code></li>
                     <li>Direct Round-1 screening waiver + Verified Graduate Directory listing</li>
                   </ul>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
@@ -284,34 +294,64 @@ export default async function InternshipSlugDispatcher({ params }: PageProps) {
                   </div>
                 </div>
 
-                {/* All 18 Regional Hub City Pills */}
-                <div style={{ padding: 20, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 10, marginBottom: 24 }}>
-                  <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#ffffff', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <MapPin size={16} style={{ color: '#38bdf8' }} /> {roleData.title} Across All 18 Indian Tech Hubs
-                  </h3>
-                  <p style={{ fontSize: '0.8rem', color: '#94a3b8', marginBottom: 12 }}>
-                    Select your preferred regional sprint corridor or remote hub for localized 2027 openings:
+                {/* Regional Hub City Pills + Expandable 223-City Directory */}
+                <div style={{ padding: 20, background: 'var(--surface-tint)', border: '1px solid var(--border-subtle)', borderRadius: 10, marginBottom: 24 }}>
+                  <h2 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <MapPin size={16} style={{ color: 'var(--accent)' }} /> {roleData.title} Across All 223 Indian Cities
+                  </h2>
+                  <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: 12 }}>
+                    Select your preferred regional sprint corridor or expand all 223 Tier-1, Tier-2 &amp; Tier-3 Indian cities:
                   </p>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                    {Object.values(GEO_CITIES).map((c) => (
-                      <Link
-                        key={c.slug}
-                        href={`/internships/${roleData.slug}/${c.slug}`}
-                        style={{
-                          fontSize: '0.76rem',
-                          fontFamily: 'monospace',
-                          padding: '5px 10px',
-                          borderRadius: 999,
-                          background: c.slug === cityData?.slug ? 'rgba(56,189,248,0.22)' : 'rgba(255,255,255,0.04)',
-                          border: c.slug === cityData?.slug ? '1px solid #38bdf8' : '1px solid rgba(255,255,255,0.12)',
-                          color: c.slug === cityData?.slug ? '#7dd3fc' : '#e2e8f0',
-                          textDecoration: 'none',
-                        }}
-                      >
-                        {c.name}
-                      </Link>
-                    ))}
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
+                    {PRIMARY_HUB_CITY_SLUGS.filter((s) => Boolean(GEO_CITIES[s])).map((cSlug) => {
+                      const c = GEO_CITIES[cSlug];
+                      return (
+                        <Link
+                          key={c.slug}
+                          href={`/internships/${roleData.slug}/${c.slug}`}
+                          style={{
+                            fontSize: '0.76rem',
+                            fontFamily: 'monospace',
+                            padding: '5px 10px',
+                            borderRadius: 999,
+                            background: c.slug === cityData?.slug ? 'rgba(56,189,248,0.22)' : 'rgba(255,255,255,0.04)',
+                            border: c.slug === cityData?.slug ? '1px solid var(--accent)' : '1px solid var(--border-strong)',
+                            color: c.slug === cityData?.slug ? 'var(--accent)' : 'var(--text-secondary)',
+                            textDecoration: 'none',
+                          }}
+                        >
+                          {c.name}
+                        </Link>
+                      );
+                    })}
                   </div>
+                  <details>
+                    <summary style={{ cursor: 'pointer', fontSize: '0.78rem', fontFamily: 'monospace', color: 'var(--accent)', fontWeight: 600 }}>
+                      View All {Object.keys(GEO_CITIES).length} Tier-2 &amp; Tier-3 Cities &rarr;
+                    </summary>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10, maxHeight: 260, overflowY: 'auto' }}>
+                      {Object.values(GEO_CITIES)
+                        .filter((c) => !PRIMARY_HUB_CITY_SLUGS.includes(c.slug))
+                        .map((c) => (
+                          <Link
+                            key={c.slug}
+                            href={`/internships/${roleData.slug}/${c.slug}`}
+                            style={{
+                              fontSize: '0.72rem',
+                              fontFamily: 'monospace',
+                              padding: '4px 8px',
+                              borderRadius: 999,
+                              background: 'rgba(255,255,255,0.03)',
+                              border: '1px solid var(--border-subtle)',
+                              color: 'var(--text-secondary)',
+                              textDecoration: 'none',
+                            }}
+                          >
+                            {c.name}
+                          </Link>
+                        ))}
+                    </div>
+                  </details>
                 </div>
               </>
             )}
@@ -319,40 +359,59 @@ export default async function InternshipSlugDispatcher({ params }: PageProps) {
             {/* Available Technical Tracks Grid if City is selected */}
             {cityData && !roleData && (
               <div style={{ marginBottom: 28 }}>
-                <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#ffffff', marginBottom: 12 }}>
+                <h2 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: 12 }}>
                   Active Engineering Tracks in {cityData.name}
-                </h3>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-                  {Object.entries(GEO_ROLES).slice(0, 6).map(([rKey, rVal]) => (
-                    <Link
+                </h2>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 10 }}>
+                  {Object.entries(GEO_ROLES).map(([rKey, rVal]) => (
+                    <div
                       key={rKey}
-                      href={`/internships/${rKey}/${cityData.slug}`}
                       style={{
                         padding: 12,
-                        background: 'rgba(255,255,255,0.02)',
-                        border: '1px solid rgba(255,255,255,0.06)',
+                        background: 'var(--surface-tint)',
+                        border: '1px solid var(--border-subtle)',
                         borderRadius: 8,
-                        textDecoration: 'none',
-                        color: '#ffffff',
                         display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center'
+                        flexDirection: 'column',
+                        gap: 8
                       }}
                     >
-                      <span style={{ fontSize: '0.85rem', fontWeight: 600 }}>{rVal.title}</span>
-                      <ArrowRight size={14} style={{ color: '#10b981' }} />
-                    </Link>
+                      <Link
+                        href={`/internships/${rKey}/${cityData.slug}`}
+                        style={{
+                          textDecoration: 'none',
+                          color: 'var(--text-primary)',
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center'
+                        }}
+                      >
+                        <span style={{ fontSize: '0.85rem', fontWeight: 600 }}>{rVal.title}</span>
+                        <ArrowRight size={14} style={{ color: 'var(--ok)' }} />
+                      </Link>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, fontSize: '0.72rem', fontFamily: 'monospace' }}>
+                        <Link href={`/learners/jobs/${rKey}/${cityData.slug}`} style={{ color: 'var(--accent)', textDecoration: 'none' }}>Jobs</Link>
+                        <span style={{ color: 'var(--text-faint)' }}>&middot;</span>
+                        <Link href={`/learners/courses/${rKey}/${cityData.slug}`} style={{ color: 'var(--accent)', textDecoration: 'none' }}>Course</Link>
+                        <span style={{ color: 'var(--text-faint)' }}>&middot;</span>
+                        <Link href={`/learners/accelerate/${rKey}/${cityData.slug}`} style={{ color: 'var(--accent)', textDecoration: 'none' }}>Accelerate</Link>
+                        <span style={{ color: 'var(--text-faint)' }}>&middot;</span>
+                        <Link href={`/learners/launchpad/${rKey}/${cityData.slug}`} style={{ color: 'var(--accent)', textDecoration: 'none' }}>Launchpad</Link>
+                        <span style={{ color: 'var(--text-faint)' }}>&middot;</span>
+                        <Link href={resolveDirectoryTarget(rKey).url} style={{ color: 'var(--ok)', textDecoration: 'none' }}>Directory</Link>
+                      </div>
+                    </div>
                   ))}
                 </div>
               </div>
             )}
 
             {/* Upstream Repository Gating Notice */}
-            <div style={{ padding: 16, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: 8 }}>
-              <div style={{ fontSize: '0.85rem', fontWeight: 600, color: '#ffffff', marginBottom: 4 }}>
+            <div style={{ padding: 16, background: 'var(--surface-tint)', border: '1px solid var(--border-subtle)', borderRadius: 8 }}>
+              <div style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: 4 }}>
                 Upstream PR Gating Architecture
               </div>
-              <p style={{ fontSize: '0.78rem', color: '#94a3b8', lineHeight: 1.5, margin: 0 }}>
+              <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5, margin: 0 }}>
                 Fellows contribute code directly to official DBERT partner repositories (Alkame, Gayatri AI, Aivara Insight Lite, and DBERT Systems). Capstones require Turnitin originality scores &lt; 5% and senior architect approval.
               </p>
             </div>
@@ -370,6 +429,14 @@ export default async function InternshipSlugDispatcher({ params }: PageProps) {
 
         </div>
       </div>
+
+      {roleData && (
+        <DomainEcosystemMesh
+          domainSlug={roleData.slug}
+          currentSurface="internships"
+          citySlug={cityData?.slug}
+        />
+      )}
     </div>
   );
 }

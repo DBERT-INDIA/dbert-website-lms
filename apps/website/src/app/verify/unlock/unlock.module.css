@@ -13,23 +13,23 @@
   align-items: center;
   gap: 8px;
   font-size: 0.85rem;
-  color: #8A9AB5;
+  color: var(--text-muted);
   text-decoration: none;
   margin-bottom: 20px;
   transition: color 0.15s ease;
 }
 
 .breadcrumb:hover {
-  color: #E2B96F;
+  color: var(--accent-warm);
 }
 
 .headerCard {
-  background: linear-gradient(135deg, #141A23 0%, #0D1527 100%);
-  border: 1px solid #1E2633;
+  background: linear-gradient(135deg, var(--surface-card) 0%, var(--surface-raised) 100%);
+  border: 1px solid var(--border-strong);
   border-radius: 14px;
   padding: 32px 28px;
   margin-bottom: 24px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--elev-card);
 }
 
 .badgeRow {
@@ -51,7 +51,7 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
   background: rgba(226, 185, 111, 0.12);
-  color: #E2B96F;
+  color: var(--accent-warm);
   border: 1px solid rgba(226, 185, 111, 0.3);
 }
 
@@ -64,29 +64,29 @@
   font-size: 0.75rem;
   font-weight: 600;
   background: rgba(56, 189, 248, 0.1);
-  color: #38BDF8;
-  border: 1px solid rgba(56, 189, 248, 0.25);
+  color: var(--accent);
+  border: 1px solid var(--border-accent);
 }
 
 .pageTitle {
   font-size: 1.85rem;
   font-weight: 800;
-  color: #FFFFFF;
+  color: var(--text-primary);
   margin: 0 0 10px 0;
   line-height: 1.25;
 }
 
 .pageSubtitle {
   font-size: 0.95rem;
-  color: #94A3B8;
+  color: var(--text-muted);
   line-height: 1.6;
   margin: 0 0 20px 0;
   max-width: 820px;
 }
 
 .ledgerBox {
-  background: rgba(15, 23, 42, 0.85);
-  border: 1px solid #334155;
+  background: var(--surface-card);
+  border: 1px solid var(--border-strong);
   border-radius: 10px;
   padding: 16px 20px;
   margin-top: 18px;
@@ -98,7 +98,7 @@
   justify-content: space-between;
   padding: 6px 0;
   font-size: 0.92rem;
-  color: #CBD5E1;
+  color: var(--text-secondary);
 }
 
 .ledgerLabel {
@@ -108,28 +108,28 @@
 .ledgerValue {
   font-family: var(--font-m, 'JetBrains Mono', monospace);
   font-weight: 700;
-  color: #FFFFFF;
+  color: var(--text-primary);
 }
 
 .ledgerPayable {
-  color: #34D399;
+  color: var(--ok);
   font-size: 1.15rem;
   font-weight: 800;
 }
 
 .ledgerNote {
   font-size: 0.82rem;
-  color: #94A3B8;
+  color: var(--text-muted);
   margin: 10px 0 0 0;
   line-height: 1.5;
-  border-top: 1px dashed #334155;
+  border-top: 1px dashed var(--border-strong);
   padding-top: 10px;
 }
 
 /* Lookup Section */
 .lookupSection {
-  background: #0E1626;
-  border: 1px solid #1E293B;
+  background: var(--surface-card);
+  border: 1px solid var(--border-strong);
   border-radius: 12px;
   padding: 24px;
   margin-bottom: 24px;
@@ -138,13 +138,13 @@
 .lookupTitle {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #FFFFFF;
+  color: var(--text-primary);
   margin-bottom: 6px;
 }
 
 .lookupSubtitle {
   font-size: 0.84rem;
-  color: #8A9AB5;
+  color: var(--text-muted);
   margin-bottom: 16px;
   line-height: 1.4;
 }
@@ -158,11 +158,11 @@
 .lookupInput {
   flex: 1;
   min-width: 260px;
-  background: #090E17;
-  border: 1px solid #334155;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-strong);
   border-radius: 8px;
   padding: 12px 16px;
-  color: #FFFFFF;
+  color: var(--text-primary);
   font-size: 0.92rem;
   font-family: inherit;
   outline: none;
@@ -175,7 +175,7 @@
 
 .lookupBtn {
   background: #38BDF8;
-  color: #0F172A;
+  color: var(--text-on-accent);
   font-weight: 700;
   font-size: 0.92rem;
   padding: 12px 22px;
@@ -211,8 +211,8 @@
 }
 
 .card {
-  background: #0F172A;
-  border: 1px solid #1E293B;
+  background: var(--surface-card);
+  border: 1px solid var(--border-strong);
   border-radius: 14px;
   padding: 28px 24px;
 }
@@ -223,13 +223,13 @@
   justify-content: space-between;
   margin-bottom: 20px;
   padding-bottom: 14px;
-  border-bottom: 1px solid #1E293B;
+  border-bottom: 1px solid var(--border-strong);
 }
 
 .cardTitle {
   font-size: 1.12rem;
   font-weight: 700;
-  color: #FFFFFF;
+  color: var(--text-primary);
   margin: 0;
 }
 
@@ -241,8 +241,8 @@
   padding: 3px 10px;
   border-radius: 6px;
   background: rgba(56, 189, 248, 0.15);
-  color: #38BDF8;
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: var(--accent);
+  border: 1px solid var(--border-accent);
 }
 
 /* QR Card */
@@ -250,8 +250,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: #090E17;
-  border: 1px solid #1E293B;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-strong);
   border-radius: 12px;
   padding: 24px 20px;
   margin-bottom: 20px;
@@ -261,7 +261,7 @@
   background: #FFFFFF;
   padding: 12px;
   border-radius: 10px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--elev-card);
   margin-bottom: 16px;
 }
 
@@ -273,8 +273,8 @@
 }
 
 .vpaBadge {
-  background: #131E31;
-  border: 1px solid #1E293B;
+  background: var(--surface-card);
+  border: 1px solid var(--border-strong);
   border-radius: 8px;
   padding: 8px 16px;
   display: flex;
@@ -282,14 +282,14 @@
   gap: 10px;
   font-family: var(--font-m, 'JetBrains Mono', monospace);
   font-size: 0.88rem;
-  color: #E2B96F;
+  color: var(--accent-warm);
   margin-bottom: 12px;
 }
 
 .copyVpaBtn {
   background: transparent;
-  border: 1px solid #334155;
-  color: #8A9AB5;
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
   font-size: 0.75rem;
   padding: 3px 8px;
   border-radius: 4px;
@@ -298,7 +298,7 @@
 }
 
 .copyVpaBtn:hover {
-  color: #FFFFFF;
+  color: var(--text-primary);
   border-color: #38BDF8;
 }
 
@@ -315,11 +315,11 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: #1E293B;
-  border: 1px solid #334155;
+  background: var(--surface-card);
+  border: 1px solid var(--border-strong);
   border-radius: 8px;
   padding: 10px 14px;
-  color: #FFFFFF;
+  color: var(--text-primary);
   text-decoration: none;
   font-size: 0.84rem;
   font-weight: 600;
@@ -327,16 +327,16 @@
 }
 
 .upiAppBtn:hover {
-  background: #273549;
+  background: var(--surface-card);
   border-color: #38BDF8;
-  color: #38BDF8;
+  color: var(--accent);
 }
 
 .downloadQrBtn {
   width: 100%;
   background: transparent;
-  border: 1px solid #334155;
-  color: #8A9AB5;
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
   font-size: 0.82rem;
   padding: 9px;
   border-radius: 8px;
@@ -346,7 +346,7 @@
 }
 
 .downloadQrBtn:hover {
-  color: #FFFFFF;
+  color: var(--text-primary);
   border-color: #E2B96F;
 }
 
@@ -359,17 +359,17 @@
   display: block;
   font-size: 0.84rem;
   font-weight: 600;
-  color: #CBD5E1;
+  color: var(--text-secondary);
   margin-bottom: 6px;
 }
 
 .formInput {
   width: 100%;
-  background: #090E17;
-  border: 1px solid #334155;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-strong);
   border-radius: 8px;
   padding: 10px 14px;
-  color: #FFFFFF;
+  color: var(--text-primary);
   font-size: 0.9rem;
   font-family: inherit;
   outline: none;
@@ -381,8 +381,8 @@
 }
 
 .formInputReadOnly {
-  background: #080D15;
-  color: #8A9AB5;
+  background: var(--surface-raised);
+  color: var(--text-muted);
   cursor: not-allowed;
 }
 
@@ -390,7 +390,7 @@
   font-family: var(--font-m, 'JetBrains Mono', monospace);
   font-size: 1.05rem;
   letter-spacing: 0.1em;
-  color: #34D399;
+  color: var(--ok);
   border-color: #059669;
 }
 
@@ -401,7 +401,7 @@
 
 .formHelper {
   font-size: 0.78rem;
-  color: #8A9AB5;
+  color: var(--text-muted);
   margin-top: 4px;
   line-height: 1.4;
 }
@@ -434,7 +434,7 @@
 
 /* Success Receipt */
 .receiptCard {
-  background: linear-gradient(135deg, #064E3B 0%, #062F24 100%);
+  background: linear-gradient(135deg, var(--ok-soft) 0%, var(--surface-card) 100%);
   border: 1px solid #059669;
   border-radius: 14px;
   padding: 32px 28px;
@@ -454,7 +454,7 @@
   height: 40px;
   border-radius: 50%;
   background: #10B981;
-  color: #FFFFFF;
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -464,7 +464,7 @@
 .receiptTitle {
   font-size: 1.35rem;
   font-weight: 800;
-  color: #FFFFFF;
+  color: var(--text-primary);
   margin: 0;
 }
 
@@ -476,8 +476,8 @@
 }
 
 .receiptDetails {
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  background: var(--surface-tint);
+  border: 1px solid var(--ok-border);
   border-radius: 10px;
   padding: 16px 20px;
   margin-bottom: 24px;
@@ -488,13 +488,13 @@
   justify-content: space-between;
   padding: 6px 0;
   font-size: 0.88rem;
-  color: #E2E8F0;
+  color: var(--text-secondary);
 }
 
 .receiptVal {
   font-family: var(--font-m, 'JetBrains Mono', monospace);
   font-weight: 700;
-  color: #FFFFFF;
+  color: var(--text-primary);
 }
 
 .waBtn {
@@ -517,9 +517,9 @@
 }
 
 .errorBanner {
-  background: rgba(239, 68, 68, 0.15);
-  border: 1px solid #EF4444;
-  color: #FCA5A5;
+  background: var(--err-soft);
+  border: 1px solid var(--err);
+  color: var(--err);
   padding: 12px 16px;
   border-radius: 8px;
   font-size: 0.88rem;
@@ -528,8 +528,8 @@
 
 /* Revenue & Conversion Value Showcase */
 .valueSection {
-  background: #0E1626;
-  border: 1px solid #1E293B;
+  background: var(--surface-card);
+  border: 1px solid var(--border-strong);
   border-radius: 14px;
   padding: 28px 24px;
   margin-bottom: 24px;
@@ -538,13 +538,13 @@
 .valueSectionTitle {
   font-size: 1.25rem;
   font-weight: 800;
-  color: #FFFFFF;
+  color: var(--text-primary);
   margin: 0 0 6px 0;
 }
 
 .valueSectionSubtitle {
   font-size: 0.88rem;
-  color: #94A3B8;
+  color: var(--text-muted);
   margin: 0 0 20px 0;
   line-height: 1.5;
 }
@@ -563,8 +563,8 @@
 }
 
 .valueCard {
-  background: #090E17;
-  border: 1px solid #1E293B;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-strong);
   border-radius: 10px;
   padding: 18px 16px;
   transition: border-color 0.15s ease, transform 0.1s ease;
@@ -588,20 +588,20 @@
 
 .tagCert {
   background: rgba(226, 185, 111, 0.15);
-  color: #E2B96F;
+  color: var(--accent-warm);
   border: 1px solid rgba(226, 185, 111, 0.3);
 }
 
 .tagEval {
   background: rgba(56, 189, 248, 0.15);
-  color: #38BDF8;
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: var(--accent);
+  border: 1px solid var(--border-accent);
 }
 
 .tagLor {
   background: rgba(16, 185, 129, 0.15);
-  color: #34D399;
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: var(--ok);
+  border: 1px solid var(--ok-border);
 }
 
 .tagDir {
@@ -612,32 +612,32 @@
 
 .tagStipend {
   background: rgba(245, 158, 11, 0.15);
-  color: #FBBF24;
-  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: var(--signal);
+  border: 1px solid var(--signal-border);
 }
 
 .tagLinkedIn {
   background: rgba(14, 165, 233, 0.15);
-  color: #38BDF8;
+  color: var(--accent);
   border: 1px solid rgba(14, 165, 233, 0.3);
 }
 
 .valueCardTitle {
   font-size: 0.96rem;
   font-weight: 700;
-  color: #FFFFFF;
+  color: var(--text-primary);
   margin: 0 0 8px 0;
 }
 
 .valueCardDesc {
   font-size: 0.82rem;
-  color: #94A3B8;
+  color: var(--text-muted);
   line-height: 1.5;
   margin: 0;
 }
 
 .directoryCalloutBanner {
-  background: linear-gradient(135deg, #1E1B4B 0%, #0F172A 100%);
+  background: linear-gradient(135deg, var(--accent-purple-soft) 0%, var(--surface-card) 100%);
   border: 1px solid #4338CA;
   border-radius: 10px;
   padding: 16px 20px;
@@ -684,8 +684,8 @@
    ========================================================================== */
 
 .engineersSection {
-  background: #0E1626;
-  border: 1px solid #1E293B;
+  background: var(--surface-card);
+  border: 1px solid var(--border-strong);
   border-radius: 14px;
   padding: 28px 24px;
   margin-bottom: 24px;
@@ -699,7 +699,7 @@
   flex-wrap: wrap;
   margin-bottom: 20px;
   padding-bottom: 16px;
-  border-bottom: 1px solid #1E2633;
+  border-bottom: 1px solid var(--border-strong);
 }
 
 .engineersTitleGroup {
@@ -718,21 +718,21 @@
   text-transform: uppercase;
   letter-spacing: 0.06em;
   background: rgba(16, 185, 129, 0.12);
-  color: #34D399;
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: var(--ok);
+  border: 1px solid var(--ok-border);
   margin-bottom: 8px;
 }
 
 .engineersTitle {
   font-size: 1.25rem;
   font-weight: 800;
-  color: #FFFFFF;
+  color: var(--text-primary);
   margin: 0 0 6px 0;
 }
 
 .engineersSubtitle {
   font-size: 0.84rem;
-  color: #8A9AB5;
+  color: var(--text-muted);
   margin: 0;
   line-height: 1.45;
 }
@@ -742,7 +742,7 @@
   align-items: center;
   gap: 8px;
   background: linear-gradient(135deg, #C89945 0%, #D4AF37 100%);
-  color: #0F172A;
+  color: var(--text-on-accent);
   font-weight: 700;
   font-size: 0.85rem;
   padding: 10px 18px;
@@ -766,7 +766,7 @@
 }
 
 .engineerCard {
-  background: #141C2B;
+  background: var(--surface-card);
   border: 1px solid #243044;
   border-radius: 10px;
   padding: 16px;
@@ -793,18 +793,18 @@
   font-size: 0.68rem;
   font-weight: 700;
   text-transform: uppercase;
-  color: #38BDF8;
+  color: var(--accent);
   background: rgba(56, 189, 248, 0.1);
   padding: 2px 8px;
   border-radius: 6px;
-  border: 1px solid rgba(56, 189, 248, 0.2);
+  border: 1px solid var(--border-accent);
 }
 
 .engineerScoreBadge {
   font-family: var(--font-m, 'JetBrains Mono', monospace);
   font-size: 0.72rem;
   font-weight: 800;
-  color: #34D399;
+  color: var(--ok);
   background: rgba(16, 185, 129, 0.12);
   padding: 2px 6px;
   border-radius: 4px;
@@ -813,13 +813,13 @@
 .engineerName {
   font-size: 0.96rem;
   font-weight: 700;
-  color: #FFFFFF;
+  color: var(--text-primary);
   margin: 0 0 4px 0;
 }
 
 .engineerCollege {
   font-size: 0.75rem;
-  color: #8A9AB5;
+  color: var(--text-muted);
   margin: 0 0 10px 0;
   white-space: nowrap;
   overflow: hidden;
@@ -835,8 +835,8 @@
 
 .engineerTechPill {
   font-size: 0.68rem;
-  color: #CBD5E1;
-  background: #1E293B;
+  color: var(--text-secondary);
+  background: var(--surface-card);
   padding: 2px 6px;
   border-radius: 4px;
 }
@@ -848,9 +848,9 @@
   gap: 6px;
   font-size: 0.82rem;
   font-weight: 600;
-  color: #38BDF8;
+  color: var(--accent);
   text-decoration: none;
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  border: 1px solid var(--border-accent);
   padding: 10px 14px;
   min-height: 40px;
   border-radius: 6px;
@@ -860,7 +860,7 @@
 
 .engineerDossierLink:hover {
   background: #38BDF8;
-  color: #0F172A;
+  color: var(--text-on-accent);
 }
 
 /* ==========================================================================
@@ -868,8 +868,8 @@
    ========================================================================== */
 
 .comparisonSection {
-  background: #0E1626;
-  border: 1px solid #1E293B;
+  background: var(--surface-card);
+  border: 1px solid var(--border-strong);
   border-radius: 14px;
   padding: 28px 24px;
   margin-bottom: 24px;
@@ -878,13 +878,13 @@
 .comparisonTitle {
   font-size: 1.25rem;
   font-weight: 800;
-  color: #FFFFFF;
+  color: var(--text-primary);
   margin: 0 0 6px 0;
 }
 
 .comparisonSubtitle {
   font-size: 0.84rem;
-  color: #8A9AB5;
+  color: var(--text-muted);
   margin: 0 0 20px 0;
 }
 
@@ -904,31 +904,31 @@
 .comparisonTable td {
   padding: 12px 14px;
   text-align: left;
-  border-bottom: 1px solid #1E2633;
+  border-bottom: 1px solid var(--border-strong);
 }
 
 .comparisonTable th {
-  color: #8A9AB5;
+  color: var(--text-muted);
   font-size: 0.76rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  background: #141A23;
+  background: var(--surface-card);
 }
 
 .featureCol {
-  color: #F0F4F8;
+  color: var(--text-primary);
   font-weight: 600;
   width: 40%;
 }
 
 .provisionalCol {
-  color: #F59E0B;
+  color: var(--signal);
   background: rgba(245, 158, 11, 0.04);
   width: 30%;
 }
 
 .verifiedCol {
-  color: #34D399;
+  color: var(--ok);
   background: rgba(16, 185, 129, 0.05);
   font-weight: 600;
   width: 30%;

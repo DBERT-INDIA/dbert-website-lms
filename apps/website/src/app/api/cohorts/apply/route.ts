@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import db from '@/lib/db';
+import { buildCohortApplicationReceivedTemplate, dispatchWebsiteEmail } from '@/lib/email';
 
 export const VALID_DOMAINS = [
   'AI Agent Development',
@@ -158,6 +159,23 @@ export async function POST(request: Request) {
         status: 'pending',
       },
     });
+
+    // Dispatch confirmation email (non-blocking if transient failure)
+    try {
+      const tpl = buildCohortApplicationReceivedTemplate({
+        applicantName: fullName.trim(),
+        domain,
+        applicationId: application.id,
+      });
+      await dispatchWebsiteEmail({
+        to: email.trim().toLowerCase(),
+        recipientName: fullName.trim(),
+        template: tpl,
+        dedupeKey: `website:cohort_apply:${application.id}`,
+      });
+    } catch (emailErr) {
+      console.warn('[Cohort Apply Email]', emailErr);
+    }
 
     return NextResponse.json({
       success: true,

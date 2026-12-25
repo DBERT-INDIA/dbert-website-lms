@@ -91,8 +91,8 @@
 
 /* Rejected / error state tint. */
 .errorTint {
-  background-color: rgba(255, 77, 77, 0.08);
-  border: 1px solid rgba(255, 77, 77, 0.3);
+  background-color: var(--err-soft);
+  border: 1px solid var(--err-border);
 }
 
 /* ── Phase 5 continuation: the rest of the shared form chrome ────────────
@@ -120,7 +120,7 @@
 .input:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.15);
+  box-shadow: 0 0 0 2px var(--accent-soft);
 }
 
 .errorNote {
@@ -128,8 +128,8 @@
   font-family: var(--font-m);
   font-size: 0.8rem;
   padding: 10px 12px;
-  background: rgba(255, 77, 77, 0.1);
-  border: 1px solid rgba(255, 77, 77, 0.3);
+  background: var(--err-soft);
+  border: 1px solid var(--err-border);
   border-radius: var(--r-sm);
 }
 

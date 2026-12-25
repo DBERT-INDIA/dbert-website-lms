@@ -3,6 +3,8 @@ import Link from 'next/link';
 import DemoRequestForm from '@/components/ui/DemoRequestForm';
 import PricingNotice from '@/components/ui/PricingNotice';
 import FAQAccordion from '@/components/ui/FAQAccordion';
+import VentureProjectTeamSection from '@/components/ui/VentureProjectTeamSection';
+import ProductInteractiveDemo from '@/components/r3-pages/ProductInteractiveDemo';
 import { pageMetadata } from '@/lib/seo';
 import s from '../../ai-solutions.module.css';
 import { Users, CheckCircle, GitPullRequest, Database, Shield, Award } from 'lucide-react';
@@ -109,11 +111,15 @@ export default function InternManagementPage() {
         </div>
       </div>
 
+      <div className="container pb-10">
+        <ProductInteractiveDemo slug="intern-management-system" />
+      </div>
+
       {/* Key Info Section (Secondary BG) - Why It Matters */}
       <div className="section-band border-t border-b border-line">
         <div className="container center">
           <div className="doclabel mb-2">§ 03 — ARCHITECTURAL ORCHESTRATION THESIS</div>
-          <p className="band-lede max-w-3xl mx-auto text-white">
+          <p className="band-lede max-w-3xl mx-auto text-[var(--text-primary)]">
             Built on production PostgreSQL relational databases and type-safe Prisma ORM schemas, the portal delivers a responsive interface for engineering apprentices and senior technical mentors to collaborate on complex production software sprints without friction.
           </p>
         </div>
@@ -180,13 +186,13 @@ export default function InternManagementPage() {
 
         <div className="grid gap-6 md:grid-cols-2 my-4">
           <div className="card p-6 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-2">Multi-Tenant Data Isolation</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">Multi-Tenant Data Isolation</h3>
             <p className="text-xs text-muted">
               Whether deployed for a single Indian technical university or a corporate training conglomerate, student identities and code review logs are strictly partitioned using schema-level tenant indexing, preventing cross-organization data leakage.
             </p>
           </div>
           <div className="card p-6 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-2">Cryptographic Audit Trails</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">Cryptographic Audit Trails</h3>
             <p className="text-xs text-muted">
               Every mentor approval, score alteration, and certificate issuance triggers an immutable log entry stored within encrypted audit tables. This guarantees total transparency during statutory MSME or educational accreditation reviews.
             </p>
@@ -219,7 +225,7 @@ export default function InternManagementPage() {
           <div className="card p-6 bg-card border border-line flex flex-col justify-between">
             <div>
               <span className="font-mono text-xs text-muted uppercase">Academy Tier</span>
-              <div className="text-2xl font-mono font-bold text-white mt-2 mb-1">₹30,000 <span className="text-xs text-muted font-normal">/ month</span></div>
+              <div className="text-2xl font-mono font-bold text-[var(--text-primary)] mt-2 mb-1">₹30,000 <span className="text-xs text-muted font-normal">/ month</span></div>
               <p className="text-xs text-muted mt-2">Designed for regional technical bootcamps and startup engineering apprenticeship intakes.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>Up to 100 active student accounts</li>
@@ -231,10 +237,10 @@ export default function InternManagementPage() {
           </div>
 
           <div className="card p-6 bg-card border-2 border-accent relative flex flex-col justify-between">
-            <div className="absolute -top-3 right-4 bg-accent text-zinc-950 font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded">High Volume</div>
+            <div className="absolute -top-3 right-4 bg-[var(--accent)] text-white font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded">High Volume</div>
             <div>
               <span className="font-mono text-xs text-accent uppercase">University &amp; Enterprise</span>
-              <div className="text-2xl font-mono font-bold text-emerald-400 mt-2 mb-1">₹75,000 <span className="text-xs text-muted font-normal">/ month</span></div>
+              <div className="text-2xl font-mono font-bold text-[var(--ok)] mt-2 mb-1">₹75,000 <span className="text-xs text-muted font-normal">/ month</span></div>
               <p className="text-xs text-muted mt-2">Comprehensive internship coordination for large corporate training arms and technical university networks.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>Up to 500 active student accounts</li>
@@ -248,7 +254,7 @@ export default function InternManagementPage() {
           <div className="card p-6 bg-card border border-line flex flex-col justify-between">
             <div>
               <span className="font-mono text-xs text-muted uppercase">On-Premise Custom</span>
-              <div className="text-2xl font-mono font-bold text-white mt-2 mb-1">Custom Scope</div>
+              <div className="text-2xl font-mono font-bold text-[var(--text-primary)] mt-2 mb-1">Custom Scope</div>
               <p className="text-xs text-muted mt-2">Self-hosted Dockerized deployments engineered for corporate data center networks with zero telemetry.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>Custom branding &amp; university subdomain</li>
@@ -259,6 +265,11 @@ export default function InternManagementPage() {
             <Link href="/about/contact" className="btn btn-outline w-full mt-4">Discuss Custom Scope &rarr;</Link>
           </div>
         </div>
+      </div>
+
+      {/* Live Product Venture Engineering Team */}
+      <div className="container pad-block border-t border-line">
+        <VentureProjectTeamSection projectSlug="intern-management-system" projectName="Intern Management System" />
       </div>
 
       {/* Frequently Asked Questions Section */}
@@ -276,17 +287,17 @@ export default function InternManagementPage() {
         <h2 className="section-title mb-4">Explore Complementary DBERT Platforms</h2>
         <div className="grid gap-4 md:grid-cols-3">
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Certificate Verification API</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Certificate Verification API</h3>
             <p className="text-xs text-muted mb-3">Enable recruiters to instantly evaluate issued internship completion diplomas and LOR serial IDs.</p>
             <Link href="/ai-solutions/products/certificate-verification-api" className="accent-link text-xs">View Verification API &rarr;</Link>
           </div>
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Hiring Automation Suite</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Hiring Automation Suite</h3>
             <p className="text-xs text-muted mb-3">Streamline technical talent acquisition by auditing Git repositories and running automated resume scoring.</p>
             <Link href="/ai-solutions/products/hiring-automation-suite" className="accent-link text-xs">View Hiring Suite &rarr;</Link>
           </div>
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">DBERT Chat Console</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">DBERT Chat Console</h3>
             <p className="text-xs text-muted mb-3">Deploy secure RAG AI assistants over technical training documentation and enterprise Git codebases.</p>
             <Link href="/ai-solutions/products/dbert-chat" className="accent-link text-xs">View DBERT Chat &rarr;</Link>
           </div>

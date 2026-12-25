@@ -28,7 +28,7 @@ export default function PrivacyPage() {
             <span className="doclabel text-xs mb-1">§ 01 — SCOPE &amp; IDENTITY</span>
             <h2 className="card-title my-2">Registered Entity Overview</h2>
             <p className="body-copy">
-              At DBERT (Digital Blinc Education Research And Technology, registered MSME entity UDYAM-UP-29-0109046), we prioritize data privacy and operational security across our website (<code>dbert.in</code>), learning platforms, and verification registries.
+              At DBERT (Digital Blinc Education Research And Technology, active MSME entity <code>UDYAM-UP-29-0109046</code>; any older cached reference to <code>UDYAM-UP-28-0105315</code> is retired and superseded), headquartered in Delhi NCR (Noida, UP 201301 / Ghaziabad NCR) as a 100% remote digital studio, we prioritize data privacy and operational security across our website (<code>dbert.in</code>), learning platforms (<code>lms.dbert.in</code>), and verification registries.
             </p>
           </div>
 
@@ -46,7 +46,7 @@ export default function PrivacyPage() {
             <p className="body-copy mb-3">
               We and our trusted third-party partners (such as Google AdSense, Google Analytics 4) use cookies, web beacons, and similar tracking technologies to analyze site traffic, personalize content, and serve relevant advertisements based on prior visits to this website or other sites on the Internet.
             </p>
-            <ul className="list-disc pl-5 space-y-2 text-sm text-zinc-300">
+            <ul className="list-disc pl-5 space-y-2 text-sm text-[var(--text-secondary)]">
               <li>
                 <strong>Google AdSense &amp; DoubleClick Cookie:</strong> Google, as a third-party vendor, uses cookies to serve ads on <code>dbert.in</code>. Google&apos;s use of advertising cookies enables it and its partners to serve ads to users based on their visits to our site and/or other sites on the Internet.
               </li>

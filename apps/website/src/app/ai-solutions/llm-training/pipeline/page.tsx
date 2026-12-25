@@ -115,25 +115,25 @@ export default function FineTuningPipelinePage() {
             <div className="flex items-center justify-between gap-2 mb-2 pb-2 border-b border-line">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-                <span className="font-mono text-xs font-bold text-white uppercase tracking-wider">Air-Gapped Sovereign Execution</span>
+                <span className="font-mono text-xs font-bold text-[var(--text-primary)] uppercase tracking-wider">Air-Gapped Sovereign Execution</span>
               </div>
               <span className="handnote blue text-xs">zero external telemetry</span>
             </div>
             <p className="text-xs text-muted leading-relaxed mb-3">
               Compiled weights execute directly on bare-metal hardware via native C++ / PyTorch runtimes &mdash; <strong>100% standalone with zero dependency on Ollama, LM Studio, Docker, or third-party wrappers</strong>.
             </p>
-            <div className="grid grid-cols-2 gap-2 text-[11px] font-mono border-t border-line/60 pt-2 text-zinc-300">
+            <div className="grid grid-cols-2 gap-2 text-[11px] font-mono border-t border-line/60 pt-2 text-[var(--text-secondary)]">
               <div className="flex items-center gap-1.5">
-                <span className="text-emerald-400">✓</span> No Ollama runtime required
+                <span className="text-[var(--ok)]">✓</span> No Ollama runtime required
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="text-emerald-400">✓</span> No LM Studio dependency
+                <span className="text-[var(--ok)]">✓</span> No LM Studio dependency
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="text-emerald-400">✓</span> 100% offline isolated RAM
+                <span className="text-[var(--ok)]">✓</span> 100% offline isolated RAM
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="text-emerald-400">✓</span> Direct C++ / Python bindings
+                <span className="text-[var(--ok)]">✓</span> Direct C++ / Python bindings
               </div>
             </div>
           </div>
@@ -164,9 +164,9 @@ export default function FineTuningPipelinePage() {
             <div>
               <div className="flex items-center justify-between mb-3">
                 <span className="font-mono text-xs text-accent font-bold uppercase tracking-wider">Edge / Workstation</span>
-                <span className="font-mono text-[11px] bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded">7B – 8B Models</span>
+                <span className="font-mono text-[11px] bg-[var(--surface-raised)] text-[var(--text-secondary)] px-2 py-0.5 rounded">7B – 8B Models</span>
               </div>
-              <h3 className="font-mono text-base font-bold text-white mb-2">Single RTX 4090 <span className="text-xs text-muted font-normal">(24GB)</span></h3>
+              <h3 className="font-mono text-base font-bold text-[var(--text-primary)] mb-2">Single RTX 4090 <span className="text-xs text-muted font-normal">(24GB)</span></h3>
               <p className="text-xs text-muted leading-relaxed mb-4">
                 4-bit NormalFloat QLoRA with batch size 4 and 4k context. Ideal for local RAG adapters, code syntax linters, and departmental pilots.
               </p>
@@ -174,17 +174,17 @@ export default function FineTuningPipelinePage() {
               <div className="space-y-2.5 border-t border-line/60 pt-3 font-mono text-xs">
                 <div className="flex justify-between items-baseline text-muted">
                   <span>Base Weight VRAM:</span>
-                  <span className="text-white font-semibold">5.8 GB (NF4)</span>
+                  <span className="text-[var(--text-primary)] font-semibold">5.8 GB (NF4)</span>
                 </div>
                 <div className="flex justify-between items-baseline text-muted">
                   <span>Gradient &amp; Optimizer:</span>
-                  <span className="text-white font-semibold">4.2 GB (Paged AdamW)</span>
+                  <span className="text-[var(--text-primary)] font-semibold">4.2 GB (Paged AdamW)</span>
                 </div>
                 <div className="flex justify-between items-baseline text-muted">
                   <span>KV Cache (4k tokens):</span>
-                  <span className="text-white font-semibold">2.4 GB</span>
+                  <span className="text-[var(--text-primary)] font-semibold">2.4 GB</span>
                 </div>
-                <div className="flex justify-between items-baseline text-emerald-400 font-semibold pt-2 border-t border-line/60">
+                <div className="flex justify-between items-baseline text-[var(--ok)] font-semibold pt-2 border-t border-line/60">
                   <span>Peak Headroom:</span>
                   <span>11.6 GB Safe</span>
                 </div>
@@ -199,15 +199,15 @@ export default function FineTuningPipelinePage() {
 
           {/* Standard Enterprise Card */}
           <div className="card p-6 bg-card border-2 border-accent/70 relative flex flex-col justify-between">
-            <div className="absolute -top-3 right-4 bg-accent text-zinc-950 font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded shadow-lg">
+            <div className="absolute -top-3 right-4 bg-[var(--accent)] text-white font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded shadow-lg">
               Studio Standard
             </div>
             <div>
               <div className="flex items-center justify-between mb-3">
-                <span className="font-mono text-xs text-emerald-400 font-bold uppercase tracking-wider">Mid-Scale Cluster</span>
-                <span className="font-mono text-[11px] bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded">14B – 32B Models</span>
+                <span className="font-mono text-xs text-[var(--ok)] font-bold uppercase tracking-wider">Mid-Scale Cluster</span>
+                <span className="font-mono text-[11px] bg-[var(--surface-raised)] text-[var(--text-secondary)] px-2 py-0.5 rounded">14B – 32B Models</span>
               </div>
-              <h3 className="font-mono text-base font-bold text-white mb-2">Dual RTX 4090 / A10G Array</h3>
+              <h3 className="font-mono text-base font-bold text-[var(--text-primary)] mb-2">Dual RTX 4090 / A10G Array</h3>
               <p className="text-xs text-muted leading-relaxed mb-4">
                 Dual 24GB/48GB VRAM configuration with ZeRO-2 stage offloading. Handles multi-turn agent logic and high-throughput document OCR.
               </p>
@@ -215,17 +215,17 @@ export default function FineTuningPipelinePage() {
               <div className="space-y-2.5 border-t border-line pt-3 font-mono text-xs">
                 <div className="flex justify-between items-baseline text-muted">
                   <span>Base Weight VRAM:</span>
-                  <span className="text-white font-semibold">18.4 GB (NF4)</span>
+                  <span className="text-[var(--text-primary)] font-semibold">18.4 GB (NF4)</span>
                 </div>
                 <div className="flex justify-between items-baseline text-muted">
                   <span>LoRA Gradients:</span>
-                  <span className="text-white font-semibold">8.6 GB (r=16, all-linear)</span>
+                  <span className="text-[var(--text-primary)] font-semibold">8.6 GB (r=16, all-linear)</span>
                 </div>
                 <div className="flex justify-between items-baseline text-muted">
                   <span>KV Cache (8k context):</span>
-                  <span className="text-white font-semibold">6.2 GB</span>
+                  <span className="text-[var(--text-primary)] font-semibold">6.2 GB</span>
                 </div>
-                <div className="flex justify-between items-baseline text-emerald-400 font-semibold pt-2 border-t border-line/60">
+                <div className="flex justify-between items-baseline text-[var(--ok)] font-semibold pt-2 border-t border-line/60">
                   <span>Peak Headroom:</span>
                   <span>14.8 GB Safe</span>
                 </div>
@@ -243,9 +243,9 @@ export default function FineTuningPipelinePage() {
             <div>
               <div className="flex items-center justify-between mb-3">
                 <span className="font-mono text-xs text-signal font-bold uppercase tracking-wider">High-Throughput Rack</span>
-                <span className="font-mono text-[11px] bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded">70B+ Frontier</span>
+                <span className="font-mono text-[11px] bg-[var(--surface-raised)] text-[var(--text-secondary)] px-2 py-0.5 rounded">70B+ Frontier</span>
               </div>
-              <h3 className="font-mono text-base font-bold text-white mb-2">RTX 6000 Ada / H100 Node</h3>
+              <h3 className="font-mono text-base font-bold text-[var(--text-primary)] mb-2">RTX 6000 Ada / H100 Node</h3>
               <p className="text-xs text-muted leading-relaxed mb-4">
                 High-bandwidth memory architecture for heavy parameter weights, 32k context windows, and continuous enterprise batch embeddings.
               </p>
@@ -253,17 +253,17 @@ export default function FineTuningPipelinePage() {
               <div className="space-y-2.5 border-t border-line pt-3 font-mono text-xs">
                 <div className="flex justify-between items-baseline text-muted">
                   <span>Base Weight VRAM:</span>
-                  <span className="text-white font-semibold">39.2 GB (8-bit Quant)</span>
+                  <span className="text-[var(--text-primary)] font-semibold">39.2 GB (8-bit Quant)</span>
                 </div>
                 <div className="flex justify-between items-baseline text-muted">
                   <span>Full Attention KV:</span>
-                  <span className="text-white font-semibold">18.0 GB (FA-2)</span>
+                  <span className="text-[var(--text-primary)] font-semibold">18.0 GB (FA-2)</span>
                 </div>
                 <div className="flex justify-between items-baseline text-muted">
                   <span>Multi-Tenant Ingestion:</span>
-                  <span className="text-white font-semibold">Parallel 16 requests</span>
+                  <span className="text-[var(--text-primary)] font-semibold">Parallel 16 requests</span>
                 </div>
-                <div className="flex justify-between items-baseline text-emerald-400 font-semibold pt-2 border-t border-line/60">
+                <div className="flex justify-between items-baseline text-[var(--ok)] font-semibold pt-2 border-t border-line/60">
                   <span>Memory Bandwidth:</span>
                   <span>960 GB/s</span>
                 </div>
@@ -300,32 +300,32 @@ export default function FineTuningPipelinePage() {
                 <Database className="w-5 h-5 text-accent" />
                 <span className="font-mono text-xs text-accent font-bold uppercase tracking-wider">Artifact 01</span>
               </div>
-              <h3 className="font-mono text-base font-bold text-white mb-2">Sanitized JSONL &amp; Masking Scripts</h3>
+              <h3 className="font-mono text-base font-bold text-[var(--text-primary)] mb-2">Sanitized JSONL &amp; Masking Scripts</h3>
               <p className="text-xs text-muted leading-relaxed">
                 Deterministic regex and NER transformation pipelines used to sanitize your raw corporate documents, accompanied by the fully validated 10,000+ instruction-tuning dataset.
               </p>
             </div>
             <div className="mt-4 pt-3 border-t border-line font-mono text-[11px] text-muted">
-              Format: <span className="text-zinc-300">train.jsonl + eval.jsonl</span>
+              Format: <span className="text-[var(--text-secondary)]">train.jsonl + eval.jsonl</span>
             </div>
           </div>
 
           <div className="card p-6 bg-card border-2 border-accent/70 flex flex-col justify-between relative">
-            <div className="absolute -top-3 right-4 bg-accent text-zinc-950 font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded">
+            <div className="absolute -top-3 right-4 bg-[var(--accent)] text-white font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded">
               Core Checkpoint
             </div>
             <div>
               <div className="flex items-center gap-2 mb-3">
-                <Cpu className="w-5 h-5 text-emerald-400" />
-                <span className="font-mono text-xs text-emerald-400 font-bold uppercase tracking-wider">Artifact 02</span>
+                <Cpu className="w-5 h-5 text-[var(--ok)]" />
+                <span className="font-mono text-xs text-[var(--ok)] font-bold uppercase tracking-wider">Artifact 02</span>
               </div>
-              <h3 className="font-mono text-base font-bold text-white mb-2">Quantized GGUF &amp; LoRA Adapter</h3>
+              <h3 className="font-mono text-base font-bold text-[var(--text-primary)] mb-2">Quantized GGUF &amp; LoRA Adapter</h3>
               <p className="text-xs text-muted leading-relaxed">
                 Both the standalone PyTorch PEFT adapter weights (18–45 MB) and the fully fused 4-bit / 8-bit quantized GGUF file configured for immediate zero-dependency native C++ / Python runtime execution &mdash; no Ollama or LM Studio needed.
               </p>
             </div>
             <div className="mt-4 pt-3 border-t border-line font-mono text-[11px] text-muted">
-              Format: <span className="text-zinc-300">model-q4_k_m.gguf + dbert-engine</span>
+              Format: <span className="text-[var(--text-secondary)]">model-q4_k_m.gguf + dbert-engine</span>
             </div>
           </div>
 
@@ -335,13 +335,13 @@ export default function FineTuningPipelinePage() {
                 <Terminal className="w-5 h-5 text-signal" />
                 <span className="font-mono text-xs text-signal font-bold uppercase tracking-wider">Artifact 03</span>
               </div>
-              <h3 className="font-mono text-base font-bold text-white mb-2">Docker MLOps Compose &amp; Benchmark Report</h3>
+              <h3 className="font-mono text-base font-bold text-[var(--text-primary)] mb-2">Docker MLOps Compose &amp; Benchmark Report</h3>
               <p className="text-xs text-muted leading-relaxed">
                 Complete containerized runtime stack including Nginx reverse proxy, vLLM inference server, Prometheus VRAM telemetry exporters, and the empirical regression accuracy benchmark report.
               </p>
             </div>
             <div className="mt-4 pt-3 border-t border-line font-mono text-[11px] text-muted">
-              Format: <span className="text-zinc-300">docker-compose.yml + eval_radar.pdf</span>
+              Format: <span className="text-[var(--text-secondary)]">docker-compose.yml + eval_radar.pdf</span>
             </div>
           </div>
         </div>
@@ -356,13 +356,13 @@ export default function FineTuningPipelinePage() {
         </p>
         <div className="grid gap-6 md:grid-cols-2 my-4">
           <div className="card p-6 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-2">Automated PII Scrubbing &amp; Anonymization</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">Automated PII Scrubbing &amp; Anonymization</h3>
             <p className="text-xs text-muted">
               Before raw client databases ever touch a training GPU memory buffer, Stage 02 executes automated regular expression and NER (Named Entity Recognition) masking algorithms. Social security numbers, bank routing codes, personal employee phone numbers, and customer addresses are systematically scrubbed and replaced with deterministic schema tokens.
             </p>
           </div>
           <div className="card p-6 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-2">Air-Gapped GPU Cluster Execution</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">Air-Gapped GPU Cluster Execution</h3>
             <p className="text-xs text-muted">
               All LoRA and QLoRA gradient calculation loops execute inside completely air-gapped Virtual Private Cloud instances on our dedicated hosting architecture. Training clusters feature zero external egress internet connectivity—preventing third-party weight tracking, unauthorized checkpoint downloading, or cloud vendor telemetry pingbacks.
             </p>
@@ -385,17 +385,17 @@ export default function FineTuningPipelinePage() {
         <h2 className="section-title mb-4">Explore Complementary Capabilities</h2>
         <div className="grid gap-4 md:grid-cols-3">
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">DBERT_AI Public Weights</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">DBERT_AI Public Weights</h3>
             <p className="text-xs text-muted mb-3">Inspect our flagship in-house open model compiled through this exact 5-stage industrial lifecycle.</p>
             <Link href="/ai-solutions/llm-training/dbert-ai" className="accent-link text-xs">Explore DBERT_AI &rarr;</Link>
           </div>
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Private Bare-Metal Hosting</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Private Bare-Metal Hosting</h3>
             <p className="text-xs text-muted mb-3">Deploy your compiled GGUF and AWQ checkpoints directly onto secure local on-premises hardware arrays.</p>
             <Link href="/ai-solutions/llm-training/private-hosting" className="accent-link text-xs">View Private Hosting &rarr;</Link>
           </div>
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">AI Agent Development Training</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">AI Agent Development Training</h3>
             <p className="text-xs text-muted mb-3">Train your internal software engineering staff to format datasets and construct local LangChain agents.</p>
             <Link href="/learners/courses/ai-agent-development" className="accent-link text-xs">Explore Agent Course &rarr;</Link>
           </div>
@@ -406,8 +406,8 @@ export default function FineTuningPipelinePage() {
       <div className="band-top border-t border-line">
         <div className="container">
           <div className="doclabel mb-2">§ 08 — INITIATE TRAINING PIPELINE</div>
-          <div className="bento-card cta-panel bg-zinc-900 border border-line p-8 text-center rounded-lg">
-            <h2 className="card-title text-3xl font-mono font-bold text-white mb-2">Launch Your Custom Fine-Tuning Pipeline Today</h2>
+          <div className="bento-card cta-panel bg-[var(--surface-card)] border border-line p-8 text-center rounded-lg">
+            <h2 className="card-title text-3xl font-mono font-bold text-[var(--text-primary)] mb-2">Launch Your Custom Fine-Tuning Pipeline Today</h2>
             <p className="page-lede text-sm text-muted max-w-2xl mx-auto mb-6">
               Ready to sanitize domain archives, fine-tune open-weights neural network models, and establish high-speed private hosting setups? Apply for DBERT Incubation or commission a standalone engineering sprint.
             </p>

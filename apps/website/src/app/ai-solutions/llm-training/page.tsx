@@ -138,7 +138,7 @@ export default function CustomLLMLandingPage() {
         <div className="bento-grid-3">
           <div className="bento-card stack-between p-6 bg-card border border-line flex flex-col justify-between">
             <div>
-              <span className="font-mono text-[10px] text-accent uppercase font-bold tracking-wider bg-zinc-900 px-2 py-1 rounded inline-block mb-3">Ollama Registry</span>
+              <span className="font-mono text-[10px] text-accent uppercase font-bold tracking-wider bg-[var(--surface-card)] px-2 py-1 rounded inline-block mb-3">Ollama Registry</span>
               <h3 className={s.trackTitle}>
                 DBERT_AI Open Model
               </h3>
@@ -151,7 +151,7 @@ export default function CustomLLMLandingPage() {
 
           <div className="bento-card stack-between p-6 bg-card border border-line flex flex-col justify-between">
             <div>
-              <span className="font-mono text-[10px] text-accent uppercase font-bold tracking-wider bg-zinc-900 px-2 py-1 rounded inline-block mb-3">Engineering Methodology</span>
+              <span className="font-mono text-[10px] text-accent uppercase font-bold tracking-wider bg-[var(--surface-card)] px-2 py-1 rounded inline-block mb-3">Engineering Methodology</span>
               <h3 className={s.trackTitle}>
                 Fine-Tuning Pipeline
               </h3>
@@ -164,7 +164,7 @@ export default function CustomLLMLandingPage() {
 
           <div className="bento-card stack-between p-6 bg-card border border-line flex flex-col justify-between">
             <div>
-              <span className="font-mono text-[10px] text-accent uppercase font-bold tracking-wider bg-zinc-900 px-2 py-1 rounded inline-block mb-3">Air-Gapped Execution</span>
+              <span className="font-mono text-[10px] text-accent uppercase font-bold tracking-wider bg-[var(--surface-card)] px-2 py-1 rounded inline-block mb-3">Air-Gapped Execution</span>
               <h3 className={s.trackTitle}>
                 Private Model Hosting
               </h3>
@@ -186,13 +186,13 @@ export default function CustomLLMLandingPage() {
         </p>
         <div className="grid gap-6 md:grid-cols-2 my-4">
           <div className="card p-6 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-2">Cryptographic Weight Integrity</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">Cryptographic Weight Integrity</h3>
             <p className="text-xs text-muted">
               Every compiled GGUF or AWQ model checkpoint is signed with a cryptographic SHA-256 hash checksum. When deploying across enterprise multi-node containers, deployment pipelines verify checksum parity to guarantee model weights have not suffered from tampering or silent storage corruption.
             </p>
           </div>
           <div className="card p-6 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-2">Containerized vLLM &amp; Ollama Isolation</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">Containerized vLLM &amp; Ollama Isolation</h3>
             <p className="text-xs text-muted">
               Inference endpoints operate within isolated Docker container runtimes configured with strict memory limits and Nginx rate-limiting shields. External client applications communicate exclusively through sanitized RESTful APIs, isolating bare-metal GPU execution registers from unauthorized shell access.
             </p>
@@ -211,7 +211,7 @@ export default function CustomLLMLandingPage() {
           <div className="card p-6 bg-card border border-line flex flex-col justify-between">
             <div>
               <span className="font-mono text-xs text-muted uppercase font-bold">LoRA Training Sprint</span>
-              <div className="text-2xl font-mono font-bold text-white mt-2 mb-1">₹75,000 <span className="text-xs text-muted font-normal">flat sprint</span></div>
+              <div className="text-2xl font-mono font-bold text-[var(--text-primary)] mt-2 mb-1">₹75,000 <span className="text-xs text-muted font-normal">flat sprint</span></div>
               <p className="text-xs text-muted mt-2">Concentrated 14-day engineering sprint to transform up to 10,000 structured enterprise records into a custom-adapted Llama-3 or Qwen model.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>Dataset instruction formatting &amp; auditing</li>
@@ -223,10 +223,10 @@ export default function CustomLLMLandingPage() {
           </div>
 
           <div className="card p-6 bg-card border-2 border-accent relative flex flex-col justify-between">
-            <div className="absolute -top-3 right-4 bg-accent text-zinc-950 font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded">Full Sovereignty</div>
+            <div className="absolute -top-3 right-4 bg-[var(--accent)] text-white font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded">Full Sovereignty</div>
             <div>
               <span className="font-mono text-xs text-accent uppercase font-bold">End-to-End LLM Suite</span>
-              <div className="text-2xl font-mono font-bold text-emerald-400 mt-2 mb-1">₹2,50,000 <span className="text-xs text-muted font-normal">package</span></div>
+              <div className="text-2xl font-mono font-bold text-[var(--ok)] mt-2 mb-1">₹2,50,000 <span className="text-xs text-muted font-normal">package</span></div>
               <p className="text-xs text-muted mt-2">Comprehensive dataset engineering, parameter training, and on-premises bare-metal GPU array container deployment with MLOps observatories.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>Multi-epoch full fine-tuning &amp; evaluation</li>
@@ -240,7 +240,7 @@ export default function CustomLLMLandingPage() {
           <div className="card p-6 bg-card border border-line flex flex-col justify-between">
             <div>
               <span className="font-mono text-xs text-muted uppercase font-bold">Incubated Startup Track</span>
-              <div className="text-2xl font-mono font-bold text-white mt-2 mb-1">Equity Studio</div>
+              <div className="text-2xl font-mono font-bold text-[var(--text-primary)] mt-2 mb-1">Equity Studio</div>
               <p className="text-xs text-muted mt-2">Venture studio founders receive end-to-end custom model fine-tuning and bare-metal cluster deployment without out-of-pocket cash invoices.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>0% upfront model engineering cash fees</li>
@@ -268,17 +268,17 @@ export default function CustomLLMLandingPage() {
         <h2 className="section-title mb-4">Explore Complementary Capabilities</h2>
         <div className="grid gap-4 md:grid-cols-3">
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">AI System Consultation</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">AI System Consultation</h3>
             <p className="text-xs text-muted mb-3">Partner with our principal AI engineers to run a foundational 10-day Technical Architecture &amp; Bottleneck Audit.</p>
             <Link href="/ai-solutions/consultation" className="accent-link text-xs">Book AI Consultation &rarr;</Link>
           </div>
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">AI Agent Development Course</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">AI Agent Development Course</h3>
             <p className="text-xs text-muted mb-3">Train your software engineering staff to construct autonomous LangChain agents and pgvector semantic pipelines.</p>
             <Link href="/learners/courses/ai-agent-development" className="accent-link text-xs">View AI Agent Course &rarr;</Link>
           </div>
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Cloud GPU Infrastructure</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Cloud GPU Infrastructure</h3>
             <p className="text-xs text-muted mb-3">Provision bare-metal GPU clusters and secure Virtual Private Clouds optimized for vLLM model execution.</p>
             <Link href="/startups/services/infrastructure" className="accent-link text-xs">View Infrastructure &rarr;</Link>
           </div>
@@ -288,8 +288,8 @@ export default function CustomLLMLandingPage() {
       {/* Action Call */}
       <div className="container pb-block pt-8 border-t border-line">
         <div className="doclabel mb-2">§ 09 — INITIATE TRAINING PIPELINE</div>
-        <div className="bento-card callout-plain p-8 bg-zinc-900 border border-line rounded-lg text-center">
-          <h2 className="card-title text-3xl font-mono font-bold text-white mb-2">Fine-Tune Your Proprietary Model Today</h2>
+        <div className="bento-card callout-plain p-8 bg-[var(--surface-card)] border border-line rounded-lg text-center">
+          <h2 className="card-title text-3xl font-mono font-bold text-[var(--text-primary)] mb-2">Fine-Tune Your Proprietary Model Today</h2>
           <p className="page-lede text-sm text-muted max-w-2xl mx-auto mb-6">
             Ready to design custom instruction datasets, fine-tune open-weights neural networks, and establish sovereign bare-metal hosting setups? Apply for DBERT Incubation or book an enterprise sprint.
           </p>

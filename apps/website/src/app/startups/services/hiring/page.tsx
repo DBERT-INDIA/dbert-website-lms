@@ -149,7 +149,7 @@ export default function HiringServicePage() {
         </h2>
         <div className="bento-grid-3">
           <div className="bento-card">
-            <h3 className="block-title font-mono text-sm uppercase text-white mb-2">
+            <h3 className="block-title font-mono text-sm uppercase text-[var(--text-primary)] mb-2">
               1. Audited Candidate Directory
             </h3>
             <p className="prose-sm text-muted">
@@ -163,7 +163,7 @@ export default function HiringServicePage() {
           </div>
 
           <div className="bento-card">
-            <h3 className="block-title font-mono text-sm uppercase text-white mb-2">
+            <h3 className="block-title font-mono text-sm uppercase text-[var(--text-primary)] mb-2">
               2. Custom Alignment Sprints
             </h3>
             <p className="prose-sm text-muted">
@@ -177,7 +177,7 @@ export default function HiringServicePage() {
           </div>
 
           <div className="bento-card">
-            <h3 className="block-title font-mono text-sm uppercase text-white mb-2">
+            <h3 className="block-title font-mono text-sm uppercase text-[var(--text-primary)] mb-2">
               3. Operational Handoff Support
             </h3>
             <p className="prose-sm text-muted">
@@ -202,13 +202,13 @@ export default function HiringServicePage() {
 
         <div className="grid gap-6 md:grid-cols-2 my-4">
           <div className="card p-6 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-2">Anti-Plagiarism Repo Inspection</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">Anti-Plagiarism Repo Inspection</h3>
             <p className="text-xs text-muted">
               Before presenting any engineering candidate, our algorithms audit their submitted project repositories for synthetic generated boilerplate, anomalous timestamp spikes, and cloned tutorial code—ensuring authentic engineering proficiency.
             </p>
           </div>
           <div className="card p-6 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-2">Cryptographic Diploma Authentication</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">Cryptographic Diploma Authentication</h3>
             <p className="text-xs text-muted">
               Every learner achievement record in our directory is permanently embedded within an immutable relational database indexed by a SHA-256 cryptographic hash, completely eliminating fraudulent certificate submissions.
             </p>
@@ -228,7 +228,7 @@ export default function HiringServicePage() {
           <div className="card p-6 bg-card border border-line flex flex-col justify-between">
             <div>
               <span className="font-mono text-xs text-muted uppercase">Incubated Venture</span>
-              <div className="text-2xl font-mono font-bold text-emerald-400 mt-2 mb-1">₹0 <span className="text-xs text-muted font-normal">commission fee</span></div>
+              <div className="text-2xl font-mono font-bold text-[var(--ok)] mt-2 mb-1">₹0 <span className="text-xs text-muted font-normal">commission fee</span></div>
               <p className="text-xs text-muted mt-2">Full unrestricted access to our pre-vetted AI developer talent directory for active DBERT incubated startups.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>0% agency placement or finder commissions</li>
@@ -248,10 +248,10 @@ export default function HiringServicePage() {
           </div>
 
           <div className="card p-6 bg-card border-2 border-accent relative flex flex-col justify-between">
-            <div className="absolute -top-3 right-4 bg-accent text-zinc-950 font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded">Standalone Partner</div>
+            <div className="absolute -top-3 right-4 bg-[var(--accent)] text-white font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded">Standalone Partner</div>
             <div>
               <span className="font-mono text-xs text-accent uppercase">External Tech Partner</span>
-              <div className="text-2xl font-mono font-bold text-white mt-2 mb-1">₹35,000 <span className="text-xs text-muted font-normal">/ month</span></div>
+              <div className="text-2xl font-mono font-bold text-[var(--text-primary)] mt-2 mb-1">₹35,000 <span className="text-xs text-muted font-normal">/ month</span></div>
               <p className="text-xs text-muted mt-2">Subscription access for external tech corporations seeking direct pipeline introductions to vetted engineering graduates.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>Up to 10 verified technical introductions/mo</li>
@@ -265,7 +265,7 @@ export default function HiringServicePage() {
           <div className="card p-6 bg-card border border-line flex flex-col justify-between">
             <div>
               <span className="font-mono text-xs text-muted uppercase">Custom Squad Build</span>
-              <div className="text-2xl font-mono font-bold text-white mt-2 mb-1">Custom Scope</div>
+              <div className="text-2xl font-mono font-bold text-[var(--text-primary)] mt-2 mb-1">Custom Scope</div>
               <p className="text-xs text-muted mt-2">Dedicated training and custom fellowship curriculum alignment designed specifically around your proprietary tech stack.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>Custom industrial training capstone track</li>
@@ -304,17 +304,17 @@ export default function HiringServicePage() {
         <h2 className="section-title mb-4">Explore Complementary Venture Services</h2>
         <div className="grid gap-4 md:grid-cols-3">
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Hiring Automation Suite</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Hiring Automation Suite</h3>
             <p className="text-xs text-muted mb-3">License our autonomous Git code auditing and resume scoring pipeline to evaluate external developer applicants.</p>
             <Link href="/ai-solutions/products/hiring-automation-suite" className="accent-link text-xs">View Hiring Suite &rarr;</Link>
           </div>
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Intern Management System</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Intern Management System</h3>
             <p className="text-xs text-muted mb-3">Manage hired developer fellows, monitor daily sprint commits, and streamline PR code reviews with our dedicated portal.</p>
             <Link href="/ai-solutions/products/intern-management-system" className="accent-link text-xs">View Intern Portal &rarr;</Link>
           </div>
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Technical Architecture Build</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Technical Architecture Build</h3>
             <p className="text-xs text-muted mb-3">Pair hired developer fellows directly with senior DBERT venture engineering squads to launch your production AI MVP.</p>
             <Link href="/startups/services/technical" className="accent-link text-xs">View Technical Service &rarr;</Link>
           </div>

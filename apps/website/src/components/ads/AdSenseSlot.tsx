@@ -1,40 +1,117 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { ADSENSE_CLIENT, isValidAdClient, isValidAdSlot } from '@/lib/adsense';
+import { isAdSenseAllowedPath } from '@/components/ads/AdSenseHeadGuard';
 import styles from './AdSenseSlot.module.css';
+
+declare global {
+  interface Window {
+    adsbygoogle?: Array<Record<string, unknown>>;
+  }
+}
+
+export type AdSenseVariant = 'banner' | 'in-article' | 'card';
 
 export interface AdSenseSlotProps {
   slotId?: string;
-  format?: 'auto' | 'rectangle' | 'horizontal';
+  variant?: AdSenseVariant;
+  format?: 'auto' | 'rectangle' | 'horizontal' | 'fluid';
   responsive?: boolean;
   className?: string;
 }
 
 export default function AdSenseSlot({
-  slotId = '0000000000',
-  format = 'auto',
+  slotId,
+  variant = 'banner',
+  format,
   responsive = true,
   className = '',
 }: AdSenseSlotProps) {
+  const pathname = usePathname();
+  const insRef = useRef<HTMLModElement | null>(null);
+  const [unfilled, setUnfilled] = useState(false);
+
+  const clientValid = isValidAdClient(ADSENSE_CLIENT);
+  const slotValid = isValidAdSlot(slotId);
+  const allowedRoute = isAdSenseAllowedPath(pathname);
+
+  useEffect(() => {
+    if (!clientValid || !slotValid || !allowedRoute) return;
+    const insEl = insRef.current;
+    if (!insEl) return;
+
+    // Guard against React StrictMode double-push on the same <ins> element
+    if (!insEl.getAttribute('data-adsbygoogle-status')) {
+      try {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      } catch {
+        // AdSense script not yet ready or blocked by browser privacy extension
+      }
+    }
+
+    if (insEl.getAttribute('data-ad-status') === 'unfilled') {
+      setUnfilled(true);
+      return;
+    }
+
+    const observer = new MutationObserver(() => {
+      if (insEl.getAttribute('data-ad-status') === 'unfilled') {
+        setUnfilled(true);
+      }
+    });
+    observer.observe(insEl, {
+      attributes: true,
+      attributeFilter: ['data-ad-status'],
+    });
+
+    return () => observer.disconnect();
+  }, [clientValid, slotValid, slotId, allowedRoute]);
+
+  if (!clientValid || !slotValid || !allowedRoute) {
+    return null;
+  }
+
+  const isCard = variant === 'card';
+  const isInArticle = variant === 'in-article';
+
+  const containerClass = isCard
+    ? `card ${styles.adCardContainer} ${className}`.trim()
+    : isInArticle
+      ? `${styles.adContainer} ${styles.adInArticleContainer} ${className}`.trim()
+      : `${styles.adContainer} ${className}`.trim();
+
+  const resolvedFormat = isInArticle ? 'fluid' : (format || 'auto');
+
+  const insStyle: React.CSSProperties = isCard
+    ? { display: 'inline-block', width: '300px', height: '250px', maxWidth: '100%' }
+    : isInArticle
+      ? { display: 'block', textAlign: 'center', width: '100%' }
+      : { display: 'block', width: '100%', minHeight: '90px' };
+
   return (
-    <aside className={`${styles.adContainer} ${className}`} aria-label="Sponsored Industry Partner">
+    <aside
+      className={containerClass}
+      aria-label="Advertisement"
+      style={unfilled ? { display: 'none' } : undefined}
+    >
       <div className={styles.adHeader}>
-        <span className={styles.adTag}>SPONSORED · VERIFIED DEEPTECH PARTNER</span>
-        <span className={styles.adPolicy}>Google AdSense</span>
+        <span className={styles.adTag}>Advertisement</span>
       </div>
-      <div className={styles.adBody}>
-        {/* Responsive ad container styled to Option A dark foundry surface */}
+      <div className={isCard ? styles.adCardBody : styles.adBody}>
         <ins
+          ref={insRef}
           className="adsbygoogle"
-          style={{ display: 'block', minHeight: '90px', width: '100%' }}
-          data-ad-client="ca-pub-0000000000000000"
+          style={insStyle}
+          data-ad-client={ADSENSE_CLIENT}
           data-ad-slot={slotId}
-          data-ad-format={format}
-          data-full-width-responsive={responsive ? 'true' : 'false'}
+          {...(isInArticle ? { 'data-ad-layout': 'in-article' } : {})}
+          {...(!isCard ? { 'data-ad-format': resolvedFormat } : {})}
+          {...(!isCard && !isInArticle
+            ? { 'data-full-width-responsive': responsive ? 'true' : 'false' }
+            : {})}
         />
-        <div className={styles.adNotice}>
-          <span>Enterprise AI Systems &bull; Developer Infrastructure &bull; Career Resources</span>
-        </div>
       </div>
     </aside>
   );

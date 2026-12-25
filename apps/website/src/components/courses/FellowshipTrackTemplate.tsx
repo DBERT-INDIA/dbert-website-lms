@@ -13,12 +13,16 @@ import FAQAccordion from '@/components/ui/FAQAccordion';
 import RegionalOpportunityBento from '@/components/ui/RegionalOpportunityBento';
 import TrackLeadCaptureForm from '@/components/forms/TrackLeadCaptureForm';
 import CurriculumAccordion from '@/components/courses/CurriculumAccordion';
+import DomainEcosystemMesh from '@/components/programs/DomainEcosystemMesh';
+import VerifiedPRShowcase from '@/components/programs/VerifiedPRShowcase';
+import DomainSimulatorWidget from '@/components/r3-pages/DomainSimulatorWidget';
+import { PRE_PAYMENT_CHECKLIST_FAQS } from '@/config/policy.config';
 import {
   type FellowshipTrack,
   FELLOWSHIP_FEE,
   getRelatedTracks,
 } from '@/data/courses.config';
-import { GEO_CITIES } from '@/data/geo_domains.config';
+import { GEO_CITIES, PRIMARY_HUB_CITY_SLUGS } from '@/data/geo_domains.config';
 import { PRICING_CONFIG } from '@/config/pricing.config';
 import directoryData from '@/data/directory_candidates.json';
 import s from '@/app/learners/learners.module.css';
@@ -103,7 +107,7 @@ export default function FellowshipTrackTemplate({ track }: FellowshipTrackTempla
       },
       {
         '@type': 'FAQPage',
-        mainEntity: track.faqs.map((f) => ({
+        mainEntity: [...track.faqs, ...PRE_PAYMENT_CHECKLIST_FAQS].map((f) => ({
           '@type': 'Question',
           name: f.question,
           acceptedAnswer: { '@type': 'Answer', text: f.answer },
@@ -136,10 +140,10 @@ export default function FellowshipTrackTemplate({ track }: FellowshipTrackTempla
             <span>{track.badge}</span>
           </div>
 
-          <h1 style={{ fontSize: 'clamp(2.1rem, 4.5vw, 3.5rem)', fontWeight: 800, lineHeight: 1.08, color: '#fff', marginBottom: '1.1rem', letterSpacing: '-0.025em' }}>
+          <h1 style={{ fontSize: 'clamp(2.1rem, 4.5vw, 3.5rem)', fontWeight: 800, lineHeight: 1.08, color: 'var(--text-primary)', marginBottom: '1.1rem', letterSpacing: '-0.025em' }}>
             {track.name}
             <br />
-            <span style={{ background: 'linear-gradient(90deg, #38bdf8, #818cf8)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', display: 'inline-block' }}>
+            <span style={{ background: 'var(--stat-gradient)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', display: 'inline-block' }}>
               Applied Fellowship
             </span>
           </h1>
@@ -180,24 +184,24 @@ export default function FellowshipTrackTemplate({ track }: FellowshipTrackTempla
             </a>
           </div>
 
-          {/* Responsive Hero Metrics */}
+          {/* Responsive Hero Metrics — Directly Linked to Verifiable Proof */}
           <div className="hero-metrics">
-            <div className="hero-metric">
+            <Link href="/verify/directory" className="hero-metric hover:border-accent transition-colors block">
               <div className="hero-metric-value">65+</div>
-              <div className="hero-metric-label">Verified Fellows</div>
-            </div>
-            <div className="hero-metric">
+              <div className="hero-metric-label">Verified Fellows (Directory &rarr;)</div>
+            </Link>
+            <a href="#shipped-proof" className="hero-metric hover:border-accent transition-colors block">
               <div className="hero-metric-value">4</div>
-              <div className="hero-metric-label">Live Venture Repos</div>
-            </div>
-            <div className="hero-metric">
-              <div className="hero-metric-value">₹5,000</div>
-              <div className="hero-metric-label">5,000 Coins Stipend</div>
-            </div>
-            <div className="hero-metric">
+              <div className="hero-metric-label">Live Venture Repos &amp; PRs &darr;</div>
+            </a>
+            <a href="#track-comparison" className="hero-metric hover:border-accent transition-colors block">
+              <div className="hero-metric-value">4 Gates</div>
+              <div className="hero-metric-label">Merit Verification &darr;</div>
+            </a>
+            <a href="#curriculum" className="hero-metric hover:border-accent transition-colors block">
               <div className="hero-metric-value">2 Mo</div>
-              <div className="hero-metric-label">Sprint Structure</div>
-            </div>
+              <div className="hero-metric-label">8-Week Sprint Roadmap &darr;</div>
+            </a>
           </div>
         </div>
       </div>
@@ -210,10 +214,10 @@ export default function FellowshipTrackTemplate({ track }: FellowshipTrackTempla
             Every fellow ships real code to active venture repositories under senior architectural review.
           </p>
           <div className="bento-grid-3">
-            <div className="bento-card center">
+              <div className="bento-card center">
               <span className="icon-chip"><GitPullRequest aria-hidden="true" /></span>
               <h3 className="accent-note">Senior Mentor Code Reviews</h3>
-              <p className="text-sm">Every project submission is reviewed by a senior engineer for code quality, security, and testing before approval.</p>
+              <p className="text-sm">Every project submission is reviewed by Lead Architect <strong>Abhinav Sharma</strong> (<a href="https://github.com/ainabhinavsharma" target="_blank" rel="noopener noreferrer" className="underline">@ainabhinavsharma</a>) and domain mentors before approval.</p>
             </div>
             <div className="bento-card center">
               <span className="icon-chip"><ShieldCheck aria-hidden="true" /></span>
@@ -247,10 +251,11 @@ export default function FellowshipTrackTemplate({ track }: FellowshipTrackTempla
         </div>
       </section>
 
-      {/* 5. Overview, Who Should Apply, Prerequisites & Outcomes */}
+      {/* 5. Interactive Subject Exercise + Overview & Outcomes */}
       <section className="section-band-clear">
         <div className="container">
-          <h2 className="section-heading">What You Will Build &amp; Ship</h2>
+          <DomainSimulatorWidget slug={track.slug} />
+          <h2 className="section-heading" style={{ marginTop: '36px' }}>What You Will Build &amp; Ship</h2>
           <p className="section-subheading">{track.fullDescription}</p>
 
           <div className="grid gap-6 md:grid-cols-2 mb-10">
@@ -336,15 +341,28 @@ export default function FellowshipTrackTemplate({ track }: FellowshipTrackTempla
               <h3 className="font-mono text-lg font-bold text-white mb-2">{track.capstone.title}</h3>
               <p className="text-sm text-[var(--text-secondary)] mb-4">{track.capstone.description}</p>
               {track.capstone.repositoryUrl && (
-                <a
-                  href={track.capstone.repositoryUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-mono text-accent hover:underline"
-                >
-                  <span>View Live Project</span>
-                  <ExternalLink size={13} aria-hidden="true" />
-                </a>
+                <div className="flex flex-wrap gap-4 items-center">
+                  <a
+                    href={track.capstone.repositoryUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-mono text-accent hover:underline"
+                  >
+                    <span>View Live Project</span>
+                    <ExternalLink size={13} aria-hidden="true" />
+                  </a>
+                  {track.slug === 'python-automation' && (
+                    <a
+                      href="https://github.com/DBERT-INDIA/dbert-website-lms/tree/main/scripts"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-400 hover:underline"
+                    >
+                      <span>View Playwright &amp; Asyncio Automation Scripts</span>
+                      <ExternalLink size={13} aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
               )}
               <h4 className="font-mono text-xs uppercase tracking-wider text-muted mt-5 mb-2">
                 Completion Checklist
@@ -369,6 +387,10 @@ export default function FellowshipTrackTemplate({ track }: FellowshipTrackTempla
               </ul>
             </div>
           </div>
+
+          <div className="mt-8">
+            <VerifiedPRShowcase trackSlug={track.slug} limit={4} />
+          </div>
         </div>
       </section>
 
@@ -380,7 +402,7 @@ export default function FellowshipTrackTemplate({ track }: FellowshipTrackTempla
             All-inclusive tuition with zero hidden charges, backed by verified certificates and internship placement.
           </p>
           <div className="grid gap-6 md:grid-cols-2">
-            <div className="card p-6 bg-card border border-accent/40" style={{ background: 'linear-gradient(135deg, rgba(245,158,11,0.08), rgba(15,23,42,0.9))' }}>
+            <div className="card p-6 bg-card border border-accent/40" style={{ background: 'linear-gradient(135deg, var(--signal-soft), var(--surface-card))' }}>
               <div className="font-mono text-xs text-accent uppercase tracking-wider mb-2">₹1,999 Total · All Inclusive · 2 Months</div>
               <div className="text-3xl font-mono font-bold text-white mb-3">
                 {FELLOWSHIP_FEE.formattedTotal}{' '}
@@ -391,8 +413,8 @@ export default function FellowshipTrackTemplate({ track }: FellowshipTrackTempla
                 <Link href="/enroll/1999" className="text-accent underline">/enroll/1999</Link>.
               </p>
               <ul className="text-xs text-[var(--text-primary)] space-y-2 mb-5">
-                <li>✅ <strong>1. Verified Certificate:</strong> Plagiarism-checked certificate &amp; recommendation letter on <Link href="/verify" className="underline">/verify</Link></li>
-                <li>💰 <strong>2. ₹5,000 Stipend (5,000 Coins via UPI):</strong> Unlocked after 2-month completion (10 hrs/wk, 2 certifications, 75 tasks &amp; approved capstone) + up to ₹18,000 Ambassador bonus</li>
+                <li>✅ <strong>1. Verified Certificate:</strong> Plagiarism-checked certificate &amp; recommendation letter on <Link href="/verify" className="underline">/verify</Link> (included)</li>
+                <li>⚙️ <strong>2. 4-Gate LMS Milestone Progression:</strong> Performance-indexed internal LMS rewards unlocked after 2-month completion (10 hrs/wk, 75 tasks, 1 merged GitHub PR &amp; 2 certifications)</li>
                 <li>🎯 <strong>3. 100% Placement Assistance:</strong> Fast-track interviews + verified graduate profile</li>
               </ul>
               <div className="flex flex-wrap gap-2 items-center mb-4">
@@ -419,19 +441,22 @@ export default function FellowshipTrackTemplate({ track }: FellowshipTrackTempla
                 </a>.
               </div>
               <p className="text-xs text-muted">
-                Two internship tracks: ₹499 Security Deposit Track on LMS or ₹1,999 Fellowship. Covered by our{' '}
+                Two tracks: ₹499 LMS Security Deposit (100% cash-refundable on completion) vs ₹1,999 Applied Fellowship (live PRs, mentorship, Turnitin verification &amp; placement assistance included; standalone ₹299 verification fees discontinued). See{' '}
                 <Link href="/refund" className="underline">refund policy</Link> and{' '}
                 <Link href="/terms" className="underline">terms of service</Link>.
               </p>
             </div>
 
             <div className="card p-6 bg-card border border-line">
-              <div className="font-mono text-xs text-accent uppercase tracking-wider mb-2">Placement Guarantee</div>
+              <div className="font-mono text-xs text-accent uppercase tracking-wider mb-2">Sprint &amp; Placement Support Scope</div>
               <h3 className="font-mono text-base font-bold text-white mb-3">
-                What &ldquo;100% Guaranteed Internship&rdquo; Means
+                Live Production Repo Assignment Scope
               </h3>
               <p className="text-xs text-[var(--text-secondary)] leading-relaxed mb-4">
-                Upon completing your 8-week milestones and passing mentor review, you are guaranteed placement onto an active DBERT partner project (such as Gayatri AI, Alkame, or Aivara) or a verified hiring partner team. This is a real hands-on internship placement — not an unconditional full-time job offer.
+                Upon completing your 8-week milestones and passing mentor review, qualified fellows receive structured sprint assignment on active DBERT venture repositories (such as Gayatri AI, Alkame, or Aivara) alongside dedicated interview support — distinct from any unconditional external job guarantee.
+                {track.slug === 'cybersecurity' && (
+                  <> Additionally, Cybersecurity &amp; Threat Defense focuses strictly on <strong>AppSec, OWASP Top 10 remediation PRs, and Wazuh SIEM sandbox log correlation</strong> — it does not include Splunk/Sentinel licenses or external Tier-1 corporate SOC Analyst job guarantees.</>
+                )}
               </p>
               <Link href="/learners/fellowship#placement-policy" className="text-xs font-mono text-accent hover:underline">
                 Read full placement &amp; eligibility policy &rarr;
@@ -528,25 +553,54 @@ export default function FellowshipTrackTemplate({ track }: FellowshipTrackTempla
         <div className="container">
           <h2 className="section-heading">Regional Hubs &amp; City Tracks</h2>
           <p className="section-subheading">
-            Target your preferred metro corridor or join 100% remotely across all 18 Indian tech cities.
+            Target your preferred metro corridor or join 100% remotely across all {Object.keys(GEO_CITIES).length} Indian cities.
           </p>
           <div className="card p-6 bg-card border border-line">
-            <div className="flex flex-wrap gap-2">
-              {Object.values(GEO_CITIES).map((city) => (
-                <Link
-                  key={city.slug}
-                  href={`/learners/courses/${track.slug}/${city.slug}`}
-                  className="tag-chip text-xs font-mono hover:border-accent hover:text-accent transition-colors"
-                >
-                  📍 {city.shortName} Course
-                </Link>
-              ))}
+            <div className="flex flex-wrap gap-2 mb-3">
+              {PRIMARY_HUB_CITY_SLUGS.filter((c) => Boolean(GEO_CITIES[c])).map((cSlug) => {
+                const city = GEO_CITIES[cSlug];
+                return (
+                  <Link
+                    key={city.slug}
+                    href={`/learners/courses/${track.slug}/${city.slug}`}
+                    className="tag-chip text-xs font-mono hover:border-accent hover:text-accent transition-colors"
+                  >
+                    📍 {city.shortName} Course
+                  </Link>
+                );
+              })}
             </div>
-            <div className="mt-4 pt-3 border-t border-line/50 text-xs text-muted">
-              Looking for open internship roles? Browse{' '}
-              <Link href={`/internships/${track.slug}`} className="text-accent underline">
-                {track.name} Internships across 18 cities &rarr;
-              </Link>
+            <details className="mb-3">
+              <summary className="cursor-pointer text-xs font-mono text-accent font-semibold">
+                Explore All {Object.keys(GEO_CITIES).length} Tier-2 &amp; Tier-3 Cities &rarr;
+              </summary>
+              <div className="flex flex-wrap gap-2 mt-3" style={{ maxHeight: 240, overflowY: 'auto' }}>
+                {Object.values(GEO_CITIES)
+                  .filter((city) => !PRIMARY_HUB_CITY_SLUGS.includes(city.slug))
+                  .map((city) => (
+                    <Link
+                      key={city.slug}
+                      href={`/learners/courses/${track.slug}/${city.slug}`}
+                      className="tag-chip text-[11px] font-mono hover:border-accent hover:text-accent transition-colors"
+                    >
+                      {city.shortName}
+                    </Link>
+                  ))}
+              </div>
+            </details>
+            <div className="mt-4 pt-3 border-t border-line/50 text-xs text-muted flex flex-wrap gap-4">
+              <span>
+                Looking for open internship roles? Browse{' '}
+                <Link href={`/internships/${track.slug}`} className="text-accent underline">
+                  {track.name} Internships across 223 cities &rarr;
+                </Link>
+              </span>
+              <span>
+                Looking for full-time roles? Explore{' '}
+                <Link href={`/learners/jobs/${track.slug}`} className="text-accent underline">
+                  {track.name} Tech Jobs &rarr;
+                </Link>
+              </span>
             </div>
           </div>
         </div>
@@ -560,7 +614,7 @@ export default function FellowshipTrackTemplate({ track }: FellowshipTrackTempla
             Everything you need to know about cohort schedules, code reviews, and credential verification.
           </p>
           <div className="measure mx-auto">
-            <FAQAccordion items={track.faqs} />
+            <FAQAccordion items={[...track.faqs, ...PRE_PAYMENT_CHECKLIST_FAQS]} />
           </div>
         </div>
       </section>
@@ -590,6 +644,9 @@ export default function FellowshipTrackTemplate({ track }: FellowshipTrackTempla
           </div>
         </section>
       )}
+
+      {/* Ecosystem Pathways & 18-City Corridor */}
+      <DomainEcosystemMesh domainSlug={track.slug} currentSurface="courses" />
 
       {/* 15. Final CTA Band */}
       <section className="section-alt">

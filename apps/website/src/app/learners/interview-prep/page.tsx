@@ -1,6 +1,7 @@
 import React from 'react';
 import StepTimeline from '@/components/ui/StepTimeline';
 import { pageMetadata } from '@/lib/seo';
+import { InterviewMockRubric } from '@/components/r3-pages/WaveUtilities';
 import s from '../learners.module.css';
 import { BookOpen, FileText, Mic, Code, Award } from 'lucide-react';
 
@@ -53,6 +54,10 @@ export default function InterviewPrepPage() {
             </div>
           </div>
         </div>
+      </div>
+
+      <div className="container" style={{ paddingTop: 28 }}>
+        <InterviewMockRubric />
       </div>
 
       {/* Main Content (Primary BG) */}

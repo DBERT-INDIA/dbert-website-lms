@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import s from './directory.module.css';
 import {
@@ -9,6 +9,7 @@ import {
   type DomainMeta,
 } from '@/data/domains.config';
 import publishedArticles from '@/data/published_articles.json';
+import { fetchVentureTeams, type VentureTeamMember } from '@/lib/ventureTeams';
 
 export interface CandidateDirectoryItem {
   certId: string;
@@ -69,6 +70,19 @@ export default function DirectoryClient({
   const [minScore, setMinScore] = useState<string>('ALL');
   const [selectedSkills, setSelectedSkills] = useState<string[]>([]);
   const [linkedinOnly, setLinkedinOnly] = useState<boolean>(false);
+  const [placements, setPlacements] = useState<Record<string, VentureTeamMember>>({});
+
+  useEffect(() => {
+    let active = true;
+    fetchVentureTeams().then((data) => {
+      if (active && data?.by_cert_id) {
+        setPlacements(data.by_cert_id);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Calculate candidate counts per canonical domain
   const domainCounts = useMemo(() => {
@@ -193,12 +207,12 @@ export default function DirectoryClient({
           </Link>
           {currentDomainMeta && (
             <>
-              <span style={{ color: '#475569' }}>/</span>
+              <span style={{ color: 'var(--text-faint)' }}>/</span>
               <Link href="/verify/directory" className={s.breadcrumb}>
                 All Engineers Directory
               </Link>
-              <span style={{ color: '#475569' }}>/</span>
-              <span style={{ color: '#F1F5F9', fontWeight: 600 }}>{currentDomainMeta.shortName}</span>
+              <span style={{ color: 'var(--text-faint)' }}>/</span>
+              <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{currentDomainMeta.shortName}</span>
             </>
           )}
         </div>
@@ -212,7 +226,7 @@ export default function DirectoryClient({
         <div className={s.domainNavLabel}>
           <span>Specialized Domain Directories:</span>
         </div>
-        <div className={s.domainNavScroll}>
+        <div className={s.domainNavScroll} tabIndex={0} role="region" aria-label="Specialized domain directories">
           <Link
             href="/verify/directory"
             className={`${s.domainPillLink} ${!currentDomainSlug ? s.domainPillLinkActive : ''}`}
@@ -250,7 +264,7 @@ export default function DirectoryClient({
 
           <div className={s.metricsRow}>
             <div className={s.metricItem}>
-              <strong>96</strong>
+              <strong>{totalVerified}</strong>
               <span>Pre-Vetted Engineers Available</span>
             </div>
             <div className={s.metricDivider}></div>
@@ -278,9 +292,8 @@ export default function DirectoryClient({
               target="_blank"
               rel="noopener noreferrer"
               className={s.btnPrimaryCta}
-              style={{ background: '#10B981', borderColor: '#10B981', color: '#07090E', fontWeight: 800 }}
             >
-              ⚡ 1-Tap WhatsApp Talent Concierge &rarr;
+              WhatsApp Talent Concierge &rarr;
             </a>
             <a
               href="https://lms.dbert.in/company/signup?ref=directory"
@@ -302,7 +315,7 @@ export default function DirectoryClient({
           <div className={s.skillsTitle}>
             <span>Filter by Verified Tech Stack:</span>
             {selectedSkills.length > 0 && (
-              <span style={{ color: '#FBBF24', fontSize: '0.74rem' }}>
+              <span style={{ color: 'var(--signal)', fontSize: '0.74rem' }}>
                 ({selectedSkills.length} selected)
               </span>
             )}
@@ -347,6 +360,7 @@ export default function DirectoryClient({
           </svg>
           <input
             type="text"
+            aria-label="Search candidates by name, stack keyword, or certificate ID"
             className={s.searchInput}
             placeholder="Search by engineer name, stack keyword (e.g. Next.js, SQL), or ID..."
             value={searchQuery}
@@ -356,6 +370,7 @@ export default function DirectoryClient({
 
         {/* Domain Filter Dropdown */}
         <select
+          aria-label="Filter by technical domain"
           className={s.selectDropdown}
           value={selectedDomain}
           onChange={(e) => setSelectedDomain(e.target.value)}
@@ -370,6 +385,7 @@ export default function DirectoryClient({
 
         {/* Score Ranking Filter */}
         <select
+          aria-label="Filter by minimum evaluation score"
           className={s.selectDropdown}
           value={minScore}
           onChange={(e) => setMinScore(e.target.value)}
@@ -420,6 +436,7 @@ export default function DirectoryClient({
       </div>
 
       {/* Candidate Cards Grid */}
+      <h2 className="sr-only">Verified Candidate Roster</h2>
       {filteredCandidates.length > 0 ? (
         <div className={s.candidatesGrid}>
           {filteredCandidates.map((cand) => {
@@ -466,7 +483,7 @@ export default function DirectoryClient({
                           <Link
                             href={`/blog/${certArticleMap[cand.certId.toLowerCase()]}`}
                             className={s.linkedinPill}
-                            style={{ borderColor: 'rgba(226, 185, 111, 0.4)', color: '#E2B96F', background: 'rgba(226, 185, 111, 0.1)' }}
+                            style={{ borderColor: 'rgba(226, 185, 111, 0.4)', color: 'var(--accent-warm)', background: 'rgba(226, 185, 111, 0.1)' }}
                             title="Read Fellow's Published Engineering Case Study"
                             onClick={(e) => e.stopPropagation()}
                           >
@@ -492,9 +509,19 @@ export default function DirectoryClient({
                     </div>
 
                     {!cand.isProvisional ? (
-                      <span className={`${s.cardStatusPill} ${s.pillVerified}`} title="Cryptographically Verified Active Credential · Ready for Placement">
-                        ⭐ Available for Hire
-                      </span>
+                      placements[cand.certId.toUpperCase()] ? (
+                        <span
+                          className={`${s.cardStatusPill} ${s.pillVerified}`}
+                          style={{ background: 'rgba(16, 185, 129, 0.16)', borderColor: 'rgba(52, 211, 153, 0.45)', color: '#34D399' }}
+                          title={`Promoted Company Partner · ${placements[cand.certId.toUpperCase()].positionTitle} at ${placements[cand.certId.toUpperCase()].projectTitle}`}
+                        >
+                          🚀 {placements[cand.certId.toUpperCase()].positionTitle} · {placements[cand.certId.toUpperCase()].projectTitle}
+                        </span>
+                      ) : (
+                        <span className={`${s.cardStatusPill} ${s.pillVerified}`} title="Cryptographically Verified Active Credential · Ready for Placement">
+                          ⭐ Available for Hire
+                        </span>
+                      )
                     ) : (
                       <span className={`${s.cardStatusPill} ${s.pillProvisional}`} title="Active Incubation Milestone In Progress">
                         ⧗ In Sprints
@@ -534,25 +561,49 @@ export default function DirectoryClient({
                   <Link href={verifyHref} className={s.btnDossierLink}>
                     Proof Dossier &rarr;
                   </Link>
-                  <a
-                    href={waCandidateHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={s.btnDossierLink}
-                    style={{ borderColor: 'rgba(16, 185, 129, 0.4)', color: '#34D399' }}
-                    title="Hire this candidate via 1-Tap WhatsApp Concierge"
-                  >
-                    💬 WhatsApp Hire
-                  </a>
-                  <a
-                    href={connectLmsHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={s.btnConnectLms}
-                    title="Connect with this engineer via LMS employer portal"
-                  >
-                    LMS Connect ↗
-                  </a>
+                  {placements[cand.certId.toUpperCase()] ? (
+                    <>
+                      <Link
+                        href={placements[cand.certId.toUpperCase()].projectPageUrl}
+                        className={s.btnDossierLink}
+                        style={{ borderColor: 'rgba(16, 185, 129, 0.45)', color: '#34D399' }}
+                        title="View live startup/product engineering team"
+                      >
+                        🚀 View Venture Team &rarr;
+                      </Link>
+                      <a
+                        href="https://lms.dbert.in/company/login"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={s.btnConnectLms}
+                        title="Company Partner on DBERT LMS"
+                      >
+                        Company Partner &#8599;
+                      </a>
+                    </>
+                  ) : (
+                    <>
+                      <a
+                        href={waCandidateHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={s.btnDossierLink}
+                        style={{ borderColor: 'rgba(16, 185, 129, 0.4)', color: 'var(--ok)' }}
+                        title="Hire this candidate via 1-Tap WhatsApp Concierge"
+                      >
+                        💬 WhatsApp Hire
+                      </a>
+                      <a
+                        href={connectLmsHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={s.btnConnectLms}
+                        title="Connect with this engineer via LMS employer portal"
+                      >
+                        LMS Connect ↗
+                      </a>
+                    </>
+                  )}
                 </div>
               </div>
             );
@@ -572,7 +623,7 @@ export default function DirectoryClient({
 
       {/* Sibling Domains Cross-Links (Bottom Link Equity) */}
       <div className={s.relatedDomainsBlock}>
-        <h3 className={s.relatedDomainsTitle}>Explore Pre-Vetted Talent by Domain</h3>
+        <h2 className={s.relatedDomainsTitle}>Explore Pre-Vetted Talent by Domain</h2>
         <p className={s.relatedDomainsDesc}>
           Browse specialized engineering rosters with evaluated code commits and verified Turnitin rubrics.
         </p>

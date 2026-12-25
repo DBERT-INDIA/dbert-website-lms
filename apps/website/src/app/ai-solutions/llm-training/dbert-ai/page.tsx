@@ -98,8 +98,8 @@ export default function DBERTAIModelPage() {
           <div className="doclabel mb-2">§ 02 — LOCAL TERMINAL EXECUTION COMMAND</div>
           <h2 className="subsection-title">Instantaneous Containerized Launch</h2>
           <p className="text-xs text-muted mb-4">Execute this single bash command in your terminal with Ollama installed to pull quantized GGUF weights directly into local RAM:</p>
-          <div className={`bento-card ${s.codeCard} bg-zinc-900 border border-accent/50 p-6 shadow-xl`}>
-            <pre className={`${s.codeLg} text-emerald-400 font-mono font-bold text-xl`}>
+          <div className={`bento-card ${s.codeCard} bg-[var(--surface-card)] border border-accent/50 p-6 shadow-xl`}>
+            <pre className={`${s.codeLg} text-[var(--ok)] font-mono font-bold text-xl`}>
               ollama run DBERT/DBERT_AI
             </pre>
           </div>
@@ -139,7 +139,7 @@ export default function DBERTAIModelPage() {
         </h2>
         <div className="bento-grid-3">
           <div className="bento-card">
-            <h3 className="block-title font-mono text-sm uppercase text-white mb-2">
+            <h3 className="block-title font-mono text-sm uppercase text-[var(--text-primary)] mb-2">
               1. Deterministic JSON Output
             </h3>
             <p className="prose-sm text-muted">
@@ -153,7 +153,7 @@ export default function DBERTAIModelPage() {
           </div>
 
           <div className="bento-card">
-            <h3 className="block-title font-mono text-sm uppercase text-white mb-2">
+            <h3 className="block-title font-mono text-sm uppercase text-[var(--text-primary)] mb-2">
               2. Code Vetting &amp; Audits
             </h3>
             <p className="prose-sm text-muted">
@@ -167,7 +167,7 @@ export default function DBERTAIModelPage() {
           </div>
 
           <div className="bento-card">
-            <h3 className="block-title font-mono text-sm uppercase text-white mb-2">
+            <h3 className="block-title font-mono text-sm uppercase text-[var(--text-primary)] mb-2">
               3. Multi-Agent Workflows
             </h3>
             <p className="prose-sm text-muted">
@@ -191,13 +191,13 @@ export default function DBERTAIModelPage() {
         </p>
         <div className="grid gap-6 md:grid-cols-2 my-4">
           <div className="card p-6 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-2">Memory Sandboxing &amp; Container Isolation</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">Memory Sandboxing &amp; Container Isolation</h3>
             <p className="text-xs text-muted">
               When executing DBERT_AI via Ollama or vLLM container runtimes, inference ports operate within restricted Linux namespace boundaries. Even during intense high-load concurrent queries, host system registers remain mathematically isolated from container memory buffers.
             </p>
           </div>
           <div className="card p-6 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-2">Zero External Telemetry Pingbacks</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">Zero External Telemetry Pingbacks</h3>
             <p className="text-xs text-muted">
               Unlike commercial desktop applications and API wrappers that silently transmit usage telemetry back to cloud vendors, DBERT_AI is 100% self-contained. Your confidential corporate queries and retrieved vector embeddings remain sealed inside your local hardware array.
             </p>
@@ -216,7 +216,7 @@ export default function DBERTAIModelPage() {
           <div className="card p-6 bg-card border border-line flex flex-col justify-between">
             <div>
               <span className="font-mono text-xs text-muted uppercase font-bold">Base Open Model</span>
-              <div className="text-2xl font-mono font-bold text-emerald-400 mt-2 mb-1">₹0 <span className="text-xs text-muted font-normal">open download</span></div>
+              <div className="text-2xl font-mono font-bold text-[var(--ok)] mt-2 mb-1">₹0 <span className="text-xs text-muted font-normal">open download</span></div>
               <p className="text-xs text-muted mt-2">Unrestricted access to download and execute DBERT_AI weight checkpoints directly via the public Ollama terminal repository.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>Zero per-token recurring commercial royalties</li>
@@ -228,10 +228,10 @@ export default function DBERTAIModelPage() {
           </div>
 
           <div className="card p-6 bg-card border-2 border-accent relative flex flex-col justify-between">
-            <div className="absolute -top-3 right-4 bg-accent text-zinc-950 font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded">Specialized</div>
+            <div className="absolute -top-3 right-4 bg-[var(--accent)] text-white font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded">Specialized</div>
             <div>
               <span className="font-mono text-xs text-accent uppercase font-bold">Custom LoRA Adapter Sprint</span>
-              <div className="text-2xl font-mono font-bold text-white mt-2 mb-1">₹75,000 <span className="text-xs text-muted font-normal">sprint fee</span></div>
+              <div className="text-2xl font-mono font-bold text-[var(--text-primary)] mt-2 mb-1">₹75,000 <span className="text-xs text-muted font-normal">sprint fee</span></div>
               <p className="text-xs text-muted mt-2">Concentrated 14-day training sprint to layer custom domain knowledge adapters over DBERT_AI foundational reasoning logic.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>10,000 corporate domain records instruction formatted</li>
@@ -245,7 +245,7 @@ export default function DBERTAIModelPage() {
           <div className="card p-6 bg-card border border-line flex flex-col justify-between">
             <div>
               <span className="font-mono text-xs text-muted uppercase font-bold">Venture Co-Development</span>
-              <div className="text-2xl font-mono font-bold text-white mt-2 mb-1">Included</div>
+              <div className="text-2xl font-mono font-bold text-[var(--text-primary)] mt-2 mb-1">Included</div>
               <p className="text-xs text-muted mt-2">Incubated startup portfolio ventures receive complete custom fine-tuning and bare-metal server deployments natively bundled into equity co-development.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>0% upfront out-of-pocket custom training fees</li>
@@ -273,17 +273,17 @@ export default function DBERTAIModelPage() {
         <h2 className="section-title mb-4">Explore Complementary Capabilities</h2>
         <div className="grid gap-4 md:grid-cols-3">
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">5-Stage Training Pipeline</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">5-Stage Training Pipeline</h3>
             <p className="text-xs text-muted mb-3">Audit the exact data sanitization, instruction formatting, and quantization lifecycle used to engineer DBERT_AI.</p>
             <Link href="/ai-solutions/llm-training/pipeline" className="accent-link text-xs">View Training Pipeline &rarr;</Link>
           </div>
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Private Bare-Metal Hosting</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Private Bare-Metal Hosting</h3>
             <p className="text-xs text-muted mb-3">Learn about our high-availability hardware server racks and zero-trust VPC environments designed for local models.</p>
             <Link href="/ai-solutions/llm-training/private-hosting" className="accent-link text-xs">View Hardware Hosting &rarr;</Link>
           </div>
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Python Automation Training</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Python Automation Training</h3>
             <p className="text-xs text-muted mb-3">Master foundational Linux terminal scripts, Python syntax, and Ollama execution registries in our Launchpad program.</p>
             <Link href="/learners/courses/python-automation" className="accent-link text-xs">Explore Python Course &rarr;</Link>
           </div>
@@ -293,8 +293,8 @@ export default function DBERTAIModelPage() {
       {/* Action Call */}
       <div className="container pb-block pt-8 border-t border-line">
         <div className="doclabel mb-2">§ 09 — INITIATE MODEL DEPLOYMENT</div>
-        <div className="bento-card callout-plain p-8 bg-zinc-900 border border-line rounded-lg text-center">
-          <h2 className="card-title text-3xl font-mono font-bold text-white mb-2">Deploy DBERT_AI Inside Your Enterprise Today</h2>
+        <div className="bento-card callout-plain p-8 bg-[var(--surface-card)] border border-line rounded-lg text-center">
+          <h2 className="card-title text-3xl font-mono font-bold text-[var(--text-primary)] mb-2">Deploy DBERT_AI Inside Your Enterprise Today</h2>
           <p className="page-lede text-sm text-muted max-w-2xl mx-auto mb-6">
             Have a custom database schema, API business logic, or confidential historical log dataset? Partner with DBERT Labs to train an open-weights model tailored specifically to your corporate workflows.
           </p>

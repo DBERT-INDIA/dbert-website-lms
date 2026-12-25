@@ -38,7 +38,7 @@ export default function ProductCard({
   const body = (
     <>
       <div className={styles.ic}>
-        <Icon strokeWidth={1.8} aria-hidden="true" />
+        <Icon strokeWidth={1.5} aria-hidden="true" />
       </div>
       <h3>{title}</h3>
       <p>{description}</p>

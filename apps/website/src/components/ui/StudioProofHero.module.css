@@ -1,0 +1,209 @@
+.artifact {
+  width: 100%;
+  background: var(--surface-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  padding: 8px;
+  box-shadow: var(--elev-panel);
+}
+
+.inner {
+  background: var(--surface-base);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-sm);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.sub {
+  font-family: var(--font-m);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.regCode {
+  font-family: var(--font-m);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.chartWrap {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-sm);
+  padding: 16px;
+}
+
+.chartLegend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-m);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.chartAccent {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.gridLine {
+  stroke: var(--border-subtle);
+  stroke-width: 1;
+}
+
+.barMuted {
+  fill: var(--border-strong);
+}
+
+.barAccent {
+  fill: var(--accent);
+}
+
+.axisLabel {
+  font-family: var(--font-m);
+  font-size: 10px;
+  fill: var(--text-muted);
+}
+
+.axisLabelAccent {
+  font-family: var(--font-m);
+  font-size: 10px;
+  fill: var(--accent);
+}
+
+.credPlate {
+  background: var(--surface-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+  box-shadow: var(--elev-card);
+}
+
+.credTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.credId {
+  font-family: var(--font-m);
+  font-size: 0.74rem;
+  color: var(--accent);
+}
+
+.credStatus {
+  font-family: var(--font-m);
+  font-size: 0.72rem;
+  color: var(--ok);
+  background: var(--ok-soft);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.credHolder {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.credName {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.credDomain {
+  font-family: var(--font-m);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.credScore {
+  font-family: var(--font-m);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.credSwitcher {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.credBtn {
+  min-height: 28px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-family: var(--font-m);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  transition: background-color 0.14s var(--ease), border-color 0.14s var(--ease), color 0.14s var(--ease);
+}
+
+.credBtn:hover {
+  background: var(--surface-raised);
+  color: var(--text-primary);
+}
+
+.credBtn[aria-pressed="true"] {
+  background: var(--surface-raised);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.credLink {
+  margin-left: auto;
+  font-family: var(--font-m);
+  font-size: 0.74rem;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.credLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .inner {
+    padding: 16px;
+  }
+  .credLink {
+    margin-left: 0;
+  }
+}

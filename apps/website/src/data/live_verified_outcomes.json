@@ -1,0 +1,221 @@
+{
+  "synced_at_ist": "2026-12-15 23:14:43 IST",
+  "approved_pr_submissions": [
+    {
+      "submission_id": 150,
+      "first_name": "SHANMUKHA",
+      "domain": "AI Agent Development",
+      "github_repo_url": "https://github.com/Gayatri-Education/Gayatri-AI/pull/8",
+      "live_demo_url": "",
+      "ai_evaluation_score": 74,
+      "verified_github_org": "Gayatri-Education",
+      "reviewed_at": "2026-12-11 09:05:10",
+      "cert_id": null
+    },
+    {
+      "submission_id": 147,
+      "first_name": "Burra",
+      "domain": "AI Agent Development",
+      "github_repo_url": "https://github.com/DBERT-INDIA/Internshipportal/pull/17",
+      "live_demo_url": "",
+      "ai_evaluation_score": 72,
+      "verified_github_org": null,
+      "reviewed_at": "2026-12-11 07:55:23",
+      "cert_id": "DBERT-C3-I1473-C9F77C"
+    },
+    {
+      "submission_id": 111,
+      "first_name": "Nishant",
+      "domain": "Data Analyst",
+      "github_repo_url": "https://github.com/Gayatri-Education/Gayatri-Demo/pull/16",
+      "live_demo_url": "",
+      "ai_evaluation_score": 69,
+      "verified_github_org": "Gayatri-Education",
+      "reviewed_at": "2026-11-25 04:02:52",
+      "cert_id": "DBERT-C2-I5016-2323FC"
+    },
+    {
+      "submission_id": 99,
+      "first_name": "GURKA",
+      "domain": "AI Agent Development",
+      "github_repo_url": "https://github.com/Gayatri-Education/Gayatri-AI/pull/11",
+      "live_demo_url": "https://gayatri-ai-frontend-production.up.railway.app",
+      "ai_evaluation_score": 80,
+      "verified_github_org": "Gayatri-Education",
+      "reviewed_at": "2026-11-24 11:47:23",
+      "cert_id": "CERT-DBERT-2026-AIML-169"
+    },
+    {
+      "submission_id": 97,
+      "first_name": "Vishwajeet",
+      "domain": "Data Analyst",
+      "github_repo_url": "https://github.com/Gayatri-Education/Gayatri-Demo/pull/21",
+      "live_demo_url": "",
+      "ai_evaluation_score": null,
+      "verified_github_org": "Gayatri-Education",
+      "reviewed_at": "2026-11-24 04:43:09",
+      "cert_id": "DBERT-C2-I4522-9C86FC"
+    },
+    {
+      "submission_id": 96,
+      "first_name": "Neha",
+      "domain": "Data Analyst",
+      "github_repo_url": "https://github.com/Alkameinc/alkame-nifty-50-educational/pull/34",
+      "live_demo_url": "",
+      "ai_evaluation_score": null,
+      "verified_github_org": null,
+      "reviewed_at": "2026-11-23 20:45:32",
+      "cert_id": null
+    },
+    {
+      "submission_id": 94,
+      "first_name": "vansh",
+      "domain": "Data Analyst",
+      "github_repo_url": "https://github.com/Gayatri-Education/Gayatri-Demo/pull/20",
+      "live_demo_url": "https://github.com/Gayatri-Education/Gayatri-Demo/pull/20",
+      "ai_evaluation_score": null,
+      "verified_github_org": null,
+      "reviewed_at": "2026-11-23 17:26:23",
+      "cert_id": null
+    },
+    {
+      "submission_id": 91,
+      "first_name": "Shruthi",
+      "domain": "Full Stack Development",
+      "github_repo_url": "https://github.com/DBERT-INDIA/dbert-agent/pull/1",
+      "live_demo_url": "",
+      "ai_evaluation_score": 84,
+      "verified_github_org": null,
+      "reviewed_at": "2026-11-23 11:16:06",
+      "cert_id": null
+    },
+    {
+      "submission_id": 87,
+      "first_name": "Kundan",
+      "domain": "Full Stack Development",
+      "github_repo_url": "https://github.com/DBERT-INDIA/Internshipportal",
+      "live_demo_url": "",
+      "ai_evaluation_score": 80,
+      "verified_github_org": null,
+      "reviewed_at": "2026-11-22 15:29:12",
+      "cert_id": "DBERT-C6-I5220-F008E2"
+    },
+    {
+      "submission_id": 80,
+      "first_name": "SHANU",
+      "domain": "AI Agent Development",
+      "github_repo_url": "https://github.com/Gayatri-Education/Gayatri-Demo/pull/19",
+      "live_demo_url": "",
+      "ai_evaluation_score": 80,
+      "verified_github_org": null,
+      "reviewed_at": "2026-11-21 14:52:45",
+      "cert_id": null
+    },
+    {
+      "submission_id": 76,
+      "first_name": "Ankur",
+      "domain": "Data Analyst",
+      "github_repo_url": "https://github.com/Alkameinc/alkame-nifty-50-educational/pull/7",
+      "live_demo_url": "",
+      "ai_evaluation_score": 84,
+      "verified_github_org": null,
+      "reviewed_at": "2026-11-21 13:56:21",
+      "cert_id": null
+    },
+    {
+      "submission_id": 73,
+      "first_name": "Gurveer",
+      "domain": "AI Agent Development",
+      "github_repo_url": "https://github.com/Alkameinc/alkame-nifty-50-educational/pull/35",
+      "live_demo_url": "",
+      "ai_evaluation_score": 82,
+      "verified_github_org": null,
+      "reviewed_at": "2026-11-21 13:33:46",
+      "cert_id": "CERT-DBERT-2026-UIUX-040"
+    },
+    {
+      "submission_id": 43,
+      "first_name": "Priyanshu",
+      "domain": "AI Agent Development",
+      "github_repo_url": "https://github.com/Alkameinc/alkame-nifty-50-educational/pull/29",
+      "live_demo_url": "",
+      "ai_evaluation_score": null,
+      "verified_github_org": "Alkameinc",
+      "reviewed_at": "2026-11-11 17:11:19",
+      "cert_id": "DBERT-C3-I4442-D23E3C"
+    },
+    {
+      "submission_id": 41,
+      "first_name": "Kundan",
+      "domain": "Full Stack Development",
+      "github_repo_url": "https://github.com/DBERT-INDIA/Internshipportal/pull/16",
+      "live_demo_url": "https://incubacloud-web.onrender.com",
+      "ai_evaluation_score": 80,
+      "verified_github_org": null,
+      "reviewed_at": "2026-11-11 13:40:28",
+      "cert_id": "DBERT-C6-I5220-F008E2"
+    },
+    {
+      "submission_id": 37,
+      "first_name": "Suraj",
+      "domain": "Full Stack Development",
+      "github_repo_url": "https://github.com/sjha0940-design/alkame-nifty-50-educational",
+      "live_demo_url": "",
+      "ai_evaluation_score": 75,
+      "verified_github_org": "Alkameinc",
+      "reviewed_at": "2026-11-10 16:50:01",
+      "cert_id": null
+    }
+  ],
+  "consented_partners": [
+    {
+      "id": 1,
+      "name": "DBERT",
+      "website": "https://lms.dbert.in",
+      "consent_signed_at": "2026-12-15 22:22:36 IST",
+      "active_posts": 77,
+      "applications_received": 228
+    },
+    {
+      "id": 2,
+      "name": "Cognitive Solutions",
+      "website": "https://www.cognitivesolutions.site/",
+      "consent_signed_at": "2026-12-15 22:22:36 IST",
+      "active_posts": 71,
+      "applications_received": 96
+    },
+    {
+      "id": 3,
+      "name": "Gayatri AI",
+      "website": "https://gayatrieducation.tech/",
+      "consent_signed_at": "2026-12-15 22:22:36 IST",
+      "active_posts": 59,
+      "applications_received": 186
+    },
+    {
+      "id": 4,
+      "name": "Alkame Inc",
+      "website": "https://github.com/Alkameinc",
+      "consent_signed_at": "2026-12-15 22:22:36 IST",
+      "active_posts": 50,
+      "applications_received": 239
+    },
+    {
+      "id": 5,
+      "name": "Aivara Technologies",
+      "website": "https://github.com/Aivara-Technologies",
+      "consent_signed_at": "2026-12-15 22:22:36 IST",
+      "active_posts": 48,
+      "applications_received": 147
+    },
+    {
+      "id": 121,
+      "name": "Dhanvee",
+      "website": "https://dhanvee.info",
+      "consent_signed_at": "2026-12-15 22:22:36 IST",
+      "active_posts": 34,
+      "applications_received": 9
+    }
+  ],
+  "opt_in_alumni_outcomes": []
+}

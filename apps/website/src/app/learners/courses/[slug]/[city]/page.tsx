@@ -5,6 +5,9 @@ import ProgramCityLanding from '@/components/programs/ProgramCityLanding';
 import { GEO_CITIES, GEO_SHORT_DOMAIN_LABELS } from '@/data/geo_domains.config';
 import { buildProgramCityMetadata, generateProgramCityParams } from '@/lib/programCitySeo';
 
+export const dynamicParams = true;
+export const revalidate = 86400;
+
 export async function generateStaticParams() {
   return generateProgramCityParams();
 }

@@ -7,6 +7,7 @@ import AuthorBox from '@/components/blog/AuthorBox';
 import StandardMarkdownRenderer from '@/components/blog/StandardMarkdownRenderer';
 import HandNote from '@/components/ui/HandNote';
 import AdSenseSlot from '@/components/ads/AdSenseSlot';
+import { ADSENSE_SLOTS } from '@/lib/adsense';
 import s from '@/app/blog/blog.module.css';
 
 interface DynamicPost {
@@ -34,7 +35,7 @@ function parseMarkdownBlocks(md: string) {
       return <h3 key={idx} style={{ marginTop: '28px', marginBottom: '12px' }}>{trimmed.replace('### ', '')}</h3>;
     }
     if (trimmed.startsWith('## ')) {
-      return <h2 key={idx} style={{ marginTop: '36px', marginBottom: '14px', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '8px' }}>{trimmed.replace('## ', '')}</h2>;
+      return <h2 key={idx} style={{ marginTop: '36px', marginBottom: '14px', borderBottom: '1px solid var(--border-subtle)', paddingBottom: '8px' }}>{trimmed.replace('## ', '')}</h2>;
     }
     if (trimmed.startsWith('# ')) {
       return <h1 key={idx} style={{ marginTop: '40px', marginBottom: '16px' }}>{trimmed.replace('# ', '')}</h1>;
@@ -42,7 +43,7 @@ function parseMarkdownBlocks(md: string) {
     if (trimmed.startsWith('```')) {
       const codeLines = trimmed.replace(/^```[a-z0-9_-]*\n/i, '').replace(/```$/, '');
       return (
-        <pre key={idx} style={{ background: '#030712', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px', padding: '16px', overflowX: 'auto', margin: '20px 0', fontSize: '13px', color: '#38bdf8' }}>
+        <pre key={idx} style={{ background: '#030712', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px', padding: '16px', overflowX: 'auto', margin: '20px 0', fontSize: '13px', color: 'var(--accent)' }}>
           <code>{codeLines}</code>
         </pre>
       );
@@ -58,10 +59,10 @@ function parseMarkdownBlocks(md: string) {
               <li key={i} style={{ marginBottom: '8px' }}>
                 {parts.map((part, pIdx) => {
                   if (part.startsWith('**') && part.endsWith('**')) {
-                    return <strong key={pIdx} style={{ color: '#fff' }}>{part.slice(2, -2)}</strong>;
+                    return <strong key={pIdx} style={{ color: 'var(--text-primary)' }}>{part.slice(2, -2)}</strong>;
                   }
                   if (part.startsWith('`') && part.endsWith('`')) {
-                    return <code key={pIdx} style={{ background: 'rgba(255,255,255,0.08)', padding: '2px 6px', borderRadius: '4px', fontSize: '13px' }}>{part.slice(1, -1)}</code>;
+                    return <code key={pIdx} style={{ background: 'var(--surface-tint-hover)', padding: '2px 6px', borderRadius: '4px', fontSize: '13px' }}>{part.slice(1, -1)}</code>;
                   }
                   return part;
                 })}
@@ -76,10 +77,10 @@ function parseMarkdownBlocks(md: string) {
       <p key={idx} className="body-copy" style={{ marginBottom: '18px', lineHeight: '1.8' }}>
         {parts.map((part, pIdx) => {
           if (part.startsWith('**') && part.endsWith('**')) {
-            return <strong key={pIdx} style={{ color: '#fff' }}>{part.slice(2, -2)}</strong>;
+            return <strong key={pIdx} style={{ color: 'var(--text-primary)' }}>{part.slice(2, -2)}</strong>;
           }
           if (part.startsWith('`') && part.endsWith('`')) {
-            return <code key={pIdx} style={{ background: 'rgba(255,255,255,0.08)', padding: '2px 6px', borderRadius: '4px', fontSize: '13px' }}>{part.slice(1, -1)}</code>;
+            return <code key={pIdx} style={{ background: 'var(--surface-tint-hover)', padding: '2px 6px', borderRadius: '4px', fontSize: '13px' }}>{part.slice(1, -1)}</code>;
           }
           return part;
         })}
@@ -195,11 +196,11 @@ export default function DynamicBlogReader() {
           />
         </article>
 
-        <AdSenseSlot slotId="blog-post-bottom" />
+        <AdSenseSlot slotId={ADSENSE_SLOTS.blogBottom} variant="banner" />
 
         <div
           style={{
-            background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(20, 26, 35, 0.95) 100%)',
+            background: 'linear-gradient(135deg, var(--surface-card) 0%, var(--surface-raised) 100%)',
             border: '1.5px solid rgba(226, 185, 111, 0.35)',
             borderRadius: '16px',
             padding: '1.5rem',
@@ -207,14 +208,14 @@ export default function DynamicBlogReader() {
             marginBottom: '2rem',
           }}
         >
-          <div style={{ color: '#E2B96F', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.4rem' }}>
+          <div style={{ color: 'var(--accent-warm)', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.4rem' }}>
             ₹1,999 Technical Incubation · 2027 Cohort Open
           </div>
-          <h3 style={{ color: '#fff', fontSize: '1.15rem', margin: '0 0 0.5rem', fontWeight: 700 }}>
-            Verified Certificate &rarr; ₹5,000 Stipend (5,000 Coins) &rarr; 100% Placement Assistance
+          <h3 style={{ color: 'var(--text-primary)', fontSize: '1.15rem', margin: '0 0 0.5rem', fontWeight: 700 }}>
+            Build a verified engineering portfolio
           </h3>
-          <p style={{ color: '#CBD5E1', fontSize: '0.875rem', lineHeight: 1.6, margin: '0 0 1rem' }}>
-            Unlock ₹5,000 (5,000 Coins via UPI) after 2-month completion (10 hrs/wk, 2 certifications, 75 tasks &amp; approved capstone) + up to ₹18,000 Ambassador bonus and Round-1 hiring waivers.
+          <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', lineHeight: 1.6, margin: '0 0 1rem' }}>
+            Review the program scope, deliverables, and current enrollment terms before applying.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center' }}>
             <Link href="/enroll/1999" className="btn btn-primary btn-sm">

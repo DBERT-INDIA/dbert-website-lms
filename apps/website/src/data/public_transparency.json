@@ -1,0 +1,52 @@
+{
+  "exported_at_ist": "2026-12-15 22:39:33 IST",
+  "source": "EC2 PostgreSQL dbert_lms.dbert_internship (excludes @dbert.test fixtures)",
+  "enrollments_and_refunds": {
+    "verified_paid_enrollments": 435,
+    "refunds_processed_count": 7,
+    "rejected_utr_count": 69,
+    "pending_verification_count": 0,
+    "refund_sla": "7–10 business days after 2-month audit clearance (max 30 days, zero deductions)",
+    "utr_queue_breakdown": {
+      "REFUNDED": 6,
+      "CONFIRMED": 5,
+      "REJECTED": 1
+    }
+  },
+  "stipends_and_gates": {
+    "stipend_cap_inr": 5000,
+    "gate1_linkedin_verified": 63,
+    "gate2_published_articles": 48,
+    "gate3_approved_pr_submissions": 18,
+    "gate3_revision_requested_submissions": 141,
+    "gate4_stipend_approved_accounts": 14,
+    "met_80h_attendance_accounts": 12,
+    "verified_non_provisional_certificates": 143
+  },
+  "cohort_completion_and_attrition": {
+    "total_real_intern_accounts": 1968,
+    "active_accounts": 1958,
+    "benchmarked_or_gate_verified_accounts": 57,
+    "inactive_or_refunded_accounts": 10,
+    "completion_benchmark_pct": 2.9,
+    "inactive_refunded_pct": 0.5,
+    "methodology": "Includes all live + rolling cohorts since launch; provisional test rows (@dbert.test) excluded."
+  },
+  "mentors_and_ratios": {
+    "active_domain_mentors": 4,
+    "weekly_availability_slots": 71,
+    "principal_reviewer": "Abhinav Sharma (@ainabhinavsharma)",
+    "fellowship_squad_cap": "Max 15 fellows per mentored domain squad (~12:1 active ratio across weekly review slots)"
+  },
+  "partners_and_institutions": {
+    "consented_venture_partners": [
+      "DBERT Labs",
+      "Gayatri AI",
+      "Alkame Markets",
+      "Dhanvee",
+      "Cognitive Solutions"
+    ],
+    "unaffiliated_external_job_listings_disclosure": "External company jobs listed on lms.dbert.in/internships belong to independent employers and are NOT endorsement or hiring-partner claims.",
+    "institute_partnership_inquiries": 2
+  }
+}

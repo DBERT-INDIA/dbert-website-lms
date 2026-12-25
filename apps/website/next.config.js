@@ -64,6 +64,71 @@ const nextConfig = {
         destination: '/learners/courses/data-analytics',
         permanent: true,
       },
+      {
+        source: '/courses/generative-ai-applied',
+        destination: '/learners/courses/generative-ai',
+        permanent: true,
+      },
+      {
+        source: '/courses/backend-engineering',
+        destination: '/learners/courses/full-stack-development',
+        permanent: true,
+      },
+      {
+        source: '/portfolio/:slug*',
+        destination: '/startups/portfolio/:slug*',
+        permanent: true,
+      },
+      {
+        source: '/jobs',
+        destination: 'https://lms.dbert.in/jobs',
+        permanent: true,
+      },
+      {
+        source: '/partners',
+        destination: '/partners/educational',
+        permanent: true,
+      },
+      {
+        source: '/cohorts',
+        destination: '/cohorts/aivara',
+        permanent: true,
+      },
+      {
+        source: '/fellows',
+        destination: '/verify/directory',
+        permanent: true,
+      },
+      {
+        source: '/api/public/city-opportunities',
+        destination: 'https://lms.dbert.in/api/public/city-opportunities',
+        permanent: false,
+      },
+      {
+        source: '/internships/gurgaon',
+        destination: '/internships/gurugram',
+        permanent: true,
+      },
+      {
+        source: '/internships/:role/gurgaon',
+        destination: '/internships/:role/gurugram',
+        permanent: true,
+      },
+      {
+        source: '/learners/courses/:slug/gurgaon',
+        destination: '/learners/courses/:slug/gurugram',
+        permanent: true,
+      },
+      {
+        source: '/learners/jobs/:role/gurgaon',
+        destination: '/learners/jobs/:role/gurugram',
+        permanent: true,
+      },
+      {
+        source: '/blog/null',
+        destination: '/blog',
+        permanent: false,
+      },
       ...[
         'ai-agent-development',
         'generative-ai',
@@ -76,11 +141,23 @@ const nextConfig = {
         'mobile-app-development',
         'cybersecurity',
         'digital-marketing',
-      ].map((slug) => ({
-        source: `/courses/${slug}`,
-        destination: `/learners/courses/${slug}`,
-        permanent: true,
-      })),
+      ].flatMap((slug) => [
+        {
+          source: `/courses/${slug}`,
+          destination: `/learners/courses/${slug}`,
+          permanent: true,
+        },
+        {
+          source: `/learners/fellowship/${slug}`,
+          destination: `/learners/courses/${slug}`,
+          statusCode: 301,
+        },
+        {
+          source: `/learners/fellowship/${slug}/:city(remote|bengaluru|delhi-ncr|mumbai|pune|hyderabad|chennai|kolkata|ahmedabad|jaipur|lucknow|chandigarh|indore|coimbatore|kochi|bhubaneswar|noida|gurgaon)`,
+          destination: `/learners/courses/${slug}/:city`,
+          statusCode: 301,
+        },
+      ]),
     ];
   },
 };

@@ -1,0 +1,827 @@
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+/* ── Hero Split (Open Editorial + Unboxed 3D) ── */
+.hero {
+  display: grid;
+  grid-template-columns: 0.96fr 1.14fr;
+  gap: 48px;
+  align-items: center;
+  padding-top: 8px;
+}
+
+.heroText {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-jetbrains-src), monospace;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.headline {
+  margin: 0;
+  font-family: var(--font-serif-src), Georgia, serif;
+  font-size: clamp(40px, 4.6vw, 58px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.subhead {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: 50ch;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  margin-top: 4px;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 8px;
+  border: none;
+  background-color: var(--accent);
+  color: var(--text-on-accent);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.primaryBtn:hover {
+  background-color: var(--accent-hover);
+}
+
+.primaryBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background-color: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.secondaryBtn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.quietLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-strong);
+  padding-bottom: 2px;
+  transition: color 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.quietLink:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.trustLine {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-family: var(--font-jetbrains-src), monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ── Unboxed 3D Stage & Flat Controls ── */
+.heroStage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stageControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.tabStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.tabTextBtn {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 4px 0;
+  font-family: var(--font-jetbrains-src), monospace;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 140ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tabTextBtn:hover {
+  color: var(--text-primary);
+}
+
+.tabTextBtnActive {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* ── Top Underlined 11-Track Selector (Launchpad) ── */
+.topTabBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 16px;
+}
+
+.topTabScroll {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.topTabItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 8px 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 140ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.topTabItem:hover {
+  color: var(--text-primary);
+}
+
+.topTabItemActive {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.cityStrip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  font-family: var(--font-jetbrains-src), monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.cityLink {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 140ms ease;
+}
+
+.cityLink:hover {
+  color: var(--accent);
+}
+
+/* ── Hairline Rule Stat Strip (Replaces 4 Stat Cards) ── */
+.ruleStatStrip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ruleStatCell {
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-right: 1px solid var(--border-subtle);
+}
+
+.ruleStatCell:first-child {
+  padding-left: 0;
+}
+
+.ruleStatCell:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.statNumber {
+  font-family: var(--font-serif-src), Georgia, serif;
+  font-size: 40px;
+  line-height: 1.08;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.statLabel {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.monoMeta {
+  font-family: var(--font-jetbrains-src), monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.monoCode {
+  font-family: var(--font-jetbrains-src), monospace;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.footnote {
+  margin: 12px 0 0;
+  font-family: var(--font-jetbrains-src), monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ── Section Headers ── */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.sectionHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sectionHeaderRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-family: var(--font-serif-src), Georgia, serif;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.sectionSub {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: 64ch;
+}
+
+/* ── Rule-Divided 3 Columns (Replaces Doors & Key Facts Cards) ── */
+.ruleCols3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ruleColItem {
+  padding: 28px 28px 8px;
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ruleColItem:first-child {
+  padding-left: 0;
+}
+
+.ruleColItem:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.colHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-family: var(--font-jetbrains-src), monospace;
+  font-size: 12px;
+}
+
+.colTitle {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.colBody {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+/* ── Horizontal Numbered Timeline Rail (Replaces 4 Incubation Boxes) ── */
+.timelineRail {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  border-top: 1px solid var(--border-strong);
+  padding-top: 24px;
+}
+
+.timelineStop {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.timelineMetaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* ── Typographic Ledger Table (Products, Tracks, 5 Ventures, Repos) ── */
+.ledger {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ledgerRow {
+  display: grid;
+  grid-template-columns: 1.1fr 1.6fr 0.9fr auto;
+  gap: 20px;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ledgerRowInteractive {
+  composes: ledgerRow;
+  cursor: pointer;
+  padding: 20px 16px;
+  transition: background-color 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ledgerRowInteractive:hover {
+  background-color: var(--surface-raised);
+}
+
+.ledgerRowActive {
+  background-color: var(--surface-raised);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.ledgerPrimary {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ledgerTitle {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.ledgerDesc {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.inlineSpecList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-family: var(--font-jetbrains-src), monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ── Career Ladder Split ── */
+.ladderSplit {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.ladderList {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ladderRow {
+  text-align: left;
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 16px 16px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: background-color 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ladderRow:hover {
+  background-color: var(--surface-raised);
+}
+
+.ladderRowActive {
+  background-color: var(--surface-raised);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.ladderRowHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ladderName {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.ladderSummary {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+/* ── Disclosure Note ── */
+.disclosureNote {
+  border-left: 2px solid var(--accent);
+  padding: 4px 0 4px 20px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-width: 72ch;
+}
+
+/* ── Portfolio Spotlight (3-Col Spread) ── */
+.spotlightPanel {
+  padding: 32px 0;
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.spotlightHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.spotlightGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+/* ── Launchpad 2-Col Syllabus & Unified Enrollment Dossier ── */
+.launchpadSplit {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.syllabusCols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 24px;
+}
+
+.syllabusCol {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.topicList {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.unifiedDossier {
+  position: sticky;
+  top: 84px;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.dossierSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.dossierSection:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface-base);
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* ── Fellowship Verification Strip & Editorial Manifesto Spread ── */
+.verifyStrip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-jetbrains-src), monospace;
+  font-size: 13px;
+}
+
+.verifyLink {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 140ms ease;
+}
+
+.verifyLink:hover {
+  color: var(--accent);
+}
+
+.editorialSpread {
+  display: grid;
+  grid-template-columns: minmax(0, 65ch) 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.prose {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.prose h2 {
+  margin: 20px 0 0;
+  font-family: var(--font-serif-src), Georgia, serif;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.18;
+  color: var(--text-primary);
+}
+
+.prose h3 {
+  margin: 12px 0 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.prose p {
+  margin: 0;
+}
+
+.prose ul,
+.prose ol {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.prose a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.marginalia {
+  position: sticky;
+  top: 84px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-left: 24px;
+  border-left: 1px solid var(--border-subtle);
+}
+
+.diffRow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-jetbrains-src), monospace;
+  font-size: 12px;
+}
+
+.diffRow:last-child {
+  border-bottom: none;
+}
+
+.diffDel {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.diffAdd {
+  color: var(--ok);
+  font-weight: 500;
+}
+
+/* ── Closing CTA Band & Quiet Sample Switcher Footer ── */
+.ctaBand {
+  padding: 40px 0;
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sampleFooter {
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-jetbrains-src), monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.sampleFooterLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sampleFooterLink {
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.sampleFooterLink:hover,
+.sampleFooterLinkActive {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+@media (max-width: 960px) {
+  .hero,
+  .ruleStatStrip,
+  .ruleCols3,
+  .timelineRail,
+  .ledgerRow,
+  .ladderSplit,
+  .spotlightGrid,
+  .launchpadSplit,
+  .syllabusCols,
+  .editorialSpread {
+    grid-template-columns: 1fr;
+  }
+
+  .ruleStatCell,
+  .ruleColItem {
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 20px 0;
+  }
+
+  .ruleStatCell:last-child,
+  .ruleColItem:last-child {
+    border-bottom: none;
+  }
+
+  .unifiedDossier,
+  .marginalia {
+    position: static;
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .page {
+    padding: 24px 16px 64px;
+    gap: 56px;
+  }
+}

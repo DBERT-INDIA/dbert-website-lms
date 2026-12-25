@@ -18,6 +18,8 @@ import { getTrackBySlug } from '@/data/courses.config';
 import { LAUNCHPAD_DOMAINS } from '@/data/launchpadDomains';
 import { ACCELERATE_DOMAINS } from '@/data/accelerateDomains';
 import { GEO_CITIES, GEO_SHORT_DOMAIN_LABELS } from '@/data/geo_domains.config';
+import { getCityProgramContext, fetchLiveCityOpportunities } from '@/lib/cityIntelligence';
+import { resolveDirectoryTarget } from '@/lib/domainCrossLinks';
 
 export type ProgramTierKey = 'fellowship' | 'launchpad' | 'accelerate';
 
@@ -27,7 +29,7 @@ interface ProgramCityLandingProps {
   city: string;
 }
 
-export default function ProgramCityLanding({ tier, slug, city }: ProgramCityLandingProps) {
+export default async function ProgramCityLanding({ tier, slug, city }: ProgramCityLandingProps) {
   const cityData = GEO_CITIES[city];
   const fellowshipTrack = getTrackBySlug(slug);
   const launchpadTrack = LAUNCHPAD_DOMAINS[slug];
@@ -40,6 +42,8 @@ export default function ProgramCityLanding({ tier, slug, city }: ProgramCityLand
   const cityName = cityData.name;
   const cityShort = cityData.shortName;
   const domainShort = GEO_SHORT_DOMAIN_LABELS[slug] || fellowshipTrack.name;
+  const cityCtx = getCityProgramContext(tier, slug, domainShort, city);
+  const liveOpp = await fetchLiveCityOpportunities(slug, city);
 
   const isFellowship = tier === 'fellowship';
   const isLaunchpad = tier === 'launchpad';
@@ -60,10 +64,11 @@ export default function ProgramCityLanding({ tier, slug, city }: ProgramCityLand
 
   const canonicalUrl = `https://dbert.in${baseRoutePrefix}/${slug}/${city}`;
   const parentUrl = isLaunchpad
-    ? `/learners/launchpad?domain=${slug}`
+    ? `/learners/launchpad/${slug}`
     : tier === 'accelerate'
-    ? `/learners/accelerate?domain=${slug}`
+    ? `/learners/accelerate/${slug}`
     : `/learners/courses/${slug}`;
+  const directoryTarget = resolveDirectoryTarget(slug);
 
   const primaryHref = isFellowship
     ? `/enroll/1999?domain=${encodeURIComponent(fellowshipTrack.name)}&city=${encodeURIComponent(cityShort)}`
@@ -128,7 +133,8 @@ export default function ProgramCityLanding({ tier, slug, city }: ProgramCityLand
     {
       question: `What is the difference between Launchpad (₹7,999), Accelerate (₹4,999), and Fellowship (₹1,999) in ${cityShort}?`,
       answer: `Launchpad (₹7,999 · 2 Months) builds 0-to-1 beginner foundations. Accelerate (₹4,999 · 2 Months) focuses on intermediate applied industry builds. Fellowship (₹1,999 · 2 Months) places job-ready builders directly onto live client repositories with 3-doc verification and placement support.`
-    }
+    },
+    ...cityCtx.extraFaqs
   ];
 
   const jsonLd = {
@@ -149,16 +155,8 @@ export default function ProgramCityLanding({ tier, slug, city }: ProgramCityLand
           courseMode: 'online',
           courseWorkload: 'P2M',
           location: {
-            '@type': 'Place',
-            name: `${cityName} Remote & Tech Corridor Hub`,
-            address: {
-              '@type': 'PostalAddress',
-              streetAddress: cityData.street,
-              addressLocality: cityData.locality,
-              addressRegion: cityData.region,
-              postalCode: cityData.postalCode,
-              addressCountry: 'IN'
-            }
+            '@type': 'VirtualLocation',
+            url: canonicalUrl,
           }
         },
         offers: {
@@ -199,8 +197,8 @@ export default function ProgramCityLanding({ tier, slug, city }: ProgramCityLand
   };
 
   const otherCities = Object.values(GEO_CITIES)
-    .filter((c) => c.slug !== city)
-    .slice(0, 10);
+    .filter((c) => c.slug !== city && (c.state === cityData.state || c.tier === 'Tier-1' || c.slug === 'remote'))
+    .slice(0, 14);
 
   return (
     <div className="glow-wrapper">
@@ -240,13 +238,13 @@ export default function ProgramCityLanding({ tier, slug, city }: ProgramCityLand
           </div>
 
           <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', lineHeight: 1.65, maxWidth: '58ch', marginBottom: '1.5rem' }}>
-            {headlineSummary}
+            {cityCtx.customCopy.course_intro || headlineSummary}
           </p>
 
           <div className="flex gap-2.5 flex-wrap mb-7 text-xs font-mono">
             <span className="proof-mark">
               <MapPin size={13} className="text-accent" aria-hidden="true" />
-              <span>{cityName} ({cityData.region})</span>
+              <span>100% Remote · Serving {cityName} ({cityData.region})</span>
             </span>
             <span className="proof-mark">
               <Calendar size={13} className="text-accent" aria-hidden="true" />
@@ -314,11 +312,11 @@ export default function ProgramCityLanding({ tier, slug, city }: ProgramCityLand
                 <span>{cityName} Tech Corridor</span>
               </h3>
               <p className="text-sm text-[var(--text-secondary)] leading-relaxed mb-3">
-                {cityData.techCorridorFocus}
+                {cityCtx.cityProfile?.techCorridorFocus || cityData.techCorridorFocus}
               </p>
               <p className="text-xs text-muted leading-relaxed">
                 <strong>Campus &amp; Remote Access ({cityData.locality}, {cityData.region}):</strong>{' '}
-                {cityData.campusEcosystem}
+                {cityCtx.cityProfile?.campusEcosystem || cityData.campusEcosystem}
               </p>
             </div>
 
@@ -489,6 +487,142 @@ export default function ProgramCityLanding({ tier, slug, city }: ProgramCityLand
                   <span>{domainShort} Internship in {cityShort} &rarr;</span>
                 </Link>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7B. Local Market Benchmarks, City Capstone & Verified Alumni Proof */}
+      <section className="section-alt">
+        <div className="container">
+          <h2 className="section-heading">{cityShort} Market Benchmarks &amp; Verified Alumni Proof</h2>
+          <p className="section-subheading">
+            Real compensation ranges, sector-specific {programLabel} capstone scope, and verified alumni credentials in {cityName}.
+          </p>
+          <div className="grid gap-6 md:grid-cols-2">
+            <div className="card p-6 bg-card border border-line space-y-4">
+              <div className="text-xs font-mono uppercase tracking-wider text-accent">
+                {cityShort} Compensation &amp; Sector Fit
+              </div>
+              <div className="grid grid-cols-2 gap-3 text-xs">
+                <div className="p-3 rounded border border-line/60 bg-black/20">
+                  <div className="text-muted">Intern Stipend Range</div>
+                  <div className="text-white font-bold mt-1">{cityCtx.market.internStipendRange}</div>
+                </div>
+                <div className="p-3 rounded border border-line/60 bg-black/20">
+                  <div className="text-muted">Fresher CTC Range</div>
+                  <div className="text-white font-bold mt-1">{cityCtx.market.fresherCtcRange}</div>
+                </div>
+              </div>
+              <div>
+                <div className="text-xs font-mono text-muted mb-2">Dominant Hiring Sectors in {cityShort}:</div>
+                <div className="flex flex-wrap gap-2">
+                  {cityCtx.market.dominantSectors.map((sec) => (
+                    <span key={sec} className="tag-chip text-xs font-mono">{sec}</span>
+                  ))}
+                </div>
+              </div>
+              <p className="text-xs text-[var(--text-secondary)] leading-relaxed pt-2 border-t border-line/50">
+                <strong className="text-white">{programLabel} Capstone Angle:</strong> {cityCtx.capstoneScenario}
+              </p>
+            </div>
+
+            <div className="card p-6 bg-card border border-line space-y-4">
+              <div className="text-xs font-mono uppercase tracking-wider text-ok">
+                Verified Alumni &amp; Live Partner Roles
+              </div>
+              <div className="space-y-2">
+                {cityCtx.verifiedAlumni.map((al) => (
+                  <Link
+                    key={al.certId}
+                    href={al.verifyUrl}
+                    className="flex items-center justify-between p-2.5 rounded border border-line/60 hover:border-accent transition-colors text-xs"
+                  >
+                    <div>
+                      <div className="text-white font-semibold">{al.holderName}</div>
+                      <div className="text-muted font-mono text-[11px]">{al.certId} · {al.domain}</div>
+                    </div>
+                    <span className="tag-chip text-[11px] font-mono text-ok">Score {al.score}/100 →</span>
+                  </Link>
+                ))}
+              </div>
+              <div className="pt-2 border-t border-line/50 space-y-2">
+                <div className="text-xs font-mono text-muted">
+                  Active Partner &amp; Recently Added LMS Openings ({cityShort}):
+                </div>
+                {liveOpp && [...liveOpp.recent_internships.slice(0, 2), ...liveOpp.recent_jobs.slice(0, 2)].map((op) => (
+                  <a
+                    key={`${op.source}-${op.id}`}
+                    href={op.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between text-xs text-accent hover:underline"
+                  >
+                    <span>{op.company}: {op.role}</span>
+                    <span className="font-mono text-[11px]">{op.source} ↗</span>
+                  </a>
+                ))}
+                {cityCtx.partnerRoles.map((pr) => (
+                  <a
+                    key={pr.title}
+                    href={pr.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between text-xs text-accent hover:underline"
+                  >
+                    <span>{pr.company}: {pr.title}</span>
+                    <span className="font-mono text-[11px]">{pr.badge} ↗</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* 4-Program Interconnect + Recent Blogs */}
+          <div className="grid gap-6 md:grid-cols-2 mt-6">
+            <div className="card p-6 bg-card border border-line space-y-3">
+              <div className="text-xs font-mono uppercase tracking-wider text-accent">
+                4-Program &amp; Alumni Interconnect ({cityShort})
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <Link href={`/internships/${slug}/${city}`} className="tag-chip text-xs font-mono hover:border-accent">
+                  Internships ({cityShort}) →
+                </Link>
+                <Link href={`/learners/jobs/${slug}/${city}`} className="tag-chip text-xs font-mono hover:border-accent">
+                  Tech Jobs ({cityShort}) →
+                </Link>
+                <Link href={`/learners/courses/${slug}/${city}`} className="tag-chip text-xs font-mono hover:border-accent">
+                  Fellowship ₹1,999 →
+                </Link>
+                <Link href={`/learners/accelerate/${slug}/${city}`} className="tag-chip text-xs font-mono hover:border-accent">
+                  Accelerate ₹4,999 →
+                </Link>
+                <Link href={`/learners/launchpad/${slug}/${city}`} className="tag-chip text-xs font-mono hover:border-accent">
+                  Launchpad ₹7,999 →
+                </Link>
+                <Link href={city === 'remote' ? '/partners/educational' : `/partners/educational/${city}`} className="tag-chip text-xs font-mono hover:border-accent">
+                  Campus Partner ({cityShort}) →
+                </Link>
+                <Link href={directoryTarget.url} className="tag-chip text-xs font-mono hover:border-accent text-ok">
+                  Verified Alumni Directory ({directoryTarget.label}) →
+                </Link>
+              </div>
+            </div>
+
+            <div className="card p-6 bg-card border border-line space-y-2.5">
+              <div className="text-xs font-mono uppercase tracking-wider text-accent">
+                Recent {domainShort} Engineering Guides
+              </div>
+              {cityCtx.recentBlogs.map((b) => (
+                <Link
+                  key={b.slug}
+                  href={`/blog/${b.slug}`}
+                  className="flex items-center justify-between text-xs text-[var(--text-secondary)] hover:text-accent transition-colors"
+                >
+                  <span className="truncate pr-3">{b.title}</span>
+                  <span className="font-mono text-[11px] text-muted shrink-0">{b.readTime} →</span>
+                </Link>
+              ))}
             </div>
           </div>
         </div>

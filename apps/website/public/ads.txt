@@ -1,3 +1,2 @@
 # Google AdSense Publisher Declaration for dbert.in
-# Replace pub-0000000000000000 with your active AdSense Publisher ID upon account issuance
-google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+google.com, pub-5714066818023852, DIRECT, f08c47fec0942fa0

@@ -15,7 +15,7 @@
   justify-content: space-between;
   gap: 16px;
   padding-bottom: 24px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--border-subtle);
   margin-bottom: 32px;
   flex-wrap: wrap;
 }
@@ -29,15 +29,14 @@
 .brandLogo {
   width: 42px;
   height: 42px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #F59E0B 0%, #B45309 100%);
+  border-radius: var(--r-sm);
+  background: var(--accent);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 900;
-  color: #090D16;
-  font-size: 1.35rem;
-  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.25);
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 1.25rem;
   font-family: var(--font-m);
 }
 
@@ -51,7 +50,7 @@
   font-size: 0.88rem;
   font-weight: 800;
   letter-spacing: 0.08em;
-  color: #f1f5f9;
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -64,13 +63,13 @@
   padding: 2px 7px;
   border-radius: 4px;
   background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  color: #34d399;
+  border: 1px solid var(--ok-border);
+  color: var(--ok);
 }
 
 .brandSubtitle {
   font-size: 0.76rem;
-  color: #94a3b8;
+  color: var(--text-muted);
 }
 
 .trustPill {
@@ -79,21 +78,19 @@
   gap: 8px;
   padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(6, 78, 59, 0.35);
-  border: 1px solid rgba(52, 211, 153, 0.4);
-  color: #34d399;
+  background: var(--ok-soft);
+  border: 1px solid var(--ok-border);
+  color: var(--ok);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
 }
 
 .pulseDot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #34d399;
-  box-shadow: 0 0 8px #34d399;
+  background: var(--ok);
   animation: pulseGlow 2s infinite ease-in-out;
 }
 
@@ -104,14 +101,14 @@
 
 /* 2. HERO DOSSIER PANEL */
 .heroDossier {
-  background: rgba(15, 23, 42, 0.7);
+  background: var(--surface-card);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border: 1px solid var(--border-subtle);
   border-radius: 18px;
   padding: 32px;
   margin-bottom: 32px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--elev-card);
   position: relative;
   overflow: hidden;
 }
@@ -147,10 +144,10 @@
   align-items: center;
   gap: 6px;
   padding: 4px 10px;
-  border-radius: 6px;
-  background: rgba(6, 182, 212, 0.12);
-  border: 1px solid rgba(6, 182, 212, 0.25);
-  color: #22d3ee;
+  border-radius: var(--r-sm);
+  background: var(--accent-soft);
+  border: 1px solid var(--border-accent);
+  color: var(--accent);
   font-family: var(--font-m);
   font-size: 0.74rem;
   font-weight: 700;
@@ -162,7 +159,7 @@
 .candidateName {
   font-size: 2.2rem;
   font-weight: 800;
-  color: #ffffff;
+  color: var(--text-primary);
   letter-spacing: -0.02em;
   margin: 6px 0 4px 0;
   line-height: 1.15;
@@ -179,11 +176,11 @@
   align-items: center;
   gap: 8px;
   font-size: 0.9rem;
-  color: #cbd5e1;
+  color: var(--text-secondary);
 }
 
 .univIcon {
-  color: #94a3b8;
+  color: var(--text-muted);
   flex-shrink: 0;
 }
 
@@ -201,8 +198,8 @@
 }
 
 .metricTile {
-  background: rgba(30, 41, 59, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
   border-radius: 12px;
   padding: 12px 14px;
   display: flex;
@@ -224,7 +221,7 @@
 .tileLabel {
   font-family: var(--font-m);
   font-size: 0.68rem;
-  color: #94a3b8;
+  color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   font-weight: 600;
@@ -233,7 +230,7 @@
 .tileValue {
   font-size: 1.25rem;
   font-weight: 800;
-  color: #ffffff;
+  color: var(--text-primary);
   margin-top: 4px;
 }
 
@@ -245,8 +242,8 @@
 
 /* Metadata Table Box */
 .metadataCard {
-  background: rgba(30, 41, 59, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
   border-radius: 12px;
   padding: 18px 20px;
   display: flex;
@@ -259,7 +256,7 @@
   justify-content: space-between;
   align-items: center;
   padding-bottom: 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--border-subtle);
   font-size: 0.84rem;
   gap: 10px;
   flex-wrap: wrap;
@@ -271,19 +268,19 @@
 }
 
 .metaColLabel {
-  color: #94a3b8;
+  color: var(--text-muted);
   font-weight: 500;
 }
 
 .metaColVal {
-  color: #f1f5f9;
+  color: var(--text-primary);
   font-weight: 600;
   text-align: right;
 }
 
 .codeVal {
   font-family: var(--font-m);
-  color: #38bdf8;
+  color: var(--accent);
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -293,7 +290,7 @@
 .copyBtn {
   background: none;
   border: none;
-  color: #94a3b8;
+  color: var(--text-muted);
   cursor: pointer;
   padding: 3px;
   border-radius: 4px;
@@ -303,7 +300,7 @@
 }
 
 .copyBtn:hover {
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 /* Action Buttons Suite */
@@ -341,9 +338,9 @@
   gap: 8px;
   padding: 10px 16px;
   border-radius: 8px;
-  background: rgba(30, 41, 59, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #e2e8f0;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
@@ -352,9 +349,9 @@
 }
 
 .btnSecondaryAction:hover {
-  background: rgba(51, 65, 85, 0.8);
-  border-color: rgba(255, 255, 255, 0.25);
-  color: #ffffff;
+  background: var(--surface-card-hover);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
 }
 
 .btnWhatsApp {
@@ -362,10 +359,10 @@
   align-items: center;
   gap: 6px;
   padding: 10px 14px;
-  border-radius: 8px;
-  background: rgba(6, 78, 59, 0.5);
-  border: 1px solid rgba(52, 211, 153, 0.4);
-  color: #6ee7b7;
+  border-radius: var(--r-sm);
+  background: var(--ok-soft);
+  border: 1px solid var(--ok-border);
+  color: var(--ok);
   font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
@@ -373,8 +370,8 @@
 }
 
 .btnWhatsApp:hover {
-  background: rgba(6, 78, 59, 0.8);
-  color: #ffffff;
+  background: var(--ok-soft);
+  color: var(--text-primary);
 }
 
 /* Right Column: Certificate Showcase */
@@ -392,8 +389,8 @@
   border-radius: 12px;
   border: 2px solid rgba(212, 175, 55, 0.4);
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-  background: #0b1120;
+  box-shadow: var(--elev-card);
+  background: var(--surface-card);
   position: relative;
   display: flex;
   align-items: center;
@@ -432,7 +429,7 @@
 .certCaption {
   font-family: var(--font-m);
   font-size: 0.72rem;
-  color: #94a3b8;
+  color: var(--text-muted);
   display: flex;
   align-items: center;
   gap: 6px;
@@ -441,21 +438,21 @@
 
 /* 3. INTERACTIVE 3-TAB DOSSIER */
 .tabsSection {
-  background: rgba(15, 23, 42, 0.7);
+  background: var(--surface-card);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-subtle);
   border-radius: 18px;
   padding: 28px;
   margin-bottom: 32px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--elev-card);
 }
 
 .tabsHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--border-subtle);
   padding-bottom: 18px;
   margin-bottom: 22px;
   flex-wrap: wrap;
@@ -465,29 +462,29 @@
 .tabsTitle {
   font-size: 1.15rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-primary);
   margin: 0;
 }
 
 .tabsSub {
   font-size: 0.78rem;
-  color: #94a3b8;
+  color: var(--text-muted);
   margin-top: 2px;
 }
 
 .tabsNav {
   display: flex;
-  background: rgba(15, 23, 42, 0.9);
+  background: var(--surface-card);
   padding: 4px;
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-subtle);
   gap: 4px;
 }
 
 .tabBtn {
   background: none;
   border: none;
-  color: #94a3b8;
+  color: var(--text-muted);
   font-size: 0.8rem;
   font-weight: 600;
   padding: 6px 14px;
@@ -497,14 +494,14 @@
 }
 
 .tabBtn:hover {
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .tabBtnActive {
   background: rgba(245, 158, 11, 0.18);
-  color: #fcd34d;
+  color: var(--signal);
   font-weight: 700;
-  border: 1px solid rgba(245, 158, 11, 0.35);
+  border: 1px solid var(--signal-border);
 }
 
 /* Tab 1 Content Grid */
@@ -521,8 +518,8 @@
 }
 
 .projectCard {
-  background: rgba(30, 41, 59, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
   border-radius: 12px;
   padding: 16px;
   display: flex;
@@ -533,7 +530,7 @@
 .cardHead {
   font-family: var(--font-m);
   font-size: 0.7rem;
-  color: #94a3b8;
+  color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   font-weight: 600;
@@ -542,12 +539,12 @@
 .cardTitle {
   font-size: 0.95rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .cardDesc {
   font-size: 0.8rem;
-  color: #94a3b8;
+  color: var(--text-muted);
   line-height: 1.5;
   margin: 0;
 }
@@ -566,8 +563,8 @@
 }
 
 .rubricItem {
-  background: rgba(30, 41, 59, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
   border-radius: 8px;
   padding: 10px 14px;
   display: flex;
@@ -577,19 +574,19 @@
 }
 
 .rubricName {
-  color: #cbd5e1;
+  color: var(--text-secondary);
 }
 
 .rubricScore {
   font-family: var(--font-m);
   font-weight: 700;
-  color: #fcd34d;
+  color: var(--signal);
 }
 
 /* Tab 3 Content: LOR */
 .endorsementCard {
-  background: rgba(30, 41, 59, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
   border-radius: 12px;
   padding: 20px;
   display: flex;
@@ -599,7 +596,7 @@
 
 .endorseQuote {
   font-size: 0.9rem;
-  color: #e2e8f0;
+  color: var(--text-secondary);
   line-height: 1.6;
   font-style: italic;
   border-left: 3px solid #06b6d4;
@@ -609,17 +606,17 @@
 
 .endorseAuthor {
   font-size: 0.8rem;
-  color: #94a3b8;
+  color: var(--text-muted);
 }
 
 /* 4. PRESTIGE TECHNICAL FELLOWSHIP & GUARANTEED PLACEMENT CARD */
 .fellowshipCard {
-  background: linear-gradient(135deg, rgba(15, 41, 66, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%);
-  border: 1px solid rgba(212, 175, 55, 0.35);
-  border-radius: 18px;
-  padding: 34px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  padding: 32px;
   margin-bottom: 32px;
-  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--elev-card);
   position: relative;
   overflow: hidden;
 }
@@ -633,10 +630,10 @@
 .fellowEyebrow {
   font-family: var(--font-m);
   font-size: 0.74rem;
-  font-weight: 800;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: #D4AF37;
+  letter-spacing: 0.08em;
+  color: var(--accent);
   display: block;
   margin-bottom: 8px;
 }
@@ -644,7 +641,7 @@
 .fellowTitle {
   font-size: 1.55rem;
   font-weight: 800;
-  color: #ffffff;
+  color: var(--text-primary);
   margin: 0 0 10px 0;
   line-height: 1.25;
 }
@@ -657,7 +654,7 @@
 
 .fellowDesc {
   font-size: 0.88rem;
-  color: #cbd5e1;
+  color: var(--text-secondary);
   max-width: 780px;
   line-height: 1.55;
   margin-bottom: 22px;
@@ -684,8 +681,8 @@
 }
 
 .pillarCard {
-  background: rgba(30, 41, 59, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
   border-radius: 12px;
   padding: 16px;
   display: flex;
@@ -707,38 +704,38 @@
 }
 
 .pillarNumAmber {
-  background: rgba(245, 158, 11, 0.15);
-  border: 1px solid rgba(245, 158, 11, 0.3);
-  color: #fcd34d;
+  background: var(--signal-soft);
+  border: 1px solid var(--signal-border);
+  color: var(--signal);
 }
 
 .pillarNumCyan {
-  background: rgba(6, 182, 212, 0.15);
-  border: 1px solid rgba(6, 182, 212, 0.3);
-  color: #67e8f9;
+  background: var(--accent-soft);
+  border: 1px solid var(--border-accent);
+  color: var(--accent);
 }
 
 .pillarNumEmerald {
-  background: rgba(16, 185, 129, 0.15);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  color: #6ee7b7;
+  background: var(--ok-soft);
+  border: 1px solid var(--ok-border);
+  color: var(--ok);
 }
 
 .pillarNumPurple {
-  background: rgba(168, 85, 247, 0.15);
-  border: 1px solid rgba(168, 85, 247, 0.3);
-  color: #d8b4fe;
+  background: var(--accent-soft);
+  border: 1px solid var(--border-accent);
+  color: var(--accent);
 }
 
 .pillarTitle {
   font-size: 0.9rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .pillarDesc {
   font-size: 0.76rem;
-  color: #94a3b8;
+  color: var(--text-muted);
   line-height: 1.45;
   margin: 0;
 }
@@ -748,7 +745,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--border-subtle);
   padding-top: 20px;
   flex-wrap: wrap;
   gap: 16px;
@@ -761,13 +758,13 @@
 }
 
 .trackPill {
-  background: rgba(30, 41, 59, 0.8);
+  background: var(--surface-raised);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 6px;
   padding: 4px 10px;
   font-size: 0.74rem;
   font-weight: 600;
-  color: #e2e8f0;
+  color: var(--text-secondary);
 }
 
 .fellowCtaBtn {
@@ -824,7 +821,7 @@
 
 .fieldGroup input {
   width: 100%;
-  background-color: var(--ink);
+  background-color: var(--surface-base);
   border: 1px solid var(--line);
   border-radius: var(--r-sm);
   color: var(--text);
@@ -861,7 +858,7 @@
   padding-bottom: 48px;
   text-align: center;
   font-size: 0.78rem;
-  color: #64748b;
+  color: var(--text-faint);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -870,7 +867,7 @@
 .toggleSearchLink {
   background: none;
   border: none;
-  color: #94a3b8;
+  color: var(--text-muted);
   font-size: 0.82rem;
   cursor: pointer;
   text-decoration: underline;
@@ -878,7 +875,7 @@
 }
 
 .toggleSearchLink:hover {
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 /* ==========================================================================
@@ -898,9 +895,9 @@
   gap: 6px;
   padding: 4px 10px;
   border-radius: 6px;
-  background: rgba(30, 41, 59, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #f1f5f9;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
   text-decoration: none;
   font-weight: 600;
   font-size: 0.83rem;
@@ -909,19 +906,19 @@
 
 .mentorProfileLink:hover {
   background: rgba(56, 189, 248, 0.12);
-  border-color: rgba(56, 189, 248, 0.4);
-  color: #38bdf8;
+  border-color: var(--border-accent);
+  color: var(--accent);
   transform: translateY(-1px);
 }
 
 .mentorAvatar {
   display: inline-flex;
   align-items: center;
-  color: #94a3b8;
+  color: var(--text-muted);
 }
 
 .mentorProfileLink:hover .mentorAvatar {
-  color: #38bdf8;
+  color: var(--accent);
 }
 
 .mentorRoleBadge {
@@ -929,8 +926,8 @@
   padding: 1px 6px;
   border-radius: 4px;
   background: rgba(245, 158, 11, 0.12);
-  border: 1px solid rgba(245, 158, 11, 0.3);
-  color: #fcd34d;
+  border: 1px solid var(--signal-border);
+  color: var(--signal);
   font-weight: 600;
   font-family: var(--font-m);
 }
@@ -944,7 +941,7 @@
 }
 
 .metaColValStrong {
-  color: #f8fafc;
+  color: var(--text-primary);
   font-weight: 700;
   text-align: right;
 }
@@ -955,9 +952,9 @@
   gap: 5px;
   padding: 3px 8px;
   border-radius: 5px;
-  background: rgba(15, 23, 42, 0.8);
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  color: #38bdf8;
+  background: var(--surface-card);
+  border: 1px solid var(--border-accent);
+  color: var(--accent);
   font-size: 0.73rem;
   font-weight: 600;
   font-family: var(--font-m);
@@ -968,15 +965,15 @@
 .repoBadgeLink:hover {
   background: rgba(56, 189, 248, 0.18);
   border-color: #38bdf8;
-  color: #ffffff;
+  color: var(--text-primary);
   transform: translateY(-1px);
 }
 
 /* Tab 1 Dedicated Repo Feature Card */
 .repoFeatureCard {
   margin-top: 20px;
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(30, 41, 59, 0.7) 100%);
-  border: 1px solid rgba(56, 189, 248, 0.25);
+  background: linear-gradient(135deg, var(--surface-card) 0%, var(--surface-raised) 100%);
+  border: 1px solid var(--border-accent);
   border-radius: 14px;
   padding: 20px 24px;
   display: flex;
@@ -1009,7 +1006,7 @@
   font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
-  color: #94a3b8;
+  color: var(--text-muted);
   letter-spacing: 0.05em;
 }
 
@@ -1019,21 +1016,21 @@
   padding: 2px 7px;
   border-radius: 4px;
   background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  color: #34d399;
+  border: 1px solid var(--ok-border);
+  color: var(--ok);
   font-weight: 600;
 }
 
 .repoName {
   font-size: 1.05rem;
   font-weight: 800;
-  color: #ffffff;
+  color: var(--text-primary);
   font-family: var(--font-m);
 }
 
 .repoDesc {
   font-size: 0.82rem;
-  color: #94a3b8;
+  color: var(--text-muted);
   line-height: 1.5;
   margin: 0;
 }
@@ -1068,8 +1065,8 @@
 /* Tab 3 Mentor Profile Card */
 .mentorProfileCard {
   margin-top: 18px;
-  background: rgba(15, 23, 42, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
   border-radius: 12px;
   padding: 18px 20px;
   display: flex;
@@ -1087,12 +1084,12 @@
   width: 44px;
   height: 44px;
   border-radius: 10px;
-  background: rgba(30, 41, 59, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-strong);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #e2e8f0;
+  color: var(--text-secondary);
   flex-shrink: 0;
 }
 
@@ -1114,13 +1111,13 @@
 .mentorCardTitle {
   font-size: 0.98rem;
   font-weight: 800;
-  color: #ffffff;
+  color: var(--text-primary);
   margin: 0;
 }
 
 .mentorCardSub {
   font-size: 0.76rem;
-  color: #94a3b8;
+  color: var(--text-muted);
   margin-top: 2px;
 }
 
@@ -1130,9 +1127,9 @@
   gap: 6px;
   padding: 6px 12px;
   border-radius: 6px;
-  background: rgba(30, 41, 59, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #38bdf8;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-strong);
+  color: var(--accent);
   font-size: 0.76rem;
   font-weight: 700;
   font-family: var(--font-m);
@@ -1143,12 +1140,12 @@
 .btnMentorGithub:hover {
   background: rgba(56, 189, 248, 0.18);
   border-color: #38bdf8;
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .mentorCardBio {
   font-size: 0.82rem;
-  color: #cbd5e1;
+  color: var(--text-secondary);
   line-height: 1.5;
   margin: 0;
 }
@@ -1158,12 +1155,12 @@
    ========================================================================== */
 
 .claimCard {
-  background: linear-gradient(135deg, rgba(6, 78, 59, 0.45) 0%, rgba(15, 23, 42, 0.95) 100%);
-  border: 1px solid rgba(52, 211, 153, 0.35);
+  background: linear-gradient(135deg, var(--ok-soft) 0%, var(--surface-card) 100%);
+  border: 1px solid var(--ok-border);
   border-radius: 18px;
   padding: 34px;
   margin-bottom: 24px;
-  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.45), 0 0 28px rgba(16, 185, 129, 0.08);
+  box-shadow: var(--elev-card), 0 0 28px rgba(16, 185, 129, 0.08);
   position: relative;
   overflow: hidden;
 }
@@ -1180,7 +1177,7 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: #34d399;
+  color: var(--ok);
   display: block;
   margin-bottom: 8px;
 }
@@ -1188,7 +1185,7 @@
 .claimTitle {
   font-size: 1.55rem;
   font-weight: 800;
-  color: #ffffff;
+  color: var(--text-primary);
   margin: 0 0 10px 0;
   line-height: 1.25;
 }
@@ -1201,7 +1198,7 @@
 
 .claimDesc {
   font-size: 0.88rem;
-  color: #cbd5e1;
+  color: var(--text-secondary);
   max-width: 780px;
   line-height: 1.55;
   margin-bottom: 22px;
@@ -1218,7 +1215,7 @@
   font-size: 0.88rem;
   font-weight: 800;
   text-decoration: none;
-  border: 1px solid rgba(52, 211, 153, 0.4);
+  border: 1px solid var(--ok-border);
   box-shadow: 0 4px 18px rgba(16, 185, 129, 0.35);
   transition: all 0.2s ease;
   white-space: nowrap;
@@ -1237,7 +1234,7 @@
   border-radius: var(--r-sm);
   padding: 10px 16px;
   font-size: 0.82rem;
-  color: #cbd5e1;
+  color: var(--text-secondary);
   line-height: 1.5;
   margin: 16px auto;
   max-width: 680px;
@@ -1249,7 +1246,7 @@
 }
 
 .domainNotice code {
-  color: #38bdf8;
+  color: var(--accent);
   font-family: var(--font-m);
   font-size: 0.8rem;
   padding: 1px 4px;
@@ -1265,12 +1262,12 @@
   align-items: center;
   gap: 8px;
   background: rgba(245, 158, 11, 0.12);
-  border: 1px solid rgba(245, 158, 11, 0.4);
+  border: 1px solid var(--signal-border);
   padding: 6px 14px;
   border-radius: 999px;
   font-size: 0.76rem;
   font-weight: 700;
-  color: #fcd34d;
+  color: var(--signal);
   letter-spacing: 0.03em;
   text-transform: uppercase;
   box-shadow: 0 0 12px rgba(245, 158, 11, 0.2);
@@ -1299,7 +1296,7 @@
 
 .provisionalActionBanner {
   background: linear-gradient(135deg, rgba(245, 158, 11, 0.14) 0%, rgba(217, 119, 6, 0.08) 100%);
-  border: 1px solid rgba(245, 158, 11, 0.45);
+  border: 1px solid var(--signal-border);
   border-radius: 12px;
   padding: 18px 24px;
   margin-bottom: 24px;
@@ -1315,11 +1312,11 @@
   height: 44px;
   border-radius: 10px;
   background: rgba(245, 158, 11, 0.2);
-  border: 1px solid rgba(245, 158, 11, 0.4);
+  border: 1px solid var(--signal-border);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fbbf24;
+  color: var(--signal);
 }
 
 .provisionalBannerBody {
@@ -1336,7 +1333,7 @@
 
 .provisionalBannerDesc {
   font-size: 0.84rem;
-  color: #e2e8f0;
+  color: var(--text-secondary);
   line-height: 1.5;
   margin-bottom: 12px;
 }
@@ -1348,7 +1345,7 @@
   padding: 9px 18px;
   border-radius: 8px;
   background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-  color: #0f172a;
+  color: var(--text-on-accent);
   font-size: 0.82rem;
   font-weight: 800;
   text-decoration: none;
@@ -1365,8 +1362,8 @@
 
 /* Locked Certificate Frame Styles */
 .certFrameLocked {
-  border-color: rgba(245, 158, 11, 0.45) !important;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45), 0 0 20px rgba(245, 158, 11, 0.15) !important;
+  border-color: var(--signal-border) !important;
+  box-shadow: var(--elev-card), 0 0 20px rgba(245, 158, 11, 0.15) !important;
 }
 
 .certImgBlurred {
@@ -1379,7 +1376,7 @@
   width: 100%;
   height: 100%;
   padding: 16px;
-  background: linear-gradient(135deg, #090e17 0%, #111a2e 100%);
+  background: linear-gradient(135deg, var(--surface-card) 0%, var(--surface-raised) 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1413,7 +1410,7 @@
   height: 24px;
   border-radius: 6px;
   background: #D4AF37;
-  color: #0b1120;
+  color: var(--text-on-accent);
   font-weight: 900;
   font-size: 13px;
   display: flex;
@@ -1433,7 +1430,7 @@
   font-size: 0.95rem;
   font-weight: 800;
   letter-spacing: 0.06em;
-  color: #ffffff;
+  color: var(--text-primary);
   margin-bottom: 6px;
 }
 
@@ -1447,7 +1444,7 @@
 
 .fallbackTrack {
   font-size: 0.78rem;
-  color: #38bdf8;
+  color: var(--accent);
   font-weight: 600;
   margin-bottom: 10px;
 }
@@ -1458,7 +1455,7 @@
   gap: 8px;
   font-family: var(--font-m);
   font-size: 0.7rem;
-  color: #94a3b8;
+  color: var(--text-muted);
 }
 
 /* Translucent Frosted Glass Lock Overlay */
@@ -1471,7 +1468,7 @@
   align-items: center;
   justify-content: center;
   padding: 16px;
-  background: rgba(11, 17, 32, 0.72);
+  background: var(--surface-overlay);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   text-align: center;
@@ -1483,7 +1480,7 @@
   height: 48px;
   border-radius: 50%;
   background: rgba(245, 158, 11, 0.18);
-  border: 1px solid rgba(245, 158, 11, 0.45);
+  border: 1px solid var(--signal-border);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1495,14 +1492,14 @@
   font-family: var(--font-m);
   font-size: 0.82rem;
   font-weight: 800;
-  color: #fbbf24;
+  color: var(--signal);
   letter-spacing: 0.08em;
   margin-bottom: 4px;
 }
 
 .lockedSubText {
   font-size: 0.74rem;
-  color: #cbd5e1;
+  color: var(--text-secondary);
   max-width: 240px;
   line-height: 1.4;
   margin-bottom: 12px;
@@ -1517,7 +1514,7 @@
   padding: 12px 20px;
   border-radius: 8px;
   background: #f59e0b;
-  color: #0f172a;
+  color: var(--text-on-accent);
   font-size: 0.85rem;
   font-weight: 800;
   text-decoration: none;
@@ -1532,8 +1529,8 @@
 
 /* Translucent Lock on Candidate Dossier */
 .heroDossierLocked {
-  border: 1px solid rgba(245, 158, 11, 0.4) !important;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(245, 158, 11, 0.25) !important;
+  border: 1px solid var(--signal-border) !important;
+  box-shadow: var(--elev-card), inset 0 1px 0 rgba(245, 158, 11, 0.25) !important;
 }
 
 .translucentDossierPill {
@@ -1541,13 +1538,13 @@
   align-items: center;
   gap: 8px;
   background: rgba(245, 158, 11, 0.12);
-  border: 1px solid rgba(245, 158, 11, 0.4);
+  border: 1px solid var(--signal-border);
   border-radius: 8px;
   padding: 6px 14px;
   font-family: var(--font-m);
   font-size: 0.76rem;
   font-weight: 700;
-  color: #fbbf24;
+  color: var(--signal);
   letter-spacing: 0.04em;
   margin-bottom: 14px;
   box-shadow: 0 2px 10px rgba(245, 158, 11, 0.15);
@@ -1562,8 +1559,8 @@
   padding: 1px 5px;
   border-radius: 4px;
   background: rgba(245, 158, 11, 0.2);
-  color: #fbbf24;
-  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: var(--signal);
+  border: 1px solid var(--signal-border);
   margin-left: 6px;
   vertical-align: middle;
 }
@@ -1576,7 +1573,7 @@
   padding: 12px 20px;
   border-radius: 8px;
   background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-  color: #0f172a;
+  color: var(--text-on-accent);
   font-size: 0.85rem;
   font-weight: 800;
   text-decoration: none;

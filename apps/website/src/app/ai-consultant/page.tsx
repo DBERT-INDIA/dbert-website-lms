@@ -6,7 +6,7 @@ import s from '@/app/learners/learners.module.css';
 import { Bot, Database, Layers, ArrowRight, CheckCircle2 } from 'lucide-react';
 
 export const metadata = {
-  title: 'Enterprise AI Strategy & Consultant Services | DBERT Labs',
+  title: 'Enterprise AI Strategy & Consultant Services',
   description: 'Enterprise AI consulting and custom LLM integration services. Architect production RAG systems, multi-provider AI workflows, and fine-tuned domain models with DBERT Labs.',
   keywords: ['Enterprise AI consultant', 'Generative AI consulting company', 'Custom LLM development', 'AI strategy consulting', 'RAG pipeline setup'],
 };

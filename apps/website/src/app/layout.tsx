@@ -1,47 +1,45 @@
 import type { Metadata, Viewport } from 'next'
-import { Bricolage_Grotesque, Inter, JetBrains_Mono, Space_Grotesk } from 'next/font/google'
+import { Instrument_Serif, JetBrains_Mono, Space_Grotesk } from 'next/font/google'
 import './globals.css'
 import Script from 'next/script'
 import MegaMenu from '@/components/layout/MegaMenu'
 import Footer from '@/components/layout/Footer'
-import WhatsAppFloat from '@/components/layout/WhatsAppFloat'
 import ThemeSetter from '@/components/layout/ThemeSetter'
+import { ColorModeProvider } from '@/components/layout/ColorModeProvider'
 import RevealObserver from '@/components/ui/RevealObserver'
 import Breadcrumbs from '@/components/seo/Breadcrumbs'
 import ScrollProgress from '@/components/ui/ScrollProgress'
 import BackToTop from '@/components/ui/BackToTop'
+import WhatsAppWidget from '@/components/ui/WhatsAppWidget'
 import AttendanceHeartbeat from '@/components/analytics/AttendanceHeartbeat'
 import TrafficAttributionTracker from '@/components/analytics/TrafficAttributionTracker'
 import { GA_MEASUREMENT_ID } from '@/lib/analytics'
+import { ADSENSE_CLIENT, isValidAdClient } from '@/lib/adsense'
 
-/* Design system v2 typefaces with Option A Space Grotesk editorial precision. */
-const bricolage = Bricolage_Grotesque({
+/* Hybrid Ink & Signal Vermilion typefaces: Instrument Serif display + Space Grotesk UI + JetBrains Mono. */
+const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
+  weight: '400',
   display: 'swap',
-  variable: '--font-bricolage-src',
-})
-
-const inter = Inter({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-inter-src',
+  variable: '--font-serif-src',
 })
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
+  weight: ['400', '500', '600'],
   display: 'swap',
   variable: '--font-space-src',
 })
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  style: ['normal', 'italic'],
+  weight: ['400', '500'],
   display: 'swap',
   preload: false,
   variable: '--font-jetbrains-src',
 })
 
-const fontVariables = `${bricolage.variable} ${inter.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable}`
+const fontVariables = `${instrumentSerif.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -81,25 +79,33 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={fontVariables}>
+    <html lang="en" data-color-mode="nightlight" className={fontVariables} suppressHydrationWarning>
       <head>
-        {/* Authoritative LLM Knowledge Corpus Discovery */}
-        <link rel="alternate" type="text/markdown" title="DBERT LLM Knowledge Corpus" href="/llms.txt" />
-
-        {/* Google AdSense */}
+        {/* Pre-paint Daylight/Nightlight initializer to prevent FOIT */}
         <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5714066818023852"
-          crossOrigin="anonymous"
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var m=localStorage.getItem('dbert_color_mode');document.documentElement.setAttribute('data-color-mode',(m==='nightlight'||m==='daylight')?m:'nightlight');}catch(e){document.documentElement.setAttribute('data-color-mode','nightlight');}})();`,
+          }}
         />
+        {/* Authoritative Global LLM Corpus Index (per-page Markdown alternates are emitted via page metadata) */}
+        <link rel="alternate" type="text/plain" title="DBERT Global LLM Index (llms.txt)" href="/llms.txt" />
 
-        {/* GA4 Telemetry (G-MN7ME9X518) — loads seamlessly across static export */}
+        {/* Google AdSense — rendered directly in SSR <head> across dbert.in while AdSenseSlot suppresses ad units on /enroll, /eroll, /verify, and /admin */}
+        {isValidAdClient(ADSENSE_CLIENT) && (
+          <script
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
+            crossOrigin="anonymous"
+          />
+        )}
+
+        {/* GA4 Telemetry (G-MN7ME9X518) — load afterInteractive so fast clicks & AI referrals record cleanly */}
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-          strategy="lazyOnload"
+          strategy="afterInteractive"
         />
-        <Script id="ga4-init" strategy="lazyOnload">
+        <Script id="ga4-init" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
@@ -158,39 +164,52 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           ],
           "address": {
             "@type": "PostalAddress",
-            "addressLocality": "Delhi",
+            "addressLocality": "Delhi NCR (Noida / Ghaziabad)",
+            "addressRegion": "Uttar Pradesh",
+            "postalCode": "201301",
             "addressCountry": "IN"
           },
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+918958006294",
-            "contactType": "customer service",
-            "email": "contactus@dbert.in",
-            "availableLanguage": ["English", "Hindi"]
-          }
+          "contactPoint": [
+            {
+              "@type": "ContactPoint",
+              "telephone": "+918958006294",
+              "contactType": "customer support",
+              "email": "support@dbert.in",
+              "availableLanguage": ["English", "Hindi"]
+            },
+            {
+              "@type": "ContactPoint",
+              "telephone": "+918192911360",
+              "contactType": "admissions",
+              "email": "contactus@dbert.in",
+              "availableLanguage": ["English", "Hindi"]
+            }
+          ]
         }) }} />
       </head>
       <body>
-        <a href="#main-content" className="skip-link">
-          Skip to main content
-        </a>
-        <ThemeSetter />
-        <RevealObserver />
-        <ScrollProgress />
-        <Breadcrumbs />
-        <div className="app-shell">
-          <MegaMenu />
-          
-          <main id="main-content" className="app-main">
-            {children}
-          </main>
+        <ColorModeProvider>
+          <a href="#main-content" className="skip-link">
+            Skip to main content
+          </a>
+          <ThemeSetter />
+          <RevealObserver />
+          <ScrollProgress />
+          <Breadcrumbs />
+          <div className="app-shell">
+            <MegaMenu />
+            
+            <main id="main-content" className="app-main">
+              {children}
+            </main>
 
-          <Footer />
-          <WhatsAppFloat />
-          <BackToTop />
-          <AttendanceHeartbeat />
-          <TrafficAttributionTracker />
-        </div>
+            <Footer />
+            <BackToTop />
+            <WhatsAppWidget />
+            <AttendanceHeartbeat />
+            <TrafficAttributionTracker />
+          </div>
+        </ColorModeProvider>
       </body>
     </html>
   )

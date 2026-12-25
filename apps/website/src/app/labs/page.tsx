@@ -6,6 +6,7 @@ import TrackedLink from '@/components/ui/TrackedLink';
 import StudioConsole, { type FeedLine } from '@/components/ui/StudioConsole';
 import FactTicker from '@/components/ui/FactTicker';
 import AudienceDoors, { type Door } from '@/components/ui/AudienceDoors';
+import { LabsBenchmarkExplorer } from '@/components/r3-pages/WaveUtilities';
 import s from './labs.module.css';
 import { BookOpen, Laptop, Microscope } from 'lucide-react';
 
@@ -145,6 +146,10 @@ export default function DBERTLabsLandingPage() {
           </div>
         </div>
       </section>
+
+      <div className="wrap" style={{ paddingTop: 24, paddingBottom: 12 }}>
+        <LabsBenchmarkExplorer />
+      </div>
 
       {/* ══════════ SECTION 2: FULL-BLEED AMBIENT FACT TICKER ══════════ */}
       <div className="section-ticker-ribbon">

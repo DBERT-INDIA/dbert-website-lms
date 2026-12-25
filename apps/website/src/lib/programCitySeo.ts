@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import {
   GEO_CITIES,
   GEO_SHORT_DOMAIN_LABELS,
+  PRIMARY_HUB_CITY_SLUGS,
   buildProgramCityDescription,
   buildProgramCityTitle,
+  isIndexableTierCity,
 } from '@/data/geo_domains.config';
 import type { ProgramTierKey } from '@/components/programs/ProgramCityLanding';
 
@@ -15,7 +17,7 @@ const TIER_ROUTE_PREFIX: Record<ProgramTierKey, string> = {
 
 export function generateProgramCityParams() {
   const slugs = Object.keys(GEO_SHORT_DOMAIN_LABELS);
-  const cities = Object.keys(GEO_CITIES);
+  const cities = PRIMARY_HUB_CITY_SLUGS.filter((c) => Boolean(GEO_CITIES[c]));
   const params: { slug: string; city: string }[] = [];
   for (const slug of slugs) {
     for (const city of cities) {
@@ -39,12 +41,22 @@ export function buildProgramCityMetadata(
 
   const title = buildProgramCityTitle(tier, slug, city);
   const description = buildProgramCityDescription(tier, slug, city);
-  const canonicalUrl = `https://dbert.in${TIER_ROUTE_PREFIX[tier]}/${slug}/${city}`;
+  const indexable = isIndexableTierCity(city);
+  const canonicalUrl =
+    city === 'remote'
+      ? `https://dbert.in${TIER_ROUTE_PREFIX[tier]}/${slug}`
+      : `https://dbert.in${TIER_ROUTE_PREFIX[tier]}/${slug}/${city}`;
 
   return {
     title,
     description,
-    alternates: { canonical: canonicalUrl },
+    robots: indexable ? undefined : { index: false, follow: true },
+    alternates: {
+      canonical: canonicalUrl,
+      types: {
+        'text/markdown': `https://dbert.in/md${TIER_ROUTE_PREFIX[tier]}/${slug}/${city}`,
+      },
+    },
     openGraph: {
       title: `${title} | DBERT`,
       description,

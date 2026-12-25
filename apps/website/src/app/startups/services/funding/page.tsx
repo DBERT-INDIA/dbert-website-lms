@@ -144,7 +144,7 @@ export default function FundingServicePage() {
         </h2>
         <div className="bento-grid-3">
           <div className="bento-card">
-            <h3 className="block-title font-mono text-sm uppercase text-white mb-2">
+            <h3 className="block-title font-mono text-sm uppercase text-[var(--text-primary)] mb-2">
               1. Non-Dilutive Micro-Grants
             </h3>
             <p className="prose-sm text-muted">
@@ -158,7 +158,7 @@ export default function FundingServicePage() {
           </div>
 
           <div className="bento-card">
-            <h3 className="block-title font-mono text-sm uppercase text-white mb-2">
+            <h3 className="block-title font-mono text-sm uppercase text-[var(--text-primary)] mb-2">
               2. Technical Pitch Optimization
             </h3>
             <p className="prose-sm text-muted">
@@ -172,7 +172,7 @@ export default function FundingServicePage() {
           </div>
 
           <div className="bento-card">
-            <h3 className="block-title font-mono text-sm uppercase text-white mb-2">
+            <h3 className="block-title font-mono text-sm uppercase text-[var(--text-primary)] mb-2">
               3. Institutional Data Rooms
             </h3>
             <p className="prose-sm text-muted">
@@ -197,13 +197,13 @@ export default function FundingServicePage() {
 
         <div className="grid gap-6 md:grid-cols-2 my-4">
           <div className="card p-6 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-2">Anti-Dilution Cap Protection</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">Anti-Dilution Cap Protection</h3>
             <p className="text-xs text-muted">
               We simulate subsequent investment rounds using advanced cap-table modeling software—identifying potential dilution traps, unratcheted liquidation preferences, and board seat imbalances before you sign binding terms.
             </p>
           </div>
           <div className="card p-6 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-2">Audit-Proof Expense Registers</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">Audit-Proof Expense Registers</h3>
             <p className="text-xs text-muted">
               Micro-grant accounting is maintained within transparent, auditable expense registers. When external funds perform corporate forensic reviews, every rupee spent on servers and compute architecture is cleanly verified against vendor receipts.
             </p>
@@ -223,7 +223,7 @@ export default function FundingServicePage() {
           <div className="card p-6 bg-card border border-line flex flex-col justify-between">
             <div>
               <span className="font-mono text-xs text-muted uppercase">Incubated Venture</span>
-              <div className="text-2xl font-mono font-bold text-emerald-400 mt-2 mb-1">₹5,00,000 <span className="text-xs text-muted font-normal">max grant</span></div>
+              <div className="text-2xl font-mono font-bold text-[var(--ok)] mt-2 mb-1">₹5,00,000 <span className="text-xs text-muted font-normal">max grant</span></div>
               <p className="text-xs text-muted mt-2">Comprehensive non-equity micro-grants bundled natively into active DBERT equity-based venture studio incubation.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>0% corporate equity dilution for grant sums</li>
@@ -235,10 +235,10 @@ export default function FundingServicePage() {
           </div>
 
           <div className="card p-6 bg-card border-2 border-accent relative flex flex-col justify-between">
-            <div className="absolute -top-3 right-4 bg-accent text-zinc-950 font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded">Standalone Prep</div>
+            <div className="absolute -top-3 right-4 bg-[var(--accent)] text-white font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded">Standalone Prep</div>
             <div>
               <span className="font-mono text-xs text-accent uppercase">Pitch &amp; Data Room Audit</span>
-              <div className="text-2xl font-mono font-bold text-white mt-2 mb-1">₹35,000 <span className="text-xs text-muted font-normal">flat fee</span></div>
+              <div className="text-2xl font-mono font-bold text-[var(--text-primary)] mt-2 mb-1">₹35,000 <span className="text-xs text-muted font-normal">flat fee</span></div>
               <p className="text-xs text-muted mt-2">Comprehensive 10-day audit of your investment presentation, financial projections, and technical architecture documentation.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>Complete rewrite &amp; visual design of 15-slide deck</li>
@@ -252,7 +252,7 @@ export default function FundingServicePage() {
           <div className="card p-6 bg-card border border-line flex flex-col justify-between">
             <div>
               <span className="font-mono text-xs text-muted uppercase">Venture Syndicate</span>
-              <div className="text-2xl font-mono font-bold text-white mt-2 mb-1">Invite Only</div>
+              <div className="text-2xl font-mono font-bold text-[var(--text-primary)] mt-2 mb-1">Invite Only</div>
               <p className="text-xs text-muted mt-2">Direct warm investor introductions for vetted AI founders exhibiting documented user traction and robust unit economics.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>Curated intros to active Indian angel networks</li>
@@ -291,17 +291,17 @@ export default function FundingServicePage() {
         <h2 className="section-title mb-4">Explore Complementary Venture Services</h2>
         <div className="grid gap-4 md:grid-cols-3">
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Investor Network Hub</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Investor Network Hub</h3>
             <p className="text-xs text-muted mb-3">Discover our direct referral pathways to technology angel syndicates and institutional venture capital funds.</p>
             <Link href="/startups/investor-network" className="accent-link text-xs">View Investor Network &rarr;</Link>
           </div>
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Annotated Term Sheets</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Annotated Term Sheets</h3>
             <p className="text-xs text-muted mb-3">Review standardized venture investment term sheet templates with transparent plain-language explanations.</p>
             <Link href="/startups/services/equity/term-sheets" className="accent-link text-xs">View Term Sheets &rarr;</Link>
           </div>
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Legal &amp; IP Compliance</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Legal &amp; IP Compliance</h3>
             <p className="text-xs text-muted mb-3">Secure Private Limited incorporations, execute founder vesting schedules, and register with DPIIT Startup India.</p>
             <Link href="/startups/services/legal" className="accent-link text-xs">View Legal Service &rarr;</Link>
           </div>

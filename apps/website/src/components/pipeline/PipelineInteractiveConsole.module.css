@@ -75,7 +75,7 @@
   font-family: var(--font-d);
   font-size: 0.88rem;
   font-weight: 700;
-  color: #FFFFFF;
+  color: var(--text-primary);
   line-height: 1.25;
 }
 
@@ -101,7 +101,7 @@
   border: 1px solid var(--line-strong);
   border-radius: var(--r-lg);
   padding: var(--space-6);
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--elev-panel);
 }
 
 .panelTop {
@@ -125,7 +125,7 @@
   font-family: var(--font-d);
   font-size: 1.6rem;
   font-weight: 700;
-  color: #FFFFFF;
+  color: var(--text-primary);
   margin: 6px 0 4px 0;
 }
 
@@ -151,7 +151,7 @@
 .stageDescription {
   font-size: 0.92rem;
   line-height: 1.7;
-  color: #D1D9E6;
+  color: var(--text-secondary);
 }
 
 .specsCard {
@@ -229,8 +229,8 @@
 }
 
 .snippetBlock {
-  background: rgba(224, 122, 95, 0.04);
-  border: 1px solid rgba(224, 122, 95, 0.25);
+  background: var(--err-soft);
+  border: 1px solid var(--err-border);
   border-radius: var(--r-sm);
   padding: 10px 12px;
 }
@@ -247,7 +247,7 @@
 .codeSnippet {
   font-family: var(--font-m);
   font-size: 0.78rem;
-  color: #D1D9E6;
+  color: var(--text-secondary);
   margin: 0;
   white-space: pre-wrap;
   word-break: break-all;
@@ -255,8 +255,8 @@
 }
 
 .snippetBlockAfter {
-  background: rgba(52, 211, 153, 0.04);
-  border: 1px solid rgba(52, 211, 153, 0.25);
+  background: var(--ok-soft);
+  border: 1px solid var(--ok-border);
   border-radius: var(--r-sm);
   padding: 10px 12px;
 }
@@ -273,7 +273,7 @@
 .codeSnippetClean {
   font-family: var(--font-m);
   font-size: 0.78rem;
-  color: #FFFFFF;
+  color: var(--text-primary);
   margin: 0;
   white-space: pre-wrap;
   word-break: break-all;

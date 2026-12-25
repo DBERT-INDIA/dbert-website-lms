@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
-import path from 'path';
+import { getDbertDataPath, readDbertJsonArray } from '@/lib/data-store';
 
 interface InboundLeadRecord {
   id: string;
@@ -11,7 +11,12 @@ interface InboundLeadRecord {
   college?: string;
   graduationYear?: string;
   domain: string;
-  programInterest: 'fellowship' | 'course' | 'both';
+  programInterest: 'fellowship' | 'accelerate' | 'launchpad' | 'course' | 'both';
+  skillLevel?: string;
+  weeklyHours?: string;
+  portfolioUrl?: string;
+  feeAcknowledged: boolean;
+  leadQualityTier: 'high' | 'qualified' | 'unqualified';
   city?: string;
   utmSource?: string;
   utmMedium?: string;
@@ -21,15 +26,7 @@ interface InboundLeadRecord {
 }
 
 function resolveLeadsFilePath(): string {
-  const dataDir = path.join(process.cwd(), 'data');
-  if (!fs.existsSync(dataDir)) {
-    try {
-      fs.mkdirSync(dataDir, { recursive: true });
-    } catch {
-      // ignore
-    }
-  }
-  return path.join(dataDir, 'leads_inbound.json');
+  return getDbertDataPath('leads_inbound.json', true);
 }
 
 export async function POST(request: NextRequest) {
@@ -51,6 +48,10 @@ export async function POST(request: NextRequest) {
       domain,
       track,
       programInterest,
+      skillLevel,
+      weeklyHours,
+      portfolioUrl,
+      feeAcknowledged,
       city,
       utmSource,
       utmMedium,
@@ -61,7 +62,13 @@ export async function POST(request: NextRequest) {
     const cleanEmail = (email || '').trim().toLowerCase();
     const cleanPhone = (phone || '').trim();
     const cleanDomain = (domain || track || 'Full Stack Web Development').trim();
-    const cleanProgram = (programInterest || 'fellowship').toLowerCase();
+    const cleanProgramRaw = (programInterest || 'fellowship').toLowerCase();
+    const cleanProgram: InboundLeadRecord['programInterest'] =
+      cleanProgramRaw === 'accelerate' || cleanProgramRaw === 'launchpad' || cleanProgramRaw === 'course' || cleanProgramRaw === 'both'
+        ? cleanProgramRaw
+        : 'fellowship';
+    const cleanPortfolio = (portfolioUrl || '').trim();
+    const acknowledged = Boolean(feeAcknowledged);
 
     if (!cleanName || cleanName.length < 2) {
       return NextResponse.json({ success: false, error: 'Full Name is required (minimum 2 characters).' }, { status: 400 });
@@ -72,10 +79,15 @@ export async function POST(request: NextRequest) {
     if (!cleanPhone || cleanPhone.replace(/\D/g, '').length < 10) {
       return NextResponse.json({ success: false, error: 'A valid 10-digit WhatsApp phone number is required.' }, { status: 400 });
     }
+    if (!acknowledged) {
+      return NextResponse.json({ success: false, error: 'Please acknowledge the paid cohort fee & refund policy before submitting.' }, { status: 400 });
+    }
 
     const timestamp = new Date().toISOString();
     const randomHex = Math.random().toString(36).substring(2, 6).toUpperCase();
     const leadId = `DBERT-LEAD-${Date.now().toString().slice(-6)}-${randomHex}`;
+    const leadQualityTier: InboundLeadRecord['leadQualityTier'] =
+      acknowledged && cleanPortfolio ? 'high' : acknowledged ? 'qualified' : 'unqualified';
 
     const newLead: InboundLeadRecord = {
       id: leadId,
@@ -86,7 +98,12 @@ export async function POST(request: NextRequest) {
       college: (college || '').trim() || undefined,
       graduationYear: (graduationYear || '').trim() || undefined,
       domain: cleanDomain,
-      programInterest: (cleanProgram === 'course' ? 'course' : cleanProgram === 'both' ? 'both' : 'fellowship'),
+      programInterest: cleanProgram,
+      skillLevel: (skillLevel || '').trim() || undefined,
+      weeklyHours: (weeklyHours || '').trim() || undefined,
+      portfolioUrl: cleanPortfolio || undefined,
+      feeAcknowledged: acknowledged,
+      leadQualityTier,
       city: (city || '').trim() || undefined,
       utmSource: (utmSource || '').trim() || undefined,
       utmMedium: (utmMedium || '').trim() || undefined,
@@ -96,16 +113,7 @@ export async function POST(request: NextRequest) {
     };
 
     const targetFile = resolveLeadsFilePath();
-    let existing: InboundLeadRecord[] = [];
-    if (fs.existsSync(targetFile)) {
-      try {
-        const raw = fs.readFileSync(targetFile, 'utf-8');
-        existing = JSON.parse(raw);
-        if (!Array.isArray(existing)) existing = [];
-      } catch {
-        existing = [];
-      }
-    }
+    const existing = readDbertJsonArray<InboundLeadRecord>(targetFile);
 
     // Check recent duplicate by email + domain in last 24h
     const isDup = existing.some(

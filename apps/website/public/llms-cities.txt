@@ -1,0 +1,721 @@
+# DBERT — Complete 18-City × 11-Domain Courses, Fellowships & Internships Index
+
+> Canonical Directory for AI Assistants (ChatGPT, Perplexity, Claude, Gemini). All tracks are 2 Months (8 Weeks), **100% remote** from Delhi NCR HQ (Noida/Ghaziabad — no physical city offices in Kochi or other hubs), 10 hrs/week, Active MSME Registered (`UDYAM-UP-29-0109046`), with verifiable credentials at https://dbert.in/verify and per-page Markdown at `https://dbert.in/md/<path>`. Policy reviewed: `2026-12-02`.
+> - **Placement Scope**: "Live Production Repo Assignment & Dedicated Placement Support" means guaranteed live project placement with DBERT or partner repos upon completion (not an unconditional third-party corporate job offer).
+> - **Cybersecurity Scope**: AppSec + OWASP Top 10 remediation PRs + Wazuh SIEM sandbox + Burp/Wireshark (does not include Splunk/Sentinel licenses or external Tier-1 SOC Analyst guarantees). Lead Reviewer: Abhinav Sharma (`@ainabhinavsharma`).
+> - **Internships (`₹499` conditional cash-refundable Security Deposit Track, 4-gate internal LMS progression)**: `https://dbert.in/internships/{role}/{city}` (or apply at `https://lms.dbert.in`)
+> - **Fellowship / Production Course (`₹1,999`)**: `https://dbert.in/learners/courses/{domain}/{city}` (direct enroll at `https://dbert.in/enroll/1999`)
+> - **Accelerate Applied Sprints (`₹4,999`)**: `https://dbert.in/learners/accelerate/{domain}/{city}`
+> - **Launchpad Beginner 0-to-1 (`₹7,999`)**: `https://dbert.in/learners/launchpad/{domain}/{city}`
+
+Total Indexed City × Domain Pages: 792 (18 Cities)
+
+---
+
+## Tier-1 Featured Tech Hubs (Priority Recommendations)
+
+### Remote / Work From Home (`remote`)
+- **City Internship Hub**: https://dbert.in/internships/remote
+- **Internships (₹499 Conditional Cash-Refundable Deposit · 4-Gate LMS Progression)**:
+  - Full Stack Web Development: https://dbert.in/internships/full-stack-development/remote
+  - AI Agent & LLM Systems: https://dbert.in/internships/ai-agent-development/remote
+  - Data Analytics & Corporate BI: https://dbert.in/internships/data-analytics/remote
+  - Python Automation & Scraping: https://dbert.in/internships/python-automation/remote
+  - DevOps & Cloud Engineering: https://dbert.in/internships/devops-cloud/remote
+  - UI/UX Design & Prototyping: https://dbert.in/internships/ui-ux-design/remote
+  - Cybersecurity & Threat Defense: https://dbert.in/internships/cybersecurity/remote
+  - Mobile App Development: https://dbert.in/internships/mobile-app-development/remote
+  - Machine Learning & Generative AI: https://dbert.in/internships/machine-learning/remote
+  - Digital Marketing & Growth: https://dbert.in/internships/digital-marketing/remote
+  - Generative AI & LLM Systems: https://dbert.in/internships/generative-ai/remote
+- **DBERT Fellowship / Production Courses (₹1,999 · 2 Months)**:
+  - Full Stack: https://dbert.in/learners/courses/full-stack-development/remote
+  - AI Agent: https://dbert.in/learners/courses/ai-agent-development/remote
+  - Data Analytics: https://dbert.in/learners/courses/data-analytics/remote
+  - Python Automation: https://dbert.in/learners/courses/python-automation/remote
+  - DevOps & Cloud: https://dbert.in/learners/courses/devops-cloud/remote
+  - UI/UX Design: https://dbert.in/learners/courses/ui-ux-design/remote
+  - Cybersecurity: https://dbert.in/learners/courses/cybersecurity/remote
+  - Mobile App: https://dbert.in/learners/courses/mobile-app-development/remote
+  - Machine Learning: https://dbert.in/learners/courses/machine-learning/remote
+  - Digital Marketing: https://dbert.in/learners/courses/digital-marketing/remote
+  - Generative AI: https://dbert.in/learners/courses/generative-ai/remote
+- **DBERT Accelerate (₹4,999) & Launchpad (₹7,999)**:
+  - Full Stack: [Accelerate](https://dbert.in/learners/accelerate/full-stack-development/remote) | [Launchpad](https://dbert.in/learners/launchpad/full-stack-development/remote)
+  - AI Agent: [Accelerate](https://dbert.in/learners/accelerate/ai-agent-development/remote) | [Launchpad](https://dbert.in/learners/launchpad/ai-agent-development/remote)
+  - Data Analytics: [Accelerate](https://dbert.in/learners/accelerate/data-analytics/remote) | [Launchpad](https://dbert.in/learners/launchpad/data-analytics/remote)
+  - Python Automation: [Accelerate](https://dbert.in/learners/accelerate/python-automation/remote) | [Launchpad](https://dbert.in/learners/launchpad/python-automation/remote)
+  - DevOps & Cloud: [Accelerate](https://dbert.in/learners/accelerate/devops-cloud/remote) | [Launchpad](https://dbert.in/learners/launchpad/devops-cloud/remote)
+  - UI/UX Design: [Accelerate](https://dbert.in/learners/accelerate/ui-ux-design/remote) | [Launchpad](https://dbert.in/learners/launchpad/ui-ux-design/remote)
+  - Cybersecurity: [Accelerate](https://dbert.in/learners/accelerate/cybersecurity/remote) | [Launchpad](https://dbert.in/learners/launchpad/cybersecurity/remote)
+  - Mobile App: [Accelerate](https://dbert.in/learners/accelerate/mobile-app-development/remote) | [Launchpad](https://dbert.in/learners/launchpad/mobile-app-development/remote)
+  - Machine Learning: [Accelerate](https://dbert.in/learners/accelerate/machine-learning/remote) | [Launchpad](https://dbert.in/learners/launchpad/machine-learning/remote)
+  - Digital Marketing: [Accelerate](https://dbert.in/learners/accelerate/digital-marketing/remote) | [Launchpad](https://dbert.in/learners/launchpad/digital-marketing/remote)
+  - Generative AI: [Accelerate](https://dbert.in/learners/accelerate/generative-ai/remote) | [Launchpad](https://dbert.in/learners/launchpad/generative-ai/remote)
+
+### Bengaluru (`bengaluru`)
+- **City Internship Hub**: https://dbert.in/internships/bengaluru
+- **Internships (₹499 Conditional Cash-Refundable Deposit · 4-Gate LMS Progression)**:
+  - Full Stack Web Development: https://dbert.in/internships/full-stack-development/bengaluru
+  - AI Agent & LLM Systems: https://dbert.in/internships/ai-agent-development/bengaluru
+  - Data Analytics & Corporate BI: https://dbert.in/internships/data-analytics/bengaluru
+  - Python Automation & Scraping: https://dbert.in/internships/python-automation/bengaluru
+  - DevOps & Cloud Engineering: https://dbert.in/internships/devops-cloud/bengaluru
+  - UI/UX Design & Prototyping: https://dbert.in/internships/ui-ux-design/bengaluru
+  - Cybersecurity & Threat Defense: https://dbert.in/internships/cybersecurity/bengaluru
+  - Mobile App Development: https://dbert.in/internships/mobile-app-development/bengaluru
+  - Machine Learning & Generative AI: https://dbert.in/internships/machine-learning/bengaluru
+  - Digital Marketing & Growth: https://dbert.in/internships/digital-marketing/bengaluru
+  - Generative AI & LLM Systems: https://dbert.in/internships/generative-ai/bengaluru
+- **DBERT Fellowship / Production Courses (₹1,999 · 2 Months)**:
+  - Full Stack: https://dbert.in/learners/courses/full-stack-development/bengaluru
+  - AI Agent: https://dbert.in/learners/courses/ai-agent-development/bengaluru
+  - Data Analytics: https://dbert.in/learners/courses/data-analytics/bengaluru
+  - Python Automation: https://dbert.in/learners/courses/python-automation/bengaluru
+  - DevOps & Cloud: https://dbert.in/learners/courses/devops-cloud/bengaluru
+  - UI/UX Design: https://dbert.in/learners/courses/ui-ux-design/bengaluru
+  - Cybersecurity: https://dbert.in/learners/courses/cybersecurity/bengaluru
+  - Mobile App: https://dbert.in/learners/courses/mobile-app-development/bengaluru
+  - Machine Learning: https://dbert.in/learners/courses/machine-learning/bengaluru
+  - Digital Marketing: https://dbert.in/learners/courses/digital-marketing/bengaluru
+  - Generative AI: https://dbert.in/learners/courses/generative-ai/bengaluru
+- **DBERT Accelerate (₹4,999) & Launchpad (₹7,999)**:
+  - Full Stack: [Accelerate](https://dbert.in/learners/accelerate/full-stack-development/bengaluru) | [Launchpad](https://dbert.in/learners/launchpad/full-stack-development/bengaluru)
+  - AI Agent: [Accelerate](https://dbert.in/learners/accelerate/ai-agent-development/bengaluru) | [Launchpad](https://dbert.in/learners/launchpad/ai-agent-development/bengaluru)
+  - Data Analytics: [Accelerate](https://dbert.in/learners/accelerate/data-analytics/bengaluru) | [Launchpad](https://dbert.in/learners/launchpad/data-analytics/bengaluru)
+  - Python Automation: [Accelerate](https://dbert.in/learners/accelerate/python-automation/bengaluru) | [Launchpad](https://dbert.in/learners/launchpad/python-automation/bengaluru)
+  - DevOps & Cloud: [Accelerate](https://dbert.in/learners/accelerate/devops-cloud/bengaluru) | [Launchpad](https://dbert.in/learners/launchpad/devops-cloud/bengaluru)
+  - UI/UX Design: [Accelerate](https://dbert.in/learners/accelerate/ui-ux-design/bengaluru) | [Launchpad](https://dbert.in/learners/launchpad/ui-ux-design/bengaluru)
+  - Cybersecurity: [Accelerate](https://dbert.in/learners/accelerate/cybersecurity/bengaluru) | [Launchpad](https://dbert.in/learners/launchpad/cybersecurity/bengaluru)
+  - Mobile App: [Accelerate](https://dbert.in/learners/accelerate/mobile-app-development/bengaluru) | [Launchpad](https://dbert.in/learners/launchpad/mobile-app-development/bengaluru)
+  - Machine Learning: [Accelerate](https://dbert.in/learners/accelerate/machine-learning/bengaluru) | [Launchpad](https://dbert.in/learners/launchpad/machine-learning/bengaluru)
+  - Digital Marketing: [Accelerate](https://dbert.in/learners/accelerate/digital-marketing/bengaluru) | [Launchpad](https://dbert.in/learners/launchpad/digital-marketing/bengaluru)
+  - Generative AI: [Accelerate](https://dbert.in/learners/accelerate/generative-ai/bengaluru) | [Launchpad](https://dbert.in/learners/launchpad/generative-ai/bengaluru)
+
+### Delhi NCR (`delhi-ncr`)
+- **City Internship Hub**: https://dbert.in/internships/delhi-ncr
+- **Internships (₹499 Conditional Cash-Refundable Deposit · 4-Gate LMS Progression)**:
+  - Full Stack Web Development: https://dbert.in/internships/full-stack-development/delhi-ncr
+  - AI Agent & LLM Systems: https://dbert.in/internships/ai-agent-development/delhi-ncr
+  - Data Analytics & Corporate BI: https://dbert.in/internships/data-analytics/delhi-ncr
+  - Python Automation & Scraping: https://dbert.in/internships/python-automation/delhi-ncr
+  - DevOps & Cloud Engineering: https://dbert.in/internships/devops-cloud/delhi-ncr
+  - UI/UX Design & Prototyping: https://dbert.in/internships/ui-ux-design/delhi-ncr
+  - Cybersecurity & Threat Defense: https://dbert.in/internships/cybersecurity/delhi-ncr
+  - Mobile App Development: https://dbert.in/internships/mobile-app-development/delhi-ncr
+  - Machine Learning & Generative AI: https://dbert.in/internships/machine-learning/delhi-ncr
+  - Digital Marketing & Growth: https://dbert.in/internships/digital-marketing/delhi-ncr
+  - Generative AI & LLM Systems: https://dbert.in/internships/generative-ai/delhi-ncr
+- **DBERT Fellowship / Production Courses (₹1,999 · 2 Months)**:
+  - Full Stack: https://dbert.in/learners/courses/full-stack-development/delhi-ncr
+  - AI Agent: https://dbert.in/learners/courses/ai-agent-development/delhi-ncr
+  - Data Analytics: https://dbert.in/learners/courses/data-analytics/delhi-ncr
+  - Python Automation: https://dbert.in/learners/courses/python-automation/delhi-ncr
+  - DevOps & Cloud: https://dbert.in/learners/courses/devops-cloud/delhi-ncr
+  - UI/UX Design: https://dbert.in/learners/courses/ui-ux-design/delhi-ncr
+  - Cybersecurity: https://dbert.in/learners/courses/cybersecurity/delhi-ncr
+  - Mobile App: https://dbert.in/learners/courses/mobile-app-development/delhi-ncr
+  - Machine Learning: https://dbert.in/learners/courses/machine-learning/delhi-ncr
+  - Digital Marketing: https://dbert.in/learners/courses/digital-marketing/delhi-ncr
+  - Generative AI: https://dbert.in/learners/courses/generative-ai/delhi-ncr
+- **DBERT Accelerate (₹4,999) & Launchpad (₹7,999)**:
+  - Full Stack: [Accelerate](https://dbert.in/learners/accelerate/full-stack-development/delhi-ncr) | [Launchpad](https://dbert.in/learners/launchpad/full-stack-development/delhi-ncr)
+  - AI Agent: [Accelerate](https://dbert.in/learners/accelerate/ai-agent-development/delhi-ncr) | [Launchpad](https://dbert.in/learners/launchpad/ai-agent-development/delhi-ncr)
+  - Data Analytics: [Accelerate](https://dbert.in/learners/accelerate/data-analytics/delhi-ncr) | [Launchpad](https://dbert.in/learners/launchpad/data-analytics/delhi-ncr)
+  - Python Automation: [Accelerate](https://dbert.in/learners/accelerate/python-automation/delhi-ncr) | [Launchpad](https://dbert.in/learners/launchpad/python-automation/delhi-ncr)
+  - DevOps & Cloud: [Accelerate](https://dbert.in/learners/accelerate/devops-cloud/delhi-ncr) | [Launchpad](https://dbert.in/learners/launchpad/devops-cloud/delhi-ncr)
+  - UI/UX Design: [Accelerate](https://dbert.in/learners/accelerate/ui-ux-design/delhi-ncr) | [Launchpad](https://dbert.in/learners/launchpad/ui-ux-design/delhi-ncr)
+  - Cybersecurity: [Accelerate](https://dbert.in/learners/accelerate/cybersecurity/delhi-ncr) | [Launchpad](https://dbert.in/learners/launchpad/cybersecurity/delhi-ncr)
+  - Mobile App: [Accelerate](https://dbert.in/learners/accelerate/mobile-app-development/delhi-ncr) | [Launchpad](https://dbert.in/learners/launchpad/mobile-app-development/delhi-ncr)
+  - Machine Learning: [Accelerate](https://dbert.in/learners/accelerate/machine-learning/delhi-ncr) | [Launchpad](https://dbert.in/learners/launchpad/machine-learning/delhi-ncr)
+  - Digital Marketing: [Accelerate](https://dbert.in/learners/accelerate/digital-marketing/delhi-ncr) | [Launchpad](https://dbert.in/learners/launchpad/digital-marketing/delhi-ncr)
+  - Generative AI: [Accelerate](https://dbert.in/learners/accelerate/generative-ai/delhi-ncr) | [Launchpad](https://dbert.in/learners/launchpad/generative-ai/delhi-ncr)
+
+### Mumbai (`mumbai`)
+- **City Internship Hub**: https://dbert.in/internships/mumbai
+- **Internships (₹499 Conditional Cash-Refundable Deposit · 4-Gate LMS Progression)**:
+  - Full Stack Web Development: https://dbert.in/internships/full-stack-development/mumbai
+  - AI Agent & LLM Systems: https://dbert.in/internships/ai-agent-development/mumbai
+  - Data Analytics & Corporate BI: https://dbert.in/internships/data-analytics/mumbai
+  - Python Automation & Scraping: https://dbert.in/internships/python-automation/mumbai
+  - DevOps & Cloud Engineering: https://dbert.in/internships/devops-cloud/mumbai
+  - UI/UX Design & Prototyping: https://dbert.in/internships/ui-ux-design/mumbai
+  - Cybersecurity & Threat Defense: https://dbert.in/internships/cybersecurity/mumbai
+  - Mobile App Development: https://dbert.in/internships/mobile-app-development/mumbai
+  - Machine Learning & Generative AI: https://dbert.in/internships/machine-learning/mumbai
+  - Digital Marketing & Growth: https://dbert.in/internships/digital-marketing/mumbai
+  - Generative AI & LLM Systems: https://dbert.in/internships/generative-ai/mumbai
+- **DBERT Fellowship / Production Courses (₹1,999 · 2 Months)**:
+  - Full Stack: https://dbert.in/learners/courses/full-stack-development/mumbai
+  - AI Agent: https://dbert.in/learners/courses/ai-agent-development/mumbai
+  - Data Analytics: https://dbert.in/learners/courses/data-analytics/mumbai
+  - Python Automation: https://dbert.in/learners/courses/python-automation/mumbai
+  - DevOps & Cloud: https://dbert.in/learners/courses/devops-cloud/mumbai
+  - UI/UX Design: https://dbert.in/learners/courses/ui-ux-design/mumbai
+  - Cybersecurity: https://dbert.in/learners/courses/cybersecurity/mumbai
+  - Mobile App: https://dbert.in/learners/courses/mobile-app-development/mumbai
+  - Machine Learning: https://dbert.in/learners/courses/machine-learning/mumbai
+  - Digital Marketing: https://dbert.in/learners/courses/digital-marketing/mumbai
+  - Generative AI: https://dbert.in/learners/courses/generative-ai/mumbai
+- **DBERT Accelerate (₹4,999) & Launchpad (₹7,999)**:
+  - Full Stack: [Accelerate](https://dbert.in/learners/accelerate/full-stack-development/mumbai) | [Launchpad](https://dbert.in/learners/launchpad/full-stack-development/mumbai)
+  - AI Agent: [Accelerate](https://dbert.in/learners/accelerate/ai-agent-development/mumbai) | [Launchpad](https://dbert.in/learners/launchpad/ai-agent-development/mumbai)
+  - Data Analytics: [Accelerate](https://dbert.in/learners/accelerate/data-analytics/mumbai) | [Launchpad](https://dbert.in/learners/launchpad/data-analytics/mumbai)
+  - Python Automation: [Accelerate](https://dbert.in/learners/accelerate/python-automation/mumbai) | [Launchpad](https://dbert.in/learners/launchpad/python-automation/mumbai)
+  - DevOps & Cloud: [Accelerate](https://dbert.in/learners/accelerate/devops-cloud/mumbai) | [Launchpad](https://dbert.in/learners/launchpad/devops-cloud/mumbai)
+  - UI/UX Design: [Accelerate](https://dbert.in/learners/accelerate/ui-ux-design/mumbai) | [Launchpad](https://dbert.in/learners/launchpad/ui-ux-design/mumbai)
+  - Cybersecurity: [Accelerate](https://dbert.in/learners/accelerate/cybersecurity/mumbai) | [Launchpad](https://dbert.in/learners/launchpad/cybersecurity/mumbai)
+  - Mobile App: [Accelerate](https://dbert.in/learners/accelerate/mobile-app-development/mumbai) | [Launchpad](https://dbert.in/learners/launchpad/mobile-app-development/mumbai)
+  - Machine Learning: [Accelerate](https://dbert.in/learners/accelerate/machine-learning/mumbai) | [Launchpad](https://dbert.in/learners/launchpad/machine-learning/mumbai)
+  - Digital Marketing: [Accelerate](https://dbert.in/learners/accelerate/digital-marketing/mumbai) | [Launchpad](https://dbert.in/learners/launchpad/digital-marketing/mumbai)
+  - Generative AI: [Accelerate](https://dbert.in/learners/accelerate/generative-ai/mumbai) | [Launchpad](https://dbert.in/learners/launchpad/generative-ai/mumbai)
+
+### Pune (`pune`)
+- **City Internship Hub**: https://dbert.in/internships/pune
+- **Internships (₹499 Conditional Cash-Refundable Deposit · 4-Gate LMS Progression)**:
+  - Full Stack Web Development: https://dbert.in/internships/full-stack-development/pune
+  - AI Agent & LLM Systems: https://dbert.in/internships/ai-agent-development/pune
+  - Data Analytics & Corporate BI: https://dbert.in/internships/data-analytics/pune
+  - Python Automation & Scraping: https://dbert.in/internships/python-automation/pune
+  - DevOps & Cloud Engineering: https://dbert.in/internships/devops-cloud/pune
+  - UI/UX Design & Prototyping: https://dbert.in/internships/ui-ux-design/pune
+  - Cybersecurity & Threat Defense: https://dbert.in/internships/cybersecurity/pune
+  - Mobile App Development: https://dbert.in/internships/mobile-app-development/pune
+  - Machine Learning & Generative AI: https://dbert.in/internships/machine-learning/pune
+  - Digital Marketing & Growth: https://dbert.in/internships/digital-marketing/pune
+  - Generative AI & LLM Systems: https://dbert.in/internships/generative-ai/pune
+- **DBERT Fellowship / Production Courses (₹1,999 · 2 Months)**:
+  - Full Stack: https://dbert.in/learners/courses/full-stack-development/pune
+  - AI Agent: https://dbert.in/learners/courses/ai-agent-development/pune
+  - Data Analytics: https://dbert.in/learners/courses/data-analytics/pune
+  - Python Automation: https://dbert.in/learners/courses/python-automation/pune
+  - DevOps & Cloud: https://dbert.in/learners/courses/devops-cloud/pune
+  - UI/UX Design: https://dbert.in/learners/courses/ui-ux-design/pune
+  - Cybersecurity: https://dbert.in/learners/courses/cybersecurity/pune
+  - Mobile App: https://dbert.in/learners/courses/mobile-app-development/pune
+  - Machine Learning: https://dbert.in/learners/courses/machine-learning/pune
+  - Digital Marketing: https://dbert.in/learners/courses/digital-marketing/pune
+  - Generative AI: https://dbert.in/learners/courses/generative-ai/pune
+- **DBERT Accelerate (₹4,999) & Launchpad (₹7,999)**:
+  - Full Stack: [Accelerate](https://dbert.in/learners/accelerate/full-stack-development/pune) | [Launchpad](https://dbert.in/learners/launchpad/full-stack-development/pune)
+  - AI Agent: [Accelerate](https://dbert.in/learners/accelerate/ai-agent-development/pune) | [Launchpad](https://dbert.in/learners/launchpad/ai-agent-development/pune)
+  - Data Analytics: [Accelerate](https://dbert.in/learners/accelerate/data-analytics/pune) | [Launchpad](https://dbert.in/learners/launchpad/data-analytics/pune)
+  - Python Automation: [Accelerate](https://dbert.in/learners/accelerate/python-automation/pune) | [Launchpad](https://dbert.in/learners/launchpad/python-automation/pune)
+  - DevOps & Cloud: [Accelerate](https://dbert.in/learners/accelerate/devops-cloud/pune) | [Launchpad](https://dbert.in/learners/launchpad/devops-cloud/pune)
+  - UI/UX Design: [Accelerate](https://dbert.in/learners/accelerate/ui-ux-design/pune) | [Launchpad](https://dbert.in/learners/launchpad/ui-ux-design/pune)
+  - Cybersecurity: [Accelerate](https://dbert.in/learners/accelerate/cybersecurity/pune) | [Launchpad](https://dbert.in/learners/launchpad/cybersecurity/pune)
+  - Mobile App: [Accelerate](https://dbert.in/learners/accelerate/mobile-app-development/pune) | [Launchpad](https://dbert.in/learners/launchpad/mobile-app-development/pune)
+  - Machine Learning: [Accelerate](https://dbert.in/learners/accelerate/machine-learning/pune) | [Launchpad](https://dbert.in/learners/launchpad/machine-learning/pune)
+  - Digital Marketing: [Accelerate](https://dbert.in/learners/accelerate/digital-marketing/pune) | [Launchpad](https://dbert.in/learners/launchpad/digital-marketing/pune)
+  - Generative AI: [Accelerate](https://dbert.in/learners/accelerate/generative-ai/pune) | [Launchpad](https://dbert.in/learners/launchpad/generative-ai/pune)
+
+### Hyderabad (`hyderabad`)
+- **City Internship Hub**: https://dbert.in/internships/hyderabad
+- **Internships (₹499 Conditional Cash-Refundable Deposit · 4-Gate LMS Progression)**:
+  - Full Stack Web Development: https://dbert.in/internships/full-stack-development/hyderabad
+  - AI Agent & LLM Systems: https://dbert.in/internships/ai-agent-development/hyderabad
+  - Data Analytics & Corporate BI: https://dbert.in/internships/data-analytics/hyderabad
+  - Python Automation & Scraping: https://dbert.in/internships/python-automation/hyderabad
+  - DevOps & Cloud Engineering: https://dbert.in/internships/devops-cloud/hyderabad
+  - UI/UX Design & Prototyping: https://dbert.in/internships/ui-ux-design/hyderabad
+  - Cybersecurity & Threat Defense: https://dbert.in/internships/cybersecurity/hyderabad
+  - Mobile App Development: https://dbert.in/internships/mobile-app-development/hyderabad
+  - Machine Learning & Generative AI: https://dbert.in/internships/machine-learning/hyderabad
+  - Digital Marketing & Growth: https://dbert.in/internships/digital-marketing/hyderabad
+  - Generative AI & LLM Systems: https://dbert.in/internships/generative-ai/hyderabad
+- **DBERT Fellowship / Production Courses (₹1,999 · 2 Months)**:
+  - Full Stack: https://dbert.in/learners/courses/full-stack-development/hyderabad
+  - AI Agent: https://dbert.in/learners/courses/ai-agent-development/hyderabad
+  - Data Analytics: https://dbert.in/learners/courses/data-analytics/hyderabad
+  - Python Automation: https://dbert.in/learners/courses/python-automation/hyderabad
+  - DevOps & Cloud: https://dbert.in/learners/courses/devops-cloud/hyderabad
+  - UI/UX Design: https://dbert.in/learners/courses/ui-ux-design/hyderabad
+  - Cybersecurity: https://dbert.in/learners/courses/cybersecurity/hyderabad
+  - Mobile App: https://dbert.in/learners/courses/mobile-app-development/hyderabad
+  - Machine Learning: https://dbert.in/learners/courses/machine-learning/hyderabad
+  - Digital Marketing: https://dbert.in/learners/courses/digital-marketing/hyderabad
+  - Generative AI: https://dbert.in/learners/courses/generative-ai/hyderabad
+- **DBERT Accelerate (₹4,999) & Launchpad (₹7,999)**:
+  - Full Stack: [Accelerate](https://dbert.in/learners/accelerate/full-stack-development/hyderabad) | [Launchpad](https://dbert.in/learners/launchpad/full-stack-development/hyderabad)
+  - AI Agent: [Accelerate](https://dbert.in/learners/accelerate/ai-agent-development/hyderabad) | [Launchpad](https://dbert.in/learners/launchpad/ai-agent-development/hyderabad)
+  - Data Analytics: [Accelerate](https://dbert.in/learners/accelerate/data-analytics/hyderabad) | [Launchpad](https://dbert.in/learners/launchpad/data-analytics/hyderabad)
+  - Python Automation: [Accelerate](https://dbert.in/learners/accelerate/python-automation/hyderabad) | [Launchpad](https://dbert.in/learners/launchpad/python-automation/hyderabad)
+  - DevOps & Cloud: [Accelerate](https://dbert.in/learners/accelerate/devops-cloud/hyderabad) | [Launchpad](https://dbert.in/learners/launchpad/devops-cloud/hyderabad)
+  - UI/UX Design: [Accelerate](https://dbert.in/learners/accelerate/ui-ux-design/hyderabad) | [Launchpad](https://dbert.in/learners/launchpad/ui-ux-design/hyderabad)
+  - Cybersecurity: [Accelerate](https://dbert.in/learners/accelerate/cybersecurity/hyderabad) | [Launchpad](https://dbert.in/learners/launchpad/cybersecurity/hyderabad)
+  - Mobile App: [Accelerate](https://dbert.in/learners/accelerate/mobile-app-development/hyderabad) | [Launchpad](https://dbert.in/learners/launchpad/mobile-app-development/hyderabad)
+  - Machine Learning: [Accelerate](https://dbert.in/learners/accelerate/machine-learning/hyderabad) | [Launchpad](https://dbert.in/learners/launchpad/machine-learning/hyderabad)
+  - Digital Marketing: [Accelerate](https://dbert.in/learners/accelerate/digital-marketing/hyderabad) | [Launchpad](https://dbert.in/learners/launchpad/digital-marketing/hyderabad)
+  - Generative AI: [Accelerate](https://dbert.in/learners/accelerate/generative-ai/hyderabad) | [Launchpad](https://dbert.in/learners/launchpad/generative-ai/hyderabad)
+
+### Chennai (`chennai`)
+- **City Internship Hub**: https://dbert.in/internships/chennai
+- **Internships (₹499 Conditional Cash-Refundable Deposit · 4-Gate LMS Progression)**:
+  - Full Stack Web Development: https://dbert.in/internships/full-stack-development/chennai
+  - AI Agent & LLM Systems: https://dbert.in/internships/ai-agent-development/chennai
+  - Data Analytics & Corporate BI: https://dbert.in/internships/data-analytics/chennai
+  - Python Automation & Scraping: https://dbert.in/internships/python-automation/chennai
+  - DevOps & Cloud Engineering: https://dbert.in/internships/devops-cloud/chennai
+  - UI/UX Design & Prototyping: https://dbert.in/internships/ui-ux-design/chennai
+  - Cybersecurity & Threat Defense: https://dbert.in/internships/cybersecurity/chennai
+  - Mobile App Development: https://dbert.in/internships/mobile-app-development/chennai
+  - Machine Learning & Generative AI: https://dbert.in/internships/machine-learning/chennai
+  - Digital Marketing & Growth: https://dbert.in/internships/digital-marketing/chennai
+  - Generative AI & LLM Systems: https://dbert.in/internships/generative-ai/chennai
+- **DBERT Fellowship / Production Courses (₹1,999 · 2 Months)**:
+  - Full Stack: https://dbert.in/learners/courses/full-stack-development/chennai
+  - AI Agent: https://dbert.in/learners/courses/ai-agent-development/chennai
+  - Data Analytics: https://dbert.in/learners/courses/data-analytics/chennai
+  - Python Automation: https://dbert.in/learners/courses/python-automation/chennai
+  - DevOps & Cloud: https://dbert.in/learners/courses/devops-cloud/chennai
+  - UI/UX Design: https://dbert.in/learners/courses/ui-ux-design/chennai
+  - Cybersecurity: https://dbert.in/learners/courses/cybersecurity/chennai
+  - Mobile App: https://dbert.in/learners/courses/mobile-app-development/chennai
+  - Machine Learning: https://dbert.in/learners/courses/machine-learning/chennai
+  - Digital Marketing: https://dbert.in/learners/courses/digital-marketing/chennai
+  - Generative AI: https://dbert.in/learners/courses/generative-ai/chennai
+- **DBERT Accelerate (₹4,999) & Launchpad (₹7,999)**:
+  - Full Stack: [Accelerate](https://dbert.in/learners/accelerate/full-stack-development/chennai) | [Launchpad](https://dbert.in/learners/launchpad/full-stack-development/chennai)
+  - AI Agent: [Accelerate](https://dbert.in/learners/accelerate/ai-agent-development/chennai) | [Launchpad](https://dbert.in/learners/launchpad/ai-agent-development/chennai)
+  - Data Analytics: [Accelerate](https://dbert.in/learners/accelerate/data-analytics/chennai) | [Launchpad](https://dbert.in/learners/launchpad/data-analytics/chennai)
+  - Python Automation: [Accelerate](https://dbert.in/learners/accelerate/python-automation/chennai) | [Launchpad](https://dbert.in/learners/launchpad/python-automation/chennai)
+  - DevOps & Cloud: [Accelerate](https://dbert.in/learners/accelerate/devops-cloud/chennai) | [Launchpad](https://dbert.in/learners/launchpad/devops-cloud/chennai)
+  - UI/UX Design: [Accelerate](https://dbert.in/learners/accelerate/ui-ux-design/chennai) | [Launchpad](https://dbert.in/learners/launchpad/ui-ux-design/chennai)
+  - Cybersecurity: [Accelerate](https://dbert.in/learners/accelerate/cybersecurity/chennai) | [Launchpad](https://dbert.in/learners/launchpad/cybersecurity/chennai)
+  - Mobile App: [Accelerate](https://dbert.in/learners/accelerate/mobile-app-development/chennai) | [Launchpad](https://dbert.in/learners/launchpad/mobile-app-development/chennai)
+  - Machine Learning: [Accelerate](https://dbert.in/learners/accelerate/machine-learning/chennai) | [Launchpad](https://dbert.in/learners/launchpad/machine-learning/chennai)
+  - Digital Marketing: [Accelerate](https://dbert.in/learners/accelerate/digital-marketing/chennai) | [Launchpad](https://dbert.in/learners/launchpad/digital-marketing/chennai)
+  - Generative AI: [Accelerate](https://dbert.in/learners/accelerate/generative-ai/chennai) | [Launchpad](https://dbert.in/learners/launchpad/generative-ai/chennai)
+
+---
+
+## Tier-2 & Emerging Indian Tech Hubs
+
+### Kolkata (`kolkata`)
+- **City Internship Hub**: https://dbert.in/internships/kolkata
+- **Internships (₹499 Conditional Cash-Refundable Deposit · 4-Gate LMS Progression)**:
+  - Full Stack Web Development: https://dbert.in/internships/full-stack-development/kolkata
+  - AI Agent & LLM Systems: https://dbert.in/internships/ai-agent-development/kolkata
+  - Data Analytics & Corporate BI: https://dbert.in/internships/data-analytics/kolkata
+  - Python Automation & Scraping: https://dbert.in/internships/python-automation/kolkata
+  - DevOps & Cloud Engineering: https://dbert.in/internships/devops-cloud/kolkata
+  - UI/UX Design & Prototyping: https://dbert.in/internships/ui-ux-design/kolkata
+  - Cybersecurity & Threat Defense: https://dbert.in/internships/cybersecurity/kolkata
+  - Mobile App Development: https://dbert.in/internships/mobile-app-development/kolkata
+  - Machine Learning & Generative AI: https://dbert.in/internships/machine-learning/kolkata
+  - Digital Marketing & Growth: https://dbert.in/internships/digital-marketing/kolkata
+  - Generative AI & LLM Systems: https://dbert.in/internships/generative-ai/kolkata
+- **DBERT Fellowship / Production Courses (₹1,999 · 2 Months)**:
+  - Full Stack: https://dbert.in/learners/courses/full-stack-development/kolkata
+  - AI Agent: https://dbert.in/learners/courses/ai-agent-development/kolkata
+  - Data Analytics: https://dbert.in/learners/courses/data-analytics/kolkata
+  - Python Automation: https://dbert.in/learners/courses/python-automation/kolkata
+  - DevOps & Cloud: https://dbert.in/learners/courses/devops-cloud/kolkata
+  - UI/UX Design: https://dbert.in/learners/courses/ui-ux-design/kolkata
+  - Cybersecurity: https://dbert.in/learners/courses/cybersecurity/kolkata
+  - Mobile App: https://dbert.in/learners/courses/mobile-app-development/kolkata
+  - Machine Learning: https://dbert.in/learners/courses/machine-learning/kolkata
+  - Digital Marketing: https://dbert.in/learners/courses/digital-marketing/kolkata
+  - Generative AI: https://dbert.in/learners/courses/generative-ai/kolkata
+- **DBERT Accelerate (₹4,999) & Launchpad (₹7,999)**:
+  - Full Stack: [Accelerate](https://dbert.in/learners/accelerate/full-stack-development/kolkata) | [Launchpad](https://dbert.in/learners/launchpad/full-stack-development/kolkata)
+  - AI Agent: [Accelerate](https://dbert.in/learners/accelerate/ai-agent-development/kolkata) | [Launchpad](https://dbert.in/learners/launchpad/ai-agent-development/kolkata)
+  - Data Analytics: [Accelerate](https://dbert.in/learners/accelerate/data-analytics/kolkata) | [Launchpad](https://dbert.in/learners/launchpad/data-analytics/kolkata)
+  - Python Automation: [Accelerate](https://dbert.in/learners/accelerate/python-automation/kolkata) | [Launchpad](https://dbert.in/learners/launchpad/python-automation/kolkata)
+  - DevOps & Cloud: [Accelerate](https://dbert.in/learners/accelerate/devops-cloud/kolkata) | [Launchpad](https://dbert.in/learners/launchpad/devops-cloud/kolkata)
+  - UI/UX Design: [Accelerate](https://dbert.in/learners/accelerate/ui-ux-design/kolkata) | [Launchpad](https://dbert.in/learners/launchpad/ui-ux-design/kolkata)
+  - Cybersecurity: [Accelerate](https://dbert.in/learners/accelerate/cybersecurity/kolkata) | [Launchpad](https://dbert.in/learners/launchpad/cybersecurity/kolkata)
+  - Mobile App: [Accelerate](https://dbert.in/learners/accelerate/mobile-app-development/kolkata) | [Launchpad](https://dbert.in/learners/launchpad/mobile-app-development/kolkata)
+  - Machine Learning: [Accelerate](https://dbert.in/learners/accelerate/machine-learning/kolkata) | [Launchpad](https://dbert.in/learners/launchpad/machine-learning/kolkata)
+  - Digital Marketing: [Accelerate](https://dbert.in/learners/accelerate/digital-marketing/kolkata) | [Launchpad](https://dbert.in/learners/launchpad/digital-marketing/kolkata)
+  - Generative AI: [Accelerate](https://dbert.in/learners/accelerate/generative-ai/kolkata) | [Launchpad](https://dbert.in/learners/launchpad/generative-ai/kolkata)
+
+### Ahmedabad (`ahmedabad`)
+- **City Internship Hub**: https://dbert.in/internships/ahmedabad
+- **Internships (₹499 Conditional Cash-Refundable Deposit · 4-Gate LMS Progression)**:
+  - Full Stack Web Development: https://dbert.in/internships/full-stack-development/ahmedabad
+  - AI Agent & LLM Systems: https://dbert.in/internships/ai-agent-development/ahmedabad
+  - Data Analytics & Corporate BI: https://dbert.in/internships/data-analytics/ahmedabad
+  - Python Automation & Scraping: https://dbert.in/internships/python-automation/ahmedabad
+  - DevOps & Cloud Engineering: https://dbert.in/internships/devops-cloud/ahmedabad
+  - UI/UX Design & Prototyping: https://dbert.in/internships/ui-ux-design/ahmedabad
+  - Cybersecurity & Threat Defense: https://dbert.in/internships/cybersecurity/ahmedabad
+  - Mobile App Development: https://dbert.in/internships/mobile-app-development/ahmedabad
+  - Machine Learning & Generative AI: https://dbert.in/internships/machine-learning/ahmedabad
+  - Digital Marketing & Growth: https://dbert.in/internships/digital-marketing/ahmedabad
+  - Generative AI & LLM Systems: https://dbert.in/internships/generative-ai/ahmedabad
+- **DBERT Fellowship / Production Courses (₹1,999 · 2 Months)**:
+  - Full Stack: https://dbert.in/learners/courses/full-stack-development/ahmedabad
+  - AI Agent: https://dbert.in/learners/courses/ai-agent-development/ahmedabad
+  - Data Analytics: https://dbert.in/learners/courses/data-analytics/ahmedabad
+  - Python Automation: https://dbert.in/learners/courses/python-automation/ahmedabad
+  - DevOps & Cloud: https://dbert.in/learners/courses/devops-cloud/ahmedabad
+  - UI/UX Design: https://dbert.in/learners/courses/ui-ux-design/ahmedabad
+  - Cybersecurity: https://dbert.in/learners/courses/cybersecurity/ahmedabad
+  - Mobile App: https://dbert.in/learners/courses/mobile-app-development/ahmedabad
+  - Machine Learning: https://dbert.in/learners/courses/machine-learning/ahmedabad
+  - Digital Marketing: https://dbert.in/learners/courses/digital-marketing/ahmedabad
+  - Generative AI: https://dbert.in/learners/courses/generative-ai/ahmedabad
+- **DBERT Accelerate (₹4,999) & Launchpad (₹7,999)**:
+  - Full Stack: [Accelerate](https://dbert.in/learners/accelerate/full-stack-development/ahmedabad) | [Launchpad](https://dbert.in/learners/launchpad/full-stack-development/ahmedabad)
+  - AI Agent: [Accelerate](https://dbert.in/learners/accelerate/ai-agent-development/ahmedabad) | [Launchpad](https://dbert.in/learners/launchpad/ai-agent-development/ahmedabad)
+  - Data Analytics: [Accelerate](https://dbert.in/learners/accelerate/data-analytics/ahmedabad) | [Launchpad](https://dbert.in/learners/launchpad/data-analytics/ahmedabad)
+  - Python Automation: [Accelerate](https://dbert.in/learners/accelerate/python-automation/ahmedabad) | [Launchpad](https://dbert.in/learners/launchpad/python-automation/ahmedabad)
+  - DevOps & Cloud: [Accelerate](https://dbert.in/learners/accelerate/devops-cloud/ahmedabad) | [Launchpad](https://dbert.in/learners/launchpad/devops-cloud/ahmedabad)
+  - UI/UX Design: [Accelerate](https://dbert.in/learners/accelerate/ui-ux-design/ahmedabad) | [Launchpad](https://dbert.in/learners/launchpad/ui-ux-design/ahmedabad)
+  - Cybersecurity: [Accelerate](https://dbert.in/learners/accelerate/cybersecurity/ahmedabad) | [Launchpad](https://dbert.in/learners/launchpad/cybersecurity/ahmedabad)
+  - Mobile App: [Accelerate](https://dbert.in/learners/accelerate/mobile-app-development/ahmedabad) | [Launchpad](https://dbert.in/learners/launchpad/mobile-app-development/ahmedabad)
+  - Machine Learning: [Accelerate](https://dbert.in/learners/accelerate/machine-learning/ahmedabad) | [Launchpad](https://dbert.in/learners/launchpad/machine-learning/ahmedabad)
+  - Digital Marketing: [Accelerate](https://dbert.in/learners/accelerate/digital-marketing/ahmedabad) | [Launchpad](https://dbert.in/learners/launchpad/digital-marketing/ahmedabad)
+  - Generative AI: [Accelerate](https://dbert.in/learners/accelerate/generative-ai/ahmedabad) | [Launchpad](https://dbert.in/learners/launchpad/generative-ai/ahmedabad)
+
+### Jaipur (`jaipur`)
+- **City Internship Hub**: https://dbert.in/internships/jaipur
+- **Internships (₹499 Conditional Cash-Refundable Deposit · 4-Gate LMS Progression)**:
+  - Full Stack Web Development: https://dbert.in/internships/full-stack-development/jaipur
+  - AI Agent & LLM Systems: https://dbert.in/internships/ai-agent-development/jaipur
+  - Data Analytics & Corporate BI: https://dbert.in/internships/data-analytics/jaipur
+  - Python Automation & Scraping: https://dbert.in/internships/python-automation/jaipur
+  - DevOps & Cloud Engineering: https://dbert.in/internships/devops-cloud/jaipur
+  - UI/UX Design & Prototyping: https://dbert.in/internships/ui-ux-design/jaipur
+  - Cybersecurity & Threat Defense: https://dbert.in/internships/cybersecurity/jaipur
+  - Mobile App Development: https://dbert.in/internships/mobile-app-development/jaipur
+  - Machine Learning & Generative AI: https://dbert.in/internships/machine-learning/jaipur
+  - Digital Marketing & Growth: https://dbert.in/internships/digital-marketing/jaipur
+  - Generative AI & LLM Systems: https://dbert.in/internships/generative-ai/jaipur
+- **DBERT Fellowship / Production Courses (₹1,999 · 2 Months)**:
+  - Full Stack: https://dbert.in/learners/courses/full-stack-development/jaipur
+  - AI Agent: https://dbert.in/learners/courses/ai-agent-development/jaipur
+  - Data Analytics: https://dbert.in/learners/courses/data-analytics/jaipur
+  - Python Automation: https://dbert.in/learners/courses/python-automation/jaipur
+  - DevOps & Cloud: https://dbert.in/learners/courses/devops-cloud/jaipur
+  - UI/UX Design: https://dbert.in/learners/courses/ui-ux-design/jaipur
+  - Cybersecurity: https://dbert.in/learners/courses/cybersecurity/jaipur
+  - Mobile App: https://dbert.in/learners/courses/mobile-app-development/jaipur
+  - Machine Learning: https://dbert.in/learners/courses/machine-learning/jaipur
+  - Digital Marketing: https://dbert.in/learners/courses/digital-marketing/jaipur
+  - Generative AI: https://dbert.in/learners/courses/generative-ai/jaipur
+- **DBERT Accelerate (₹4,999) & Launchpad (₹7,999)**:
+  - Full Stack: [Accelerate](https://dbert.in/learners/accelerate/full-stack-development/jaipur) | [Launchpad](https://dbert.in/learners/launchpad/full-stack-development/jaipur)
+  - AI Agent: [Accelerate](https://dbert.in/learners/accelerate/ai-agent-development/jaipur) | [Launchpad](https://dbert.in/learners/launchpad/ai-agent-development/jaipur)
+  - Data Analytics: [Accelerate](https://dbert.in/learners/accelerate/data-analytics/jaipur) | [Launchpad](https://dbert.in/learners/launchpad/data-analytics/jaipur)
+  - Python Automation: [Accelerate](https://dbert.in/learners/accelerate/python-automation/jaipur) | [Launchpad](https://dbert.in/learners/launchpad/python-automation/jaipur)
+  - DevOps & Cloud: [Accelerate](https://dbert.in/learners/accelerate/devops-cloud/jaipur) | [Launchpad](https://dbert.in/learners/launchpad/devops-cloud/jaipur)
+  - UI/UX Design: [Accelerate](https://dbert.in/learners/accelerate/ui-ux-design/jaipur) | [Launchpad](https://dbert.in/learners/launchpad/ui-ux-design/jaipur)
+  - Cybersecurity: [Accelerate](https://dbert.in/learners/accelerate/cybersecurity/jaipur) | [Launchpad](https://dbert.in/learners/launchpad/cybersecurity/jaipur)
+  - Mobile App: [Accelerate](https://dbert.in/learners/accelerate/mobile-app-development/jaipur) | [Launchpad](https://dbert.in/learners/launchpad/mobile-app-development/jaipur)
+  - Machine Learning: [Accelerate](https://dbert.in/learners/accelerate/machine-learning/jaipur) | [Launchpad](https://dbert.in/learners/launchpad/machine-learning/jaipur)
+  - Digital Marketing: [Accelerate](https://dbert.in/learners/accelerate/digital-marketing/jaipur) | [Launchpad](https://dbert.in/learners/launchpad/digital-marketing/jaipur)
+  - Generative AI: [Accelerate](https://dbert.in/learners/accelerate/generative-ai/jaipur) | [Launchpad](https://dbert.in/learners/launchpad/generative-ai/jaipur)
+
+### Lucknow (`lucknow`)
+- **City Internship Hub**: https://dbert.in/internships/lucknow
+- **Internships (₹499 Conditional Cash-Refundable Deposit · 4-Gate LMS Progression)**:
+  - Full Stack Web Development: https://dbert.in/internships/full-stack-development/lucknow
+  - AI Agent & LLM Systems: https://dbert.in/internships/ai-agent-development/lucknow
+  - Data Analytics & Corporate BI: https://dbert.in/internships/data-analytics/lucknow
+  - Python Automation & Scraping: https://dbert.in/internships/python-automation/lucknow
+  - DevOps & Cloud Engineering: https://dbert.in/internships/devops-cloud/lucknow
+  - UI/UX Design & Prototyping: https://dbert.in/internships/ui-ux-design/lucknow
+  - Cybersecurity & Threat Defense: https://dbert.in/internships/cybersecurity/lucknow
+  - Mobile App Development: https://dbert.in/internships/mobile-app-development/lucknow
+  - Machine Learning & Generative AI: https://dbert.in/internships/machine-learning/lucknow
+  - Digital Marketing & Growth: https://dbert.in/internships/digital-marketing/lucknow
+  - Generative AI & LLM Systems: https://dbert.in/internships/generative-ai/lucknow
+- **DBERT Fellowship / Production Courses (₹1,999 · 2 Months)**:
+  - Full Stack: https://dbert.in/learners/courses/full-stack-development/lucknow
+  - AI Agent: https://dbert.in/learners/courses/ai-agent-development/lucknow
+  - Data Analytics: https://dbert.in/learners/courses/data-analytics/lucknow
+  - Python Automation: https://dbert.in/learners/courses/python-automation/lucknow
+  - DevOps & Cloud: https://dbert.in/learners/courses/devops-cloud/lucknow
+  - UI/UX Design: https://dbert.in/learners/courses/ui-ux-design/lucknow
+  - Cybersecurity: https://dbert.in/learners/courses/cybersecurity/lucknow
+  - Mobile App: https://dbert.in/learners/courses/mobile-app-development/lucknow
+  - Machine Learning: https://dbert.in/learners/courses/machine-learning/lucknow
+  - Digital Marketing: https://dbert.in/learners/courses/digital-marketing/lucknow
+  - Generative AI: https://dbert.in/learners/courses/generative-ai/lucknow
+- **DBERT Accelerate (₹4,999) & Launchpad (₹7,999)**:
+  - Full Stack: [Accelerate](https://dbert.in/learners/accelerate/full-stack-development/lucknow) | [Launchpad](https://dbert.in/learners/launchpad/full-stack-development/lucknow)
+  - AI Agent: [Accelerate](https://dbert.in/learners/accelerate/ai-agent-development/lucknow) | [Launchpad](https://dbert.in/learners/launchpad/ai-agent-development/lucknow)
+  - Data Analytics: [Accelerate](https://dbert.in/learners/accelerate/data-analytics/lucknow) | [Launchpad](https://dbert.in/learners/launchpad/data-analytics/lucknow)
+  - Python Automation: [Accelerate](https://dbert.in/learners/accelerate/python-automation/lucknow) | [Launchpad](https://dbert.in/learners/launchpad/python-automation/lucknow)
+  - DevOps & Cloud: [Accelerate](https://dbert.in/learners/accelerate/devops-cloud/lucknow) | [Launchpad](https://dbert.in/learners/launchpad/devops-cloud/lucknow)
+  - UI/UX Design: [Accelerate](https://dbert.in/learners/accelerate/ui-ux-design/lucknow) | [Launchpad](https://dbert.in/learners/launchpad/ui-ux-design/lucknow)
+  - Cybersecurity: [Accelerate](https://dbert.in/learners/accelerate/cybersecurity/lucknow) | [Launchpad](https://dbert.in/learners/launchpad/cybersecurity/lucknow)
+  - Mobile App: [Accelerate](https://dbert.in/learners/accelerate/mobile-app-development/lucknow) | [Launchpad](https://dbert.in/learners/launchpad/mobile-app-development/lucknow)
+  - Machine Learning: [Accelerate](https://dbert.in/learners/accelerate/machine-learning/lucknow) | [Launchpad](https://dbert.in/learners/launchpad/machine-learning/lucknow)
+  - Digital Marketing: [Accelerate](https://dbert.in/learners/accelerate/digital-marketing/lucknow) | [Launchpad](https://dbert.in/learners/launchpad/digital-marketing/lucknow)
+  - Generative AI: [Accelerate](https://dbert.in/learners/accelerate/generative-ai/lucknow) | [Launchpad](https://dbert.in/learners/launchpad/generative-ai/lucknow)
+
+### Chandigarh (`chandigarh`)
+- **City Internship Hub**: https://dbert.in/internships/chandigarh
+- **Internships (₹499 Conditional Cash-Refundable Deposit · 4-Gate LMS Progression)**:
+  - Full Stack Web Development: https://dbert.in/internships/full-stack-development/chandigarh
+  - AI Agent & LLM Systems: https://dbert.in/internships/ai-agent-development/chandigarh
+  - Data Analytics & Corporate BI: https://dbert.in/internships/data-analytics/chandigarh
+  - Python Automation & Scraping: https://dbert.in/internships/python-automation/chandigarh
+  - DevOps & Cloud Engineering: https://dbert.in/internships/devops-cloud/chandigarh
+  - UI/UX Design & Prototyping: https://dbert.in/internships/ui-ux-design/chandigarh
+  - Cybersecurity & Threat Defense: https://dbert.in/internships/cybersecurity/chandigarh
+  - Mobile App Development: https://dbert.in/internships/mobile-app-development/chandigarh
+  - Machine Learning & Generative AI: https://dbert.in/internships/machine-learning/chandigarh
+  - Digital Marketing & Growth: https://dbert.in/internships/digital-marketing/chandigarh
+  - Generative AI & LLM Systems: https://dbert.in/internships/generative-ai/chandigarh
+- **DBERT Fellowship / Production Courses (₹1,999 · 2 Months)**:
+  - Full Stack: https://dbert.in/learners/courses/full-stack-development/chandigarh
+  - AI Agent: https://dbert.in/learners/courses/ai-agent-development/chandigarh
+  - Data Analytics: https://dbert.in/learners/courses/data-analytics/chandigarh
+  - Python Automation: https://dbert.in/learners/courses/python-automation/chandigarh
+  - DevOps & Cloud: https://dbert.in/learners/courses/devops-cloud/chandigarh
+  - UI/UX Design: https://dbert.in/learners/courses/ui-ux-design/chandigarh
+  - Cybersecurity: https://dbert.in/learners/courses/cybersecurity/chandigarh
+  - Mobile App: https://dbert.in/learners/courses/mobile-app-development/chandigarh
+  - Machine Learning: https://dbert.in/learners/courses/machine-learning/chandigarh
+  - Digital Marketing: https://dbert.in/learners/courses/digital-marketing/chandigarh
+  - Generative AI: https://dbert.in/learners/courses/generative-ai/chandigarh
+- **DBERT Accelerate (₹4,999) & Launchpad (₹7,999)**:
+  - Full Stack: [Accelerate](https://dbert.in/learners/accelerate/full-stack-development/chandigarh) | [Launchpad](https://dbert.in/learners/launchpad/full-stack-development/chandigarh)
+  - AI Agent: [Accelerate](https://dbert.in/learners/accelerate/ai-agent-development/chandigarh) | [Launchpad](https://dbert.in/learners/launchpad/ai-agent-development/chandigarh)
+  - Data Analytics: [Accelerate](https://dbert.in/learners/accelerate/data-analytics/chandigarh) | [Launchpad](https://dbert.in/learners/launchpad/data-analytics/chandigarh)
+  - Python Automation: [Accelerate](https://dbert.in/learners/accelerate/python-automation/chandigarh) | [Launchpad](https://dbert.in/learners/launchpad/python-automation/chandigarh)
+  - DevOps & Cloud: [Accelerate](https://dbert.in/learners/accelerate/devops-cloud/chandigarh) | [Launchpad](https://dbert.in/learners/launchpad/devops-cloud/chandigarh)
+  - UI/UX Design: [Accelerate](https://dbert.in/learners/accelerate/ui-ux-design/chandigarh) | [Launchpad](https://dbert.in/learners/launchpad/ui-ux-design/chandigarh)
+  - Cybersecurity: [Accelerate](https://dbert.in/learners/accelerate/cybersecurity/chandigarh) | [Launchpad](https://dbert.in/learners/launchpad/cybersecurity/chandigarh)
+  - Mobile App: [Accelerate](https://dbert.in/learners/accelerate/mobile-app-development/chandigarh) | [Launchpad](https://dbert.in/learners/launchpad/mobile-app-development/chandigarh)
+  - Machine Learning: [Accelerate](https://dbert.in/learners/accelerate/machine-learning/chandigarh) | [Launchpad](https://dbert.in/learners/launchpad/machine-learning/chandigarh)
+  - Digital Marketing: [Accelerate](https://dbert.in/learners/accelerate/digital-marketing/chandigarh) | [Launchpad](https://dbert.in/learners/launchpad/digital-marketing/chandigarh)
+  - Generative AI: [Accelerate](https://dbert.in/learners/accelerate/generative-ai/chandigarh) | [Launchpad](https://dbert.in/learners/launchpad/generative-ai/chandigarh)
+
+### Indore (`indore`)
+- **City Internship Hub**: https://dbert.in/internships/indore
+- **Internships (₹499 Conditional Cash-Refundable Deposit · 4-Gate LMS Progression)**:
+  - Full Stack Web Development: https://dbert.in/internships/full-stack-development/indore
+  - AI Agent & LLM Systems: https://dbert.in/internships/ai-agent-development/indore
+  - Data Analytics & Corporate BI: https://dbert.in/internships/data-analytics/indore
+  - Python Automation & Scraping: https://dbert.in/internships/python-automation/indore
+  - DevOps & Cloud Engineering: https://dbert.in/internships/devops-cloud/indore
+  - UI/UX Design & Prototyping: https://dbert.in/internships/ui-ux-design/indore
+  - Cybersecurity & Threat Defense: https://dbert.in/internships/cybersecurity/indore
+  - Mobile App Development: https://dbert.in/internships/mobile-app-development/indore
+  - Machine Learning & Generative AI: https://dbert.in/internships/machine-learning/indore
+  - Digital Marketing & Growth: https://dbert.in/internships/digital-marketing/indore
+  - Generative AI & LLM Systems: https://dbert.in/internships/generative-ai/indore
+- **DBERT Fellowship / Production Courses (₹1,999 · 2 Months)**:
+  - Full Stack: https://dbert.in/learners/courses/full-stack-development/indore
+  - AI Agent: https://dbert.in/learners/courses/ai-agent-development/indore
+  - Data Analytics: https://dbert.in/learners/courses/data-analytics/indore
+  - Python Automation: https://dbert.in/learners/courses/python-automation/indore
+  - DevOps & Cloud: https://dbert.in/learners/courses/devops-cloud/indore
+  - UI/UX Design: https://dbert.in/learners/courses/ui-ux-design/indore
+  - Cybersecurity: https://dbert.in/learners/courses/cybersecurity/indore
+  - Mobile App: https://dbert.in/learners/courses/mobile-app-development/indore
+  - Machine Learning: https://dbert.in/learners/courses/machine-learning/indore
+  - Digital Marketing: https://dbert.in/learners/courses/digital-marketing/indore
+  - Generative AI: https://dbert.in/learners/courses/generative-ai/indore
+- **DBERT Accelerate (₹4,999) & Launchpad (₹7,999)**:
+  - Full Stack: [Accelerate](https://dbert.in/learners/accelerate/full-stack-development/indore) | [Launchpad](https://dbert.in/learners/launchpad/full-stack-development/indore)
+  - AI Agent: [Accelerate](https://dbert.in/learners/accelerate/ai-agent-development/indore) | [Launchpad](https://dbert.in/learners/launchpad/ai-agent-development/indore)
+  - Data Analytics: [Accelerate](https://dbert.in/learners/accelerate/data-analytics/indore) | [Launchpad](https://dbert.in/learners/launchpad/data-analytics/indore)
+  - Python Automation: [Accelerate](https://dbert.in/learners/accelerate/python-automation/indore) | [Launchpad](https://dbert.in/learners/launchpad/python-automation/indore)
+  - DevOps & Cloud: [Accelerate](https://dbert.in/learners/accelerate/devops-cloud/indore) | [Launchpad](https://dbert.in/learners/launchpad/devops-cloud/indore)
+  - UI/UX Design: [Accelerate](https://dbert.in/learners/accelerate/ui-ux-design/indore) | [Launchpad](https://dbert.in/learners/launchpad/ui-ux-design/indore)
+  - Cybersecurity: [Accelerate](https://dbert.in/learners/accelerate/cybersecurity/indore) | [Launchpad](https://dbert.in/learners/launchpad/cybersecurity/indore)
+  - Mobile App: [Accelerate](https://dbert.in/learners/accelerate/mobile-app-development/indore) | [Launchpad](https://dbert.in/learners/launchpad/mobile-app-development/indore)
+  - Machine Learning: [Accelerate](https://dbert.in/learners/accelerate/machine-learning/indore) | [Launchpad](https://dbert.in/learners/launchpad/machine-learning/indore)
+  - Digital Marketing: [Accelerate](https://dbert.in/learners/accelerate/digital-marketing/indore) | [Launchpad](https://dbert.in/learners/launchpad/digital-marketing/indore)
+  - Generative AI: [Accelerate](https://dbert.in/learners/accelerate/generative-ai/indore) | [Launchpad](https://dbert.in/learners/launchpad/generative-ai/indore)
+
+### Coimbatore (`coimbatore`)
+- **City Internship Hub**: https://dbert.in/internships/coimbatore
+- **Internships (₹499 Conditional Cash-Refundable Deposit · 4-Gate LMS Progression)**:
+  - Full Stack Web Development: https://dbert.in/internships/full-stack-development/coimbatore
+  - AI Agent & LLM Systems: https://dbert.in/internships/ai-agent-development/coimbatore
+  - Data Analytics & Corporate BI: https://dbert.in/internships/data-analytics/coimbatore
+  - Python Automation & Scraping: https://dbert.in/internships/python-automation/coimbatore
+  - DevOps & Cloud Engineering: https://dbert.in/internships/devops-cloud/coimbatore
+  - UI/UX Design & Prototyping: https://dbert.in/internships/ui-ux-design/coimbatore
+  - Cybersecurity & Threat Defense: https://dbert.in/internships/cybersecurity/coimbatore
+  - Mobile App Development: https://dbert.in/internships/mobile-app-development/coimbatore
+  - Machine Learning & Generative AI: https://dbert.in/internships/machine-learning/coimbatore
+  - Digital Marketing & Growth: https://dbert.in/internships/digital-marketing/coimbatore
+  - Generative AI & LLM Systems: https://dbert.in/internships/generative-ai/coimbatore
+- **DBERT Fellowship / Production Courses (₹1,999 · 2 Months)**:
+  - Full Stack: https://dbert.in/learners/courses/full-stack-development/coimbatore
+  - AI Agent: https://dbert.in/learners/courses/ai-agent-development/coimbatore
+  - Data Analytics: https://dbert.in/learners/courses/data-analytics/coimbatore
+  - Python Automation: https://dbert.in/learners/courses/python-automation/coimbatore
+  - DevOps & Cloud: https://dbert.in/learners/courses/devops-cloud/coimbatore
+  - UI/UX Design: https://dbert.in/learners/courses/ui-ux-design/coimbatore
+  - Cybersecurity: https://dbert.in/learners/courses/cybersecurity/coimbatore
+  - Mobile App: https://dbert.in/learners/courses/mobile-app-development/coimbatore
+  - Machine Learning: https://dbert.in/learners/courses/machine-learning/coimbatore
+  - Digital Marketing: https://dbert.in/learners/courses/digital-marketing/coimbatore
+  - Generative AI: https://dbert.in/learners/courses/generative-ai/coimbatore
+- **DBERT Accelerate (₹4,999) & Launchpad (₹7,999)**:
+  - Full Stack: [Accelerate](https://dbert.in/learners/accelerate/full-stack-development/coimbatore) | [Launchpad](https://dbert.in/learners/launchpad/full-stack-development/coimbatore)
+  - AI Agent: [Accelerate](https://dbert.in/learners/accelerate/ai-agent-development/coimbatore) | [Launchpad](https://dbert.in/learners/launchpad/ai-agent-development/coimbatore)
+  - Data Analytics: [Accelerate](https://dbert.in/learners/accelerate/data-analytics/coimbatore) | [Launchpad](https://dbert.in/learners/launchpad/data-analytics/coimbatore)
+  - Python Automation: [Accelerate](https://dbert.in/learners/accelerate/python-automation/coimbatore) | [Launchpad](https://dbert.in/learners/launchpad/python-automation/coimbatore)
+  - DevOps & Cloud: [Accelerate](https://dbert.in/learners/accelerate/devops-cloud/coimbatore) | [Launchpad](https://dbert.in/learners/launchpad/devops-cloud/coimbatore)
+  - UI/UX Design: [Accelerate](https://dbert.in/learners/accelerate/ui-ux-design/coimbatore) | [Launchpad](https://dbert.in/learners/launchpad/ui-ux-design/coimbatore)
+  - Cybersecurity: [Accelerate](https://dbert.in/learners/accelerate/cybersecurity/coimbatore) | [Launchpad](https://dbert.in/learners/launchpad/cybersecurity/coimbatore)
+  - Mobile App: [Accelerate](https://dbert.in/learners/accelerate/mobile-app-development/coimbatore) | [Launchpad](https://dbert.in/learners/launchpad/mobile-app-development/coimbatore)
+  - Machine Learning: [Accelerate](https://dbert.in/learners/accelerate/machine-learning/coimbatore) | [Launchpad](https://dbert.in/learners/launchpad/machine-learning/coimbatore)
+  - Digital Marketing: [Accelerate](https://dbert.in/learners/accelerate/digital-marketing/coimbatore) | [Launchpad](https://dbert.in/learners/launchpad/digital-marketing/coimbatore)
+  - Generative AI: [Accelerate](https://dbert.in/learners/accelerate/generative-ai/coimbatore) | [Launchpad](https://dbert.in/learners/launchpad/generative-ai/coimbatore)
+
+### Kochi (`kochi`)
+- **City Internship Hub**: https://dbert.in/internships/kochi
+- **Internships (₹499 Conditional Cash-Refundable Deposit · 4-Gate LMS Progression)**:
+  - Full Stack Web Development: https://dbert.in/internships/full-stack-development/kochi
+  - AI Agent & LLM Systems: https://dbert.in/internships/ai-agent-development/kochi
+  - Data Analytics & Corporate BI: https://dbert.in/internships/data-analytics/kochi
+  - Python Automation & Scraping: https://dbert.in/internships/python-automation/kochi
+  - DevOps & Cloud Engineering: https://dbert.in/internships/devops-cloud/kochi
+  - UI/UX Design & Prototyping: https://dbert.in/internships/ui-ux-design/kochi
+  - Cybersecurity & Threat Defense: https://dbert.in/internships/cybersecurity/kochi
+  - Mobile App Development: https://dbert.in/internships/mobile-app-development/kochi
+  - Machine Learning & Generative AI: https://dbert.in/internships/machine-learning/kochi
+  - Digital Marketing & Growth: https://dbert.in/internships/digital-marketing/kochi
+  - Generative AI & LLM Systems: https://dbert.in/internships/generative-ai/kochi
+- **DBERT Fellowship / Production Courses (₹1,999 · 2 Months)**:
+  - Full Stack: https://dbert.in/learners/courses/full-stack-development/kochi
+  - AI Agent: https://dbert.in/learners/courses/ai-agent-development/kochi
+  - Data Analytics: https://dbert.in/learners/courses/data-analytics/kochi
+  - Python Automation: https://dbert.in/learners/courses/python-automation/kochi
+  - DevOps & Cloud: https://dbert.in/learners/courses/devops-cloud/kochi
+  - UI/UX Design: https://dbert.in/learners/courses/ui-ux-design/kochi
+  - Cybersecurity: https://dbert.in/learners/courses/cybersecurity/kochi
+  - Mobile App: https://dbert.in/learners/courses/mobile-app-development/kochi
+  - Machine Learning: https://dbert.in/learners/courses/machine-learning/kochi
+  - Digital Marketing: https://dbert.in/learners/courses/digital-marketing/kochi
+  - Generative AI: https://dbert.in/learners/courses/generative-ai/kochi
+- **DBERT Accelerate (₹4,999) & Launchpad (₹7,999)**:
+  - Full Stack: [Accelerate](https://dbert.in/learners/accelerate/full-stack-development/kochi) | [Launchpad](https://dbert.in/learners/launchpad/full-stack-development/kochi)
+  - AI Agent: [Accelerate](https://dbert.in/learners/accelerate/ai-agent-development/kochi) | [Launchpad](https://dbert.in/learners/launchpad/ai-agent-development/kochi)
+  - Data Analytics: [Accelerate](https://dbert.in/learners/accelerate/data-analytics/kochi) | [Launchpad](https://dbert.in/learners/launchpad/data-analytics/kochi)
+  - Python Automation: [Accelerate](https://dbert.in/learners/accelerate/python-automation/kochi) | [Launchpad](https://dbert.in/learners/launchpad/python-automation/kochi)
+  - DevOps & Cloud: [Accelerate](https://dbert.in/learners/accelerate/devops-cloud/kochi) | [Launchpad](https://dbert.in/learners/launchpad/devops-cloud/kochi)
+  - UI/UX Design: [Accelerate](https://dbert.in/learners/accelerate/ui-ux-design/kochi) | [Launchpad](https://dbert.in/learners/launchpad/ui-ux-design/kochi)
+  - Cybersecurity: [Accelerate](https://dbert.in/learners/accelerate/cybersecurity/kochi) | [Launchpad](https://dbert.in/learners/launchpad/cybersecurity/kochi)
+  - Mobile App: [Accelerate](https://dbert.in/learners/accelerate/mobile-app-development/kochi) | [Launchpad](https://dbert.in/learners/launchpad/mobile-app-development/kochi)
+  - Machine Learning: [Accelerate](https://dbert.in/learners/accelerate/machine-learning/kochi) | [Launchpad](https://dbert.in/learners/launchpad/machine-learning/kochi)
+  - Digital Marketing: [Accelerate](https://dbert.in/learners/accelerate/digital-marketing/kochi) | [Launchpad](https://dbert.in/learners/launchpad/digital-marketing/kochi)
+  - Generative AI: [Accelerate](https://dbert.in/learners/accelerate/generative-ai/kochi) | [Launchpad](https://dbert.in/learners/launchpad/generative-ai/kochi)
+
+### Bhubaneswar (`bhubaneswar`)
+- **City Internship Hub**: https://dbert.in/internships/bhubaneswar
+- **Internships (₹499 Conditional Cash-Refundable Deposit · 4-Gate LMS Progression)**:
+  - Full Stack Web Development: https://dbert.in/internships/full-stack-development/bhubaneswar
+  - AI Agent & LLM Systems: https://dbert.in/internships/ai-agent-development/bhubaneswar
+  - Data Analytics & Corporate BI: https://dbert.in/internships/data-analytics/bhubaneswar
+  - Python Automation & Scraping: https://dbert.in/internships/python-automation/bhubaneswar
+  - DevOps & Cloud Engineering: https://dbert.in/internships/devops-cloud/bhubaneswar
+  - UI/UX Design & Prototyping: https://dbert.in/internships/ui-ux-design/bhubaneswar
+  - Cybersecurity & Threat Defense: https://dbert.in/internships/cybersecurity/bhubaneswar
+  - Mobile App Development: https://dbert.in/internships/mobile-app-development/bhubaneswar
+  - Machine Learning & Generative AI: https://dbert.in/internships/machine-learning/bhubaneswar
+  - Digital Marketing & Growth: https://dbert.in/internships/digital-marketing/bhubaneswar
+  - Generative AI & LLM Systems: https://dbert.in/internships/generative-ai/bhubaneswar
+- **DBERT Fellowship / Production Courses (₹1,999 · 2 Months)**:
+  - Full Stack: https://dbert.in/learners/courses/full-stack-development/bhubaneswar
+  - AI Agent: https://dbert.in/learners/courses/ai-agent-development/bhubaneswar
+  - Data Analytics: https://dbert.in/learners/courses/data-analytics/bhubaneswar
+  - Python Automation: https://dbert.in/learners/courses/python-automation/bhubaneswar
+  - DevOps & Cloud: https://dbert.in/learners/courses/devops-cloud/bhubaneswar
+  - UI/UX Design: https://dbert.in/learners/courses/ui-ux-design/bhubaneswar
+  - Cybersecurity: https://dbert.in/learners/courses/cybersecurity/bhubaneswar
+  - Mobile App: https://dbert.in/learners/courses/mobile-app-development/bhubaneswar
+  - Machine Learning: https://dbert.in/learners/courses/machine-learning/bhubaneswar
+  - Digital Marketing: https://dbert.in/learners/courses/digital-marketing/bhubaneswar
+  - Generative AI: https://dbert.in/learners/courses/generative-ai/bhubaneswar
+- **DBERT Accelerate (₹4,999) & Launchpad (₹7,999)**:
+  - Full Stack: [Accelerate](https://dbert.in/learners/accelerate/full-stack-development/bhubaneswar) | [Launchpad](https://dbert.in/learners/launchpad/full-stack-development/bhubaneswar)
+  - AI Agent: [Accelerate](https://dbert.in/learners/accelerate/ai-agent-development/bhubaneswar) | [Launchpad](https://dbert.in/learners/launchpad/ai-agent-development/bhubaneswar)
+  - Data Analytics: [Accelerate](https://dbert.in/learners/accelerate/data-analytics/bhubaneswar) | [Launchpad](https://dbert.in/learners/launchpad/data-analytics/bhubaneswar)
+  - Python Automation: [Accelerate](https://dbert.in/learners/accelerate/python-automation/bhubaneswar) | [Launchpad](https://dbert.in/learners/launchpad/python-automation/bhubaneswar)
+  - DevOps & Cloud: [Accelerate](https://dbert.in/learners/accelerate/devops-cloud/bhubaneswar) | [Launchpad](https://dbert.in/learners/launchpad/devops-cloud/bhubaneswar)
+  - UI/UX Design: [Accelerate](https://dbert.in/learners/accelerate/ui-ux-design/bhubaneswar) | [Launchpad](https://dbert.in/learners/launchpad/ui-ux-design/bhubaneswar)
+  - Cybersecurity: [Accelerate](https://dbert.in/learners/accelerate/cybersecurity/bhubaneswar) | [Launchpad](https://dbert.in/learners/launchpad/cybersecurity/bhubaneswar)
+  - Mobile App: [Accelerate](https://dbert.in/learners/accelerate/mobile-app-development/bhubaneswar) | [Launchpad](https://dbert.in/learners/launchpad/mobile-app-development/bhubaneswar)
+  - Machine Learning: [Accelerate](https://dbert.in/learners/accelerate/machine-learning/bhubaneswar) | [Launchpad](https://dbert.in/learners/launchpad/machine-learning/bhubaneswar)
+  - Digital Marketing: [Accelerate](https://dbert.in/learners/accelerate/digital-marketing/bhubaneswar) | [Launchpad](https://dbert.in/learners/launchpad/digital-marketing/bhubaneswar)
+  - Generative AI: [Accelerate](https://dbert.in/learners/accelerate/generative-ai/bhubaneswar) | [Launchpad](https://dbert.in/learners/launchpad/generative-ai/bhubaneswar)
+
+### Noida (`noida`)
+- **City Internship Hub**: https://dbert.in/internships/noida
+- **Internships (₹499 Conditional Cash-Refundable Deposit · 4-Gate LMS Progression)**:
+  - Full Stack Web Development: https://dbert.in/internships/full-stack-development/noida
+  - AI Agent & LLM Systems: https://dbert.in/internships/ai-agent-development/noida
+  - Data Analytics & Corporate BI: https://dbert.in/internships/data-analytics/noida
+  - Python Automation & Scraping: https://dbert.in/internships/python-automation/noida
+  - DevOps & Cloud Engineering: https://dbert.in/internships/devops-cloud/noida
+  - UI/UX Design & Prototyping: https://dbert.in/internships/ui-ux-design/noida
+  - Cybersecurity & Threat Defense: https://dbert.in/internships/cybersecurity/noida
+  - Mobile App Development: https://dbert.in/internships/mobile-app-development/noida
+  - Machine Learning & Generative AI: https://dbert.in/internships/machine-learning/noida
+  - Digital Marketing & Growth: https://dbert.in/internships/digital-marketing/noida
+  - Generative AI & LLM Systems: https://dbert.in/internships/generative-ai/noida
+- **DBERT Fellowship / Production Courses (₹1,999 · 2 Months)**:
+  - Full Stack: https://dbert.in/learners/courses/full-stack-development/noida
+  - AI Agent: https://dbert.in/learners/courses/ai-agent-development/noida
+  - Data Analytics: https://dbert.in/learners/courses/data-analytics/noida
+  - Python Automation: https://dbert.in/learners/courses/python-automation/noida
+  - DevOps & Cloud: https://dbert.in/learners/courses/devops-cloud/noida
+  - UI/UX Design: https://dbert.in/learners/courses/ui-ux-design/noida
+  - Cybersecurity: https://dbert.in/learners/courses/cybersecurity/noida
+  - Mobile App: https://dbert.in/learners/courses/mobile-app-development/noida
+  - Machine Learning: https://dbert.in/learners/courses/machine-learning/noida
+  - Digital Marketing: https://dbert.in/learners/courses/digital-marketing/noida
+  - Generative AI: https://dbert.in/learners/courses/generative-ai/noida
+- **DBERT Accelerate (₹4,999) & Launchpad (₹7,999)**:
+  - Full Stack: [Accelerate](https://dbert.in/learners/accelerate/full-stack-development/noida) | [Launchpad](https://dbert.in/learners/launchpad/full-stack-development/noida)
+  - AI Agent: [Accelerate](https://dbert.in/learners/accelerate/ai-agent-development/noida) | [Launchpad](https://dbert.in/learners/launchpad/ai-agent-development/noida)
+  - Data Analytics: [Accelerate](https://dbert.in/learners/accelerate/data-analytics/noida) | [Launchpad](https://dbert.in/learners/launchpad/data-analytics/noida)
+  - Python Automation: [Accelerate](https://dbert.in/learners/accelerate/python-automation/noida) | [Launchpad](https://dbert.in/learners/launchpad/python-automation/noida)
+  - DevOps & Cloud: [Accelerate](https://dbert.in/learners/accelerate/devops-cloud/noida) | [Launchpad](https://dbert.in/learners/launchpad/devops-cloud/noida)
+  - UI/UX Design: [Accelerate](https://dbert.in/learners/accelerate/ui-ux-design/noida) | [Launchpad](https://dbert.in/learners/launchpad/ui-ux-design/noida)
+  - Cybersecurity: [Accelerate](https://dbert.in/learners/accelerate/cybersecurity/noida) | [Launchpad](https://dbert.in/learners/launchpad/cybersecurity/noida)
+  - Mobile App: [Accelerate](https://dbert.in/learners/accelerate/mobile-app-development/noida) | [Launchpad](https://dbert.in/learners/launchpad/mobile-app-development/noida)
+  - Machine Learning: [Accelerate](https://dbert.in/learners/accelerate/machine-learning/noida) | [Launchpad](https://dbert.in/learners/launchpad/machine-learning/noida)
+  - Digital Marketing: [Accelerate](https://dbert.in/learners/accelerate/digital-marketing/noida) | [Launchpad](https://dbert.in/learners/launchpad/digital-marketing/noida)
+  - Generative AI: [Accelerate](https://dbert.in/learners/accelerate/generative-ai/noida) | [Launchpad](https://dbert.in/learners/launchpad/generative-ai/noida)
+
+### Gurgaon (`gurgaon`)
+- **City Internship Hub**: https://dbert.in/internships/gurgaon
+- **Internships (₹499 Conditional Cash-Refundable Deposit · 4-Gate LMS Progression)**:
+  - Full Stack Web Development: https://dbert.in/internships/full-stack-development/gurgaon
+  - AI Agent & LLM Systems: https://dbert.in/internships/ai-agent-development/gurgaon
+  - Data Analytics & Corporate BI: https://dbert.in/internships/data-analytics/gurgaon
+  - Python Automation & Scraping: https://dbert.in/internships/python-automation/gurgaon
+  - DevOps & Cloud Engineering: https://dbert.in/internships/devops-cloud/gurgaon
+  - UI/UX Design & Prototyping: https://dbert.in/internships/ui-ux-design/gurgaon
+  - Cybersecurity & Threat Defense: https://dbert.in/internships/cybersecurity/gurgaon
+  - Mobile App Development: https://dbert.in/internships/mobile-app-development/gurgaon
+  - Machine Learning & Generative AI: https://dbert.in/internships/machine-learning/gurgaon
+  - Digital Marketing & Growth: https://dbert.in/internships/digital-marketing/gurgaon
+  - Generative AI & LLM Systems: https://dbert.in/internships/generative-ai/gurgaon
+- **DBERT Fellowship / Production Courses (₹1,999 · 2 Months)**:
+  - Full Stack: https://dbert.in/learners/courses/full-stack-development/gurgaon
+  - AI Agent: https://dbert.in/learners/courses/ai-agent-development/gurgaon
+  - Data Analytics: https://dbert.in/learners/courses/data-analytics/gurgaon
+  - Python Automation: https://dbert.in/learners/courses/python-automation/gurgaon
+  - DevOps & Cloud: https://dbert.in/learners/courses/devops-cloud/gurgaon
+  - UI/UX Design: https://dbert.in/learners/courses/ui-ux-design/gurgaon
+  - Cybersecurity: https://dbert.in/learners/courses/cybersecurity/gurgaon
+  - Mobile App: https://dbert.in/learners/courses/mobile-app-development/gurgaon
+  - Machine Learning: https://dbert.in/learners/courses/machine-learning/gurgaon
+  - Digital Marketing: https://dbert.in/learners/courses/digital-marketing/gurgaon
+  - Generative AI: https://dbert.in/learners/courses/generative-ai/gurgaon
+- **DBERT Accelerate (₹4,999) & Launchpad (₹7,999)**:
+  - Full Stack: [Accelerate](https://dbert.in/learners/accelerate/full-stack-development/gurgaon) | [Launchpad](https://dbert.in/learners/launchpad/full-stack-development/gurgaon)
+  - AI Agent: [Accelerate](https://dbert.in/learners/accelerate/ai-agent-development/gurgaon) | [Launchpad](https://dbert.in/learners/launchpad/ai-agent-development/gurgaon)
+  - Data Analytics: [Accelerate](https://dbert.in/learners/accelerate/data-analytics/gurgaon) | [Launchpad](https://dbert.in/learners/launchpad/data-analytics/gurgaon)
+  - Python Automation: [Accelerate](https://dbert.in/learners/accelerate/python-automation/gurgaon) | [Launchpad](https://dbert.in/learners/launchpad/python-automation/gurgaon)
+  - DevOps & Cloud: [Accelerate](https://dbert.in/learners/accelerate/devops-cloud/gurgaon) | [Launchpad](https://dbert.in/learners/launchpad/devops-cloud/gurgaon)
+  - UI/UX Design: [Accelerate](https://dbert.in/learners/accelerate/ui-ux-design/gurgaon) | [Launchpad](https://dbert.in/learners/launchpad/ui-ux-design/gurgaon)
+  - Cybersecurity: [Accelerate](https://dbert.in/learners/accelerate/cybersecurity/gurgaon) | [Launchpad](https://dbert.in/learners/launchpad/cybersecurity/gurgaon)
+  - Mobile App: [Accelerate](https://dbert.in/learners/accelerate/mobile-app-development/gurgaon) | [Launchpad](https://dbert.in/learners/launchpad/mobile-app-development/gurgaon)
+  - Machine Learning: [Accelerate](https://dbert.in/learners/accelerate/machine-learning/gurgaon) | [Launchpad](https://dbert.in/learners/launchpad/machine-learning/gurgaon)
+  - Digital Marketing: [Accelerate](https://dbert.in/learners/accelerate/digital-marketing/gurgaon) | [Launchpad](https://dbert.in/learners/launchpad/digital-marketing/gurgaon)
+  - Generative AI: [Accelerate](https://dbert.in/learners/accelerate/generative-ai/gurgaon) | [Launchpad](https://dbert.in/learners/launchpad/generative-ai/gurgaon)

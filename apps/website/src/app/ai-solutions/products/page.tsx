@@ -115,7 +115,7 @@ export default function SaaSProductsCatalogPage() {
             § 01 — AI PRODUCTS CATALOG <span className="rev">rev: 2026.2</span>
           </div>
           <div className="stack-h justify-start align-baseline gap-3 flex-wrap mb-3">
-            <h1 className="text-4xl font-mono font-bold text-white mb-0">
+            <h1 className="text-4xl font-mono font-bold text-[var(--text-primary)] mb-0">
               Deploy Sovereign, Production-Ready AI Systems
             </h1>
             <HandNote tone="blue">
@@ -175,7 +175,7 @@ export default function SaaSProductsCatalogPage() {
         {/* Air-Gapped Deployment & Data Sovereignty Overview */}
         <section className="mb-14 pt-8 border-t border-line">
           <div className="doclabel mb-2">§ 04 — ENTERPRISE DEPLOYMENT ARCHITECTURE</div>
-          <h2 className="text-2xl font-mono font-bold text-white mb-3">
+          <h2 className="text-2xl font-mono font-bold text-[var(--text-primary)] mb-3">
             Air-Gapped Container Execution &amp; Mathematical Data Privacy
           </h2>
           <p className="prose-sm text-muted leading-relaxed mb-6 max-w-3xl">
@@ -184,19 +184,19 @@ export default function SaaSProductsCatalogPage() {
 
           <div className="grid gap-6 md:grid-cols-3 my-6">
             <div className="card p-6 bg-card border border-line">
-              <h3 className="font-mono text-sm font-bold text-white mb-2">1. Dockerized Container Run-Times</h3>
+              <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">1. Dockerized Container Run-Times</h3>
               <p className="text-xs text-muted leading-relaxed">
                 Applications ship as self-contained Docker images incorporating optimized vLLM or Ollama local inference engines, pre-configured Nginx reverse proxy gates, and strict rate-limiting token bucket protections.
               </p>
             </div>
             <div className="card p-6 bg-card border border-line">
-              <h3 className="font-mono text-sm font-bold text-white mb-2">2. Hardened Vector Stores</h3>
+              <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">2. Hardened Vector Stores</h3>
               <p className="text-xs text-muted leading-relaxed">
                 Semantic retrieval operates on localized PostgreSQL relational database clusters natively equipped with the pgvector extension and Hierarchical Navigable Small World (HNSW) indexing—ensuring sub-100ms vector query execution.
               </p>
             </div>
             <div className="card p-6 bg-card border border-line">
-              <h3 className="font-mono text-sm font-bold text-white mb-2">3. Zero-Trust Access Zoning</h3>
+              <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">3. Zero-Trust Access Zoning</h3>
               <p className="text-xs text-muted leading-relaxed">
                 Database storage volumes and GPU inference ports remain completely isolated within private network subnets, accessible strictly via SSH Bastion authentication gateways and mutual TLS encryption.
               </p>
@@ -207,7 +207,7 @@ export default function SaaSProductsCatalogPage() {
         {/* Commercial Licensing FAQ */}
         <section className="mb-14 pt-8 border-t border-line">
           <div className="doclabel mb-2">§ 05 — COMMERCIAL LICENSING FAQ</div>
-          <h2 className="text-2xl font-mono font-bold text-white mb-4">Frequently Asked Product &amp; SLA Questions</h2>
+          <h2 className="text-2xl font-mono font-bold text-[var(--text-primary)] mb-4">Frequently Asked Product &amp; SLA Questions</h2>
           <div className="measure">
             <FAQAccordion items={faqs} />
           </div>
@@ -216,20 +216,20 @@ export default function SaaSProductsCatalogPage() {
         {/* Related Training & Infrastructure Mesh */}
         <section className="mb-12 pt-8 border-t border-line">
           <div className="doclabel mb-2">§ 06 — RELATED ACADEMY &amp; INFRASTRUCTURE SERVICES</div>
-          <h2 className="text-2xl font-mono font-bold text-white mb-4">Explore Complementary Engineering Divisions</h2>
+          <h2 className="text-2xl font-mono font-bold text-[var(--text-primary)] mb-4">Explore Complementary Engineering Divisions</h2>
           <div className="grid gap-4 md:grid-cols-3">
             <div className="card p-4 bg-card border border-line">
-              <h3 className="font-mono text-sm font-bold text-white mb-1">Cloud &amp; AI Infrastructure</h3>
+              <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Cloud &amp; AI Infrastructure</h3>
               <p className="text-xs text-muted mb-3">Provision bare-metal GPU server clusters and design zero-trust Virtual Private Clouds for your enterprise.</p>
               <Link href="/startups/services/infrastructure" className="accent-link text-xs">View Infrastructure Service &rarr;</Link>
             </div>
             <div className="card p-4 bg-card border border-line">
-              <h3 className="font-mono text-sm font-bold text-white mb-1">AI Agent Course</h3>
+              <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">AI Agent Course</h3>
               <p className="text-xs text-muted mb-3">Train your corporate software developers in constructing autonomous RAG workflows and local LangChain agents.</p>
               <Link href="/learners/courses/ai-agent-development" className="accent-link text-xs">Explore AI Agent Training &rarr;</Link>
             </div>
             <div className="card p-4 bg-card border border-line">
-              <h3 className="font-mono text-sm font-bold text-white mb-1">Venture Studio Incubation</h3>
+              <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Venture Studio Incubation</h3>
               <p className="text-xs text-muted mb-3">Embed our proprietary product modules natively into your startup architecture under a services-against-equity structure.</p>
               <Link href="/startups/services" className="accent-link text-xs">Explore Venture Studio &rarr;</Link>
             </div>
@@ -239,8 +239,8 @@ export default function SaaSProductsCatalogPage() {
         {/* Call to Action */}
         <section className="pt-8 border-t border-line">
           <div className="doclabel mb-2">§ 07 — INITIATE DEPLOYMENT</div>
-          <div className="bento-card callout p-8 bg-zinc-900 border border-line text-center rounded-lg">
-            <h2 className="text-3xl font-mono font-bold text-white mb-2">Ready to Secure Your AI Operational Infrastructure?</h2>
+          <div className="bento-card callout p-8 bg-[var(--surface-card)] border border-line text-center rounded-lg">
+            <h2 className="text-3xl font-mono font-bold text-[var(--text-primary)] mb-2">Ready to Secure Your AI Operational Infrastructure?</h2>
             <p className="text-sm text-muted max-w-2xl mx-auto mb-6">
               Connect with our principal artificial intelligence researchers to schedule a technical architecture demo, request institutional SLA documentation, or procure containerized on-premise deployments.
             </p>

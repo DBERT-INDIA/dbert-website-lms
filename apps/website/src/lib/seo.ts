@@ -22,10 +22,16 @@ export function pageMetadata(route: string): Metadata {
     );
   }
 
+  const mdPath = route === '/' ? '/md' : `/md${route}`;
   const metadata: Metadata = {
     title: entry.title,
     description: entry.description,
-    alternates: { canonical: `${SITE_URL}${route}` },
+    alternates: {
+      canonical: `${SITE_URL}${route}`,
+      types: {
+        'text/markdown': `${SITE_URL}${mdPath}`,
+      },
+    },
     openGraph: {
       title: `${entry.title} | DBERT`,
       description: entry.description,

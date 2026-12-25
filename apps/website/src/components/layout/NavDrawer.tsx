@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import styles from './MegaMenu.module.css';
+import ThemeToggle from './ThemeToggle';
 
 export type DrawerLink = {
   label: string;
@@ -204,6 +205,10 @@ export default function NavDrawer({
           <span className={`handnote ${styles.drawerHandnote}`}>
             handmade in Delhi ✍
           </span>
+        </div>
+
+        <div style={{ marginTop: '14px' }}>
+          <ThemeToggle compactOnMobile={false} fullWidth />
         </div>
       </div>
     </div>

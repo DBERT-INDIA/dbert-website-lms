@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import HandNote from '@/components/ui/HandNote';
+import DomainSimulatorWidget from '@/components/r3-pages/DomainSimulatorWidget';
 import { 
   CheckCircle2, 
   CircleCheck, 
@@ -71,7 +72,9 @@ export default function ProgramDetailTemplate({
   const isFellowship = resolvedProgramKey === 'fellowship';
   const checkoutAmount = isFellowship ? 499 : numericPrice;
   const formattedCheckoutAmount = isFellowship ? '₹499' : price;
-  const trackSlugParam = domainSlug ? `?domain=${encodeURIComponent(domainSlug)}` : '';
+  const launchpadHref = domainSlug ? `/learners/launchpad/${domainSlug}` : '/learners/launchpad';
+  const accelerateHref = domainSlug ? `/learners/accelerate/${domainSlug}` : '/learners/accelerate';
+  const fellowshipHref = domainSlug ? `/learners/courses/${domainSlug}` : '/learners/courses';
   const [step, setStep] = useState<'details' | 'payment'>('details');
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', college: '', utr: '' });
   const [loading, setLoading] = useState(false);
@@ -226,6 +229,12 @@ export default function ProgramDetailTemplate({
                 </div>
               ))}
             </div>
+
+            {domainSlug && (
+              <div style={{ marginTop: '28px' }}>
+                <DomainSimulatorWidget slug={domainSlug} />
+              </div>
+            )}
           </section>
 
           {/* ACTIVE OPPORTUNITIES / REPOSITORIES */}
@@ -287,25 +296,25 @@ export default function ProgramDetailTemplate({
           <div className={s.sidebarCard}>
             <span className={s.feeLabel}>Total Program Fee ({duration})</span>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
-              <strong className={s.feeValue} style={{ fontSize: '1.75rem', color: '#10B981' }}>{price}</strong>
-              <span style={{ fontSize: '12px', color: '#94A3B8' }}>(All inclusive)</span>
+              <strong className={s.feeValue} style={{ fontSize: '1.75rem', color: 'var(--ok)' }}>{price}</strong>
+              <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>(All inclusive)</span>
             </div>
-            <div style={{ background: 'rgba(16, 185, 129, 0.08)', border: '1px solid rgba(16, 185, 129, 0.25)', borderRadius: '8px', padding: '10px 12px', marginTop: '10px' }}>
-                <div style={{ fontSize: '11px', fontWeight: 800, color: '#34D399', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+            <div style={{ background: 'var(--ok-soft)', border: '1px solid var(--ok-border)', borderRadius: '8px', padding: '10px 12px', marginTop: '10px' }}>
+                <div style={{ fontSize: '11px', fontWeight: 800, color: 'var(--ok)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                   All Programs Unified to 2 Months
                 </div>
-                <div style={{ fontSize: '12px', color: '#E2E8F0', marginTop: '4px', lineHeight: '1.45' }}>
+                <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '4px', lineHeight: '1.45' }}>
                   <strong>Launchpad (₹7,999):</strong> 0-to-1 Beginner Foundations ·{' '}
                   <strong>Accelerate (₹4,999):</strong> Applied Industrial Sprints ·{' '}
                   <strong>Fellowship (₹1,999):</strong> Live Client Repo Internship.
                   <div style={{ marginTop: '6px', display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                     {resolvedProgramKey !== 'launchpad' && (
-                      <Link href={`/learners/launchpad${trackSlugParam}`} style={{ color: '#38BDF8', textDecoration: 'underline' }}>Launchpad (₹7,999)</Link>
+                      <Link href={launchpadHref} style={{ color: 'var(--accent)', textDecoration: 'underline' }}>Launchpad (₹7,999)</Link>
                     )}
                     {resolvedProgramKey !== 'accelerate' && (
-                      <Link href={`/learners/accelerate${trackSlugParam}`} style={{ color: '#38BDF8', textDecoration: 'underline' }}>Accelerate (₹4,999)</Link>
+                      <Link href={accelerateHref} style={{ color: 'var(--accent)', textDecoration: 'underline' }}>Accelerate (₹4,999)</Link>
                     )}
-                    <Link href={domainSlug ? `/learners/courses/${domainSlug}` : '/learners/courses'} style={{ color: '#34D399', textDecoration: 'underline' }}>Fellowship (₹1,999)</Link>
+                    <Link href={fellowshipHref} style={{ color: 'var(--ok)', textDecoration: 'underline' }}>Fellowship (₹1,999)</Link>
                   </div>
                 </div>
               </div>
@@ -326,7 +335,7 @@ export default function ProgramDetailTemplate({
             {success ? (
               <div className={s.successBlock}>
                 <span className="icon-chip"><CircleCheck aria-hidden="true" /></span>
-                <h3 className={s.successTitle} style={{ color: '#10B981' }}>Seat Confirmed!</h3>
+                <h3 className={s.successTitle} style={{ color: 'var(--ok)' }}>Seat Confirmed!</h3>
                 <p className={s.successCopy}>
                   Your security deposit has been recorded (Ref: <code>{submissionId}</code>). Your LMS student account is active!
                 </p>
@@ -348,7 +357,7 @@ export default function ProgramDetailTemplate({
                 <h3 className={s.checkoutTitle}>Secure Your Seat</h3>
                 <p className={s.checkoutCopy}>
                   {isFellowship
-                    ? 'Reserve with ₹499 caution deposit (credited in full toward ₹1,999).'
+                    ? 'Complete direct ₹1,999 Applied Fellowship enrollment.'
                     : `Complete enrollment for ${title} (${price} · 2 Months).`}
                 </p>
                 
@@ -405,16 +414,16 @@ export default function ProgramDetailTemplate({
                   <button 
                     type="button" 
                     onClick={() => setStep('details')}
-                    style={{ background: 'transparent', border: 'none', color: '#94A3B8', fontSize: '12px', display: 'flex', alignItems: 'center', gap: '4px', cursor: 'pointer' }}
+                    style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', fontSize: '12px', display: 'flex', alignItems: 'center', gap: '4px', cursor: 'pointer' }}
                   >
                     <ArrowLeft size={12} /> Back
                   </button>
-                  <span style={{ fontSize: '11px', color: '#FBBF24', fontWeight: 700 }}>STEP 2: UPI PAYMENT</span>
+                  <span style={{ fontSize: '11px', color: 'var(--signal)', fontWeight: 700 }}>STEP 2: UPI PAYMENT</span>
                 </div>
 
-                <div style={{ textAlign: 'center', background: '#0F172A', border: '1px solid rgba(255, 255, 255, 0.1)', borderRadius: '12px', padding: '14px', marginBottom: '12px' }}>
-                  <div style={{ fontSize: '11px', color: '#94A3B8', textTransform: 'uppercase', fontWeight: 700 }}>Scan with any UPI App</div>
-                  <div style={{ fontSize: '20px', fontWeight: 800, color: '#34D399', margin: '4px 0 10px' }}>Pay {formattedCheckoutAmount}</div>
+                <div style={{ textAlign: 'center', background: 'var(--surface-card)', border: '1px solid var(--border-strong)', borderRadius: '12px', padding: '14px', marginBottom: '12px' }}>
+                  <div style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>Scan with any UPI App</div>
+                  <div style={{ fontSize: '20px', fontWeight: 800, color: 'var(--ok)', margin: '4px 0 10px' }}>Pay {formattedCheckoutAmount}</div>
                   
                   <div style={{ width: '160px', height: '160px', margin: '0 auto', background: '#FFFFFF', borderRadius: '8px', padding: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <Image
@@ -427,7 +436,7 @@ export default function ProgramDetailTemplate({
                     />
                   </div>
 
-                  <div style={{ fontSize: '11px', color: '#CBD5E1', marginTop: '8px', fontFamily: 'monospace' }}>
+                  <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginTop: '8px', fontFamily: 'monospace' }}>
                     UPI ID: <strong>Q652429146@ybl</strong>
                   </div>
                 </div>
@@ -444,8 +453,8 @@ export default function ProgramDetailTemplate({
 
                 {errorMsg && <div className={s.error} style={{ marginBottom: '10px' }}>{errorMsg}</div>}
 
-                <label style={{ fontSize: '12px', color: '#CBD5E1', fontWeight: 600, display: 'block', marginBottom: '4px' }}>
-                  12-Digit UPI Transaction ID / UTR <span style={{ color: '#EF4444' }}>*</span>
+                <label style={{ fontSize: '12px', color: 'var(--text-secondary)', fontWeight: 600, display: 'block', marginBottom: '4px' }}>
+                  12-Digit UPI Transaction ID / UTR <span style={{ color: 'var(--err)' }}>*</span>
                 </label>
                 <input
                   type="text"

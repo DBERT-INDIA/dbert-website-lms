@@ -1,7 +1,7 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  gap: 16px;
   align-items: stretch;
 }
 
@@ -11,11 +11,16 @@
   background: var(--surface-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--r-md);
-  padding: 28px 26px;
+  padding: 24px;
   position: relative;
   overflow: hidden;
-  transition: all .3s var(--ease);
-  display: block;
+  transition: background-color .16s var(--ease), border-color .16s var(--ease);
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--elev-card);
 }
 
 .door::before {
@@ -24,99 +29,64 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 2px;
-  background: var(--door-c, var(--accent));
-  opacity: .9;
+  height: 1px;
+  background: var(--border-subtle);
 }
 
 .door:hover {
-  transform: translateY(-4px);
-  border-color: var(--door-c, var(--accent));
+  border-color: var(--border-strong);
   background: var(--surface-card-hover);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, .8), 0 0 20px rgba(0, 242, 254, .08);
 }
 
 .who {
   font-family: var(--font-m);
-  font-size: .68rem;
-  letter-spacing: .13em;
-  text-transform: uppercase;
-  color: var(--door-c, var(--accent));
-  margin-bottom: 12px;
-}
-
-.door h3 {
-  font-family: var(--font-tech);
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--text-primary);
+  font-size: .75rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--accent);
   margin-bottom: 10px;
 }
 
+.door h3 {
+  font-family: var(--font-d);
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
 .door p {
-  font-family: var(--font-tech);
+  font-family: var(--font-b);
   font-size: .92rem;
-  line-height: 1.6;
-  color: var(--text-muted);
-  margin-bottom: 20px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
 }
 
 .go {
-  font-family: var(--font-m);
-  font-weight: 600;
-  font-size: .85rem;
-  color: var(--door-c, var(--accent));
+  font-family: var(--font-b);
+  font-weight: 500;
+  font-size: .88rem;
+  color: var(--accent);
   display: inline-flex;
-  gap: 7px;
+  gap: 6px;
   align-items: center;
+  margin-top: auto;
+  padding-top: 8px;
 }
 
 .go .arr {
-  transition: transform .25s var(--ease);
+  transition: transform .15s var(--ease);
 }
 
 .door:hover .go .arr {
-  transform: translateX(4px);
+  transform: translateX(3px);
 }
 
-.founder {
-  --door-c: #00F2FE;
-}
-
-.enterprise {
-  --door-c: #FFB454;
-}
-
-.learner {
-  --door-c: #10B981;
-}
-
-/* Palette and card language shared by the public studio pages. */
-.door {
+.founder, .enterprise, .learner {
   --door-c: var(--accent);
-  width: 100%;
-  height: 100%;
-  min-height: 285px;
-  display: flex;
-  flex-direction: column;
-  border-radius: 7px;
-  padding: 28px;
-  box-shadow: 0 5px 18px rgba(31, 52, 69, .055);
 }
-
-.door::before { height: 1px; opacity: .65; }
-.door:hover {
-  border-color: var(--border-strong);
-  background: var(--surface-card-hover);
-  box-shadow: 0 10px 24px rgba(31, 52, 69, .09);
-  transform: translateY(-2px);
-}
-
-.founder, .enterprise, .learner { --door-c: var(--accent); }
-.who, .go { font-family: var(--font-b); letter-spacing: .01em; }
-.door h3 { font-family: var(--font-d); font-size: 1.2rem; font-weight: 650; line-height: 1.35; }
-.door p { font-family: var(--font-b); color: var(--text-secondary); }
-.go { margin-top: auto; padding-top: 12px; }
 
 @media (max-width: 1020px) {
   .grid {

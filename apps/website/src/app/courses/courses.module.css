@@ -3,7 +3,7 @@
 
 .pageWrapper {
   background-color: #070a12;
-  color: #f8fafc;
+  color: var(--text-primary);
   min-height: 100vh;
   position: relative;
   overflow-x: hidden;
@@ -33,11 +33,11 @@
 /* ── Top Announcement & Scarcity Bar ────────────────────────────── */
 .announcementBar {
   background: linear-gradient(90deg, rgba(16, 185, 129, 0.15) 0%, rgba(56, 189, 248, 0.12) 50%, rgba(245, 158, 11, 0.15) 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--border-subtle);
   padding: 10px 16px;
   font-size: 0.8rem;
   text-align: center;
-  color: #cbd5e1;
+  color: var(--text-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -64,7 +64,7 @@
 /* ── Hero Header ─────────────────────────────────────────────────── */
 .heroSection {
   padding: 48px 0 32px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .metaRow {
@@ -82,7 +82,7 @@
   font-size: 0.75rem;
   font-family: var(--font-m, monospace);
   font-weight: 700;
-  color: #38bdf8;
+  color: var(--accent);
   background: rgba(56, 189, 248, 0.1);
   border: 1px solid rgba(56, 189, 248, 0.25);
   padding: 4px 12px;
@@ -102,13 +102,13 @@
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.02em;
-  color: #ffffff;
+  color: var(--text-primary);
   margin-bottom: 14px;
 }
 
 .heroHeadline {
   font-size: clamp(1rem, 2vw, 1.25rem);
-  color: #7dd3fc;
+  color: var(--accent);
   font-weight: 600;
   line-height: 1.45;
   margin-bottom: 12px;
@@ -116,7 +116,7 @@
 
 .heroLede {
   font-size: 1rem;
-  color: #94a3b8;
+  color: var(--text-muted);
   line-height: 1.6;
   max-width: 860px;
   margin-bottom: 24px;
@@ -131,8 +131,8 @@
 }
 
 .outcomeCard {
-  background: rgba(15, 23, 42, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
   border-radius: 10px;
   padding: 14px 18px;
   display: flex;
@@ -153,13 +153,13 @@
   align-items: center;
   justify-content: center;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--surface-tint);
   flex-shrink: 0;
 }
 
 .outcomeLabel {
   font-size: 0.72rem;
-  color: #94a3b8;
+  color: var(--text-muted);
   text-transform: uppercase;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -168,7 +168,7 @@
 .outcomeValue {
   font-size: 0.95rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-primary);
   margin-top: 2px;
 }
 
@@ -178,8 +178,8 @@
 }
 
 .trackSwitcher {
-  background: rgba(15, 23, 42, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--surface-card);
+  border: 1px solid var(--border-strong);
   border-radius: 12px;
   padding: 6px;
   display: grid;
@@ -198,7 +198,7 @@
   border-radius: 8px;
   border: none;
   background: transparent;
-  color: #94a3b8;
+  color: var(--text-muted);
   cursor: pointer;
   transition: all 0.25s ease;
   font-family: inherit;
@@ -208,7 +208,7 @@
 .trackTabBtnActive {
   background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(56, 189, 248, 0.15) 100%);
   border: 1px solid rgba(16, 185, 129, 0.4);
-  color: #ffffff;
+  color: var(--text-primary);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
 }
 
@@ -222,7 +222,7 @@
 
 .trackTabSubtitle {
   font-size: 0.74rem;
-  color: #cbd5e1;
+  color: var(--text-secondary);
   margin-top: 3px;
 }
 
@@ -237,7 +237,7 @@
 
 /* ── Structure Overview Highlight Box ────────────────────────────── */
 .structureBox {
-  background: rgba(15, 23, 42, 0.75);
+  background: var(--surface-card);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 14px;
   padding: 24px;
@@ -286,8 +286,8 @@
 }
 
 .milestoneCard {
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
   border-radius: 10px;
   padding: 18px 20px;
   transition: border-color 0.2s, background 0.2s;
@@ -295,7 +295,7 @@
 
 .milestoneCard:hover {
   border-color: rgba(56, 189, 248, 0.3);
-  background: rgba(15, 23, 42, 0.85);
+  background: var(--surface-card);
 }
 
 .milestoneTop {
@@ -311,7 +311,7 @@
   font-size: 0.8rem;
   font-family: var(--font-m, monospace);
   font-weight: 700;
-  color: #38bdf8;
+  color: var(--accent);
   background: rgba(56, 189, 248, 0.1);
   padding: 2px 8px;
   border-radius: 4px;
@@ -320,7 +320,7 @@
 .milestoneTitle {
   font-size: 1rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .milestoneBullets {
@@ -334,7 +334,7 @@
 
 .milestoneBullets li {
   font-size: 0.85rem;
-  color: #cbd5e1;
+  color: var(--text-secondary);
   display: flex;
   align-items: flex-start;
   gap: 8px;
@@ -356,7 +356,7 @@
 .sectionHeading {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -370,8 +370,8 @@
 }
 
 .alumniCard {
-  background: rgba(15, 23, 42, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
   border-radius: 10px;
   padding: 16px;
   position: relative;
@@ -386,7 +386,7 @@
 .alumniName {
   font-size: 0.95rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-primary);
   margin-bottom: 4px;
 }
 
@@ -407,11 +407,11 @@
 .alumniChip {
   font-size: 0.7rem;
   font-family: var(--font-m, monospace);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--surface-tint);
   border: 1px solid rgba(255, 255, 255, 0.1);
   padding: 2px 6px;
   border-radius: 4px;
-  color: #cbd5e1;
+  color: var(--text-secondary);
 }
 
 .verifyLink {
@@ -419,7 +419,7 @@
   align-items: center;
   gap: 4px;
   font-size: 0.75rem;
-  color: #38bdf8;
+  color: var(--accent);
   text-decoration: none;
   margin-top: 8px;
   font-weight: 600;
@@ -431,8 +431,8 @@
 
 /* ── Upstream Repository Box ─────────────────────────────────────── */
 .repoBox {
-  background: rgba(15, 23, 42, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
   border-radius: 10px;
   padding: 20px;
   margin-bottom: 32px;
@@ -441,7 +441,7 @@
 .repoTitle {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -450,7 +450,7 @@
 
 .repoDesc {
   font-size: 0.85rem;
-  color: #cbd5e1;
+  color: var(--text-secondary);
   line-height: 1.5;
   margin-bottom: 12px;
 }
@@ -458,7 +458,7 @@
 .repoLink {
   font-size: 0.78rem;
   font-family: var(--font-m, monospace);
-  color: #38bdf8;
+  color: var(--accent);
   text-decoration: none;
   word-break: break-all;
 }
@@ -471,8 +471,8 @@
 }
 
 .faqItem {
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
   border-radius: 8px;
   padding: 16px;
 }
@@ -480,13 +480,13 @@
 .faqQuestion {
   font-size: 0.92rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-primary);
   margin-bottom: 6px;
 }
 
 .faqAnswer {
   font-size: 0.85rem;
-  color: #94a3b8;
+  color: var(--text-muted);
   line-height: 1.55;
 }
 
@@ -546,9 +546,9 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #ffffff;
-  color: #2563eb;
-  border: 1px solid #bfdbfe;
+  background: var(--surface-card);
+  color: var(--accent);
+  border: 1px solid var(--border-accent);
   border-radius: 999px;
   padding: 6px 16px;
   font-size: clamp(12px, 3.5vw, 15px);
@@ -561,13 +561,13 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
+  background: var(--accent-soft);
+  border: 1px solid var(--border-accent);
   border-radius: 10px;
   padding: 10px 16px;
   font-size: 13px;
   font-weight: 600;
-  color: #1d4ed8;
+  color: var(--accent);
   margin: 12px 0;
 }
 
@@ -585,16 +585,16 @@
   align-items: flex-start;
   gap: 8px;
   font-size: 0.85rem;
-  color: #cbd5e1;
+  color: var(--text-secondary);
   line-height: 1.5;
 }
 
 .trackFeaturesList li strong {
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .trackFeaturesList li code {
-  color: #38bdf8;
+  color: var(--accent);
   background: rgba(56, 189, 248, 0.1);
   padding: 2px 5px;
   border-radius: 4px;

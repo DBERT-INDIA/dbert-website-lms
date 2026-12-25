@@ -3,6 +3,7 @@ import Link from 'next/link';
 import DemoRequestForm from '@/components/ui/DemoRequestForm';
 import PricingNotice from '@/components/ui/PricingNotice';
 import FAQAccordion from '@/components/ui/FAQAccordion';
+import ProductInteractiveDemo from '@/components/r3-pages/ProductInteractiveDemo';
 import { pageMetadata } from '@/lib/seo';
 import s from '../../ai-solutions.module.css';
 import { Code, CheckCircle, FileCheck, Shield, Users, Layers } from 'lucide-react';
@@ -109,11 +110,15 @@ export default function HiringAutomationPage() {
         </div>
       </div>
 
+      <div className="container pb-10">
+        <ProductInteractiveDemo slug="hiring-automation-suite" />
+      </div>
+
       {/* Product Image Placeholder Section (Secondary BG) - Why It Matters */}
       <div className="section-band border-t border-b border-line">
         <div className="container center">
           <div className="doclabel mb-2">§ 03 — ARCHITECTURAL EVALUATION THESIS</div>
-          <p className="band-lede max-w-3xl mx-auto text-white">
+          <p className="band-lede max-w-3xl mx-auto text-[var(--text-primary)]">
             Reviewing hundreds of technical resumes by hand is a devastating bottleneck for engineering leaders. Our platform bypasses keyword spam by scanning actual candidate codebases, auditing pull request documentation, identifying code cloning patterns, and delivering scored technical recommendations directly to your hiring panel.
           </p>
         </div>
@@ -180,13 +185,13 @@ export default function HiringAutomationPage() {
 
         <div className="grid gap-6 md:grid-cols-2 my-4">
           <div className="card p-6 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-2">Role-Based Access Control (RBAC)</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">Role-Based Access Control (RBAC)</h3>
             <p className="text-xs text-muted">
               Configure fine-grained access boundaries between HR generalists, external technical interviewers, and VP of Engineering evaluators. External interviewers view relevant repository scorecards without accessing compensation metadata or historical hiring transcripts.
             </p>
           </div>
           <div className="card p-6 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-2">Encrypted Record Persistence</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">Encrypted Record Persistence</h3>
             <p className="text-xs text-muted">
               All parsed applicant profiles, GitHub personal authentication tokens, and algorithmic assessment scores are encrypted at rest via AES-256 within secure relational database schemas, ensuring compliance with Indian data privacy statutes.
             </p>
@@ -219,7 +224,7 @@ export default function HiringAutomationPage() {
           <div className="card p-6 bg-card border border-line flex flex-col justify-between">
             <div>
               <span className="font-mono text-xs text-muted uppercase">Startup Squad Tier</span>
-              <div className="text-2xl font-mono font-bold text-white mt-2 mb-1">₹40,000 <span className="text-xs text-muted font-normal">/ month</span></div>
+              <div className="text-2xl font-mono font-bold text-[var(--text-primary)] mt-2 mb-1">₹40,000 <span className="text-xs text-muted font-normal">/ month</span></div>
               <p className="text-xs text-muted mt-2">Engineered for agile startup developer teams evaluating quarterly technical apprenticeship and engineering cohorts.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>Up to 250 candidate repository audits/mo</li>
@@ -231,10 +236,10 @@ export default function HiringAutomationPage() {
           </div>
 
           <div className="card p-6 bg-card border-2 border-accent relative flex flex-col justify-between">
-            <div className="absolute -top-3 right-4 bg-accent text-zinc-950 font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded">High Growth</div>
+            <div className="absolute -top-3 right-4 bg-[var(--accent)] text-white font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded">High Growth</div>
             <div>
               <span className="font-mono text-xs text-accent uppercase">Enterprise Recruiting</span>
-              <div className="text-2xl font-mono font-bold text-emerald-400 mt-2 mb-1">₹95,000 <span className="text-xs text-muted font-normal">/ month</span></div>
+              <div className="text-2xl font-mono font-bold text-[var(--ok)] mt-2 mb-1">₹95,000 <span className="text-xs text-muted font-normal">/ month</span></div>
               <p className="text-xs text-muted mt-2">Comprehensive hiring automation for scaling venture-backed corporations and high-volume talent platforms.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>Up to 1,500 candidate repository audits/mo</li>
@@ -248,7 +253,7 @@ export default function HiringAutomationPage() {
           <div className="card p-6 bg-card border border-line flex flex-col justify-between">
             <div>
               <span className="font-mono text-xs text-muted uppercase">Venture Studio Custom</span>
-              <div className="text-2xl font-mono font-bold text-white mt-2 mb-1">Custom Scope</div>
+              <div className="text-2xl font-mono font-bold text-[var(--text-primary)] mt-2 mb-1">Custom Scope</div>
               <p className="text-xs text-muted mt-2">Tailored engineering recruitment architectures combined with direct talent pipeline access from DBERT Labs.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>Custom repository code heuristic evaluation</li>
@@ -276,17 +281,17 @@ export default function HiringAutomationPage() {
         <h2 className="section-title mb-4">Explore Complementary DBERT Platforms</h2>
         <div className="grid gap-4 md:grid-cols-3">
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Intern Management System</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Intern Management System</h3>
             <p className="text-xs text-muted mb-3">Manage hired technical apprentices, monitor daily sprint commits, and streamline review mentorship.</p>
             <Link href="/ai-solutions/products/intern-management-system" className="accent-link text-xs">View Intern Portal &rarr;</Link>
           </div>
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Certificate Verification API</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Certificate Verification API</h3>
             <p className="text-xs text-muted mb-3">Cryptographically authenticate candidate graduation diplomas and recommendation letters in real time.</p>
             <Link href="/ai-solutions/products/certificate-verification-api" className="accent-link text-xs">View Verification API &rarr;</Link>
           </div>
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Document AI Extraction</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Document AI Extraction</h3>
             <p className="text-xs text-muted mb-3">Convert unstructured PDF candidate portfolios and financial contracts into strict JSON schemas.</p>
             <Link href="/ai-solutions/products/document-ai" className="accent-link text-xs">View Document AI &rarr;</Link>
           </div>

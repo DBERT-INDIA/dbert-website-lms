@@ -1,0 +1,91 @@
+---
+title: "How to Implement Reciprocal Rank Fusion (RRF) in Python for Hybrid RAG (2026–2027 Guide)"
+desc: "Step-by-step Python implementation of Reciprocal Rank Fusion (RRF) for combining BM25 lexical search and dense vector embeddings in production RAG pipelines."
+readTime: "7 min read"
+date: "2026-12-10"
+author: "DBERT AI Engineering Lab"
+authorRole: "Applied RAG & Search Systems"
+authorBio: "Building production hybrid retrieval, vector search, and multi-agent architectures at DBERT Labs."
+tags: ["Reciprocal Rank Fusion", "RRF Python", "Hybrid RAG", "BM25", "Vector Search"]
+faqs:
+  - question: "What is the standard formula for Reciprocal Rank Fusion (RRF)?"
+    answer: "RRF scores each document as the sum of 1 / (k + rank_i) across all retrieval lists, where k is a smoothing constant typically set to 60 and rank_i is the 1-based position in retriever i."
+  - question: "Why use k=60 in Reciprocal Rank Fusion?"
+    answer: "k=60 prevents top-1 outliers from dominating the combined score while still rewarding documents that appear consistently across both sparse (BM25) and dense (vector) retrievers."
+  - question: "Where can I build production Hybrid RAG systems with code reviews?"
+    answer: "Join DBERT's ₹1,999 Technical Incubation Fellowship (dbert.in/enroll/1999) or ₹4,999 Accelerate sprints for 1:1 senior code reviews on live AI Agent and RAG repositories."
+authorType: "staff"
+category: "AI & Engineering"
+categorySlug: "ai-engineering"
+domain: "ai-agent-development"
+---
+
+Hybrid retrieval—combining **dense semantic embeddings** (e.g., `text-embedding-3-small`, `bge-large`) with **sparse lexical search** (BM25 / PostgreSQL `tsvector`)—consistently outperforms single-retriever RAG pipelines on exact entity names, error codes, and Indian domain terminology. **Reciprocal Rank Fusion (RRF)** merges those ranked lists without requiring score normalization.
+
+## Why RRF Beats Naive Score Averaging
+
+Dense cosine similarity scores (`0.65–0.92`) and BM25 scores (`4.2–38.5`) live on incompatible scales. RRF discards raw scores and fuses **ranks** using:
+
+$$
+\text{RRF}(d) = \sum_{r \in R} \frac{1}{k + \text{rank}_r(d)}
+$$
+
+where $k = 60$ is the standard smoothing constant from Cormack et al.
+
+## Production Python Implementation (Zero External Dependencies)
+
+```python
+from collections import defaultdict
+from typing import Dict, List, Sequence, Tuple
+
+
+def reciprocal_rank_fusion(
+    ranked_lists: Sequence[Sequence[str]],
+    k: int = 60,
+    weights: Sequence[float] | None = None,
+) -> List[Tuple[str, float]]:
+    """
+    Fuse multiple ranked document ID lists using Reciprocal Rank Fusion.
+
+    Args:
+        ranked_lists: Ordered sequences of document IDs (best first).
+        k: Smoothing constant (default 60).
+        weights: Optional per-retriever weights (default 1.0 each).
+
+    Returns:
+        Sorted list of (doc_id, rrf_score) descending.
+    """
+    if weights is None:
+        weights = [1.0] * len(ranked_lists)
+
+    scores: Dict[str, float] = defaultdict(float)
+    for retriever_idx, doc_ids in enumerate(ranked_lists):
+        w = weights[retriever_idx]
+        for rank, doc_id in enumerate(doc_ids, start=1):
+            scores[doc_id] += w / (k + rank)
+
+    return sorted(scores.items(), key=lambda item: item[1], reverse=True)
+
+
+if __name__ == "__main__":
+    bm25_hits = ["doc_sql_101", "doc_rrf_02", "doc_fastapi_09", "doc_pgvector_04"]
+    dense_hits = ["doc_rrf_02", "doc_pgvector_04", "doc_rag_eval_07", "doc_sql_101"]
+
+    fused = reciprocal_rank_fusion([bm25_hits, dense_hits], k=60)
+    for doc_id, score in fused:
+        print(f"{doc_id}: {score:.6f}")
+```
+
+## Integrating RRF with FastAPI & PostgreSQL (`pgvector` + `tsvector`)
+
+1. Run your `pgvector` cosine query (`LIMIT 25`) and `tsvector` `ts_rank_cd` query (`LIMIT 25`) concurrently with `asyncio.gather`.
+2. Pass both ID lists into `reciprocal_rank_fusion(..., k=60)`.
+3. Take the top 5–8 fused chunks and optionally pass them through a cross-encoder reranker before LLM generation.
+
+## Ship Production AI & RAG Systems with DBERT
+
+Want to build and ship Hybrid RAG, FastAPI, and multi-agent systems with weekly 1:1 senior code reviews?
+
+- **[Enroll in the ₹1,999 Applied Fellowship](/enroll/1999)** (2 months core, extendable up to 6 months · live GitHub PRs · [Verified Outcomes](/outcomes))
+- **[Explore DBERT Accelerate (₹4,999)](/learners/accelerate)** for intermediate AI & RAG architecture sprints
+- **[Verify Live Credentials](/verify)** or browse [₹0 external AI internships](https://lms.dbert.in/internships)

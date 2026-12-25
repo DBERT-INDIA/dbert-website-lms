@@ -6,6 +6,8 @@ import AudienceDoors, { type Door } from '@/components/ui/AudienceDoors';
 import FAQAccordion from '@/components/ui/FAQAccordion';
 import HandNote from '@/components/ui/HandNote';
 import TrackedLink from '@/components/ui/TrackedLink';
+import PricingBuyerSelector from '@/components/r3-pages/PricingBuyerSelector';
+import { PRE_PAYMENT_CHECKLIST_FAQS } from '@/config/policy.config';
 import { pageMetadata } from '@/lib/seo';
 import s from './pricing.module.css';
 
@@ -32,7 +34,8 @@ export default function PricingPage() {
     {
       question: 'Do you provide formal tax compliance invoicing and vendor documentation for corporate sponsorship?',
       answer: 'Every financial transaction executed with DBERT Labs includes statutory GST compliance invoicing, formal MSME verified vendor onboarding documentation, and electronic expense registers suitable for corporate tuition reimbursement audits and institutional due diligence data rooms.'
-    }
+    },
+    ...PRE_PAYMENT_CHECKLIST_FAQS
   ];
 
   const jsonLd = {
@@ -72,7 +75,7 @@ export default function PricingPage() {
             '@type': 'Offer',
             itemOffered: {
               '@type': 'Course',
-              name: 'DBERT Fellowship (100% Guaranteed Production Internship)',
+              name: 'DBERT Fellowship (100% Live Production Repo Assignment)',
               description: '2-Month (8-Week) production internship program across 11 tracks with weekly 1:1 mentor reviews, live venture GitHub repos, and placement assistance.'
             },
             price: '1999',
@@ -129,7 +132,7 @@ export default function PricingPage() {
 
   const pricingFacts = [
     'transparent flat fee structures · 0 hidden agency margins',
-    '100% unconditional 7-day refund guarantee on learner enrollments',
+    '7-day initial refund window on Fellowship (₹1,999 before sprint/repo/mentor access unlocks), Launchpad (₹7,999), & Accelerate (₹4,999); ₹499 conditional cash-refundable deposit',
     '₹0 cash burn for incubated startups under services-against-equity (2-8%)',
     'flexible monthly installment payment EMIs available at checkout',
     '₹50,000 to ₹5,00,000 non-dilutive compute grants for qualifying ventures',
@@ -149,7 +152,7 @@ export default function PricingPage() {
       kind: 'learner',
       who: 'Track 02 · Learners',
       title: 'Academy & Fellowship',
-      description: 'Transparent flat-rate programs from ₹1,999 with 7-day refund guarantee and 100% Guaranteed Production Internship with Dedicated Placement Assistance across venture codebases.',
+      description: 'Transparent flat-rate programs (₹499 deposit track, ₹1,999 Fellowship, ₹4,999 Accelerate, ₹7,999 Launchpad — with 7-day initial refund windows before sprint/repo/mentor access unlocks) with Live Production Repo Assignment & Dedicated Placement Assistance.',
       ctaLabel: 'Explore Course Tiers',
       href: '/learners',
     },
@@ -217,7 +220,8 @@ export default function PricingPage() {
       {/* ══════════ SECTION 3: COMMERCIAL PATHWAYS ══════════ */}
       <section className="subpage-section">
         <div className="wrap">
-          <div className="section-head-sub">
+          <PricingBuyerSelector />
+          <div className="section-head-sub" style={{ marginTop: '48px' }}>
             <div className="doclabel">§ 02 — CHOOSE COMMERCIAL PATHWAY</div>
             <h2>Predictable Unit Economics</h2>
             <p>Select your operational track for complete clarity on deliverables and terms.</p>
@@ -256,7 +260,7 @@ export default function PricingPage() {
           <div className="section-head-sub">
             <div className="doclabel">§ 04 — UPSKILLING ACADEMY TRACKS</div>
             <h2>Industrial Training Program Tracks</h2>
-            <p>Transparent fee schedules with 7-day unconditional refund guarantees.</p>
+            <p>Transparent fee schedules with clear refund policies (<Link href="/refund" className="text-accent underline">7-day window on Launchpad/Accelerate; committed seat on ₹1,999 Fellowship</Link>).</p>
           </div>
           
           <div className={s.tierGrid}>

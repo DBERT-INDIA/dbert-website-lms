@@ -17,37 +17,34 @@ import styles from './aivara.module.css';
 export const metadata = pageMetadata('/cohorts/aivara');
 
 export default function AivaraCohortLandingPage() {
-  const jobPostingLd = {
+  const cohortProgramLd = {
     '@context': 'https://schema.org',
-    '@type': 'JobPosting',
-    title: 'Aivara Technologies Remote Internship Cohort (2026)',
-    description: '<p>A production-level technical internship designed specifically for college students and emerging developers. Build real systems, receive senior engineering code reviews, and secure 100% Guaranteed Production Internship with Dedicated Placement Assistance from anywhere in India.</p><p><strong>Tracks:</strong> AI Agent Development, Full Stack Web Development, Python Automation, Data Analytics, and Machine Learning.</p><p><strong>Requirements:</strong> Laptop with internet connection, commitment of 10 hours per week, foundational programming knowledge.</p>',
-    datePosted: '2026-10-01T00:00:00+05:30',
-    validThrough: '2027-06-30T23:59:59+05:30',
-    employmentType: 'INTERN',
-    workHours: '10 hours per week (Flexible)',
-    educationRequirements: 'College Students (B.Tech, BCA, MCA, B.Sc, Diploma) or Recent Graduates',
-    hiringOrganization: {
-      '@type': 'Organization',
+    '@type': ['EducationalOccupationalProgram', 'Course'],
+    name: 'Aivara Technologies Applied Engineering Cohort (2026/2027)',
+    description: '2-month (8-week) applied engineering cohort for college students and emerging developers. Build real production systems with weekly mentor code reviews and structured placement support across India.',
+    educationalProgramMode: 'online',
+    timeToComplete: 'P8W',
+    provider: {
+      '@type': 'EducationalOrganization',
       name: 'Aivara Technologies & DBERT Labs',
       sameAs: 'https://dbert.in',
       logo: 'https://dbert.in/images/dbert_seal.png',
     },
-    jobLocationType: 'TELECOMMUTE',
-    applicantLocationRequirements: {
-      '@type': 'Country',
-      name: 'IN',
+    offers: {
+      '@type': 'Offer',
+      price: 1999,
+      priceCurrency: 'INR',
+      url: 'https://dbert.in/enroll/1999',
     },
-    directApply: true,
   };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jobPostingLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(cohortProgramLd) }}
       />
-      <CohortBanner deadlineDate="October 15, 2026 — Applications Open" />
+      <CohortBanner deadlineDate="2026/2027 Cohort — Applications Open" />
 
       <div className="container pad-block">
         {/* Header / Hero Section */}
@@ -57,7 +54,7 @@ export default function AivaraCohortLandingPage() {
           </div>
           <h1>Aivara Technologies Remote Internship Cohort</h1>
           <p className={styles.heroLede}>
-            A production-level technical internship designed specifically for college students and emerging developers. Build real systems, receive senior engineering code reviews, and secure 100% Guaranteed Production Internship with Dedicated Placement Assistance from anywhere in India.
+            A production-level applied engineering internship sprint for college students and emerging developers. Build real systems, receive senior engineering code reviews, and get verified placement support from anywhere in India.
           </p>
 
           {/* Expandable Application Form Section */}
@@ -92,11 +89,11 @@ export default function AivaraCohortLandingPage() {
             </p>
           </div>
 
-          {/* 3. Guaranteed Production Internship */}
+          {/* 3. Live Production Repo Assignment */}
           <div className={styles.highlightCard}>
             <span className="icon-chip"><Briefcase size={18} aria-hidden="true" /></span>
-            <span className={styles.tagBadge}>GUARANTEED PRODUCTION INTERNSHIP</span>
-            <h3>100% Guaranteed Production Internship with Dedicated Placement Assistance</h3>
+            <span className={styles.tagBadge}>LIVE PRODUCTION REPO SPRINT</span>
+            <h3>Live Production Repo Assignment & Dedicated Placement Support</h3>
             <p>
               Direct deployment across DBERT portfolio ventures (Gayatri AI, Alkame, Aivara) or verified corporate hiring partners upon sprint completion.
             </p>

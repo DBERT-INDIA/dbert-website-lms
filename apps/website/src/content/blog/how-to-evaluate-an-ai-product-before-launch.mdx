@@ -1,0 +1,77 @@
+---
+title: "How to Evaluate an AI Product Before Launch: A Technical Framework"
+desc: "Move beyond demos. Learn a rigorous, step-by-step framework to evaluate AI product readiness, manage technical trade-offs, and ensure production stability."
+readTime: "8 min read"
+date: "2026-12-01"
+author: "DBERT Startup Editorial Team"
+authorRole: "Indian technical founders"
+authorBio: "Practical startup guidance from DBERT’s venture studio and engineering ecosystem."
+authorType: "staff"
+category: "Startups & Legal"
+categorySlug: "startups-legal"
+tags: ["AI Development", "Technical Architecture", "Startup Engineering", "Product Strategy"]
+faqs: [{"question": "Why is anecdotal testing insufficient for AI products?", "answer": "Relying on hand-picked examples often masks failures that occur when the system encounters diverse, real-world user inputs."}, {"question": "What is the purpose of a 'Golden Set'?", "answer": "A Golden Set serves as a ground-truth reference containing inputs, expected outputs, and reasoning, allowing you to identify exactly what breaks when you update your system."}, {"question": "How can I prevent my AI from hallucinating or providing incorrect information?", "answer": "Implement guardrails, use a secondary judge model to verify relevance, and design fallback mechanisms that trigger when the system cannot confidently answer a query."}, {"question": "Why is standard application logging inadequate for AI?", "answer": "AI logic is often embedded within model weights and retrieval processes, requiring specialized tracing tools to inspect the full lifecycle of a request."}]
+howToSteps: [{"name": "Establish a Golden Set", "text": "Curate a dataset of representative user queries paired with expected outputs to serve as a baseline for regression testing during system updates.", "url": "https://dbert.in/ai-solutions"}, {"name": "Perform Red Teaming", "text": "Create a list of adversarial inputs, gibberish, and out-of-domain questions to identify system weaknesses and define necessary guardrails.", "url": "https://dbert.in/startups/services/technical"}, {"name": "Secure Data Architecture", "text": "Evaluate how your system handles PII, ensure logs are encrypted, and verify that you have opted out of third-party model training.", "url": "https://dbert.in/blog/how-to-build-privacy-and-security-into-startup-product"}, {"name": "Plan Infrastructure", "text": "Assess your requirements for latency, cost, and accuracy to determine the appropriate cloud and GPU infrastructure for your specific workload.", "url": "https://dbert.in/blog/how-to-plan-cloud-and-gpu-infrastructure-for-startup"}, {"name": "Implement Observability", "text": "Integrate tracing tools to visualize the request lifecycle, including retrieval chunks and raw model outputs, to isolate failure points.", "url": "https://dbert.in/startups/services/technical"}, {"name": "Manage State and Context", "text": "Use a summarization layer to distill conversation history into a concise state object, preventing context window bloat and maintaining focus.", "url": "https://dbert.in/startups/portfolio/gayatri-ai"}]
+editorialVersion: "founder-howto-2026-12-r1"
+---
+
+Evaluating an AI product before launch requires moving away from anecdotal testing. Many technical founders rely on the 'demo trap'—building a RAG pipeline or fine-tuned model that performs well on a few hand-picked examples, only to see it fail when exposed to real-world user inputs.
+
+To evaluate your product effectively, you must treat your model as a component of a larger, fragile system. This guide outlines a systematic engineering approach to stress-test your AI product before it reaches users.
+
+### 1. Establish a 'Golden Set'
+Before deployment, create a 'Golden Set'—a curated dataset of inputs that represent actual user queries. This is not just a list of questions; it is a ground-truth document containing the input, the expected output, and the reasoning behind why that output is correct.
+
+When you change a system prompt, swap a model version, or update your vector database, run your entire system against this set. If your accuracy score drops, you can isolate exactly what broke. Without this, you are flying blind.
+
+### 2. Manage the Latency-Cost-Accuracy Triangle
+Every AI product involves a trade-off between latency, cost, and accuracy. You cannot optimize for all three simultaneously.
+
+*   **Latency:** If your app is a real-time chatbot, delay is a failure. If it is an asynchronous document processor, longer wait times may be acceptable.
+*   **Cost:** Calculate your cost per request. If margins are thin, you may need to move from a frontier model to a smaller, distilled model that you host yourself.
+*   **Accuracy:** This represents your business risk. If you are building a tool where errors have high consequences, your threshold for precision must be absolute.
+
+Evaluate your product by simulating these variables under load. If you have not planned your infrastructure to handle these demands, review our guide on [how to plan cloud and GPU infrastructure for startups](https://dbert.in/blog/how-to-plan-cloud-and-gpu-infrastructure-for-startup).
+
+### 3. Red Team Your Prompts
+Users will not follow your 'happy path.' They will test your bot with gibberish, adversarial prompts, or questions outside your domain. Create a 'Red Team' list of inputs designed to break your system. If your model fails these, you need guardrails. This might involve a secondary 'judge' model that checks output for relevance before it reaches the user, or strict system-level instructions that define the boundaries of the AI's persona.
+
+### 4. Evaluate Data Privacy and Security
+AI products are uniquely vulnerable to data leakage. Before launch, evaluate how your system handles PII. Does your model log user queries? Are those logs encrypted? If you use third-party APIs, are you opting out of data training? For a deep dive into securing your architecture, review our recommendations on [how to build privacy and security into startup product](https://dbert.in/blog/how-to-build-privacy-and-security-into-startup-product).
+
+### 5. Common Failure Modes
+*   **Context Window Bloat:** Adding too much context to your prompt can cause latency spikes and force the model to ignore the beginning of the prompt.
+*   **Retrieval Noise:** In RAG systems, vector search may return irrelevant chunks, causing the model to hallucinate based on bad data.
+*   **Drift:** Performance may degrade silently as user behavior changes or underlying API versions update.
+
+### How DBERT Supports Technical Founders
+Building an AI product is about the plumbing: data pipelines, vector databases, infrastructure, and security layers. At DBERT, we act as an engineering partner for founders moving from prototype to production.
+
+We help you evaluate your technical architecture to ensure it scales without ballooning costs. Whether you are building a custom LLM implementation or a complex RAG pipeline, our team provides the engineering rigor needed to bridge the gap between a prototype and a production-grade system. We have worked with startups like [Gayatri AI](https://dbert.in/startups/portfolio/gayatri-ai) to navigate the complexities of AI implementation. If you are ready to harden your product for launch, explore our [technical services](https://dbert.in/startups/services/technical).
+
+### Operationalizing the Feedback Loop
+Once live, your 'Golden Set' must evolve. Implement a 'Human-in-the-Loop' mechanism where a subset of production outputs is flagged for manual review. Create a dashboard that tracks user feedback (thumbs up/down), correction rates, and latency outliers. If your system struggles with specific categories of queries, use those failures to augment your Golden Set. This creates a cycle where production failures become the training data for your next round of prompt engineering.
+
+### Decision Matrix: Build vs. Buy
+| Feature | Build Internally | Use Managed Service |
+| :--- | :--- | :--- |
+| **Vector Database** | Unique, high-scale latency requirements. | Rapid deployment and standard search. |
+| **Model Hosting** | Strict data residency requirements. | Iterating quickly with frontier models. |
+| **Guardrails** | Highly specific, domain-restricted compliance. | Standard PII masking and toxicity filtering. |
+
+For those navigating these architectural choices, our [technical services](https://dbert.in/startups/services/technical) provide the necessary guidance to prevent over-engineering your stack. To discuss your specific roadmap, explore our [AI solutions](https://dbert.in/ai-solutions).
+
+### 6. Managing State and Contextual Continuity
+In production, your AI product rarely exists in a vacuum. Users expect the system to remember previous turns in a conversation or maintain awareness of their specific account settings. Managing this state is a common point of failure. If your system relies on session-based memory, you must ensure that the context window is managed dynamically. Avoid the temptation to dump the entire conversation history into every prompt; instead, implement a summarization layer that distills past interactions into a concise state object. This keeps your prompts lean and prevents the model from losing focus on the current task. Test your state management by simulating multi-turn dialogues where the user intentionally introduces contradictory information to see if the system maintains its integrity or succumbs to the most recent input.
+
+### 7. Implementing Observability and Tracing
+You cannot fix what you cannot see. Standard application logging is insufficient for AI products because the "logic" is often hidden within the model’s weights and the retrieval process. Integrate tracing tools that allow you to inspect the entire lifecycle of a request: the initial user query, the specific chunks retrieved from your vector database, the final prompt sent to the model, and the raw output received. By visualizing this chain, you can identify whether a failure originated in the retrieval phase—such as fetching irrelevant documents—or in the generation phase, where the model failed to synthesize the provided information correctly. This granular visibility is essential for debugging non-deterministic behavior.
+
+### 8. Designing for Graceful Degradation
+Even the most robust systems will encounter inputs that fall outside their operational capabilities. Rather than allowing the model to hallucinate or provide a generic, unhelpful response, design your system to recognize its own limitations. Implement a "fallback" mechanism that triggers when the model’s confidence score is low or when the retrieval process fails to find a high-quality match. In these instances, the system should be programmed to provide a transparent response, such as directing the user to a human support agent or suggesting a rephrased query. This approach protects the user experience and prevents the erosion of trust that occurs when a product confidently provides incorrect information.
+
+### 9. Version Control for Prompts and Data
+Treat your prompts and retrieval configurations with the same rigor as your application code. Use a version control system to track changes to your system instructions, temperature settings, and embedding models. If a new deployment causes a regression, you must be able to roll back to the previous stable configuration instantly. Furthermore, maintain a clear mapping between your Golden Set versions and your prompt versions. This allows you to perform "regression testing" on historical data whenever you introduce a new feature, ensuring that improvements in one area do not inadvertently break functionality in another.
+
+### 10. Managing Dependency Volatility
+Your AI product is built on a stack of external dependencies, including model APIs, embedding providers, and vector database services. These services can update their underlying models or change their API behavior without notice, which can lead to silent performance degradation. To mitigate this, implement a "circuit breaker" pattern in your architecture. If an external API begins returning errors or latency spikes beyond your defined thresholds, your system should automatically switch to a secondary provider or a cached response. By decoupling your core logic from the specific implementation of your dependencies, you build a more resilient product that can withstand the inherent instability of the rapidly evolving AI ecosystem.

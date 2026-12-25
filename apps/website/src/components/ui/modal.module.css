@@ -12,7 +12,7 @@
 .backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(5, 8, 17, 0.85);
+  background: var(--surface-scrim);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -24,13 +24,13 @@
 }
 
 .box {
-  background: var(--surface-card, #090E1A);
-  border: 1px solid var(--border-subtle, rgba(0, 242, 254, 0.16));
+  background: var(--surface-card);
+  border: 1px solid var(--border-strong);
   border-radius: 16px;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+  box-shadow: var(--elev-panel);
   padding: 28px 24px;
   position: relative;
-  color: var(--text-primary, #E8F4FF);
+  color: var(--text-primary);
   animation: scaleUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   max-height: 88dvh;
   overflow-y: auto;
@@ -53,9 +53,9 @@
   min-width: 44px;
   min-height: 44px;
   border-radius: 50%;
-  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text-muted, #94A3B8);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-tint);
+  color: var(--text-muted);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -64,8 +64,8 @@
 }
 
 .closeBtn:hover {
-  background: rgba(255, 255, 255, 0.15);
-  color: var(--text-primary, #FFFFFF);
+  background: var(--surface-tint-hover);
+  color: var(--text-primary);
   transform: scale(1.05);
 }
 

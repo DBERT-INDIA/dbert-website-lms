@@ -41,14 +41,14 @@
 
 .tabItem:hover {
   color: var(--text);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--surface-tint);
 }
 
 .tabItemActive {
-  color: #fff;
+  color: var(--text-primary);
   background: var(--card);
   border-color: var(--accent);
-  box-shadow: 0 0 12px rgba(0, 210, 255, 0.15);
+  box-shadow: var(--elev-card);
 }
 
 .activeDot {

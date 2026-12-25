@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import DynamicBlogReader from '@/components/blog/DynamicBlogReader';
 
 export const metadata: Metadata = {
-  title: 'Technical Publication | DBERT Engineering Blog',
+  title: 'Technical Publication — Engineering Insights',
   description: 'Verified engineering publication and architectural benchmark from DBERT Labs.',
 };
 

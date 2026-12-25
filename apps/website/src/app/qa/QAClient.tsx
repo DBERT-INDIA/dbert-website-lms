@@ -28,6 +28,7 @@ interface QAClientProps {
 
 const DOMAINS = [
   'All',
+  'Comparisons & College',
   'AI Agent Development',
   'Data Analytics',
   'Full Stack Development',
@@ -93,7 +94,7 @@ export default function QAClient({ initialItems }: QAClientProps) {
               <h3>Looking to Build Production Systems Like These?</h3>
             </div>
             <p>
-              Join the 2-Month Technical Incubation Fellowship for <strong>₹1,999</strong> (Pay ₹1,500 balance if ₹499 caution deposit is paid). Build in public, get mentor reviews, and secure 100% Guaranteed Production Internship with Dedicated Placement Assistance.
+              Join the 2-Month Technical Incubation Fellowship for <strong>₹1,999</strong> (all-inclusive). Build in public, get mentor reviews, and secure Live Production Repo Assignment & Dedicated Placement Support.
             </p>
           </div>
           <div className={s.ctaActions}>
@@ -102,7 +103,7 @@ export default function QAClient({ initialItems }: QAClientProps) {
               className={s.primaryCta}
               onClick={() => trackEvent('qa_banner_enroll_click', { destination: '/enroll/1999' })}
             >
-              <span>Enroll / Pay Balance</span>
+              <span>Enroll in Fellowship (₹1,999)</span>
               <ArrowRight size={16} />
             </Link>
             <Link

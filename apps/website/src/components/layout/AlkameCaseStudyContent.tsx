@@ -1,8 +1,11 @@
 import React from 'react';
+import Link from 'next/link';
 import Image from 'next/image';
 import ContributorCards from '@/components/ui/ContributorCards';
 import ContributorForm from '@/components/ui/ContributorForm';
+import VentureProjectTeamSection from '@/components/ui/VentureProjectTeamSection';
 import AlkameJumpNav from '@/components/ui/AlkameJumpNav';
+import PortfolioInteractiveLab from '@/components/r3-pages/PortfolioInteractiveLab';
 import f from '../ui/forms.module.css';
 import s from './alkame.module.css';
 
@@ -148,6 +151,10 @@ export default function AlkameCaseStudyContent() {
             </div>
           </div>
         </div>
+      </div>
+
+      <div className="container" style={{ marginBottom: '28px' }}>
+        <PortfolioInteractiveLab slug="alkame" />
       </div>
 
       {/* Sticky jump-nav — stays visible while scrolling, highlights the active section */}
@@ -350,6 +357,7 @@ export default function AlkameCaseStudyContent() {
       {/* Contributors — full width, needs the grid space */}
       <div id="team" className={s.teamBand}>
         <div className="container">
+          <VentureProjectTeamSection projectSlug="alkame" projectName="Alkame Markets" />
           <div className={s.teamHeader}>
             <div className="doclabel mb-2">§ 05 — CONTRIBUTING RESEARCH TEAM</div>
             <h2 className={s.teamTitle}>Interns Currently Working on Alkame</h2>
@@ -359,6 +367,25 @@ export default function AlkameCaseStudyContent() {
           </div>
           <ContributorCards projectSlug="alkame" projectName="Alkame" />
           <ContributorForm projectSlug="alkame" projectName="Alkame" />
+        </div>
+      </div>
+
+      {/* Founder & Venture Studio Blogs */}
+      <div className="container" style={{ marginBottom: '2rem' }}>
+        <div className="bento-card" style={{ borderColor: 'rgba(56, 189, 248, 0.3)' }}>
+          <div className="doclabel mb-2">§ 06 — FOUNDER &amp; VENTURE STUDIO DEEP-DIVES</div>
+          <h2 className="card-title">Alkame Inc. Engineering &amp; Founder Stories</h2>
+          <p className="page-lede" style={{ marginBottom: '1rem' }}>
+            Explore how Alkame Inc. and DBERT Venture Studio solved sub-100ms market signal latency, calibrated confidence, and live hiring pipelines.
+          </p>
+          <div className={s.ctaRow}>
+            <Link href="/blog/alkame-founder-story-problem-solution-dbert-2026" className="btn btn-outline">
+              Founding Team Story &rarr;
+            </Link>
+            <Link href="/blog/dbert-venture-studio-alkame-engineering-architecture-2026" className="btn btn-outline">
+              DBERT Venture Studio Architecture &rarr;
+            </Link>
+          </div>
         </div>
       </div>
 

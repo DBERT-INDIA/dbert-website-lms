@@ -129,7 +129,7 @@ export const CORE_FELLOWSHIP_TRACKS: FellowshipTrack[] = [
         roleDescription: 'Orchestrate multi-step LLM task graphs and human-in-the-loop review nodes.',
         cityTag: 'Bengaluru',
         location: 'Bengaluru · Hybrid / Remote',
-        placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+        placement: 'Live Production Repo Assignment & Dedicated Placement Support',
         href: 'https://lms.dbert.in/internships/ai-workflow-automation-intern-bangalore-remote-10',
         tags: ['LangGraph', 'CrewAI', 'Redis', 'Python'],
       },
@@ -138,7 +138,7 @@ export const CORE_FELLOWSHIP_TRACKS: FellowshipTrack[] = [
         roleDescription: 'Design hybrid dense-sparse retrievers and citation validation nodes.',
         cityTag: 'Delhi NCR',
         location: 'Delhi NCR · Remote',
-        placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+        placement: 'Live Production Repo Assignment & Dedicated Placement Support',
         href: 'https://lms.dbert.in/internships/agentic-search-systems-intern-delhi-ncr-remote-11',
         tags: ['RAG', 'pgvector', 'FastAPI'],
       },
@@ -147,7 +147,7 @@ export const CORE_FELLOWSHIP_TRACKS: FellowshipTrack[] = [
         roleDescription: 'Build end-to-end question-answering systems with semantic cache layers.',
         cityTag: 'Remote',
         location: 'Virtual · Anywhere India',
-        placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+        placement: 'Live Production Repo Assignment & Dedicated Placement Support',
         href: 'https://lms.dbert.in/internships/rag-pipeline-engineering-intern-remote-1',
         tags: ['RAG', 'Ollama', 'FastAPI', 'LangGraph'],
       },
@@ -274,7 +274,7 @@ export const CORE_FELLOWSHIP_TRACKS: FellowshipTrack[] = [
         roleDescription: 'Build hybrid retrieval pipelines and citation-backed LLM APIs.',
         cityTag: 'Bengaluru',
         location: 'Bengaluru · Hybrid / Remote',
-        placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+        placement: 'Live Production Repo Assignment & Dedicated Placement Support',
         href: 'https://lms.dbert.in/internships/generative-ai',
         tags: ['RAG', 'pgvector', 'FastAPI', 'vLLM'],
       },
@@ -283,7 +283,7 @@ export const CORE_FELLOWSHIP_TRACKS: FellowshipTrack[] = [
         roleDescription: 'Extract structured records from PDFs using LLM pipelines and validation.',
         cityTag: 'Remote',
         location: 'Virtual · Anywhere India',
-        placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+        placement: 'Live Production Repo Assignment & Dedicated Placement Support',
         href: 'https://lms.dbert.in/internships/rag-pipeline-engineering-intern-remote-1',
         tags: ['Python', 'Embeddings', 'Docker'],
       },
@@ -404,7 +404,7 @@ export const CORE_FELLOWSHIP_TRACKS: FellowshipTrack[] = [
         roleDescription: 'Build reproducible training pipelines and containerized inference APIs.',
         cityTag: 'Bengaluru',
         location: 'Bengaluru · Hybrid / Remote',
-        placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+        placement: 'Live Production Repo Assignment & Dedicated Placement Support',
         href: 'https://lms.dbert.in/internships/machine-learning',
         tags: ['PyTorch', 'MLflow', 'Docker', 'FastAPI'],
       },
@@ -525,7 +525,7 @@ export const CORE_FELLOWSHIP_TRACKS: FellowshipTrack[] = [
         roleDescription: 'Build authenticated web dashboards, APIs, and database migrations.',
         cityTag: 'Remote',
         location: 'Virtual · Anywhere India',
-        placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+        placement: 'Live Production Repo Assignment & Dedicated Placement Support',
         href: 'https://lms.dbert.in/internships/full-stack-development',
         tags: ['Next.js', 'TypeScript', 'PostgreSQL'],
       },
@@ -616,14 +616,14 @@ export const CORE_FELLOWSHIP_TRACKS: FellowshipTrack[] = [
     capstone: {
       title: 'Distributed Automation & E2E Verification Suite',
       description:
-        'Deliver a fault-tolerant Python worker and Playwright verification pipeline with idempotent PostgreSQL/SQLite state tracking for DBERT Portal operations.',
+        'Deliver a fault-tolerant Python worker, Playwright E2E verification suite, and idempotent PostgreSQL/SQLite state sync across DBERT Internship Portal CI tests (DBERT-INDIA/Internshipportal — see merged PR #16 & PR #15) and the live Playwright/Asyncio automation suite in DBERT-INDIA/dbert-website-lms/tree/main/scripts (see PR #2 with 130+ offline pytest checks).',
       status: 'active',
-      ventureName: 'DBERT Internship Portal',
+      ventureName: 'DBERT Internship Portal & Automation Suite',
       repositoryUrl: 'https://github.com/DBERT-INDIA/Internshipportal',
       acceptanceCriteria: [
-        'Zero duplicate records on repeated worker runs (idempotency verified).',
-        'Graceful failure handling with structured logs.',
-        'All automated Playwright checks pass deterministically.',
+        'Zero duplicate records on repeated worker runs (idempotency verified in SQLite/PostgreSQL).',
+        'Graceful failure handling with structured logs and stream/retry safety tests.',
+        'All automated Playwright and pytest CI checks pass deterministically before senior PR merge.',
       ],
     },
     evaluation: [
@@ -638,6 +638,26 @@ export const CORE_FELLOWSHIP_TRACKS: FellowshipTrack[] = [
         answer:
           'Yes. Playwright E2E testing, CI integration, and backend worker verification are core parts of this track.',
       },
+      {
+        question: 'Does the ₹499 Security Deposit Track give the same live repo PR access & 1:1 reviews as the ₹1,999 Fellowship?',
+        answer:
+          'No — DBERT separates the two tracks explicitly. The ₹499 LMS Security Deposit Track covers guided LMS tasks, milestone projects, and internal LMS progression on lms.dbert.in, with Certificate of Completion & performance-based LOR provided to everyone. Direct GitHub Pull Request submissions on DBERT-INDIA/Internshipportal & DBERT-INDIA/dbert-website-lms, weekly 1:1 code reviews by Abhinav Sharma (@ainabhinavsharma), Turnitin credentialing, and guaranteed partner-project placement are included in the ₹1,999 Applied Fellowship at dbert.in/enroll/1999.',
+      },
+      {
+        question: 'Where can I inspect actual merged intern Pull Requests and senior mentor reviews for Python Automation?',
+        answer:
+          'Inspect merged PRs directly on GitHub: DBERT-INDIA/Internshipportal#16 (Kundan Kumhar, CERT-DBERT-2026-FSD-056 — pytest upload stream-rewind safety, reviewed by @ainabhinavsharma), DBERT-INDIA/Internshipportal#15 (Shanu Sri Gowtham, CERT-DBERT-2026-AIML-013 — Flask/API parser fix), Alkameinc/alkame-nifty-50-educational#35 (Gurveer Singh, CERT-DBERT-2026-UIUX-040 — NSE scheduler timezone fix), Gayatri-Education/Gayatri-Demo#17 (Nishant Makwane, CERT-DBERT-2026-DA-044 — parser telemetry), and DBERT-INDIA/dbert-website-lms#2 (Yasharth Poddar, CERT-DBERT-2026-FSD-046 — 130+ offline pytest & CI checks). Live Playwright & Asyncio worker code also lives in DBERT-INDIA/dbert-website-lms/tree/main/scripts.',
+      },
+      {
+        question: 'Is the ₹499 deposit 100% refundable in cash to my bank/UPI after completion?',
+        answer:
+          'Yes — it is 100% refundable in cash to your verified UPI ID / bank account within 7–10 business days of exit audit clearance (max 30 days, zero hidden deductions) upon completing the 2-month ₹499 LMS track cleanly (10 hrs/week, assigned LMS tasks & exit formalities).',
+      },
+      {
+        question: 'Is there a separate ₹299 verification fee on Python Automation?',
+        answer:
+          'No. Standalone ₹299 verification fees have been discontinued (/verify/unlock redirects to /enroll/1999). Turnitin originality checks and official 3-document credential packets are included in full inside the ₹1,999 Applied Fellowship.',
+      },
     ],
     relatedSlugs: ['full-stack-development', 'devops-cloud', 'ai-agent-development'],
     regionalOpportunities: [
@@ -646,7 +666,7 @@ export const CORE_FELLOWSHIP_TRACKS: FellowshipTrack[] = [
         roleDescription: 'Build Playwright E2E suites and async backend data sync workers.',
         cityTag: 'Remote',
         location: 'Virtual · Anywhere India',
-        placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+        placement: 'Live Production Repo Assignment & Dedicated Placement Support',
         href: 'https://lms.dbert.in/internships/python-automation',
         tags: ['Python', 'Playwright', 'Celery', 'Redis'],
       },
@@ -768,7 +788,7 @@ export const CORE_FELLOWSHIP_TRACKS: FellowshipTrack[] = [
         roleDescription: 'Build SQL cohort queries, Pandas ETL scripts, and Metabase dashboards.',
         cityTag: 'Remote',
         location: 'Virtual · Anywhere India',
-        placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+        placement: 'Live Production Repo Assignment & Dedicated Placement Support',
         href: 'https://lms.dbert.in/internships/data-analytics',
         tags: ['SQL', 'Pandas', 'Power BI', 'Metabase'],
       },

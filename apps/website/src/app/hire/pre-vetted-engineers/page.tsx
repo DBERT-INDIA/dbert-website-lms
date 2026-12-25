@@ -5,10 +5,11 @@ import HandNote from '@/components/ui/HandNote';
 import StudioConsole, { type FeedLine } from '@/components/ui/StudioConsole';
 import FactTicker from '@/components/ui/FactTicker';
 import s from '@/app/learners/learners.module.css';
+import liveVerifiedOutcomes from '@/data/live_verified_outcomes.json';
 import { UserCheck, ShieldCheck, Cpu, ArrowRight, CheckCircle2 } from 'lucide-react';
 
 export const metadata = {
-  title: 'Hire Pre-Vetted AI & Full Stack Engineers | DBERT Labs',
+  title: 'Hire Pre-Vetted AI & Full Stack Engineers',
   description: 'Hire pre-vetted AI, Full Stack, and Data engineers evaluated through live code reviews and system architecture benchmarks. Onboard proven tech talent in 48 hours.',
   keywords: ['Hire pre-vetted AI engineers', 'Hire full stack developers India', 'Pre-screened tech talent', 'Remote software engineers', 'Vetted developer platform'],
 };
@@ -129,7 +130,7 @@ export default function HirePreVettedEngineersPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-primary"
-                style={{ background: '#10B981', borderColor: '#10B981', color: '#07090E', fontWeight: 800 }}
+                style={{ background: 'var(--accent)', borderColor: 'var(--accent)', color: 'var(--text-on-accent)', fontWeight: 800 }}
               >
                 ⚡ 1-Tap WhatsApp Talent Concierge &rarr;
               </a>
@@ -234,10 +235,49 @@ export default function HirePreVettedEngineersPage() {
         </div>
       </section>
 
-      {/* ══════════ SECTION 5: CONTACT & DISCOVERY CTA ══════════ */}
+      {/* ══════════ SECTION 5: CONSENTED ECOSYSTEM PARTNERS ══════════ */}
+      <section className="subpage-section">
+        <div className="wrap measure-lg">
+          <div className="section-head-sub">
+            <div className="doclabel">§ 04 — VERIFIED &amp; CONSENTED ECOSYSTEM PARTNERS</div>
+            <h2>Active Consented Venture &amp; Hiring Studios</h2>
+            <p className="body-copy text-muted">
+              Only organizations with explicit public-listing consent (updated {liveVerifiedOutcomes.synced_at_ist}) are showcased below. External employers listed on the{' '}
+              <a href="https://lms.dbert.in/internships" className="text-accent underline">
+                lms.dbert.in/internships
+              </a>{' '}
+              job board are independent third parties and are never implied as endorsement partners without consent.
+            </p>
+          </div>
+          <div className="bento-grid-3 my-6">
+            {liveVerifiedOutcomes.consented_partners.map((partner) => (
+              <div key={partner.id} className="card card-lift p-5">
+                <div className="doclabel text-xs mb-1">CONSENTED PARTNER · ID #{partner.id}</div>
+                <h3 className="card-heading-lg mb-2">{partner.name}</h3>
+                <p className="text-xs text-muted mb-3">
+                  Active sprint/job posts: <strong>{partner.active_posts}</strong> · Applications tracked:{' '}
+                  <strong>{partner.applications_received}</strong>
+                </p>
+                {partner.website && (
+                  <a
+                    href={partner.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-mono text-accent hover:underline"
+                  >
+                    {partner.website.replace(/^https?:\/\//, '')} ↗
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════ SECTION 6: CONTACT & DISCOVERY CTA ══════════ */}
       <section className="subpage-section" id="contact-hiring">
         <div className="wrap measure-sm text-center">
-          <div className="doclabel justify-center mb-2">§ 04 — TALENT DISCOVERY</div>
+          <div className="doclabel justify-center mb-2">§ 05 — TALENT DISCOVERY</div>
           <h2>Scale Your Engineering Team Today</h2>
           <p className="body-copy my-4 text-muted">
             Tell us about your technical requirements and timeline. Receive curated candidate profiles within 24 hours.
@@ -248,7 +288,7 @@ export default function HirePreVettedEngineersPage() {
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-primary btn-lg"
-              style={{ background: '#10B981', borderColor: '#10B981', color: '#07090E', fontWeight: 800 }}
+              style={{ background: 'var(--accent)', borderColor: 'var(--accent)', color: 'var(--text-on-accent)', fontWeight: 800 }}
             >
               ⚡ 1-Tap WhatsApp Talent Concierge &rarr;
             </a>

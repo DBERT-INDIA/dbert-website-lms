@@ -4,7 +4,7 @@ import FellowsClient, { type VerifiedFellowItem } from './FellowsClient';
 import rawFellowsData from '@/data/verified_fellows_showcase.json';
 
 export const metadata: Metadata = {
-  title: 'Verified Fellows & Published Engineering Case Studies | DBERT',
+  title: 'Verified Fellows & Published Engineering Studies',
   description:
     'Explore verified fellows and software engineering scholars from DBERT Technical Incubation. Inspect cryptographic certificate dossiers, authentic LinkedIn profiles, and published open-source articles.',
   keywords: [

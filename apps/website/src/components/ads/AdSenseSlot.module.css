@@ -1,63 +1,69 @@
-/* ═══ ADSENSE SLOT CONTAINER — Option A Dark Foundry ═══
-   Matches #050811 surface tokens, subtle line borders, and monospace labels */
+/* ═══ ADSENSE SLOT CONTAINER — Theme-aware & AdSense Policy Compliant ═══ */
 
 .adContainer {
-  margin: 36px 0;
-  background: var(--card); /* #080C18 */
-  border: 1px solid var(--line); /* #141C2E */
-  border-radius: var(--r-md);
-  padding: 16px 20px;
+  margin: 28px 0;
+  background: var(--surface-card, #0d171b);
+  border: 1px solid var(--border-subtle, #3a4547);
+  border-radius: var(--r-md, 8px);
+  padding: 12px 16px;
   position: relative;
   overflow: hidden;
-  transition: border-color 0.2s;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
-.adContainer:hover {
-  border-color: rgba(0, 242, 254, 0.3);
+.adInArticleContainer {
+  margin: 24px 0;
+  padding: 12px 14px;
+  background: var(--surface-raised, #080e14);
+}
+
+.adCardContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  min-height: 290px;
+  padding: 12px 10px;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
 .adHeader {
+  width: 100%;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
-  margin-bottom: 12px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-subtle, rgba(148, 163, 184, 0.16));
 }
 
 .adTag {
   font-family: var(--font-m);
-  font-size: 0.64rem;
-  letter-spacing: 0.12em;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent);
-  font-weight: 700;
-}
-
-.adPolicy {
-  font-family: var(--font-m);
-  font-size: 0.62rem;
-  letter-spacing: 0.08em;
-  color: var(--text-faint);
-  text-transform: uppercase;
+  color: var(--text-muted, #94A3B8);
+  font-weight: 600;
 }
 
 .adBody {
+  width: 100%;
   min-height: 90px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: rgba(5, 8, 17, 0.6);
-  border-radius: var(--r-sm);
-  padding: 12px;
+  overflow: hidden;
 }
 
-.adNotice {
-  font-family: var(--font-m);
-  font-size: 0.68rem;
-  color: var(--text-faint);
-  text-align: center;
-  margin-top: 8px;
-  letter-spacing: 0.04em;
+.adCardBody {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }

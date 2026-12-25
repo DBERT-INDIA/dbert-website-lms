@@ -1,6 +1,8 @@
+import { PARTNER_CITIES } from './partner_cities.config';
+
 /**
- * Canonical Geo-Targeted Programmatic SEO Taxonomy for DBERT Internships.
- * Covers 9 technical tracks across 18 major Indian technology hubs and college corridors.
+ * Canonical Geo-Targeted Programmatic SEO Taxonomy for DBERT Courses, Internships & Jobs.
+ * Covers all 11 technical tracks across 223 Indian cities (18 primary hubs + 204 Tier-2/Tier-3 cities + Remote).
  */
 
 export interface GeoCityMeta {
@@ -13,9 +15,12 @@ export interface GeoCityMeta {
   postalCode: string;
   techCorridorFocus: string;
   campusEcosystem: string;
+  state?: string;
+  tier?: 'Tier-1' | 'Tier-2' | 'Tier-3';
+  nearbyHub?: string;
 }
 
-export const GEO_CITIES: Record<string, GeoCityMeta> = {
+const PRIMARY_GEO_CITIES: Record<string, GeoCityMeta> = {
   'remote': {
     slug: 'remote',
     name: 'Remote / Work From Home',
@@ -203,18 +208,73 @@ export const GEO_CITIES: Record<string, GeoCityMeta> = {
     techCorridorFocus: 'Focused on Sector 62/125 & Expressway SaaS, GenAI chatbots, high-concurrency Node/FastAPI backends.',
     campusEcosystem: 'Built for JIIT, Amity, Galgotias, GL Bajaj, and AKTU NCR learners aiming at top product teams.'
   },
-  'gurgaon': {
-    slug: 'gurgaon',
-    name: 'Gurgaon',
-    shortName: 'Gurgaon',
+  'gurugram': {
+    slug: 'gurugram',
+    name: 'Gurugram',
+    shortName: 'Gurugram',
     street: 'DLF Cyber City, Sector 24',
     locality: 'Gurugram',
     region: 'Haryana',
     postalCode: '122002',
     techCorridorFocus: 'Calibrated to Cyber City & Udyog Vihar FinTech, logistics BI, AI agent tooling, and enterprise cloud teams.',
-    campusEcosystem: 'Supporting Ashoka, NorthCap, BML Munjal, and Delhi NCR grads with measurable PR & rubric dossiers.'
+    campusEcosystem: 'Supporting Ashoka, NorthCap, BML Munjal, and Delhi NCR grads with measurable PR & rubric dossiers.',
+    state: 'Haryana',
+    tier: 'Tier-1',
+    nearbyHub: 'gurugram',
   },
 };
+
+export const PRIMARY_HUB_CITY_SLUGS: string[] = [
+  'remote',
+  'bengaluru',
+  'delhi-ncr',
+  'mumbai',
+  'pune',
+  'hyderabad',
+  'chennai',
+  'kolkata',
+  'ahmedabad',
+  'jaipur',
+  'lucknow',
+  'chandigarh',
+  'indore',
+  'coimbatore',
+  'kochi',
+  'bhubaneswar',
+  'noida',
+  'gurugram',
+];
+
+export const GEO_CITIES: Record<string, GeoCityMeta> = (() => {
+  const merged: Record<string, GeoCityMeta> = { ...PRIMARY_GEO_CITIES };
+  for (const pc of PARTNER_CITIES) {
+    const existing = merged[pc.slug];
+    if (existing) {
+      merged[pc.slug] = {
+        ...existing,
+        state: pc.state,
+        tier: pc.tier,
+        nearbyHub: pc.nearbyHub,
+      };
+    } else {
+      merged[pc.slug] = {
+        slug: pc.slug,
+        name: pc.name,
+        shortName: pc.name,
+        street: `${pc.name} Tech & Institutional Corridor`,
+        locality: pc.name,
+        region: pc.state,
+        postalCode: '110001',
+        techCorridorFocus: `Aligned with ${pc.name} (${pc.state}) hiring bars across ${pc.industrialFocus} and connected remote squads in ${pc.nearbyHub.replace(/-/g, ' ')}.`,
+        campusEcosystem: `Built for ${pc.name} (${pc.state}) engineering, BCA/MCA, and degree college learners targeting verified remote sprints and national placements.`,
+        state: pc.state,
+        tier: pc.tier,
+        nearbyHub: pc.nearbyHub,
+      };
+    }
+  }
+  return merged;
+})();
 
 export interface GeoRoleMeta {
   slug: string;
@@ -229,77 +289,77 @@ export const GEO_ROLES: Record<string, GeoRoleMeta> = {
     slug: 'full-stack-development',
     title: 'Full Stack Web Development',
     skills: ['Next.js App Router', 'React 19', 'TypeScript', 'Node.js', 'PostgreSQL', 'Tailwind CSS'],
-    placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+    placement: 'Live Production Repo Sprint & Dedicated Placement Support',
     desc: 'Build full-stack web architectures, implement pgvector similarity search, and deploy production microservices with active users.'
   },
   'ai-agent-development': {
     slug: 'ai-agent-development',
     title: 'AI Agent & LLM Systems',
     skills: ['LangGraph', 'CrewAI', 'Ollama', 'vLLM', 'Python', 'FastAPI', 'RAG'],
-    placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+    placement: 'Live Production Repo Sprint & Dedicated Placement Support',
     desc: 'Construct autonomous agent state machines, tool-calling execution loops, and local open-weights foundation model deployments.'
   },
   'data-analytics': {
     slug: 'data-analytics',
     title: 'Data Analytics & Corporate BI',
     skills: ['SQL', 'Python Pandas', 'Power BI', 'Metabase', 'Data Modeling', 'ETL'],
-    placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+    placement: 'Live Production Repo Sprint & Dedicated Placement Support',
     desc: 'Transform raw corporate transaction records into structured analytical databases, variance decompositions, and executive BI dashboards.'
   },
   'python-automation': {
     slug: 'python-automation',
     title: 'Python Automation & Scraping',
     skills: ['Playwright', 'Scrapy', 'Celery', 'Redis', 'Python Async', 'PostgreSQL'],
-    placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+    placement: 'Live Production Repo Sprint & Dedicated Placement Support',
     desc: 'Deploy resilient web extraction pipelines, headless browser testing harnesses, and automated data synchronization workflows.'
   },
   'devops-cloud': {
     slug: 'devops-cloud',
     title: 'DevOps & Cloud Engineering',
     skills: ['Docker', 'Kubernetes', 'AWS EC2', 'GitHub Actions', 'Terraform', 'CI/CD'],
-    placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+    placement: 'Live Production Repo Sprint & Dedicated Placement Support',
     desc: 'Architect containerized clusters, automated CI/CD deployment pipelines, and secure cloud networking environments.'
   },
   'ui-ux-design': {
     slug: 'ui-ux-design',
     title: 'UI/UX Design & Prototyping',
     skills: ['Figma', 'Auto-Layout', 'Design Systems', 'User Research', 'Wireframing'],
-    placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+    placement: 'Live Production Repo Sprint & Dedicated Placement Support',
     desc: 'Design component tokens, user journey flows, and high-fidelity interactive product prototypes for venture applications.'
   },
   'cybersecurity': {
     slug: 'cybersecurity',
     title: 'Cybersecurity & Threat Defense',
     skills: ['OWASP Top 10', 'Wireshark', 'Burp Suite', 'SIEM Logs', 'SOC Analysis', 'Linux'],
-    placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+    placement: 'Live Production Repo Sprint & Dedicated Placement Support',
     desc: 'Audit web applications for injection vulnerabilities, analyze network packet captures, and harden infrastructure against intrusion.'
   },
   'mobile-app-development': {
     slug: 'mobile-app-development',
     title: 'Mobile App Development',
     skills: ['Flutter', 'Dart', 'React Native', 'Mobile APIs', 'Offline SQLite', 'State Management'],
-    placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+    placement: 'Live Production Repo Sprint & Dedicated Placement Support',
     desc: 'Build cross-platform iOS and Android applications connected to cloud backends with offline local caching.'
   },
   'machine-learning': {
     slug: 'machine-learning',
     title: 'Machine Learning & Generative AI',
     skills: ['PyTorch', 'Transformers', 'LoRA / QLoRA', 'LangChain', 'FastAPI', 'RAG'],
-    placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+    placement: 'Live Production Repo Sprint & Dedicated Placement Support',
     desc: 'Fine-tune open-weights LLMs, construct production RAG vector pipelines, and deploy low-latency inference endpoints.'
   },
   'digital-marketing': {
     slug: 'digital-marketing',
     title: 'Digital Marketing & Growth',
     skills: ['Technical SEO', 'Google Analytics 4', 'Meta Ads', 'CRO', 'Content Marketing'],
-    placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+    placement: 'Live Production Repo Sprint & Dedicated Placement Support',
     desc: 'Optimize organic search acquisition, analyze conversion funnels, and manage targeted growth campaigns across digital channels.'
   },
   'generative-ai': {
     slug: 'generative-ai',
     title: 'Generative AI & LLM Systems',
     skills: ['PyTorch', 'Hybrid RAG', 'pgvector', 'vLLM', 'Ollama', 'FastAPI'],
-    placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+    placement: 'Live Production Repo Sprint & Dedicated Placement Support',
     desc: 'Build evaluated LLM applications using document ingestion, hybrid BM25 + vector retrieval, cross-encoder reranking, and streaming inference.'
   }
 };
@@ -341,7 +401,7 @@ export function buildGeoInternshipDescription(roleSlug: string, citySlug: string
     const shorter = `Apply for ${GEO_SHORT_DOMAIN_LABELS[roleSlug] || roleTitle} 2-month internship in ${cityShort}. Ship production client PRs with 1:1 mentor code reviews and verified MSME credentials.`;
     return shorter.length > 155 ? shorter.slice(0, 152).trimEnd() + '...' : shorter;
   }
-  return `${candidate} Guaranteed placement support included.`.slice(0, 155);
+  return `${candidate} Verified placement support included.`.slice(0, 155);
 }
 
 export function buildProgramCityTitle(
@@ -385,6 +445,39 @@ export function buildProgramCityDescription(
   return padded.length > 155 ? padded.slice(0, 155).trimEnd() : padded;
 }
 
+export function buildGeoJobTitle(roleSlug: string, citySlug: string): string {
+  const roleShort = GEO_SHORT_DOMAIN_LABELS[roleSlug] || GEO_ROLES[roleSlug]?.title || 'AI Engineering';
+  const cityShort = GEO_CITIES[citySlug]?.shortName || 'India';
+  const withYear = `${roleShort} Jobs in ${cityShort} (2027)`;
+  if (withYear.length <= 52) return withYear;
+  return `${roleShort} Jobs in ${cityShort}`.slice(0, 52).trim();
+}
+
+export function buildGeoJobDescription(roleSlug: string, citySlug: string): string {
+  const roleTitle = GEO_ROLES[roleSlug]?.title || 'AI & Software Engineering';
+  const cityShort = GEO_CITIES[citySlug]?.shortName || 'India';
+  const candidate = `Explore ${roleTitle} fresher & associate jobs in ${cityShort}. Verified portfolios, Turnitin dossiers, and direct startup referrals via DBERT.`;
+  if (candidate.length >= 140 && candidate.length <= 155) return candidate;
+  if (candidate.length > 155) {
+    return candidate.slice(0, 152).trimEnd() + '...';
+  }
+  return `${candidate} Apply online today.`.slice(0, 155);
+}
+
+export const COHORT_JOB_DATE_POSTED = '2026-12-01T00:00:00+05:30';
+export const COHORT_JOB_VALID_THROUGH = '2027-02-28T23:59:59+05:30';
+
+export function isIndexableTierCity(citySlug: string): boolean {
+  const slug = (citySlug || '').trim().toLowerCase();
+  if (!slug || slug === 'remote' || slug === 'gurgaon') return false;
+  const tier = GEO_CITIES[slug]?.tier;
+  return tier === 'Tier-1' || tier === 'Tier-2';
+}
+
+export function getIndexableGeoCitySlugs(): string[] {
+  return Object.keys(GEO_CITIES).filter((slug) => isIndexableTierCity(slug));
+}
+
 export function getAllGeoInternshipRoutes(): string[] {
   const routes: string[] = [];
   for (const role of Object.keys(GEO_ROLES)) {
@@ -395,9 +488,56 @@ export function getAllGeoInternshipRoutes(): string[] {
   return routes;
 }
 
+export function getIndexableGeoInternshipRoutes(): string[] {
+  const routes: string[] = [];
+  const cities = getIndexableGeoCitySlugs();
+  for (const role of Object.keys(GEO_ROLES)) {
+    for (const city of cities) {
+      routes.push(`/internships/${role}/${city}`);
+    }
+  }
+  return routes;
+}
+
+export function getAllGeoJobRoutes(): string[] {
+  const routes: string[] = [];
+  for (const role of Object.keys(GEO_ROLES)) {
+    for (const city of Object.keys(GEO_CITIES)) {
+      routes.push(`/learners/jobs/${role}/${city}`);
+    }
+  }
+  return routes;
+}
+
+export function getIndexableGeoJobRoutes(): string[] {
+  const routes: string[] = [];
+  const cities = getIndexableGeoCitySlugs();
+  for (const role of Object.keys(GEO_ROLES)) {
+    for (const city of cities) {
+      routes.push(`/learners/jobs/${role}/${city}`);
+    }
+  }
+  return routes;
+}
+
 export function getAllProgramCityRoutes(): string[] {
   const domainSlugs = Object.keys(GEO_SHORT_DOMAIN_LABELS);
   const citySlugs = Object.keys(GEO_CITIES);
+  const prefixes = ['/learners/courses', '/learners/launchpad', '/learners/accelerate'];
+  const routes: string[] = [];
+  for (const prefix of prefixes) {
+    for (const slug of domainSlugs) {
+      for (const city of citySlugs) {
+        routes.push(`${prefix}/${slug}/${city}`);
+      }
+    }
+  }
+  return routes;
+}
+
+export function getIndexableProgramCityRoutes(): string[] {
+  const domainSlugs = Object.keys(GEO_SHORT_DOMAIN_LABELS);
+  const citySlugs = getIndexableGeoCitySlugs();
   const prefixes = ['/learners/courses', '/learners/launchpad', '/learners/accelerate'];
   const routes: string[] = [];
   for (const prefix of prefixes) {

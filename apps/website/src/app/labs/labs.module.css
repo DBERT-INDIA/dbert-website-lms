@@ -24,7 +24,7 @@
 }
 
 .cardItem:hover {
-  border-color: rgba(0, 229, 255, 0.4);
+  border-color: var(--border-accent);
   transform: translateY(-2px);
 }
 
@@ -91,7 +91,7 @@
 
 .preprintAbstract {
   font-size: 0.94rem;
-  color: #cbd5e1;
+  color: var(--text-secondary);
   line-height: 1.75;
 }
 
@@ -138,7 +138,7 @@
 
 .briefAbstract {
   font-size: 0.98rem;
-  color: #cbd5e1;
+  color: var(--text-secondary);
   line-height: 1.75;
   margin-bottom: 14px;
 }

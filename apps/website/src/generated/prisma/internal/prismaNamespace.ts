@@ -407,7 +407,9 @@ export const ModelName = {
   AdminUser: 'AdminUser',
   DemoRequest: 'DemoRequest',
   ProjectContributor: 'ProjectContributor',
-  CohortApplication: 'CohortApplication'
+  CohortApplication: 'CohortApplication',
+  CareerJobApplication: 'CareerJobApplication',
+  InstitutePartnershipInquiry: 'InstitutePartnershipInquiry'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -423,7 +425,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "startupRegistration" | "contactSubmission" | "consultationBooking" | "enrollmentInquiry" | "newsletterSubscriber" | "certificate" | "collaborationRequest" | "adminUser" | "demoRequest" | "projectContributor" | "cohortApplication"
+    modelProps: "startupRegistration" | "contactSubmission" | "consultationBooking" | "enrollmentInquiry" | "newsletterSubscriber" | "certificate" | "collaborationRequest" | "adminUser" | "demoRequest" | "projectContributor" | "cohortApplication" | "careerJobApplication" | "institutePartnershipInquiry"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1241,6 +1243,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CareerJobApplication: {
+      payload: Prisma.$CareerJobApplicationPayload<ExtArgs>
+      fields: Prisma.CareerJobApplicationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CareerJobApplicationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerJobApplicationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CareerJobApplicationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerJobApplicationPayload>
+        }
+        findFirst: {
+          args: Prisma.CareerJobApplicationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerJobApplicationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CareerJobApplicationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerJobApplicationPayload>
+        }
+        findMany: {
+          args: Prisma.CareerJobApplicationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerJobApplicationPayload>[]
+        }
+        create: {
+          args: Prisma.CareerJobApplicationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerJobApplicationPayload>
+        }
+        createMany: {
+          args: Prisma.CareerJobApplicationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CareerJobApplicationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerJobApplicationPayload>[]
+        }
+        delete: {
+          args: Prisma.CareerJobApplicationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerJobApplicationPayload>
+        }
+        update: {
+          args: Prisma.CareerJobApplicationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerJobApplicationPayload>
+        }
+        deleteMany: {
+          args: Prisma.CareerJobApplicationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CareerJobApplicationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CareerJobApplicationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerJobApplicationPayload>[]
+        }
+        upsert: {
+          args: Prisma.CareerJobApplicationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerJobApplicationPayload>
+        }
+        aggregate: {
+          args: Prisma.CareerJobApplicationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCareerJobApplication>
+        }
+        groupBy: {
+          args: Prisma.CareerJobApplicationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CareerJobApplicationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CareerJobApplicationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CareerJobApplicationCountAggregateOutputType> | number
+        }
+      }
+    }
+    InstitutePartnershipInquiry: {
+      payload: Prisma.$InstitutePartnershipInquiryPayload<ExtArgs>
+      fields: Prisma.InstitutePartnershipInquiryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.InstitutePartnershipInquiryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InstitutePartnershipInquiryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.InstitutePartnershipInquiryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InstitutePartnershipInquiryPayload>
+        }
+        findFirst: {
+          args: Prisma.InstitutePartnershipInquiryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InstitutePartnershipInquiryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.InstitutePartnershipInquiryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InstitutePartnershipInquiryPayload>
+        }
+        findMany: {
+          args: Prisma.InstitutePartnershipInquiryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InstitutePartnershipInquiryPayload>[]
+        }
+        create: {
+          args: Prisma.InstitutePartnershipInquiryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InstitutePartnershipInquiryPayload>
+        }
+        createMany: {
+          args: Prisma.InstitutePartnershipInquiryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.InstitutePartnershipInquiryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InstitutePartnershipInquiryPayload>[]
+        }
+        delete: {
+          args: Prisma.InstitutePartnershipInquiryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InstitutePartnershipInquiryPayload>
+        }
+        update: {
+          args: Prisma.InstitutePartnershipInquiryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InstitutePartnershipInquiryPayload>
+        }
+        deleteMany: {
+          args: Prisma.InstitutePartnershipInquiryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.InstitutePartnershipInquiryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.InstitutePartnershipInquiryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InstitutePartnershipInquiryPayload>[]
+        }
+        upsert: {
+          args: Prisma.InstitutePartnershipInquiryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InstitutePartnershipInquiryPayload>
+        }
+        aggregate: {
+          args: Prisma.InstitutePartnershipInquiryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateInstitutePartnershipInquiry>
+        }
+        groupBy: {
+          args: Prisma.InstitutePartnershipInquiryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InstitutePartnershipInquiryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.InstitutePartnershipInquiryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InstitutePartnershipInquiryCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1481,12 +1631,103 @@ export const CohortApplicationScalarFieldEnum = {
 export type CohortApplicationScalarFieldEnum = (typeof CohortApplicationScalarFieldEnum)[keyof typeof CohortApplicationScalarFieldEnum]
 
 
+export const CareerJobApplicationScalarFieldEnum = {
+  id: 'id',
+  referenceCode: 'referenceCode',
+  jobRole: 'jobRole',
+  jobCode: 'jobCode',
+  fullName: 'fullName',
+  email: 'email',
+  phone: 'phone',
+  city: 'city',
+  state: 'state',
+  regionalLanguages: 'regionalLanguages',
+  otherLanguage: 'otherLanguage',
+  monthsExperience: 'monthsExperience',
+  experienceFlag: 'experienceFlag',
+  hasLaptopWifi: 'hasLaptopWifi',
+  flexibleShiftReady: 'flexibleShiftReady',
+  expectedSalary: 'expectedSalary',
+  noticePeriod: 'noticePeriod',
+  pitchResponse: 'pitchResponse',
+  ctaSource: 'ctaSource',
+  sourcePage: 'sourcePage',
+  utmSource: 'utmSource',
+  utmMedium: 'utmMedium',
+  utmCampaign: 'utmCampaign',
+  cvFileName: 'cvFileName',
+  cvMimeType: 'cvMimeType',
+  cvText: 'cvText',
+  aiStatus: 'aiStatus',
+  aiModelUsed: 'aiModelUsed',
+  aiFitScore: 'aiFitScore',
+  aiFitRating: 'aiFitRating',
+  aiSummary: 'aiSummary',
+  aiStrengths: 'aiStrengths',
+  aiRedFlags: 'aiRedFlags',
+  extractedExperienceMonths: 'extractedExperienceMonths',
+  extractedCompanies: 'extractedCompanies',
+  extractedRoles: 'extractedRoles',
+  extractedSkills: 'extractedSkills',
+  extractedLanguages: 'extractedLanguages',
+  extractedEducation: 'extractedEducation',
+  extractedAchievements: 'extractedAchievements',
+  extractedJson: 'extractedJson',
+  crmStage: 'crmStage',
+  assignedCluster: 'assignedCluster',
+  crmNotes: 'crmNotes',
+  reviewedBy: 'reviewedBy',
+  reviewedAt: 'reviewedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CareerJobApplicationScalarFieldEnum = (typeof CareerJobApplicationScalarFieldEnum)[keyof typeof CareerJobApplicationScalarFieldEnum]
+
+
+export const InstitutePartnershipInquiryScalarFieldEnum = {
+  id: 'id',
+  referenceCode: 'referenceCode',
+  instituteName: 'instituteName',
+  contactName: 'contactName',
+  designation: 'designation',
+  email: 'email',
+  phone: 'phone',
+  city: 'city',
+  state: 'state',
+  instituteType: 'instituteType',
+  studentStrength: 'studentStrength',
+  preferredModel: 'preferredModel',
+  message: 'message',
+  ctaSource: 'ctaSource',
+  utmSource: 'utmSource',
+  utmMedium: 'utmMedium',
+  utmCampaign: 'utmCampaign',
+  crmStage: 'crmStage',
+  crmNotes: 'crmNotes',
+  reviewedBy: 'reviewedBy',
+  reviewedAt: 'reviewedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InstitutePartnershipInquiryScalarFieldEnum = (typeof InstitutePartnershipInquiryScalarFieldEnum)[keyof typeof InstitutePartnershipInquiryScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {
@@ -1503,6 +1744,15 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 
@@ -1557,6 +1807,20 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'Int[]'
  */
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -1735,6 +1999,8 @@ export type GlobalOmitConfig = {
   demoRequest?: Prisma.DemoRequestOmit
   projectContributor?: Prisma.ProjectContributorOmit
   cohortApplication?: Prisma.CohortApplicationOmit
+  careerJobApplication?: Prisma.CareerJobApplicationOmit
+  institutePartnershipInquiry?: Prisma.InstitutePartnershipInquiryOmit
 }
 
 /* Types for Logging */

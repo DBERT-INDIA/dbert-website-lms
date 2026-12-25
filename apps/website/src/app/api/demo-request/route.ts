@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import db from '@/lib/db';
+import { buildDemoRequestTemplate, dispatchWebsiteEmail } from '@/lib/email';
 
 function isValidEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
@@ -46,6 +47,22 @@ export async function POST(request: Request) {
         message: cleanMessage,
       }
     });
+
+    try {
+      const tpl = buildDemoRequestTemplate({
+        name: name.trim(),
+        productName: productName.trim(),
+        requestId: demoReq.id,
+      });
+      await dispatchWebsiteEmail({
+        to: email.trim().toLowerCase(),
+        recipientName: name.trim(),
+        template: tpl,
+        dedupeKey: `website:demo_request:${demoReq.id}`,
+      });
+    } catch (emailErr) {
+      console.warn('[Demo Request Email]', emailErr);
+    }
 
     return NextResponse.json({ success: true, id: demoReq.id }, { status: 201 });
   } catch (err) {

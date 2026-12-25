@@ -202,3 +202,104 @@ model CohortApplication {
   @@index([cohortSlug, status])
   @@index([email])
 }
+
+// ─── Recruitment & Telecalling / Partnership Applications (/about/careers/*) ──
+model CareerJobApplication {
+  id            String @id @default(cuid())
+  referenceCode String @unique // e.g. "DBERT-REC-XXXXXX"
+  jobRole       String // "TELECALLING" | "INSTITUTE_PARTNERSHIP"
+  jobCode       String // "DBERT-JOB-TELE-01" | "DBERT-JOB-PARTNER-01"
+
+  // Candidate Form Inputs
+  fullName           String
+  email              String
+  phone              String // Normalized 10-digit Indian mobile
+  city               String
+  state              String
+  regionalLanguages  String[]
+  otherLanguage      String?
+  monthsExperience   Int
+  experienceFlag     String? // "UNDER_6M" if < 6 months
+  hasLaptopWifi      Boolean  @default(true)
+  flexibleShiftReady Boolean  @default(true)
+  expectedSalary     String
+  noticePeriod       String?
+  pitchResponse      String?  @db.Text
+
+  // Separate CTA & Campaign Attribution
+  ctaSource   String  @default("direct")
+  sourcePage  String?
+  utmSource   String?
+  utmMedium   String?
+  utmCampaign String?
+
+  // Zero-Binary-CV Extracted Text & Gemini AI CRM Profile
+  cvFileName                String?
+  cvMimeType                String?
+  cvText                    String   @db.Text
+  aiStatus                  String   @default("parsed") // "parsed" | "fallback" | "pending"
+  aiModelUsed               String?
+  aiFitScore                Int      @default(0)
+  aiFitRating               String   @default("Moderate Fit") // "Strong Fit" | "Moderate Fit" | "Weak Fit" | "Unscored"
+  aiSummary                 String?  @db.Text
+  aiStrengths               String[]
+  aiRedFlags                String[]
+  extractedExperienceMonths Int?
+  extractedCompanies        String[]
+  extractedRoles            String[]
+  extractedSkills           String[]
+  extractedLanguages        String[]
+  extractedEducation        String?
+  extractedAchievements     String[]
+  extractedJson             Json?
+
+  // CRM Pipeline State
+  crmStage        String    @default("New") // New | Shortlisted | Mock Call | Offer | Hired | Rejected | On Hold
+  assignedCluster String?
+  crmNotes        String?   @db.Text
+  reviewedBy      String?
+  reviewedAt      DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([jobRole, crmStage])
+  @@index([email, jobRole])
+  @@index([phone, jobRole])
+  @@index([aiFitScore])
+  @@index([ctaSource])
+}
+
+// ─── 223-City Institutional Partnership Inquiries (/partnerships) ──
+model InstitutePartnershipInquiry {
+  id              String  @id @default(cuid())
+  referenceCode   String  @unique // e.g. "DBERT-PTR-XXXXXX"
+  instituteName   String
+  contactName     String
+  designation     String
+  email           String
+  phone           String
+  city            String
+  state           String
+  instituteType   String // Engineering College | Degree / Polytechnic | Coaching / Training Center | Skill Academy
+  studentStrength String?
+  preferredModel  String  @default("Authorized Study Center") // Authorized Study Center | Curriculum Licensing | Campus Incubation Hub
+  message         String? @db.Text
+
+  ctaSource   String  @default("partnerships_page")
+  utmSource   String?
+  utmMedium   String?
+  utmCampaign String?
+
+  crmStage   String    @default("New") // New | Proposal Sent | Call Scheduled | MoU Discussion | Partnered | Closed
+  crmNotes   String?   @db.Text
+  reviewedBy String?
+  reviewedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([crmStage])
+  @@index([city, state])
+  @@index([email])
+}

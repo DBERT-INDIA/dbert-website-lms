@@ -28,6 +28,30 @@ export type SeoEntry = {
 
 export const seoConfig: Record<string, SeoEntry> = {
   // ── Core ────────────────────────────────────────────────────────────────
+  '/learners/track-finder': {
+    keyword: 'DBERT track finder',
+    title: '30s Engineering Track Finder — DBERT Programs',
+    description:
+      'Match your coding readiness, weekly hours, and career goals to DBERT Launchpad, Accelerate, or ₹1,999 Fellowship cohort programs in 30s today.',
+  },
+  '/facts': {
+    keyword: 'DBERT verified facts',
+    title: 'DBERT Verified Facts & Fee Transparency Dossier',
+    description:
+      'Review DBERT verified entity facts, MSME Udyam registration, 11 engineering tracks, ₹499 and ₹1,999 fee rules, and verification links today.',
+  },
+  '/ojt': {
+    keyword: '120-hour college OJT',
+    title: '120h College OJT & Engineering Fellowship',
+    description:
+      'Fulfill your 120-hour college OJT requirement with merged GitHub PRs, Turnitin audits, HOD letters, and QR-verified credentials. Apply today.',
+  },
+  '/outcomes': {
+    keyword: 'DBERT outcomes and reviews',
+    title: 'DBERT Outcomes, Reviews & Verified Proof',
+    description:
+      'Inspect audited DBERT outcomes and reviews, merged GitHub pull requests, Turnitin-verified credentials, MSME stats, and fee policies. Verify now.',
+  },
   '/dbert-online': {
     keyword: 'dbert.online',
     title: 'DBERT.online is Now DBERT.in — Domain Migration',
@@ -45,6 +69,12 @@ export const seoConfig: Record<string, SeoEntry> = {
     title: 'Technical Knowledge & Career Q&A Hub',
     description:
       'Explore verified architectural case studies, production AI blueprints, and engineering career advice in our DBERT technical Q&A. Read expert answers now.',
+  },
+  '/faq': {
+    keyword: 'DBERT FAQ and transparency matrix',
+    title: 'Written Transparency Matrix & FAQ — DBERT',
+    description:
+      'Compare ₹0 external openings, §01 ₹499 Guided LMS Cohort, and §03 ₹1,999 Applied Fellowship side by side with MSME UDYAM-UP-29-0109046 verification.',
   },
   '/pricing': {
     keyword: 'DBERT pricing',
@@ -164,21 +194,21 @@ export const seoConfig: Record<string, SeoEntry> = {
   },
   '/startups/portfolio/dhanvee': {
     keyword: 'Dhanvee DBERT fintech case study',
-    title: 'Dhanvee — People-First Fintech & Lending Beta Case Study',
+    title: 'Dhanvee — People-First Fintech Lending Case Study',
     description:
-      'How DBERT co-developed Dhanvee (dhanvee.info / dhanvee.online), a people-first P2P lending beta with an AI credit simulator and 4-track hiring pipeline on DBERT LMS.',
+      'Read this Dhanvee DBERT fintech case study covering our people-first P2P lending beta, AI credit simulator, and 4-track hiring pipeline on LMS.',
   },
   '/startups/services': {
     keyword: 'startup incubation services India',
-    title: 'Startup Incubation Services — What You Get',
+    title: 'Startup Incubation Services India — Equity MVP',
     description:
-      'The startup incubation services DBERT delivers in India: architecture, MVP build, hiring, infrastructure, legal and funding prep. See the full scope.',
+      'Startup incubation services India for founders: production architecture, MVP delivery, hiring, cloud infra, legal and investor prep for equity.',
   },
   '/startups/services/technical': {
     keyword: 'technical co-founder as a service',
-    title: 'Technical Co-Founder as a Service',
+    title: 'Technical Co-Founder as a Service — Equity Build',
     description:
-      'Get a technical co-founder as a service: system architecture, MVP build and senior engineering review, paid in equity rather than cash. See how it works.',
+      'Hire a technical co-founder as a service in India: senior architecture, MVP engineering and code audits paid in equity, not cash fees. Apply now.',
   },
   '/startups/services/equity': {
     keyword: 'equity-based startup services',
@@ -200,9 +230,9 @@ export const seoConfig: Record<string, SeoEntry> = {
   },
   '/startups/services/hiring': {
     keyword: 'startup hiring India engineers',
-    title: 'Hire Vetted AI Engineers for Your Startup',
+    title: 'Hire Vetted AI Engineers in 48h — Zero Markup',
     description:
-      'Hire vetted AI engineers for your startup in India, screened on production work rather than interviews alone. See how DBERT hiring support works.',
+      'Streamline startup hiring India engineers evaluated on production GitHub PRs and Turnitin rubrics, with zero markup and a 14-day trial. Browse talent.',
   },
   '/startups/services/infrastructure': {
     keyword: 'startup cloud infrastructure setup',
@@ -232,9 +262,9 @@ export const seoConfig: Record<string, SeoEntry> = {
   },
   '/ai-solutions/products': {
     keyword: 'AI software products India',
-    title: 'AI Software Products Built in Production',
+    title: 'Enterprise AI Software Products — Self-Hosted VPC',
     description:
-      'Every DBERT product solved a problem inside our own studio before it was sold. Browse the AI software we run in production and deploy for enterprises.',
+      'Deploy enterprise AI software products India built in production: private VPC LLM chat, document OCR parsing, and verification APIs. Request a demo.',
   },
   '/ai-solutions/products/dbert-chat': {
     keyword: 'self-hosted enterprise LLM chat',
@@ -487,9 +517,9 @@ export const seoConfig: Record<string, SeoEntry> = {
   // ── Blog ────────────────────────────────────────────────────────────────
   '/blog': {
     keyword: 'AI engineering blog India',
-    title: 'AI Engineering Blog — Notes From the Studio',
+    title: 'AI Engineering Blog, 2027 Salaries & RAG Guides',
     description:
-      'An AI engineering blog from an Indian venture studio: build logs, career guides and honest write-ups of what worked and what did not. Read the latest.',
+      'Read our AI engineering blog India: production RAG blueprints, FastAPI scaling benchmarks, verified intern case studies, and 2027 tech salary guides.',
   },
 
   // ── Admin (never indexed) ───────────────────────────────────────────────
@@ -532,12 +562,80 @@ export const seoConfig: Record<string, SeoEntry> = {
       'Enterprise AI consulting services specializing in RAG architectures, custom LLM fine-tuning, and automated workflows. Architect your enterprise roadmap.',
   },
 
-  // ── Cohorts ─────────────────────────────────────────────────────────────
+  // ── Cohorts & Partners ──────────────────────────────────────────────────
+  '/partners/educational': {
+    keyword: 'DBERT educational partner program',
+    title: 'Educational Partner Program for Indian Colleges',
+    description:
+      'Join the DBERT educational partner program for NAAC/NBA internship compliance, TPO dashboards, and verified placements. Apply as a campus partner.',
+  },
+  '/partners/educational/business-opportunity': {
+    keyword: 'DBERT educational partner business opportunity',
+    title: 'Partner With DBERT — Campus AI Lab Opportunity',
+    description:
+      'Join the DBERT educational partner business opportunity: Founding 100 fee waiver, Campus AI Cell, NAAC/NBA audit docs & TPO dashboard. Apply today.',
+  },
+  '/remote-internships': {
+    keyword: 'remote internships across India 2027',
+    title: 'Remote Internships Across India — 11 Tech Tracks',
+    description:
+      'Explore remote internships across India 2027 in AI Agents, Full Stack, Data Analytics, DevOps & Cybersecurity with verified portfolios. Apply now.',
+  },
+  '/remote-jobs': {
+    keyword: 'remote tech jobs India 2027',
+    title: 'Remote Tech Jobs in India — 11 Engineering Domains',
+    description:
+      'Discover remote tech jobs India 2027 across AI, Web, Cloud, Data & Security tracks with audited skill rubrics and verified hiring leads. Explore now.',
+  },
   '/cohorts/aivara': {
     keyword: 'Aivara Technologies hiring cohort',
-    title: 'Aivara Technologies Hiring Cohort 2026',
+    title: 'Aivara Technologies Hiring Cohort 2026/2027',
     description:
       'Join the Aivara Technologies hiring cohort with DBERT Labs. Choose from 5 engineering tracks, build production systems, and submit your application today.',
+  },
+  '/about/careers/institutional-partnership-executive': {
+    keyword: 'institutional partnership executive',
+    title: 'Institutional Partnership Executive Careers',
+    description:
+      'Apply for Institutional Partnership Executive roles across 223 cities at DBERT to onboard colleges, MoUs, and training centers today. Apply now.',
+  },
+  '/about/careers/telecalling-executive': {
+    keyword: 'EdTech telecalling counselor',
+    title: 'EdTech Telecalling Executive Jobs (WFH)',
+    description:
+      'Join DBERT as an EdTech telecalling counselor working remotely in regional languages with fixed stipend and enrollment incentives. Apply today.',
+  },
+  '/grievance': {
+    keyword: 'DBERT grievance redressal',
+    title: 'Grievance Redressal & Student Escalation Desk',
+    description:
+      'Submit DBERT grievance redressal tickets directly for 48-hour SLA resolution across enrollments, refunds, and program mentoring. Contact now.',
+  },
+  '/partnerships': {
+    keyword: 'DBERT authorized study center',
+    title: '223-City Institutional Partnerships Hub',
+    description:
+      'Launch a DBERT authorized study center in your city with 9 technical curricula, hosted LMS infrastructure, and verified credentials. Partner now.',
+  },
+  '/partnerships/proposal': {
+    keyword: 'institutional partnership proposal',
+    title: 'Authorized Study Center & MoU Proposal Brief',
+    description:
+      'Review the printable DBERT institutional partnership proposal covering 120-hour credit mapping, hosted LMS tooling, and MoU models. Inspect now.',
+  },
+  '/admin': {
+    keyword: 'DBERT internal admin console',
+    title: 'Admin Operations Console',
+    description:
+      'Restricted DBERT internal admin console for authorized operations coordinators managing cohort enrollments, audits, and workflows. Sign in now.',
+    noindex: true,
+  },
+  '/admin/recruitment': {
+    keyword: 'DBERT recruitment CRM console',
+    title: 'Recruitment & Partnership CRM',
+    description:
+      'Restricted DBERT recruitment CRM console for internal coordinators tracking telecalling candidates and college partnership leads. Sign in now.',
+    noindex: true,
   },
 };
 

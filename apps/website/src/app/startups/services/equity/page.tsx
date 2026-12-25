@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import StepTimeline from '@/components/ui/StepTimeline';
 import FAQAccordion from '@/components/ui/FAQAccordion';
+import EquityCalculatorWidget from '@/components/r3-pages/EquityCalculatorWidget';
 import { pageMetadata } from '@/lib/seo';
 import { Scale, Shield, Timer, Handshake, Cpu, CheckCircle } from 'lucide-react';
 
@@ -112,6 +113,10 @@ export default function EquityServicePage() {
         </div>
       </div>
 
+      <div className="container pb-10">
+        <EquityCalculatorWidget />
+      </div>
+
       {/* Key Metrics Grid (Secondary BG) - Why It Matters */}
       <div className="section-band border-t border-b border-line">
         <div className="container">
@@ -144,7 +149,7 @@ export default function EquityServicePage() {
         </h2>
         <div className="bento-grid-3">
           <div className="bento-card">
-            <h3 className="block-title font-mono text-sm uppercase text-white mb-2">
+            <h3 className="block-title font-mono text-sm uppercase text-[var(--text-primary)] mb-2">
               1. Full-Stack AI MVP Development
             </h3>
             <p className="prose-sm text-muted">
@@ -158,7 +163,7 @@ export default function EquityServicePage() {
           </div>
 
           <div className="bento-card">
-            <h3 className="block-title font-mono text-sm uppercase text-white mb-2">
+            <h3 className="block-title font-mono text-sm uppercase text-[var(--text-primary)] mb-2">
               2. Hardened Legal Protections
             </h3>
             <p className="prose-sm text-muted">
@@ -172,7 +177,7 @@ export default function EquityServicePage() {
           </div>
 
           <div className="bento-card">
-            <h3 className="block-title font-mono text-sm uppercase text-white mb-2">
+            <h3 className="block-title font-mono text-sm uppercase text-[var(--text-primary)] mb-2">
               3. Post-Launch MLOps Scaling
             </h3>
             <p className="prose-sm text-muted">
@@ -197,13 +202,13 @@ export default function EquityServicePage() {
 
         <div className="grid gap-6 md:grid-cols-2 my-4">
           <div className="card p-6 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-2">Codebase Continuity Assurance</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">Codebase Continuity Assurance</h3>
             <p className="text-xs text-muted">
               Every feature is documented within exhaustive Git README logs, architectural ADR diagrams, and structured modular folders. If you later hire full-time internal engineering leads, handoff execution occurs without operational friction.
             </p>
           </div>
           <div className="card p-6 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-2">Milestone Performance Locks</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">Milestone Performance Locks</h3>
             <p className="text-xs text-muted">
               Our equity entitlement remains legally linked to verifiable deployment milestones. You do not cede unreserved equity upfront; our ownership vests precisely as we deploy functional software features to production servers.
             </p>
@@ -223,7 +228,7 @@ export default function EquityServicePage() {
           <div className="card p-6 bg-card border border-line flex flex-col justify-between">
             <div>
               <span className="font-mono text-xs text-muted uppercase">Light MVP Sprint</span>
-              <div className="text-2xl font-mono font-bold text-white mt-2 mb-1">2% &ndash; 4% <span className="text-xs text-muted font-normal">Equity</span></div>
+              <div className="text-2xl font-mono font-bold text-[var(--text-primary)] mt-2 mb-1">2% &ndash; 4% <span className="text-xs text-muted font-normal">Equity</span></div>
               <p className="text-xs text-muted mt-2">Designed for agile AI web applicatons, automated parsing dashboards, and focused RAG search engines.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>60-day concentrated MVP delivery cycle</li>
@@ -235,10 +240,10 @@ export default function EquityServicePage() {
           </div>
 
           <div className="card p-6 bg-card border-2 border-accent relative flex flex-col justify-between">
-            <div className="absolute -top-3 right-4 bg-accent text-zinc-950 font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded">Core Track</div>
+            <div className="absolute -top-3 right-4 bg-[var(--accent)] text-white font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded">Core Track</div>
             <div>
               <span className="font-mono text-xs text-accent uppercase">Full Technical Studio</span>
-              <div className="text-2xl font-mono font-bold text-emerald-400 mt-2 mb-1">5% &ndash; 8% <span className="text-xs text-muted font-normal">Equity</span></div>
+              <div className="text-2xl font-mono font-bold text-[var(--ok)] mt-2 mb-1">5% &ndash; 8% <span className="text-xs text-muted font-normal">Equity</span></div>
               <p className="text-xs text-muted mt-2">Comprehensive 90-day co-development for enterprise SaaS systems and multi-agent industrial automation platforms.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>Dedicated multi-developer engineering squad</li>
@@ -252,7 +257,7 @@ export default function EquityServicePage() {
           <div className="card p-6 bg-card border border-line flex flex-col justify-between">
             <div>
               <span className="font-mono text-xs text-muted uppercase">Hybrid Cash + Equity</span>
-              <div className="text-2xl font-mono font-bold text-white mt-2 mb-1">Custom Scope</div>
+              <div className="text-2xl font-mono font-bold text-[var(--text-primary)] mt-2 mb-1">Custom Scope</div>
               <p className="text-xs text-muted mt-2">Tailored structures combining minor operational cost retainers with reduced equity exposure (1-2%).</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>Preserve cap table equity limits</li>
@@ -291,17 +296,17 @@ export default function EquityServicePage() {
         <h2 className="section-title mb-4">Explore Complementary Venture Services</h2>
         <div className="grid gap-4 md:grid-cols-3">
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Annotated Term Sheets</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Annotated Term Sheets</h3>
             <p className="text-xs text-muted mb-3">Review annotated legal term sheet templates with plain-language clause breakdowns for Indian startup founders.</p>
             <Link href="/startups/services/equity/term-sheets" className="accent-link text-xs">View Term Sheets &rarr;</Link>
           </div>
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Funding Readiness &amp; Grants</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Funding Readiness &amp; Grants</h3>
             <p className="text-xs text-muted mb-3">Access DBERT micro-grants ranging up to ₹5,00,000 to offset server costs and connect with active tech angel networks.</p>
             <Link href="/startups/services/funding" className="accent-link text-xs">View Funding Support &rarr;</Link>
           </div>
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Hiring &amp; Alignment Sprints</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Hiring &amp; Alignment Sprints</h3>
             <p className="text-xs text-muted mb-3">Filter our directory of 1,500+ DBERT learners and execute 15-day technical alignment sprints before making formal team hires.</p>
             <Link href="/startups/services/hiring" className="accent-link text-xs">View Hiring Support &rarr;</Link>
           </div>

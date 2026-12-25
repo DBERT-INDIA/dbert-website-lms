@@ -6,7 +6,7 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  background-color: rgba(5, 8, 22, .92);
+  background-color: var(--surface-nav);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }

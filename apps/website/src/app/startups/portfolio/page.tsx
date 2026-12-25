@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import PortfolioSquadCounter from '@/components/ui/PortfolioSquadCounter';
 import { pageMetadata } from '@/lib/seo';
 import s from '../startups.module.css';
 
@@ -110,6 +111,7 @@ export default function StartupsPortfolioPage() {
                 </div>
 
                 <div className={s.portfolioFoot}>
+                  <PortfolioSquadCounter projectSlug={startup.slug} />
                   <div className={s.metricBar}>
                     <span className={s.metricText}>{startup.metrics}</span>
                   </div>
@@ -125,13 +127,38 @@ export default function StartupsPortfolioPage() {
       <div className="container pad-block">
         <div className="doclabel mb-2">§ 03 — JOIN INCUBATION</div>
         <div className="bento-card callout">
-          <h2 className="card-title">Your Startup Could Be Next</h2>
+          <h2 className="card-title">Build Your Startup With a Pre-Vetted Squad</h2>
           <p className="page-lede">
-            Get direct technical guidance, micro-grants for server hosting, candidate alignment sprints, and services-against-equity MVP co-development.
+            Partner with DBERT Venture Studio for dedicated pre-vetted engineering squads (max 10 per project team), verified production pull requests, server micro-grants, and equity co-development.
           </p>
-          <Link href="/startups/register" className="btn btn-primary btn-lg">Register Your Startup</Link>
+          <Link href="/startups/register" className="btn btn-primary btn-lg">Build Your Startup With a Pre-Vetted Squad &rarr;</Link>
         </div>
       </div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            name: 'DBERT Incubated Venture Portfolio & Pre-Vetted Engineering Squads',
+            url: 'https://dbert.in/startups/portfolio',
+            publisher: {
+              '@type': 'Organization',
+              name: 'DBERT — Digital Blinc Education Research and Technology',
+              url: 'https://dbert.in',
+            },
+            mainEntity: {
+              '@type': 'ItemList',
+              itemListElement: startups.map((st, idx) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                name: st.name,
+                url: `https://dbert.in/startups/portfolio/${st.slug}`,
+              })),
+            },
+          }),
+        }}
+      />
     </div>
   );
 }

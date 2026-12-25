@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
-import path from 'path';
+import { getDbertDataPath, readDbertJsonArray } from '@/lib/data-store';
 
 interface CourseDepositSubmission {
   id: string;
@@ -32,22 +32,14 @@ function resolveAuthoritativeCourseAmount(programType?: string, requestedAmount?
   if (key === 'accelerate') {
     return { programType: 'accelerate', amount: 4999, paymentType: 'accelerate' };
   }
-  if (key === 'fellowship' && Number(requestedAmount) === 1999) {
+  if (key === 'fellowship') {
     return { programType: 'fellowship', amount: 1999, paymentType: 'paid_program' };
   }
-  return { programType: key || 'fellowship_deposit', amount: 499, paymentType: 'deposit' };
+  return { programType: key || 'lms_deposit_499', amount: 499, paymentType: 'deposit' };
 }
 
 function resolveCourseDataFilePath(): string {
-  const dataDir = path.join(process.cwd(), 'data');
-  if (!fs.existsSync(dataDir)) {
-    try {
-      fs.mkdirSync(dataDir, { recursive: true });
-    } catch {
-      // ignore
-    }
-  }
-  return path.join(dataDir, 'course_enrollments_499.json');
+  return getDbertDataPath('course_enrollments_499.json', true);
 }
 
 export async function POST(request: NextRequest) {
@@ -113,16 +105,7 @@ export async function POST(request: NextRequest) {
 
     // Save to persistent storage
     const targetFile = resolveCourseDataFilePath();
-    let existing: CourseDepositSubmission[] = [];
-    if (fs.existsSync(targetFile)) {
-      try {
-        const raw = fs.readFileSync(targetFile, 'utf-8');
-        existing = JSON.parse(raw);
-        if (!Array.isArray(existing)) existing = [];
-      } catch {
-        existing = [];
-      }
-    }
+    const existing = readDbertJsonArray<CourseDepositSubmission>(targetFile);
 
     // Check duplicate UTR
     const duplicate = existing.find(e => e.utrNumber === cleanUtr);

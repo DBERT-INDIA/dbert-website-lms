@@ -1,0 +1,112 @@
+{
+  "full-stack-development": {
+    "remoteWorkflow": "Plan a small web feature, implement it across the interface and service layers, and review the change through a pull request. Keep setup instructions, API behavior, and database changes documented so another developer can reproduce the work.",
+    "portfolioDeliverable": "Show a working web application with a readable repository, responsive interface, API or server-side logic, and a short architecture note. Include a demo link when available and explain one tradeoff you made.",
+    "collaborationPractices": "Share progress through focused commits and pull requests. Include screenshots for interface changes, request review against a concise checklist, and record decisions that affect routes, data shape, or error handling.",
+    "faqs": [
+      { "question": "What should a remote full-stack portfolio demonstrate?", "answer": "It should show a working user flow from interface to service or data layer. Include setup steps, a short architecture explanation, and evidence that the main flow was checked." },
+      { "question": "How can a distributed team review web changes?", "answer": "Use focused pull requests with clear context, screenshots for visual changes, and notes about API or schema effects. Keep review requests small enough to evaluate independently." },
+      { "question": "Which skills are useful for remote full-stack work?", "answer": "The role page lists the core stack for this track. Applicants should be ready to explain how they use those tools to build, test, and document a complete feature." }
+    ]
+  },
+  "ai-agent-development": {
+    "remoteWorkflow": "Build an agent around a defined task, explicit tools, and observable state transitions. Test normal, ambiguous, and failed tool responses, then document how the system limits actions and handles retries.",
+    "portfolioDeliverable": "Present a runnable agent workflow with its tool definitions, sample inputs and outputs, evaluation cases, and a concise record of failure handling. Make clear which behavior is deterministic and which depends on a model response.",
+    "collaborationPractices": "Agree on tool contracts and data schemas before parallel implementation. Share traces or reproducible test cases with reviews, and keep secrets and personal data out of examples and logs.",
+    "faqs": [
+      { "question": "What makes an AI agent project reviewable remotely?", "answer": "A reviewer should be able to run a small example and inspect the agent's tools, state transitions, and final result. Include cases where a tool fails or returns incomplete data." },
+      { "question": "How should agent failures be handled?", "answer": "Define bounded retries and clear fallback behavior for each tool. Record enough context to diagnose a failure without logging secrets or unnecessary personal data." },
+      { "question": "Which skills matter in remote agent development?", "answer": "The domain skills listed on this page form the technical baseline. Practical evidence should show how the agent chooses tools, validates outputs, and behaves when a step fails." }
+    ]
+  },
+  "data-analytics": {
+    "remoteWorkflow": "Start with a written question and a data dictionary, then inspect data quality before building queries or visualizations. Keep assumptions, transformations, and metric definitions visible so collaborators can reproduce the analysis.",
+    "portfolioDeliverable": "Share a reproducible analysis with a clean dataset or safe sample, documented SQL or notebook steps, and a dashboard or concise findings brief. Explain data limitations and how they affect conclusions.",
+    "collaborationPractices": "Use shared definitions for metrics and date ranges. Review queries for correctness and efficiency, annotate charts with their source and filters, and avoid exposing private or identifying records.",
+    "faqs": [
+      { "question": "What belongs in a remote analytics portfolio?", "answer": "Include the question being answered, reproducible transformation steps, and a chart or findings brief. State data limitations and avoid publishing sensitive source records." },
+      { "question": "How should distributed analysts agree on metrics?", "answer": "Write down the metric definition, filters, time window, and source table before comparing results. This makes query reviews and dashboard interpretation more consistent." },
+      { "question": "What should an analyst explain in a project review?", "answer": "Explain how the data was cleaned, why the chosen metric answers the question, and what the evidence cannot establish. Keep the analysis steps available for another person to rerun." }
+    ]
+  },
+  "python-automation": {
+    "remoteWorkflow": "Define the input, expected output, and failure conditions before automating a workflow. Build idempotent steps, add timeouts and structured logs, and test behavior against representative valid and invalid inputs.",
+    "portfolioDeliverable": "Provide a runnable automation with configuration examples, a small test fixture, and clear instructions for safe execution. Show how it handles retries, duplicate inputs, and partial failures.",
+    "collaborationPractices": "Keep environment-specific settings outside source code and document required permissions. Use deterministic fixtures in reviews, and make logs useful for debugging without including credentials or sensitive payloads.",
+    "faqs": [
+      { "question": "How can a remote automation project be evaluated?", "answer": "Provide a repeatable example, test fixtures, and expected outputs. Explain how timeouts, retries, duplicate work, and partial failures are handled." },
+      { "question": "What makes an automation safe to operate?", "answer": "Use bounded retries, explicit permissions, and configuration outside the code. Avoid storing secrets in the repository or writing sensitive input data to logs." },
+      { "question": "Should automation demos use live production data?", "answer": "A demo should use synthetic or approved sample data. Explain how the same workflow would be configured for a real environment without publishing private records." }
+    ]
+  },
+  "devops-cloud": {
+    "remoteWorkflow": "Treat infrastructure changes as reviewable code: describe the target state, isolate environment-specific values, and validate the change before applying it. Document access boundaries, recovery steps, and expected service signals.",
+    "portfolioDeliverable": "Show a reproducible deployment or infrastructure example with a diagram, configuration, validation steps, and a rollback or recovery note. Remove secrets and account-specific identifiers from the published repository.",
+    "collaborationPractices": "Review permission changes and network exposure explicitly. Keep plans and deployment output attached to changes, and coordinate operational work through documented handoffs rather than shared credentials.",
+    "faqs": [
+      { "question": "What should a remote cloud engineering project include?", "answer": "Include the infrastructure or deployment code, a simple architecture diagram, validation steps, and recovery guidance. Remove credentials and private account identifiers before sharing it." },
+      { "question": "How should infrastructure changes be reviewed?", "answer": "Describe the expected state and inspect permission, network, and data-access changes. Reviewers should understand how to validate the change and how to recover if it fails." },
+      { "question": "How can a distributed team handle deployment access?", "answer": "Use individual, scoped access and documented handoffs. Do not share credentials in chat, code, or logs; keep environment-specific values out of the public example." }
+    ]
+  },
+  "ui-ux-design": {
+    "remoteWorkflow": "Translate a user problem into a short research summary, flow, and testable prototype. Share design decisions with engineering through annotated states, interaction details, and accessible component behavior.",
+    "portfolioDeliverable": "Present a case study with the user need, key design decisions, responsive screens, and a prototype or interaction recording. Explain what changed after feedback and how accessibility was considered.",
+    "collaborationPractices": "Use shared design files with named components and clear version notes. Pair visual handoff with interaction states, empty and error states, and keyboard or contrast considerations.",
+    "faqs": [
+      { "question": "What should a remote UI/UX case study show?", "answer": "Show the user problem, the flow and screens you designed, and the reasoning behind key choices. Include a prototype and explain what you changed after feedback." },
+      { "question": "How can designers hand work to a distributed engineering team?", "answer": "Document component behavior, responsive states, and interaction details alongside the visual design. Include empty, loading, and error states where they affect the user flow." },
+      { "question": "How should accessibility appear in a portfolio?", "answer": "Describe keyboard behavior, readable contrast, and clear labels for important interactions. Demonstrate accessible states in the prototype where possible." }
+    ]
+  },
+  "cybersecurity": {
+    "remoteWorkflow": "Work only within an explicitly authorized test scope and use isolated, non-production targets. Record the finding, its impact, and a safe reproduction path, then verify that the proposed fix addresses the underlying cause.",
+    "portfolioDeliverable": "Create a sanitized security report with scope, reproduction steps, evidence that contains no real secrets, severity rationale, and remediation guidance. Use a local lab or approved target for demonstrations.",
+    "collaborationPractices": "Confirm authorization and scope in writing before testing. Share sanitized evidence through approved channels, avoid destructive tests, and coordinate remediation and retesting with the system owner.",
+    "faqs": [
+      { "question": "How can a cybersecurity portfolio demonstrate responsible work?", "answer": "Use an isolated lab or an explicitly authorized target. Document scope and remediation, and remove real credentials, personal data, and sensitive system details from evidence." },
+      { "question": "What should remote security testing avoid?", "answer": "Do not test systems without clear authorization or exceed the approved scope. Avoid destructive actions and coordinate any retest with the system owner." },
+      { "question": "What makes a security finding useful to a team?", "answer": "A useful finding explains impact, gives a safe reproduction path, and recommends a fix. Retesting should confirm the underlying issue is addressed without exposing sensitive data." }
+    ]
+  },
+  "mobile-app-development": {
+    "remoteWorkflow": "Define the key user flow and supported device conditions, then implement and test the experience across relevant screen sizes and connectivity states. Document platform-specific behavior and keep test builds reproducible.",
+    "portfolioDeliverable": "Share a runnable mobile project or demo with screenshots, setup notes, and a short explanation of state management and offline or network behavior. Include the devices or emulators used for validation.",
+    "collaborationPractices": "Attach screen recordings or screenshots to reviews and list the device conditions tested. Coordinate API contracts with backend contributors and document any platform-specific setup steps.",
+    "faqs": [
+      { "question": "What evidence helps review a remote mobile app project?", "answer": "Provide setup instructions, screenshots or a short recording, and the device or emulator conditions tested. Explain the main user flow and how network or offline states behave." },
+      { "question": "How should mobile and backend contributors coordinate?", "answer": "Agree on API request and response shapes early, and document error behavior. A small mock response can keep UI work reviewable while an endpoint is being built." },
+      { "question": "What should a mobile portfolio say about testing?", "answer": "Name the devices or emulators used and describe the states checked. Include a repeatable setup path so a reviewer can inspect the same flow." }
+    ]
+  },
+  "machine-learning": {
+    "remoteWorkflow": "Define the prediction task and evaluation metric before training. Keep data preparation, model configuration, and evaluation separate, and compare against a simple baseline before drawing conclusions.",
+    "portfolioDeliverable": "Provide a reproducible experiment with a safe dataset sample, baseline comparison, evaluation results, and limitations. Include enough configuration and environment notes for another person to rerun it.",
+    "collaborationPractices": "Version datasets or document their source and transformations. Share experiment settings and evaluation splits, and review for leakage, imbalance, and claims that exceed the evidence.",
+    "faqs": [
+      { "question": "What makes a machine learning result reproducible?", "answer": "Document the dataset, transformations, split strategy, model configuration, and evaluation metric. Include a baseline and enough setup detail for another person to rerun the experiment." },
+      { "question": "Why include limitations in a model portfolio?", "answer": "Limitations show where the evaluation may not generalize and which data issues remain. They help readers interpret results without overstating model performance." },
+      { "question": "How can remote collaborators review model quality?", "answer": "Share evaluation code and test splits, and inspect for data leakage or imbalance. Keep experiments small and repeatable so reviewers can validate the reported result." }
+    ]
+  },
+  "digital-marketing": {
+    "remoteWorkflow": "Set a measurable objective and define the audience and conversion event before making campaign changes. Track source, creative, and landing-page versions so collaborators can interpret results consistently.",
+    "portfolioDeliverable": "Present a campaign or organic-growth case study with the objective, audience, measurement setup, changes made, and observed results. Separate measured outcomes from assumptions and protect private account data.",
+    "collaborationPractices": "Use shared naming conventions for campaigns and events. Document experiment dates and changes, verify analytics instrumentation, and share aggregated or anonymized evidence rather than account credentials or personal data.",
+    "faqs": [
+      { "question": "What belongs in a remote marketing portfolio?", "answer": "Describe the objective, audience, measurement setup, and work performed. Distinguish observed results from assumptions and avoid publishing private account data." },
+      { "question": "How should a distributed team measure campaign changes?", "answer": "Agree on event names, attribution rules, and experiment dates before launch. Document creative and landing-page versions so results can be interpreted consistently." },
+      { "question": "Can a portfolio use client analytics screenshots?", "answer": "Only share evidence you are authorized to publish. Prefer aggregated or anonymized results and remove personal data, account identifiers, and confidential campaign details." }
+    ]
+  },
+  "generative-ai": {
+    "remoteWorkflow": "Define the user task, permitted inputs, and quality checks before building a language-model feature. Evaluate representative cases, inspect failure modes, and document data handling and model limitations.",
+    "portfolioDeliverable": "Show a working LLM feature with a clear input/output contract, evaluation examples, and a short safety and limitations note. Keep secrets out of demos and use synthetic or approved sample data.",
+    "collaborationPractices": "Version prompts and evaluation cases alongside code. Review outputs for unsupported claims and sensitive data exposure, and keep model configuration and runtime assumptions documented.",
+    "faqs": [
+      { "question": "What should an LLM project demonstrate?", "answer": "Show the task, input and output contract, and representative evaluation cases. Explain the system's limitations and how it handles unsupported or sensitive content." },
+      { "question": "How should remote teams review prompt changes?", "answer": "Version prompts and compare outputs on a stable evaluation set. Record meaningful behavior changes and review them for quality, safety, and data handling." },
+      { "question": "What data should be used in an LLM demo?", "answer": "Use synthetic or approved sample data and never expose API keys. State what information the feature receives and avoid including personal or confidential records in examples." }
+    ]
+  }
+}

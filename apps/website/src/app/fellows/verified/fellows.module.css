@@ -1,17 +1,17 @@
 /* ── VERIFIED FELLOWS & SOCIAL PROOF SHOWCASE STYLES ── */
 
 .pageWrapper {
-  background-color: #0b1120;
-  color: #f8fafc;
+  background-color: var(--surface-card);
+  color: var(--text-primary);
   min-height: 100vh;
   padding-bottom: 80px;
 }
 
 .heroSection {
-  background: radial-gradient(circle at 50% 20%, rgba(30, 58, 138, 0.25) 0%, rgba(11, 17, 32, 1) 75%);
+  background: var(--hero-glow), var(--surface-base);
   padding: 80px 24px 40px;
   text-align: center;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .heroContent {
@@ -39,14 +39,14 @@
   font-size: clamp(2rem, 4vw, 3.25rem);
   font-weight: 800;
   line-height: 1.15;
-  color: #ffffff;
+  color: var(--text-primary);
   margin-bottom: 18px;
   letter-spacing: -0.02em;
 }
 
 .heroSubtitle {
   font-size: clamp(1rem, 2vw, 1.15rem);
-  color: #94a3b8;
+  color: var(--text-muted);
   line-height: 1.6;
   max-width: 780px;
   margin: 0 auto 36px;
@@ -62,8 +62,8 @@
 }
 
 .statCard {
-  background: rgba(15, 23, 42, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
   border-radius: 12px;
   padding: 18px 12px;
   backdrop-filter: blur(8px);
@@ -78,7 +78,7 @@
 
 .statLabel {
   font-size: 12px;
-  color: #94a3b8;
+  color: var(--text-muted);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -93,8 +93,8 @@
 
 /* Filter Controls */
 .controlsWrapper {
-  background: rgba(15, 23, 42, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
   border-radius: 16px;
   padding: 24px;
   margin-bottom: 36px;
@@ -109,8 +109,8 @@
 .searchInput {
   width: 100%;
   background: rgba(2, 6, 23, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #f8fafc;
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
   padding: 14px 18px 14px 44px;
   border-radius: 10px;
   font-size: 15px;
@@ -142,9 +142,9 @@
 }
 
 .domainFilterBtn {
-  background: rgba(30, 41, 59, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #cbd5e1;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
   padding: 8px 16px;
   border-radius: 8px;
   font-size: 13px;
@@ -155,13 +155,13 @@
 }
 
 .domainFilterBtn:hover {
-  background: rgba(51, 65, 85, 0.8);
-  color: #ffffff;
+  background: var(--surface-card-hover);
+  color: var(--text-primary);
 }
 
 .domainFilterBtnActive {
   background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%) !important;
-  color: #0b1120 !important;
+  color: var(--text-on-accent) !important;
   border-color: #fbbf24 !important;
   font-weight: 700 !important;
 }
@@ -176,8 +176,8 @@
 
 .toggleBtn {
   background: transparent;
-  border: 1px dashed rgba(255, 255, 255, 0.18);
-  color: #94a3b8;
+  border: 1px dashed var(--border-strong);
+  color: var(--text-muted);
   padding: 6px 14px;
   border-radius: 6px;
   font-size: 12px;
@@ -187,7 +187,7 @@
 }
 
 .toggleBtn:hover {
-  color: #f8fafc;
+  color: var(--text-primary);
   border-color: rgba(255, 255, 255, 0.35);
 }
 
@@ -203,7 +203,7 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 24px;
-  color: #94a3b8;
+  color: var(--text-muted);
   font-size: 14px;
 }
 
@@ -216,8 +216,8 @@
 
 /* Fellow Card */
 .fellowCard {
-  background: #0f172a;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
   border-radius: 14px;
   padding: 24px;
   display: flex;
@@ -267,13 +267,13 @@
 .fellowName {
   font-size: 18px;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-primary);
   margin-bottom: 4px;
 }
 
 .fellowCollege {
   font-size: 13px;
-  color: #94a3b8;
+  color: var(--text-muted);
   margin-bottom: 14px;
   display: flex;
   align-items: center;
@@ -282,7 +282,7 @@
 
 .projectBox {
   background: rgba(2, 6, 23, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-subtle);
   border-radius: 8px;
   padding: 12px;
   margin-bottom: 16px;
@@ -299,14 +299,14 @@
 
 .projectName {
   font-size: 13px;
-  color: #cbd5e1;
+  color: var(--text-secondary);
   font-weight: 600;
   line-height: 1.4;
 }
 
 /* Article Feature Card Inside Fellow Card */
 .articleSnippet {
-  background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.9) 100%);
+  background: linear-gradient(135deg, var(--surface-raised) 0%, var(--surface-card) 100%);
   border: 1px solid rgba(16, 185, 129, 0.25);
   border-radius: 8px;
   padding: 12px;
@@ -327,7 +327,7 @@
 .articleSnippetTitle {
   font-size: 12px;
   font-weight: 600;
-  color: #f1f5f9;
+  color: var(--text-primary);
   line-height: 1.4;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -342,12 +342,12 @@
   flex-direction: column;
   gap: 8px;
   padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .btnPrimaryAction {
   background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
-  color: #0b1120;
+  color: var(--text-on-accent);
   font-weight: 700;
   font-size: 12px;
   padding: 10px 14px;
@@ -372,9 +372,9 @@
 }
 
 .btnSocial {
-  background: rgba(30, 41, 59, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #cbd5e1;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
   font-size: 11px;
   font-weight: 600;
   padding: 8px 10px;
@@ -389,12 +389,12 @@
 }
 
 .btnSocial:hover {
-  background: #1e293b;
-  color: #ffffff;
+  background: var(--surface-card);
+  color: var(--text-primary);
 }
 
 .btnLinkedIn {
-  color: #38bdf8;
+  color: var(--accent);
   border-color: rgba(56, 189, 248, 0.25);
 }
 

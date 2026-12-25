@@ -25,7 +25,11 @@ export default function AdminLoginPage() {
       });
 
       if (res.ok) {
-        router.push('/admin/leads');
+        const params = new URLSearchParams(window.location.search);
+        const nextPath = params.get('next');
+        const safeNext =
+          nextPath && nextPath.startsWith('/admin') ? nextPath : '/admin/recruitment';
+        router.push(safeNext);
         router.refresh(); // Ensure the layout picks up the new cookie if needed
       } else {
         const data = await res.json();

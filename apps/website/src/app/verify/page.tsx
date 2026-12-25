@@ -5,9 +5,9 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import s from './verify.module.css';
 import CertificatePreviewFrame from './CertificatePreviewFrame';
+import DossierSlabShowcase from '@/components/r3-pages/DossierSlabShowcase';
 import { trackEvent } from '@/lib/analytics';
 import { getProjectRepoInfo, MENTOR_PROFILE, getIssueYearMonth, type ProjectRepoInfo } from '@/lib/verification';
-import AITrustBanner from '@/components/common/AITrustBanner';
 
 interface VerificationResult {
   certId: string;
@@ -185,8 +185,6 @@ function VerifyFormContent() {
             )}
           </div>
 
-          <AITrustBanner />
-
           {/* PROVISIONAL RECORD / URGENT ACTION BANNER */}
           {result.isProvisional && (
             <div className={s.provisionalActionBanner}>
@@ -228,7 +226,7 @@ function VerifyFormContent() {
                   <div className={s.domainPill}>
                     <span>●</span> {result.domain || 'Engineering'} Incubation Track
                   </div>
-                  <h1 className={s.candidateName}>{result.holderName}</h1>
+                  <h2 className={s.candidateName}>{result.holderName}</h2>
                   <div className={s.institutionRow}>
                     <svg className={`w-4 h-4 ${s.univIcon}`} fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
@@ -245,9 +243,9 @@ function VerifyFormContent() {
                       {result.isProvisional && <span className={s.provisionalLockBadge}>Locked</span>}
                     </span>
                     <span className={s.tileValue}>
-                      {result.score || 84}<span style={{ fontSize: '0.75rem', fontWeight: 500, color: '#94a3b8' }}>/100</span>
+                      {result.score || 84}<span style={{ fontSize: '0.75rem', fontWeight: 500, color: 'var(--text-muted)' }}>/100</span>
                     </span>
-                    <span className={s.tileSub} style={{ color: '#34d399' }}>
+                    <span className={s.tileSub} style={{ color: 'var(--ok)' }}>
                       {result.grade || 'Grade A (Very Good)'}
                     </span>
                   </div>
@@ -257,16 +255,16 @@ function VerifyFormContent() {
                       Program Tenure
                       {result.isProvisional && <span className={s.provisionalLockBadge}>Pending Form</span>}
                     </span>
-                    <span className={s.tileValue} style={{ fontSize: '1rem', color: '#fcd34d' }}>2 Months</span>
-                    <span className={s.tileSub} style={{ color: '#94a3b8' }}>
+                    <span className={s.tileValue} style={{ fontSize: '1rem', color: 'var(--signal)' }}>2 Months</span>
+                    <span className={s.tileSub} style={{ color: 'var(--text-muted)' }}>
                       {result.duration || 'July to September 2026'}
                     </span>
                   </div>
 
                   <div className={`${s.metricTile} ${s.metricTileCyan}`}>
                     <span className={s.tileLabel}>Plagiarism Index</span>
-                    <span className={s.tileValue} style={{ fontSize: '1rem', color: '#38bdf8' }}>&lt; 3.0%</span>
-                    <span className={s.tileSub} style={{ color: '#94a3b8' }}>Turnitin Authenticated</span>
+                    <span className={s.tileValue} style={{ fontSize: '1rem', color: 'var(--accent)' }}>&lt; 3.0%</span>
+                    <span className={s.tileSub} style={{ color: 'var(--text-muted)' }}>Turnitin Authenticated</span>
                   </div>
                 </div>
 
@@ -311,7 +309,7 @@ function VerifyFormContent() {
 
                   <div className={s.metaRow}>
                     <span className={s.metaColLabel}>Permanent Intern ID</span>
-                    <span className={s.codeVal} style={{ color: '#cbd5e1' }}>{result.internId || 'DBERT-INT-KA-6769-001'}</span>
+                    <span className={s.codeVal} style={{ color: 'var(--text-secondary)' }}>{result.internId || 'DBERT-INT-KA-6769-001'}</span>
                   </div>
 
                   <div className={s.metaRow}>
@@ -408,7 +406,7 @@ function VerifyFormContent() {
                         <rect x="3" y="11" width="18" height="11" rx="2" ry="2" strokeWidth="2"/>
                         <path d="M7 11V7a5 5 0 0 1 10 0v4" strokeWidth="2"/>
                       </svg>
-                      <span style={{ color: '#fbbf24', fontWeight: 600 }}>Status: Inactive · Awaiting Project Verification Form</span>
+                      <span style={{ color: 'var(--signal)', fontWeight: 600 }}>Status: Inactive · Awaiting Project Verification Form</span>
                     </>
                   ) : (
                     <>
@@ -565,14 +563,14 @@ function VerifyFormContent() {
             {/* TAB 3: OFFICIAL RECOMMENDATION */}
             {activeTab === 'endorsement' && (
               <div className={s.endorsementCard}>
-                <div style={{ fontFamily: 'var(--font-m)', fontSize: '0.74rem', color: '#38bdf8', fontWeight: 700, textTransform: 'uppercase' }}>
+                <div style={{ fontFamily: 'var(--font-m)', fontSize: '0.74rem', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase' }}>
                   Mentor Endorsement Excerpt
                 </div>
                 <blockquote className={s.endorseQuote}>
                   &ldquo;During the 2-month internship tenure from July to September 2026, {result.holderName} demonstrated exemplary problem-solving skills and technical rigor on the {result.project} core engineering project. The candidate consistently adhered to production engineering standards and exhibits outstanding potential for high-impact analytics and engineering roles.&rdquo;
                 </blockquote>
                 <div className={s.endorseAuthor}>
-                  — <strong style={{ color: '#ffffff' }}>{result.signatory || 'Mr. Abhinav Sharma'}</strong>, Program Head & Project Mentor, DBERT
+                  — <strong style={{ color: 'var(--text-primary)' }}>{result.signatory || 'Mr. Abhinav Sharma'}</strong>, Program Head & Project Mentor, DBERT
                 </div>
 
                 {/* Mentor Profile Feature Card */}
@@ -682,7 +680,7 @@ function VerifyFormContent() {
               DBERT Technical Fellowship & Incubation
             </span>
             <h2 className={s.fellowTitle}>
-              Launch Your Engineering Career with 100% Guaranteed Production Internship with Dedicated Placement Assistance
+              Launch Your Engineering Career with Live Production Repo Assignment & Dedicated Placement Support
             </h2>
             <p className={s.fellowDesc}>
               Skip the uncertain hiring lottery. Follow an elite 60-day incubation pipeline from hands-on engineering training directly into a live production role with DBERT or our ecosystem hiring partners upon completion and verified certification.
@@ -716,9 +714,9 @@ function VerifyFormContent() {
 
               <div className={s.pillarCard}>
                 <div className={`${s.pillarNum} ${s.pillarNumPurple}`}>04</div>
-                <div className={s.pillarTitle}>Guaranteed Internship</div>
+                <div className={s.pillarTitle}>Live Repo Sprint Assignment</div>
                 <p className={s.pillarDesc}>
-                  Guaranteed internship placement working directly on live production repositories with DBERT or partner networks.
+                  Structured sprint assignment working directly on live production repositories with DBERT or partner networks (distinct from unconditional corporate job guarantees).
                 </p>
               </div>
             </div>
@@ -764,13 +762,12 @@ function VerifyFormContent() {
       {/* 4. MANUAL SEARCH FALLBACK VIEW (Only shown if no certid in URL or user clicked verify another) */}
       {showManualSearch && (
         <div className={s.manualSearchSection}>
-          <AITrustBanner />
           <div className="mb-lg center">
             <div className="doclabel justify-center">
               § 01 — CRYPTOGRAPHIC VERIFICATION <span className="rev">rev: 2026.2</span>
             </div>
             <div className="stack-h justify-center align-baseline gap-3 flex-wrap mb-2">
-              <h1>Verify Certificate</h1>
+              <h2>Search Certificate Registry</h2>
             </div>
             <p className="measure-sm">
               Enter a certificate identification key to verify student credentials, academic evaluation rubrics, and project completion statuses.
@@ -778,9 +775,10 @@ function VerifyFormContent() {
           </div>
 
           <div style={{
-            background: 'linear-gradient(135deg, rgba(226, 185, 111, 0.1) 0%, rgba(14, 22, 38, 0.8) 100%)',
-            border: '1px solid rgba(226, 185, 111, 0.3)',
-            borderRadius: '10px',
+            background: 'var(--surface-card)',
+            border: '1px solid var(--border-strong)',
+            borderRadius: 'var(--r-md)',
+            boxShadow: 'var(--elev-card)',
             padding: '14px 20px',
             maxWidth: '620px',
             margin: '0 auto 24px',
@@ -791,8 +789,8 @@ function VerifyFormContent() {
             flexWrap: 'wrap'
           }}>
             <div>
-              <div style={{ color: '#E2B96F', fontWeight: 700, fontSize: '0.85rem' }}>Looking to browse all candidates?</div>
-              <div style={{ color: '#8A9AB5', fontSize: '0.75rem' }}>Browse all 465 registered interns alphabetically by name</div>
+              <div style={{ color: 'var(--text-primary)', fontWeight: 700, fontSize: '0.85rem' }}>Looking to browse all verified candidates?</div>
+              <div style={{ color: 'var(--text-muted)', fontSize: '0.78rem' }}>Explore Verified Pre-Vetted Engineers (Tab 1) &amp; Fellows (Tab 2) ranked by rubric score</div>
             </div>
             <Link
               href="/verify/directory"
@@ -800,18 +798,25 @@ function VerifyFormContent() {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
-                background: '#E2B96F',
-                color: '#0B0F17',
-                fontWeight: 700,
-                fontSize: '0.8rem',
+                background: 'var(--accent)',
+                color: 'var(--text-on-accent)',
+                fontWeight: 600,
+                fontSize: '0.82rem',
                 padding: '8px 16px',
-                borderRadius: '6px',
+                borderRadius: 'var(--r-sm)',
                 textDecoration: 'none'
               }}
             >
-              Browse A–Z Directory &rarr;
+              Browse Score-Ranked Directory &rarr;
             </Link>
           </div>
+
+          <DossierSlabShowcase
+            onSelectCertId={(sampleId) => {
+              setCertId(sampleId);
+              executeVerify(sampleId);
+            }}
+          />
 
           <form className={`card card-lift ${s.formCard}`} onSubmit={handleVerify}>
             <div className={s.fieldGroup}>
@@ -907,7 +912,7 @@ function VerifyFormContent() {
               DBERT Technical Fellowship & Incubation
             </span>
             <h2 className={s.fellowTitle}>
-              Launch Your Engineering Career with 100% Guaranteed Production Internship with Dedicated Placement Assistance
+              Launch Your Engineering Career with Live Production Repo Assignment & Dedicated Placement Support
             </h2>
             <p className={s.fellowDesc}>
               Skip the uncertain hiring lottery. Follow an elite 60-day incubation pipeline from hands-on engineering training directly into a live production role with DBERT or our ecosystem hiring partners upon completion and verified certification.
@@ -940,9 +945,9 @@ function VerifyFormContent() {
 
               <div className={s.pillarCard}>
                 <div className={`${s.pillarNum} ${s.pillarNumPurple}`}>04</div>
-                <div className={s.pillarTitle}>Guaranteed Internship</div>
+                <div className={s.pillarTitle}>Live Repo Sprint Assignment</div>
                 <p className={s.pillarDesc}>
-                  Guaranteed internship placement working directly on live production repositories with DBERT or partner networks.
+                  Structured sprint assignment working directly on live production repositories with DBERT or partner networks (distinct from unconditional corporate job guarantees).
                 </p>
               </div>
             </div>
@@ -975,7 +980,10 @@ export default function CertificateVerifyPage() {
   return (
     <div className="container pad-block">
       <div className={s.shell}>
-        <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '16px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: '20px' }}>
+          <h1 style={{ fontFamily: 'var(--font-serif)', fontWeight: 400, fontSize: 'clamp(1.75rem, 3vw, 2.3rem)', margin: 0, color: 'var(--text-primary)' }}>
+            Verify Certificate
+          </h1>
           <Link
             href="/verify/directory"
             style={{
@@ -983,16 +991,16 @@ export default function CertificateVerifyPage() {
               alignItems: 'center',
               gap: '6px',
               fontSize: '0.84rem',
-              color: '#E2B96F',
-              fontWeight: 700,
+              color: 'var(--accent)',
+              fontWeight: 600,
               textDecoration: 'none',
-              background: 'rgba(226, 185, 111, 0.1)',
-              border: '1px solid rgba(226, 185, 111, 0.3)',
-              padding: '6px 14px',
-              borderRadius: '6px'
+              background: 'var(--accent-soft)',
+              border: '1px solid var(--border-accent)',
+              padding: '7px 14px',
+              borderRadius: 'var(--r-sm)'
             }}
           >
-            Browse Alphabetical Credential Directory &rarr;
+            Browse Score-Ranked Directory &rarr;
           </Link>
         </div>
         <Suspense

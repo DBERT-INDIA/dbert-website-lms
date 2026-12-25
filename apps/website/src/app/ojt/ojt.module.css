@@ -1,0 +1,254 @@
+/* ==========================================================================
+   DBERT Studio Journal — 120h College OJT & Engineering Fellowship (/ojt)
+   Theme-aware across Daylight (default) and Nightlight via globals.css tokens
+   ========================================================================== */
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 48px 24px 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+/* Calm Editorial Hero */
+.hero {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
+  padding: 40px 36px;
+  box-shadow: var(--elev-card);
+}
+
+.eyebrow {
+  font-family: var(--font-m);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+.h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin: 0 0 16px;
+  max-width: 24ch;
+}
+
+.lead {
+  font-family: var(--font-b);
+  font-size: 1.04rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin: 0 0 28px;
+  max-width: 66ch;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border-radius: var(--r-sm);
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.94rem;
+  text-decoration: none;
+  box-shadow: var(--elev-btn-primary);
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.btnPrimary:hover {
+  background: var(--accent-hover);
+}
+
+.btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 18px;
+  border-radius: var(--r-sm);
+  background: var(--surface-base);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-weight: 500;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.btnSecondary:hover {
+  background: var(--surface-card-hover);
+}
+
+.quietLink {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 8px 6px;
+}
+
+.quietLink:hover {
+  color: var(--accent);
+}
+
+/* Section Headers */
+.sectionHead {
+  margin-bottom: 20px;
+}
+
+.sectionLabel {
+  font-family: var(--font-m);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.sectionTitle {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* 2x2 Verification Ledger */
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
+  padding: 24px;
+  box-shadow: var(--elev-card);
+}
+
+.cardIndex {
+  font-family: var(--font-m);
+  font-size: 0.74rem;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.cardTitle {
+  font-family: var(--font-d);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 8px;
+}
+
+.cardBody {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Comparison Table */
+.tableWrap {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
+  overflow-x: auto;
+  box-shadow: var(--elev-card);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  text-align: left;
+}
+
+.table th {
+  padding: 14px 18px;
+  font-family: var(--font-m);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--surface-raised);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.table td {
+  padding: 16px 18px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.trackName {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.feeMono {
+  font-family: var(--font-m);
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+/* Quiet Policy Footnote */
+.footnote {
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 20px 24px;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.footnote a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .page {
+    padding: 28px 16px 64px;
+    gap: 40px;
+  }
+
+  .hero {
+    padding: 26px 20px;
+  }
+
+  .grid2 {
+    grid-template-columns: 1fr;
+  }
+}

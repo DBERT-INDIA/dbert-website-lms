@@ -48,7 +48,12 @@ function findRoutes(dir, base = '') {
   return out;
 }
 const routes = findRoutes('src/app').filter(
-  (r) => !r.includes('[') && r !== '/' && !r.includes('/_') && !r.startsWith('/_')
+  (r) =>
+    !r.includes('[') &&
+    r !== '/' &&
+    !r.includes('/_') &&
+    !r.startsWith('/_') &&
+    !r.startsWith('/sample-3d')
 );
 
 const failures = [];

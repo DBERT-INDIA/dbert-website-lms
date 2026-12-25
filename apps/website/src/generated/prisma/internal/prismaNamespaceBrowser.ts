@@ -61,7 +61,9 @@ export const ModelName = {
   AdminUser: 'AdminUser',
   DemoRequest: 'DemoRequest',
   ProjectContributor: 'ProjectContributor',
-  CohortApplication: 'CohortApplication'
+  CohortApplication: 'CohortApplication',
+  CareerJobApplication: 'CareerJobApplication',
+  InstitutePartnershipInquiry: 'InstitutePartnershipInquiry'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -281,12 +283,103 @@ export const CohortApplicationScalarFieldEnum = {
 export type CohortApplicationScalarFieldEnum = (typeof CohortApplicationScalarFieldEnum)[keyof typeof CohortApplicationScalarFieldEnum]
 
 
+export const CareerJobApplicationScalarFieldEnum = {
+  id: 'id',
+  referenceCode: 'referenceCode',
+  jobRole: 'jobRole',
+  jobCode: 'jobCode',
+  fullName: 'fullName',
+  email: 'email',
+  phone: 'phone',
+  city: 'city',
+  state: 'state',
+  regionalLanguages: 'regionalLanguages',
+  otherLanguage: 'otherLanguage',
+  monthsExperience: 'monthsExperience',
+  experienceFlag: 'experienceFlag',
+  hasLaptopWifi: 'hasLaptopWifi',
+  flexibleShiftReady: 'flexibleShiftReady',
+  expectedSalary: 'expectedSalary',
+  noticePeriod: 'noticePeriod',
+  pitchResponse: 'pitchResponse',
+  ctaSource: 'ctaSource',
+  sourcePage: 'sourcePage',
+  utmSource: 'utmSource',
+  utmMedium: 'utmMedium',
+  utmCampaign: 'utmCampaign',
+  cvFileName: 'cvFileName',
+  cvMimeType: 'cvMimeType',
+  cvText: 'cvText',
+  aiStatus: 'aiStatus',
+  aiModelUsed: 'aiModelUsed',
+  aiFitScore: 'aiFitScore',
+  aiFitRating: 'aiFitRating',
+  aiSummary: 'aiSummary',
+  aiStrengths: 'aiStrengths',
+  aiRedFlags: 'aiRedFlags',
+  extractedExperienceMonths: 'extractedExperienceMonths',
+  extractedCompanies: 'extractedCompanies',
+  extractedRoles: 'extractedRoles',
+  extractedSkills: 'extractedSkills',
+  extractedLanguages: 'extractedLanguages',
+  extractedEducation: 'extractedEducation',
+  extractedAchievements: 'extractedAchievements',
+  extractedJson: 'extractedJson',
+  crmStage: 'crmStage',
+  assignedCluster: 'assignedCluster',
+  crmNotes: 'crmNotes',
+  reviewedBy: 'reviewedBy',
+  reviewedAt: 'reviewedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CareerJobApplicationScalarFieldEnum = (typeof CareerJobApplicationScalarFieldEnum)[keyof typeof CareerJobApplicationScalarFieldEnum]
+
+
+export const InstitutePartnershipInquiryScalarFieldEnum = {
+  id: 'id',
+  referenceCode: 'referenceCode',
+  instituteName: 'instituteName',
+  contactName: 'contactName',
+  designation: 'designation',
+  email: 'email',
+  phone: 'phone',
+  city: 'city',
+  state: 'state',
+  instituteType: 'instituteType',
+  studentStrength: 'studentStrength',
+  preferredModel: 'preferredModel',
+  message: 'message',
+  ctaSource: 'ctaSource',
+  utmSource: 'utmSource',
+  utmMedium: 'utmMedium',
+  utmCampaign: 'utmCampaign',
+  crmStage: 'crmStage',
+  crmNotes: 'crmNotes',
+  reviewedBy: 'reviewedBy',
+  reviewedAt: 'reviewedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InstitutePartnershipInquiryScalarFieldEnum = (typeof InstitutePartnershipInquiryScalarFieldEnum)[keyof typeof InstitutePartnershipInquiryScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {
@@ -303,4 +396,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

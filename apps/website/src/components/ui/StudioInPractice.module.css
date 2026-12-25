@@ -7,30 +7,30 @@
   background: var(--surface-card);
   border: 1px solid var(--border-subtle);
   border-radius: 8px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: var(--elev-card);
+  border: 1px solid var(--border-subtle);
 }
 
 .heading { margin-bottom: 16px; }
 
 .overline {
   display: block;
-  margin-bottom: 8px;
-  color: var(--text-muted);
-  font-family: var(--font-b);
-  font-size: .7rem;
-  font-weight: 600;
-  letter-spacing: .11em;
-  text-transform: uppercase;
+  margin-bottom: 6px;
+  color: var(--accent);
+  font-family: var(--font-m);
+  font-size: .74rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .heading h2 {
   margin: 0;
   font-family: var(--font-d);
-  font-size: clamp(1.2rem, 1.7vw, 1.48rem);
-  font-weight: 650;
+  font-size: clamp(1.2rem, 1.7vw, 1.4rem);
+  font-weight: 500;
   line-height: 1.25;
-  letter-spacing: -.025em;
+  letter-spacing: -.02em;
 }
 
 .steps {

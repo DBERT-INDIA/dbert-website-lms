@@ -3,10 +3,10 @@ import Link from 'next/link';
 import CareerLadder from '@/components/ui/CareerLadder';
 import StudioInPractice from '@/components/ui/StudioInPractice';
 import AudienceDoors, { type Door } from '@/components/ui/AudienceDoors';
-import HandNote from '@/components/ui/HandNote';
-import HandDrawnArrow from '@/components/ui/HandDrawnArrow';
 import PrReviewTerminal from '@/components/ui/PrReviewTerminal';
 import TrackedLink from '@/components/ui/TrackedLink';
+import StarsAmbient from '@/components/home-r3/StarsAmbient';
+import Ladder3DInteractive from '@/components/r3-pages/Ladder3DInteractive';
 import { getFeaturedTracks } from '@/data/courses.config';
 import Faq from '@/components/seo/Faq';
 import s from './learners.module.css';
@@ -16,9 +16,9 @@ export const metadata = pageMetadata('/learners');
 
 const learnerFaqs = [
   {
-    question: 'Does the DBERT Fellowship include 100% Guaranteed Production Internship with Dedicated Placement Assistance?',
+    question: 'Does the DBERT Fellowship include Live Production Repo Assignment & Dedicated Placement Support?',
     answer:
-      'Yes. Unlike attendance-based online certification programs, our 2-Month Applied Fellowship guarantees 100% Guaranteed Production Internship with Dedicated Placement Assistance across internal DBERT portfolio ventures (Gayatri AI, Alkame, Aivara) or verified corporate hiring partners upon successful sprint completion.'
+      'Yes. Unlike attendance-based online certification programs, our 2-Month Applied Fellowship guarantees Live Production Repo Assignment & Dedicated Placement Support across internal DBERT portfolio ventures (Gayatri AI, Alkame, Aivara) or verified corporate hiring partners upon successful sprint completion.'
   },
   {
     question: 'Can I skip Launchpad and apply straight to Accelerate or Fellowship?',
@@ -39,11 +39,6 @@ const learnerFaqs = [
     question: 'Has DBERT migrated from dbert.online to dbert.in?',
     answer:
       'Yes. DBERT has transitioned its primary domain from dbert.online to dbert.in. Please note that dbert.online is not the active platform; all official courses, application portals, and fellowship sprints run through dbert.in and lms.dbert.in.'
-  },
-  {
-    question: 'Are installment plans (EMI) available for Launchpad and Accelerate fee structures?',
-    answer:
-      'Yes. Both DBERT Launchpad (₹7,999) and DBERT Accelerate (₹4,999) support flexible monthly payment installments at checkout, allowing learners to spread program costs across their training iterations.'
   },
 ];
 
@@ -69,7 +64,7 @@ const jsonLd = {
         {
           '@type': 'ListItem',
           position: 3,
-          name: 'DBERT Fellowship (100% Guaranteed Production Internship with Dedicated Placement Assistance)',
+          name: 'DBERT Fellowship (Live Production Repo Assignment & Dedicated Placement Support)',
           url: 'https://dbert.in/learners/fellowship',
         },
         {
@@ -120,10 +115,10 @@ export default function LearnersLandingPage() {
     {
       num: '03',
       tag: 'Experience Track',
-      title: 'DBERT Fellowship (100% Guaranteed Production Internship)',
+      title: 'DBERT Fellowship (Live Production Repo Assignment)',
       price: '₹1,999 / 2 months',
       forText: 'Top-tier graduates from our Accelerate courses are selected through code challenges to work on real client systems.',
-      outcome: 'Earn remote experience letters, contribute directly to live startup products, and receive 100% Guaranteed Production Internship with Dedicated Placement Assistance.',
+      outcome: 'Earn remote experience letters, contribute directly to live startup products, and receive Live Production Repo Assignment & Dedicated Placement Support.',
       ctaText: 'Apply for Fellowship',
       ctaHref: 'https://lms.dbert.in/',
       isFeatured: true
@@ -159,9 +154,9 @@ export default function LearnersLandingPage() {
     },
     {
       kind: 'founder',
-      who: 'Stage 03 · Guaranteed Production Internship',
+      who: 'Stage 03 · Live Production Repo Assignment',
       title: 'Applied AI Fellowship',
-      description: 'Work on live client repositories, secure 100% Guaranteed Production Internship with Dedicated Placement Assistance, and ship code directly into production.',
+      description: 'Work on live client repositories, secure Live Production Repo Assignment & Dedicated Placement Support, and ship code directly into production.',
       ctaLabel: 'Apply on Portal ↗',
       href: 'https://lms.dbert.in/',
     },
@@ -175,7 +170,8 @@ export default function LearnersLandingPage() {
       />
 
       {/* ══════════ SECTION 1: HERO (2-COLUMN GRID) ══════════ */}
-      <section className="section-subpage-hero">
+      <section className="section-subpage-hero" style={{ overflow: 'hidden' }}>
+        <StarsAmbient />
         <div className="hero-glow" aria-hidden="true" />
         <div className="wrap subpage-hero-grid">
           <div>
@@ -186,7 +182,7 @@ export default function LearnersLandingPage() {
               AI career programs built as a progressive engineering ladder
             </h1>
             <p className="intro-copy">
-              Four structured rungs, executed sequentially: your very first validated Python script, a production applied RAG training pipeline, an embedded engineering fellowship with 100% Guaranteed Production Internship with Dedicated Placement Assistance on live venture repositories, and a curated jobs board restricted strictly to verified contributors.
+              Four structured rungs, executed sequentially: your very first validated Python script, a production applied RAG training pipeline, an embedded engineering fellowship with Live Production Repo Assignment & Dedicated Placement Support on live venture repositories, and a curated jobs board restricted strictly to verified contributors.
             </p>
             <div className="stack-h gap-3 mt-6 flex-wrap">
               <a href="#ladder" className="btn btn-primary">
@@ -223,12 +219,9 @@ export default function LearnersLandingPage() {
             <p>A sequential sequence where each milestone provides the verifiable technical baseline for the next.</p>
           </div>
           <div className="relative">
-            <CareerLadder steps={ladderSteps} />
-            <div className="absolute -bottom-16 right-20 z-20 hidden md:block">
-              <HandDrawnArrow color="var(--signal)" width={60} height={60} className="transform -scale-y-100 rotate-45" />
-              <HandNote tone="amber" className="absolute top-10 left-10 whitespace-nowrap text-sm">
-                Progress step-by-step
-              </HandNote>
+            <Ladder3DInteractive steps={ladderSteps} />
+            <div style={{ marginTop: '28px' }}>
+              <CareerLadder steps={ladderSteps} />
             </div>
           </div>
         </div>
@@ -257,9 +250,9 @@ export default function LearnersLandingPage() {
               Once syntax fluency is established, developers graduate into the <Link href="/learners/accelerate">DBERT Accelerate engineering track</Link>. Here, tutorials terminate and structural building begins. Students implement live Retrieval-Augmented Generation architectures over unformatted PDFs, deploy vector database clusters using pgvector and Milvus, and configure function-calling loops against models locally and via high-throughput endpoints. For a technical deep dive into the exact vector retrieval mechanisms you will master, study our implementation guide on <Link href="/blog/rag-pipeline-tutorial-from-scratch">Building a Production RAG Architecture from Scratch</Link>.
             </p>
 
-            <h3>Rung 3: DBERT Applied Fellowship — Production Code &amp; Guaranteed Production Internship</h3>
+            <h3>Rung 3: DBERT Applied Fellowship — Production Code &amp; Live Production Repo Assignment</h3>
             <p>
-              The transition from student to professional software engineer requires surviving genuine code review on live systems. In our selective <Link href="/learners/fellowship">Applied AI Fellowship</Link>, admitted developers join embedded sprint squads under lead architects to build custom models and data ingestion layers for incubated startups within our <Link href="/startups/portfolio">Venture Portfolio</Link>. Fellows leave with verifiable Git contribution histories, professional experience letters, and 100% Guaranteed Production Internship with Dedicated Placement Assistance across internal ventures or corporate hiring partners. Learn how this technical engagement operates in our comprehensive <Link href="/blog/paid-ai-internship-india-guide-2026">2026 Guide to Landing AI Internships in India</Link>.
+              The transition from student to professional software engineer requires surviving genuine code review on live systems. In our selective <Link href="/learners/fellowship">Applied AI Fellowship</Link>, admitted developers join embedded sprint squads under lead architects to build custom models and data ingestion layers for incubated startups within our <Link href="/startups/portfolio">Venture Portfolio</Link>. Fellows leave with verifiable Git contribution histories, professional experience letters, and Live Production Repo Assignment & Dedicated Placement Support across internal ventures or corporate hiring partners. Learn how this technical engagement operates in our comprehensive <Link href="/blog/paid-ai-internship-india-guide-2026">2026 Guide to Landing AI Internships in India</Link>.
             </p>
 
             <div className={s.terminalSection}>
@@ -280,7 +273,7 @@ export default function LearnersLandingPage() {
                 <strong>Independently Verifiable Credentials:</strong> To eliminate credential fraud and guarantee recruiter trust, every accomplishment within the DBERT ecosystem is cryptographically recorded. Hiring managers can enter any certificate ID directly into our global <Link href="/verify">Certificate Verification Engine</Link> to audit explicit learning tracks, mentor signatures, and Git repository contributions without requiring third-party outreach.
               </p>
               <p>
-                <strong>Transparent 2-Month Fee Matrix (Zero Hidden Tiers):</strong> Every DBERT learner program across all domains runs strictly for <strong>2 months (8 weeks)</strong> with clear scope separation: <strong>Launchpad is ₹7,999</strong> (0-to-1 beginner foundations), <strong>Accelerate is ₹4,999</strong> (applied intermediate domain sprints), and <strong>Fellowship is ₹1,999</strong> (live client repository internship, 1:1 weekly mentor reviews, and verifiable 3-doc credentials; ₹499 caution deposit + ₹1,500 balance option available on <Link href="/enroll/1999">/enroll/1999</Link>).
+                <strong>Transparent 2-Month Fee Matrix (Zero Hidden Tiers):</strong> Every DBERT learner program across all domains runs strictly for <strong>2 months (8 weeks)</strong> with clear scope separation: <strong>Launchpad is ₹7,999</strong> (0-to-1 beginner foundations), <strong>Accelerate is ₹4,999</strong> (applied intermediate domain sprints), and <strong>Fellowship is ₹1,999</strong> (live client repository internship, 1:1 weekly mentor reviews, and verifiable 3-doc credentials on <Link href="/enroll/1999">/enroll/1999</Link>).
               </p>
             </div>
           </div>
@@ -340,7 +333,7 @@ export default function LearnersLandingPage() {
                 <h3 className="card-title-tight mb-0">Browse 3,200+ Live Internships</h3>
                 <span className="tag-chip text-[10px] font-mono text-emerald-400">Live Portal</span>
               </div>
-              <p className={s.nextDesc}>Apply for verified startup internships across Mumbai, Bengaluru, Delhi NCR, and remote roles with 100% Guaranteed Production Internship with Dedicated Placement Assistance.</p>
+              <p className={s.nextDesc}>Apply for verified startup internships across Mumbai, Bengaluru, Delhi NCR, and remote roles with Live Production Repo Assignment & Dedicated Placement Support.</p>
               <a href="https://lms.dbert.in/" target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">Open Career Portal ↗</a>
             </div>
             <div className={`card ${s.nextCard}`}>

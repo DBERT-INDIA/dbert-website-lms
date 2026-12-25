@@ -1,12 +1,38 @@
 /**
- * Pluggable email dispatch utility for Cohort Applications.
+ * Unified Email Dispatch Utility for DBERT Website (`dbert.in`).
  *
- * Supports calling an external email API / webhook when EMAIL_API_ENDPOINT is set.
- * Falls back to structured placeholder logging in development/staging so that
- * decisions can be executed and tested without requiring an active email provider.
+ * Routes every transactional email through the EC2 Portal Durable Outbox
+ * (`POST ${PORTAL_OUTBOX_URL}/cron/email-outbox/enqueue` with `X-Cron-Key`),
+ * which persists to PostgreSQL and dispatches immediately via cPanel PHP relay
+ * (`https://mailer.dbert.in/send`), leaving failed/rate-limited sends in `RETRYING`
+ * for the Local Control Center worker.
+ *
+ * Falls back to direct `CPANEL_EMAIL_API_URL` / `EMAIL_API_ENDPOINT` when
+ * `PORTAL_OUTBOX_URL` is unset, or placeholder logging in local dev.
  */
 
-export type CohortDecisionType = 'approved' | 'approved_certified' | 'rejected';
+import {
+  CohortDecisionType,
+  RenderedWebsiteEmail,
+  buildCohortDecisionTemplate,
+  buildCohortApplicationReceivedTemplate,
+  buildEnrollBalanceSubmittedTemplate,
+  buildVerifyUnlockSubmittedTemplate,
+  buildContactInquiryTemplate,
+  buildConsultationBookingTemplate,
+  buildDemoRequestTemplate,
+} from './email-templates';
+
+export type { CohortDecisionType, RenderedWebsiteEmail };
+export {
+  buildCohortDecisionTemplate,
+  buildCohortApplicationReceivedTemplate,
+  buildEnrollBalanceSubmittedTemplate,
+  buildVerifyUnlockSubmittedTemplate,
+  buildContactInquiryTemplate,
+  buildConsultationBookingTemplate,
+  buildDemoRequestTemplate,
+};
 
 export interface SendCohortEmailParams {
   to: string;
@@ -21,139 +47,96 @@ export interface EmailDispatchResult {
   success: boolean;
   log: string;
   dispatchedAt: Date;
-  provider: 'external_api' | 'placeholder';
+  provider: 'portal_outbox' | 'external_api' | 'placeholder';
 }
 
-interface EmailTemplate {
-  subject: string;
-  headline: string;
-  bodyHtml: string;
-  bodyText: string;
+export function getCohortEmailTemplate(params: SendCohortEmailParams) {
+  const tpl = buildCohortDecisionTemplate(params);
+  return {
+    subject: tpl.subject,
+    headline: tpl.subject,
+    bodyHtml: tpl.html,
+    bodyText: tpl.text,
+  };
 }
 
-/**
- * Generates branded email content for each of the 3 cohort decisions.
- */
-export function getCohortEmailTemplate(params: SendCohortEmailParams): EmailTemplate {
-  const cohortName = params.cohortName || 'Aivara Technologies Hiring Cohort';
-  const name = params.applicantName;
-  const domain = params.domain;
-  const notes = params.adminNotes ? `<p style="margin-top: 16px; padding: 12px; background: #f4f4f5; border-left: 4px solid #18181b; font-style: italic;"><strong>Reviewer Note:</strong> "${params.adminNotes}"</p>` : '';
-  const notesText = params.adminNotes ? `\nReviewer Note: "${params.adminNotes}"\n` : '';
-
-  switch (params.decision) {
-    case 'approved':
-      return {
-        subject: `Selection Offer: ${cohortName} — ${domain}`,
-        headline: `Welcome to the ${cohortName}`,
-        bodyHtml: `
-          <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #18181b; line-height: 1.6;">
-            <div style="border-bottom: 2px solid #18181b; padding-bottom: 12px; margin-bottom: 24px;">
-              <span style="font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #71717a;">Aivara Technologies × DBERT Labs</span>
-              <h1 style="font-size: 22px; margin: 6px 0 0; color: #18181b;">Application Approved</h1>
-            </div>
-            <p>Dear <strong>${name}</strong>,</p>
-            <p>We are delighted to inform you that your application for the <strong>${cohortName}</strong> in the <strong>${domain}</strong> track has been <strong>Approved</strong>.</p>
-            <p>Our technical review team evaluated your academics, project history, and profile. You have been selected to join our active engineering squads starting with the upcoming cohort cycle.</p>
-            ${notes}
-            <div style="background: #f4f4f5; border: 1px solid #e4e4e7; border-radius: 6px; padding: 16px; margin: 24px 0;">
-              <h3 style="margin-top: 0; font-size: 15px;">Next Steps:</h3>
-              <ul style="padding-left: 20px; margin-bottom: 0;">
-                <li>Join the Cohort communication channels (invitation sent separately).</li>
-                <li>Complete your squad technical onboarding questionnaire within 48 hours.</li>
-                <li>Attend the technical orientation and repository setup session.</li>
-              </ul>
-            </div>
-            <p>Congratulations on your selection. We look forward to building high-impact systems together.</p>
-            <p style="margin-top: 32px; font-size: 13px; color: #71717a;">Warm regards,<br/><strong>Aivara Technologies Recruitment & Mentorship Team</strong><br/>Digital Blinc Education Research & Technology (DBERT)</p>
-          </div>
-        `,
-        bodyText: `Dear ${name},\n\nWe are delighted to inform you that your application for the ${cohortName} in the ${domain} track has been Approved.\n\nOur technical team evaluated your profile and selected you for the upcoming squad sprint.${notesText}\n\nNext Steps:\n1. Join the cohort communication channels.\n2. Complete your technical onboarding questionnaire within 48 hours.\n3. Attend the technical orientation session.\n\nWarm regards,\nAivara Technologies & DBERT Team`
-      };
-
-    case 'approved_certified':
-      return {
-        subject: `Admission Offer: ${cohortName} (Certification Track) — ${domain}`,
-        headline: `Selected for the Certified Cohort Track`,
-        bodyHtml: `
-          <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #18181b; line-height: 1.6;">
-            <div style="border-bottom: 2px solid #7c3aed; padding-bottom: 12px; margin-bottom: 24px;">
-              <span style="font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #7c3aed; font-weight: 600;">Aivara Technologies × DBERT Labs</span>
-              <h1 style="font-size: 22px; margin: 6px 0 0; color: #18181b;">Approved with Certification Track</h1>
-            </div>
-            <p>Dear <strong>${name}</strong>,</p>
-            <p>Congratulations! Following our evaluation of your submission, you have been <strong>Approved for Admission with Certification</strong> in the <strong>${cohortName}</strong> (${domain} track).</p>
-            <p>This dual track pairs active cohort sprint participation with structured milestone evaluation and an accredited DBERT experience credential independently verifiable at <code>dbert.in/verify</code>.</p>
-            ${notes}
-            <div style="background: #faf5ff; border: 1px solid #e9d5ff; border-radius: 6px; padding: 16px; margin: 24px 0;">
-              <h3 style="margin-top: 0; font-size: 15px; color: #6b21a8;">Track Highlights:</h3>
-              <ul style="padding-left: 20px; margin-bottom: 0; color: #374151;">
-                <li>Verified Certificate of Internship & Engineering Experience Letter.</li>
-                <li>Direct mentorship from senior production engineers on client repos.</li>
-                <li>Code review logs recorded for partner hiring network recommendations.</li>
-              </ul>
-            </div>
-            <p>Our program coordinators will reach out shortly with cohort onboarding credentials and timeline schedules.</p>
-            <p style="margin-top: 32px; font-size: 13px; color: #71717a;">Warm regards,<br/><strong>Aivara Technologies Cohort Operations</strong><br/>DBERT Labs</p>
-          </div>
-        `,
-        bodyText: `Dear ${name},\n\nCongratulations! You have been Approved for Admission with Certification in the ${cohortName} (${domain} track).\n\nThis track includes hands-on sprints alongside verified engineering certification checkable on dbert.in/verify.${notesText}\n\nOur coordinators will reach out shortly with onboarding details.\n\nWarm regards,\nAivara Technologies Cohort Operations`
-      };
-
-    case 'rejected':
-      return {
-        subject: `Application Update: ${cohortName}`,
-        headline: `Cohort Application Status`,
-        bodyHtml: `
-          <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #18181b; line-height: 1.6;">
-            <div style="border-bottom: 2px solid #e4e4e7; padding-bottom: 12px; margin-bottom: 24px;">
-              <span style="font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #71717a;">Aivara Technologies × DBERT Labs</span>
-              <h1 style="font-size: 22px; margin: 6px 0 0; color: #18181b;">Application Update</h1>
-            </div>
-            <p>Dear <strong>${name}</strong>,</p>
-            <p>Thank you for taking the time to apply for the <strong>${cohortName}</strong> in the <strong>${domain}</strong> track. We genuinely appreciate your interest and the effort put into your application.</p>
-            <p>Due to squad capacity limits and high applicant volume for this cycle, we are unfortunately unable to offer you a cohort seat at this time.</p>
-            ${notes}
-            <p>Please note that this decision is specific to this cohort cycle and does not reflect on your potential. We strongly encourage you to continue building projects and apply for our next upcoming cohort intake.</p>
-            <p style="margin-top: 32px; font-size: 13px; color: #71717a;">Sincerely,<br/><strong>Admissions Committee</strong><br/>Aivara Technologies & DBERT Labs</p>
-          </div>
-        `,
-        bodyText: `Dear ${name},\n\nThank you for applying to the ${cohortName} (${domain} track).\n\nDue to cohort capacity limits, we are unable to offer you a seat for this intake.${notesText}\n\nWe encourage you to continue developing your projects and re-apply for upcoming cycles.\n\nSincerely,\nAdmissions Committee\nAivara Technologies & DBERT Labs`
-      };
-  }
-}
-
-/**
- * Executes email sending via configured external API or placeholder logging.
- */
-export async function callCohortEmailApi(params: SendCohortEmailParams): Promise<EmailDispatchResult> {
-  const endpoint = process.env.EMAIL_API_ENDPOINT;
-  const apiKey = process.env.EMAIL_API_KEY;
-  const template = getCohortEmailTemplate(params);
+export async function dispatchWebsiteEmail(params: {
+  to: string;
+  recipientName?: string;
+  template: RenderedWebsiteEmail;
+  dedupeKey?: string;
+}): Promise<EmailDispatchResult> {
   const now = new Date();
+  const portalBase = (
+    process.env.PORTAL_OUTBOX_URL ||
+    process.env.INTERNAL_PORTAL_URL ||
+    'http://127.0.0.1:5001'
+  ).replace(/\/+$/, '');
+  const cronKey = process.env.CRON_SECRET || '';
+  const cpanelUrl = process.env.CPANEL_EMAIL_API_URL || process.env.EMAIL_API_ENDPOINT || '';
+  const cpanelKey = process.env.CPANEL_EMAIL_API_KEY || process.env.EMAIL_API_KEY || '';
 
-  // If an external email API or webhook is configured in .env
-  if (endpoint) {
+  // 1. Primary path: Durable EC2 Portal Outbox (persists + immediately tries cPanel)
+  if (cronKey) {
     try {
-      const payload = {
-        to: params.to,
-        recipientName: params.applicantName,
-        subject: template.subject,
-        html: template.bodyHtml,
-        text: template.bodyText,
-        decision: params.decision,
-        domain: params.domain,
-        adminNotes: params.adminNotes,
-        timestamp: now.toISOString(),
-      };
-
-      const res = await fetch(endpoint, {
+      const res = await fetch(`${portalBase}/cron/email-outbox/enqueue`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}),
+          'X-Cron-Key': cronKey,
         },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          to: params.to,
+          recipient_name: params.recipientName || '',
+          subject: params.template.subject,
+          html: params.template.html,
+          text: params.template.text,
+          campaign: params.template.campaign,
+          preferred_account: params.template.preferredAccount,
+          reply_to: params.template.replyTo,
+          source_app: 'website',
+          dedupe_key: params.dedupeKey,
+          attempt_immediate: true,
+        }),
+        signal: AbortSignal.timeout(10000),
+      });
+
+      const responseText = await res.text().catch(() => '');
+      if (res.ok) {
+        return {
+          success: true,
+          log: `[Portal Outbox Enqueued]: ${params.template.campaign} for ${params.to} -> ${responseText.slice(0, 220)}`,
+          dispatchedAt: now,
+          provider: 'portal_outbox',
+        };
+      }
+      console.warn(`[Website Email Outbox HTTP ${res.status}]: ${responseText.slice(0, 200)}`);
+    } catch (err) {
+      console.warn('[Website Email Outbox Network]:', err instanceof Error ? err.message : String(err));
+    }
+  }
+
+  // 2. Fallback: Direct cPanel Mailer / External API endpoint if configured
+  if (cpanelUrl) {
+    try {
+      const res = await fetch(cpanelUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(cpanelKey ? { 'X-API-Key': cpanelKey, Authorization: `Bearer ${cpanelKey}` } : {}),
+        },
+        body: JSON.stringify({
+          to: params.to,
+          recipientName: params.recipientName,
+          subject: params.template.subject,
+          html: params.template.html,
+          text: params.template.text,
+          preferred_account: params.template.preferredAccount,
+          reply_to: params.template.replyTo,
+          campaign: params.template.campaign,
+          timestamp: now.toISOString(),
+        }),
+        signal: AbortSignal.timeout(10000),
       });
 
       const responseText = await res.text().catch(() => '');
@@ -168,7 +151,7 @@ export async function callCohortEmailApi(params: SendCohortEmailParams): Promise
 
       return {
         success: true,
-        log: `[External Email API Success]: Dispatched to ${params.to} via ${endpoint}. Response: ${responseText.slice(0, 200)}`,
+        log: `[External Email API Success]: Dispatched to ${params.to} via ${cpanelUrl}. Response: ${responseText.slice(0, 200)}`,
         dispatchedAt: now,
         provider: 'external_api',
       };
@@ -182,8 +165,8 @@ export async function callCohortEmailApi(params: SendCohortEmailParams): Promise
     }
   }
 
-  // Placeholder Mode: logs to server console and formats audit trail
-  const logMessage = `[EMAIL API PLACEHOLDER] Decision '${params.decision}' queued for ${params.to} (${params.applicantName}) on track '${params.domain}'. Subject: "${template.subject}". (Plug real provider in .env via EMAIL_API_ENDPOINT)`;
+  // 3. Development / Staging Placeholder Mode
+  const logMessage = `[EMAIL PLACEHOLDER] Campaign '${params.template.campaign}' for ${params.to}. Subject: "${params.template.subject}" (Configure CRON_SECRET + PORTAL_OUTBOX_URL or CPANEL_EMAIL_API_URL)`;
   console.log(logMessage);
 
   return {
@@ -192,4 +175,13 @@ export async function callCohortEmailApi(params: SendCohortEmailParams): Promise
     dispatchedAt: now,
     provider: 'placeholder',
   };
+}
+
+export async function callCohortEmailApi(params: SendCohortEmailParams): Promise<EmailDispatchResult> {
+  const template = buildCohortDecisionTemplate(params);
+  return dispatchWebsiteEmail({
+    to: params.to,
+    recipientName: params.applicantName,
+    template,
+  });
 }

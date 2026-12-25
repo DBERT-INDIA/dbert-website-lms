@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
 import { PRICING_CONFIG } from '@/config/pricing.config';
+import { getDbertDataPath, readDbertJsonArray } from '@/lib/data-store';
+import { buildEnrollBalanceSubmittedTemplate, dispatchWebsiteEmail } from '@/lib/email';
+import { verifyCandidatePaid499 } from '@/lib/verifyServer';
 
 interface BalanceSubmission {
   id: string;
@@ -13,6 +16,7 @@ interface BalanceSubmission {
   domain: string;
   certId?: string;
   internId?: string;
+  paymentMode: 'direct_1999' | 'upgrade_1500';
   amountExpected: number;
   amountClaimed?: number;
   amountVerified?: number;
@@ -25,16 +29,7 @@ interface BalanceSubmission {
 }
 
 function resolveDataFilePath(): string {
-  // Statically scoped to data folder within cwd
-  const dataDir = path.join(process.cwd(), 'data');
-  if (!fs.existsSync(dataDir)) {
-    try {
-      fs.mkdirSync(dataDir, { recursive: true });
-    } catch {
-      // ignore
-    }
-  }
-  return path.join(dataDir, 'balance_enrollments_1500.json');
+  return getDbertDataPath('balance_enrollments_1500.json', true);
 }
 
 export async function POST(request: NextRequest) {
@@ -49,8 +44,15 @@ export async function POST(request: NextRequest) {
       certId,
       internId,
       utrNumber,
-      remarks
+      remarks,
+      paymentMode: rawPaymentMode,
+      upgrade,
     } = body;
+
+    const paymentMode: 'direct_1999' | 'upgrade_1500' =
+      rawPaymentMode === 'upgrade_1500' || upgrade === true ? 'upgrade_1500' : 'direct_1999';
+    const expectedAmount =
+      paymentMode === 'upgrade_1500' ? PRICING_CONFIG.balancePayable : PRICING_CONFIG.totalProgramFee;
 
     // Validation
     if (!fullName || typeof fullName !== 'string' || !fullName.trim()) {
@@ -73,6 +75,24 @@ export async function POST(request: NextRequest) {
     const cleanCertId = (certId || '').trim();
     const cleanInternId = (internId || '').trim();
 
+    if (paymentMode === 'upgrade_1500') {
+      const paid499 = await verifyCandidatePaid499({
+        email: email.trim().toLowerCase(),
+        certId: cleanCertId,
+        internId: cleanInternId,
+      });
+      if (!paid499) {
+        return NextResponse.json(
+          {
+            success: false,
+            error:
+              'A verified ₹499 LMS deposit payment is required to unlock the ₹1,500 upgrade rate. Please proceed with direct ₹1,999 Fellowship enrollment.',
+          },
+          { status: 403 }
+        );
+      }
+    }
+
     // Unique submission reference
     const timestamp = new Date().toISOString();
     const randomHex = Math.random().toString(36).substring(2, 6).toUpperCase();
@@ -88,8 +108,9 @@ export async function POST(request: NextRequest) {
       domain: domain.trim(),
       certId: cleanCertId || undefined,
       internId: cleanInternId || undefined,
-      amountExpected: PRICING_CONFIG.balancePayable,
-      amountClaimed: PRICING_CONFIG.balancePayable,
+      paymentMode,
+      amountExpected: expectedAmount,
+      amountClaimed: expectedAmount,
       amountVerified: 0,
       amountPaid: 0, // Finding DBERT-013: Payment verified only after admin reconciliation
       utrNumber: cleanUtr,
@@ -101,25 +122,30 @@ export async function POST(request: NextRequest) {
 
     // Save to persistent storage
     const targetFile = resolveDataFilePath();
-    let existing: BalanceSubmission[] = [];
-    if (fs.existsSync(targetFile)) {
-      try {
-        const raw = fs.readFileSync(targetFile, 'utf-8');
-        existing = JSON.parse(raw);
-        if (!Array.isArray(existing)) existing = [];
-      } catch {
-        existing = [];
-      }
-    }
+    const existing = readDbertJsonArray<BalanceSubmission>(targetFile);
+    const cleanEmail = email.trim().toLowerCase();
 
-    // Check duplicate UTR
-    const duplicate = existing.find(e => e.utrNumber === cleanUtr);
+    // Strict single-use UTR deduplication (reject cross-account or already-VERIFIED reuse cleanly)
+    const duplicate = existing.find(
+      (e) =>
+        (e.utrNumber || '').trim().toUpperCase() === cleanUtr &&
+        e.status !== 'REJECTED'
+    );
     if (duplicate) {
+      if (duplicate.status === 'VERIFIED' || (duplicate.email || '').trim().toLowerCase() !== cleanEmail) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: `UTR ${cleanUtr} has already been verified or recorded and cannot be reused.`,
+          },
+          { status: 409 }
+        );
+      }
       return NextResponse.json({
         success: true,
         alreadySubmitted: true,
         submissionId: duplicate.id,
-        message: 'This UTR has already been recorded and is currently in verification queue.'
+        message: 'This UTR has already been recorded and is currently in the verification queue.',
       });
     }
 
@@ -158,8 +184,8 @@ export async function POST(request: NextRequest) {
           phone: phone.trim(),
           college: (college || '').trim(),
           domain: domain.trim(),
-          amount: PRICING_CONFIG.balancePayable,
-          payment_type: 'balance',
+          amount: expectedAmount,
+          payment_type: paymentMode === 'upgrade_1500' ? 'balance_upgrade_1500' : 'paid_program',
           utr: cleanUtr,
           submission_id: submissionId,
           remarks: (remarks || '').trim() || undefined,
@@ -172,12 +198,20 @@ export async function POST(request: NextRequest) {
         const errJson = await syncRes.json().catch(() => ({}));
         lmsSyncError = errJson.message || `LMS sync returned HTTP ${syncRes.status}`;
         console.error('[Data Convergence Sync Error]', lmsSyncError);
-        // If client submitted invalid data rejected by LMS validation
+        // If client submitted invalid or duplicate data rejected by LMS validation, roll back local entry
         if (syncRes.status >= 400 && syncRes.status < 500) {
+          try {
+            const rolled = readDbertJsonArray<BalanceSubmission>(targetFile).filter((x) => x.id !== submissionId);
+            const rbTmp = `${targetFile}.rb.${Date.now()}`;
+            fs.writeFileSync(rbTmp, JSON.stringify(rolled, null, 2), 'utf-8');
+            fs.renameSync(rbTmp, targetFile);
+          } catch {
+            // non-blocking cleanup
+          }
           return NextResponse.json({
             success: false,
             error: errJson.message || 'Enrollment data rejected by verification service. Please verify your details.'
-          }, { status: 400 });
+          }, { status: syncRes.status === 409 ? 409 : 400 });
         }
       } else {
         lmsSynced = true;
@@ -185,6 +219,26 @@ export async function POST(request: NextRequest) {
     } catch (syncErr) {
       lmsSyncError = syncErr instanceof Error ? syncErr.message : String(syncErr);
       console.error('[Data Convergence Sync Network Error]', lmsSyncError);
+    }
+
+    // Send submission receipt email for the resolved checkout mode
+    try {
+      const tpl = buildEnrollBalanceSubmittedTemplate({
+        candidateName: fullName.trim(),
+        domain: domain.trim(),
+        submissionId,
+        utrNumber: cleanUtr,
+        amount: expectedAmount,
+        certId: cleanCertId || undefined,
+      });
+      await dispatchWebsiteEmail({
+        to: email.trim().toLowerCase(),
+        recipientName: fullName.trim(),
+        template: tpl,
+        dedupeKey: `website:enroll_balance:${submissionId}`,
+      });
+    } catch (emailErr) {
+      console.warn('[Enroll Balance Email]', emailErr);
     }
 
     return NextResponse.json({
@@ -195,7 +249,8 @@ export async function POST(request: NextRequest) {
       certId: cleanCertId,
       domain: domain.trim(),
       utrNumber: cleanUtr,
-      amount: PRICING_CONFIG.balancePayable,
+      paymentMode,
+      amount: expectedAmount,
       syncStatus: lmsSynced ? 'SYNCHRONIZED' : 'QUEUED_FOR_RECONCILIATION',
       message: 'Your payment submission has been recorded and submitted for admissions reconciliation.'
     });

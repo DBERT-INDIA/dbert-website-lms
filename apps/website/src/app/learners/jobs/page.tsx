@@ -1,198 +1,78 @@
 import React from 'react';
 import Link from 'next/link';
 import { pageMetadata } from '@/lib/seo';
+import { GEO_CITIES, GEO_ROLES, PRIMARY_HUB_CITY_SLUGS } from '@/data/geo_domains.config';
+import { fetchLmsOpportunities } from '@/lib/lmsOpportunities';
 import s from '../learners.module.css';
 
+export const revalidate = 300;
 export const metadata = pageMetadata('/learners/jobs');
 
-export default function JobBoardPage() {
-  const jobs = [
-    {
-      id: 1,
-      title: 'RAG Pipeline Engineering Intern',
-      company: 'DBERT Labs',
-      type: 'Remote / Internship',
-      domain: 'AI Agent Development',
-      domainSlug: 'ai-agent-development',
-      salary: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
-      requirements: 'Python 3.11+, LangChain or LlamaIndex, vector indexing (pgvector/Chroma), Git pull-request workflow.',
-      desc: 'Architect and deploy production Retrieval-Augmented Generation retrieval pipelines over complex unstructured enterprise documents.',
-      slug: 'rag-pipeline-engineering-intern-remote-1'
-    },
-    {
-      id: 2,
-      title: 'LLM Tool-Calling Agent Intern',
-      company: 'Gayatri AI',
-      type: 'Remote / Internship',
-      domain: 'AI Agent Development',
-      domainSlug: 'ai-agent-development',
-      salary: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
-      requirements: 'FastAPI, CrewAI or LangGraph, structured JSON schema tool-calling, headless browser automation.',
-      desc: 'Build multi-agent state machines with tool use, fallback loops, and autonomous browser scraping nodes.',
-      slug: 'llm-tool-calling-agent-intern-remote-2'
-    },
-    {
-      id: 16,
-      title: 'AI Agent Developer (Junior / Associate)',
-      company: 'Gayatri AI',
-      type: 'Remote / Full-time',
-      domain: 'AI Agent Development',
-      domainSlug: 'ai-agent-development',
-      salary: '₹4,80,000 – ₹7,50,000 LPA starting package',
-      requirements: 'Python async, vLLM / Ollama quantization runtime setups, prompt evaluation harnesses, Redis message queues.',
-      desc: 'Engineer production autonomous agent services deployed across high-throughput enterprise APIs.',
-      slug: 'ai-agent-developer-remote-16'
-    },
-    {
-      id: 17,
-      title: 'Full Stack AI Systems Engineer',
-      company: 'DBERT Systems',
-      type: 'Remote / Full-time',
-      domain: 'Full Stack Development',
-      domainSlug: 'full-stack-development',
-      salary: '₹5,20,000 – ₹8,40,000 LPA starting package',
-      requirements: 'Next.js App Router, TypeScript, PostgreSQL pgvector, server actions, and streaming token chat interfaces.',
-      desc: 'Develop responsive client dashboards, vector search query indexes, and secure authentication pipelines.',
-      slug: 'llm-integration-engineer-remote-17'
-    },
-    {
-      id: 103,
-      title: 'Cybersecurity & SOC Analyst',
-      company: 'DBERT Security',
-      type: 'Remote / Full-time',
-      domain: 'Cybersecurity',
-      domainSlug: 'cybersecurity',
-      salary: '₹4,50,000 – ₹9,00,000 LPA starting package',
-      requirements: 'OWASP Top 10 web app testing, Wireshark packet capture analysis, SIEM log monitoring, compliance reporting.',
-      desc: 'Audit cloud infrastructure, analyze access telemetry, and harden API gateways against adversarial intrusion.',
-      slug: 'cybersecurity-soc-analyst-remote-103'
-    },
-    {
-      id: 3,
-      title: 'Conversational AI Workflow Intern',
-      company: 'DBERT Labs',
-      type: 'Remote / Internship',
-      domain: 'AI Agent Development',
-      domainSlug: 'ai-agent-development',
-      salary: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
-      requirements: 'Python Pandas, prompt tuning, API orchestration, conversation memory state serialization.',
-      desc: 'Develop interactive context-aware conversational bots connected to relational databases and live analytics feeds.',
-      slug: 'conversational-ai-workflow-intern-remote-3'
-    },
-    {
-      id: 201,
-      title: 'AI Agent Developer — Dhanvee (Fintech Beta)',
-      company: 'Dhanvee (dhanvee.info)',
-      type: 'Hybrid / Remote · 7 Cities',
-      domain: 'AI Agent Development',
-      domainSlug: 'ai-agent-development',
-      salary: 'Performance-Based Incubation Internship (3 Months)',
-      requirements: 'LLM Orchestration, RAG & Vector Search, TypeScript / Python, Prompt Evaluation.',
-      desc: 'Build grounded, citation-enforced LLM agents and workflow automations for onboarding support, document triage, and compliance-safe Q&A at Dhanvee.',
-      slug: 'dhanvee-ai-agent-developer',
-      externalUrl: 'https://lms.dbert.in/internships/ai-agent-development'
-    },
-    {
-      id: 202,
-      title: 'Machine Learning Analyst — Dhanvee (Fintech Beta)',
-      company: 'Dhanvee (dhanvee.info)',
-      type: 'Hybrid / Remote · 7 Cities',
-      domain: 'Data Analyst',
-      domainSlug: 'data-analyst',
-      salary: 'Performance-Based Incubation Internship (3 Months)',
-      requirements: 'Python / Pandas, SQL, Scikit-Learn, SHAP / Explainable AI.',
-      desc: 'Analyze borrower/lender marketplace cohorts, build risk-explainability features, and evaluate credit-scoring prototypes with strict data hygiene.',
-      slug: 'dhanvee-machine-learning-analyst',
-      externalUrl: 'https://lms.dbert.in/internships/data-analyst'
-    },
-    {
-      id: 203,
-      title: 'Python Developer — Dhanvee (Fintech Beta)',
-      company: 'Dhanvee (dhanvee.info)',
-      type: 'Hybrid / Remote · 7 Cities',
-      domain: 'Python Automation',
-      domainSlug: 'python-automation',
-      salary: 'Performance-Based Incubation Internship (3 Months)',
-      requirements: 'Python 3.11+, FastAPI / REST APIs, PostgreSQL, Automated Testing.',
-      desc: 'Develop idempotent backend services, settlement reconciliation scripts, and automated data pipelines powering Dhanvee operations.',
-      slug: 'dhanvee-python-developer',
-      externalUrl: 'https://lms.dbert.in/internships/python-automation'
-    },
-    {
-      id: 204,
-      title: 'Business Development Partner — Dhanvee (Fintech Beta)',
-      company: 'Dhanvee (dhanvee.info)',
-      type: 'Hybrid / Remote · 7 Cities',
-      domain: 'Digital Marketing',
-      domainSlug: 'digital-marketing',
-      salary: 'Performance-Based Incubation Internship (3 Months)',
-      requirements: 'B2B/B2C Partnerships, Structured Communication, CRM & Funnel Tracking, Fintech Literacy.',
-      desc: 'Drive city-level borrower & lender community partnerships, campus outreach, and merchant/SME ecosystem onboarding for Dhanvee.',
-      slug: 'dhanvee-business-development-partner',
-      externalUrl: 'https://lms.dbert.in/internships/digital-marketing'
-    }
-  ];
+export default async function JobBoardPage() {
+  const liveFeed = await fetchLmsOpportunities({ type: 'all', source: 'post', limit: 12 });
+  const jobs = (liveFeed?.items || []).map((item) => ({
+    id: item.id,
+    title: item.title,
+    company: item.company_name,
+    type: `${item.work_mode} / ${item.post_type === 'job' ? 'Full-time' : 'Internship'}`,
+    domain: item.domain,
+    domainSlug: item.domain_slug || 'ai-agent-development',
+    salary: item.stipend_display || 'See employer listing',
+    requirements: item.skills || 'See employer requirements',
+    desc: item.description || `${item.domain} role at ${item.company_name} (${item.location}).`,
+    slug: item.path.replace(/^\/(internships|jobs)\//, ''),
+    externalUrl: item.url,
+    applyUrl: item.apply_url,
+    isVerified: item.is_verified,
+    applicationsCount: item.applications_count,
+  }));
+
+
 
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@graph': jobs.map((job) => {
-      const isIntern = job.type.toLowerCase().includes('intern') || job.type.toLowerCase().includes('fellowship');
-      const isLpa = job.salary.includes('LPA');
-
-      let salarySchema = {};
-      if (isLpa) {
-        let minValue = 480000;
-        let maxValue = 750000;
-        if (job.title.includes('Cybersecurity')) {
-          minValue = 450000;
-          maxValue = 900000;
-        } else if (job.title.includes('Full Stack')) {
-          minValue = 520000;
-          maxValue = 840000;
-        }
-        salarySchema = {
-          baseSalary: {
-            '@type': 'MonetaryAmount',
-            currency: 'INR',
-            value: {
-              '@type': 'QuantitativeValue',
-              minValue,
-              maxValue,
-              unitText: 'YEAR',
-            },
-          },
-        };
-      }
-
-      return {
-        '@type': 'JobPosting',
-        title: job.title,
-        description: `<p>${job.desc}</p><p><strong>Role Requirements:</strong> ${job.requirements}</p><p><strong>Employment Type:</strong> ${job.type}</p><p><strong>Compensation:</strong> ${job.salary}</p>`,
-        datePosted: '2026-11-01T00:00:00+05:30',
-        validThrough: '2027-06-30T23:59:59+05:30',
-        employmentType: isIntern ? 'INTERN' : 'FULL_TIME',
-        hiringOrganization: {
-          '@type': 'Organization',
-          name: `${job.company} (DBERT Network)`,
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        name: 'Curated Tech Jobs & Applied Fellowship Pathways — DBERT',
+        url: 'https://dbert.in/learners/jobs',
+        description: 'Browse curated partner tech openings hosted on lms.dbert.in or qualify via DBERT applied engineering programs.',
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: jobs.length,
+          itemListElement: jobs.map((job, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: job.title,
+            url: job.externalUrl || 'https://lms.dbert.in/internships',
+          })),
+        },
+      },
+      {
+        '@type': 'EducationalOccupationalProgram',
+        name: 'DBERT Applied Incubation & Career Readiness Programs',
+        educationalProgramMode: 'online',
+        timeToComplete: 'P8W',
+        provider: {
+          '@type': 'EducationalOrganization',
+          name: 'DBERT Technical Council',
           sameAs: 'https://dbert.in',
-          logo: 'https://dbert.in/logo.svg',
         },
-        jobLocationType: 'TELECOMMUTE',
-        applicantLocationRequirements: {
-          '@type': 'Country',
-          name: 'IN',
+        offers: {
+          '@type': 'Offer',
+          price: 1999,
+          priceCurrency: 'INR',
+          url: 'https://dbert.in/enroll/1999',
         },
-        ...salarySchema,
-        directApply: true,
-      };
-    }),
+      },
+    ],
   };
 
   return (
     <div className="glow-wrapper">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <div className="glow-spot"></div>
 
@@ -202,20 +82,20 @@ export default function JobBoardPage() {
           § 01 — CAREER &amp; INTERNSHIP HIRING PORTAL <span className="rev">rev: 2026.2</span>
         </div>
         <h1 className="page-title">
-          10,000+ Live Jobs &amp; Remote Internships
+          Curated Tech Jobs &amp; Remote Internships
         </h1>
         <p className="lede-wide">
-          Access verified engineering roles and internship pathways posted directly by our venture portfolio startups, partner companies, and live industry scrapers across India.
+          Access curated India-eligible engineering roles and internship pathways posted by venture portfolio startups, partner companies, and live vetted boards.
         </p>
         <div className="flex justify-center gap-3 flex-wrap mt-4">
           <a href="https://lms.dbert.in/internships" target="_blank" rel="noopener noreferrer" className="proof-mark proof-mark-signal">
-            <span>⚡ 6,700+ Active Internships</span>
+            <span>⚡ Curated India Internships Board</span>
           </a>
           <a href="https://lms.dbert.in/jobs" target="_blank" rel="noopener noreferrer" className="proof-mark">
-            <span>💼 3,100+ Full-Time Tech Roles</span>
+            <span>💼 Curated Fresher &amp; Associate Tech Roles</span>
           </a>
           <a href="https://lms.dbert.in/#signup" target="_blank" rel="noopener noreferrer" className="proof-mark">
-            <span>✓ 100% Guaranteed Production Internship with Dedicated Placement Assistance</span>
+            <span>✓ Live Repo Sprints &amp; Verified Placement Support</span>
           </a>
         </div>
         <div style={{ marginTop: '20px' }}>
@@ -246,7 +126,7 @@ export default function JobBoardPage() {
         <div className="container center">
           <div className="doclabel mb-2">§ 02 — EXPLORE LIVE DOMAIN CHANNELS ON LMS</div>
           <p className="band-lede mb-6">
-            Explore live opportunities curated by technical domain. Every application is reviewed directly on our LMS portal with fast-track mentor screening.
+            Explore live opportunities curated by technical domain. Each employer sets its application requirements. Applying to these listings is free.
           </p>
 
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 max-w-4xl mx-auto text-left">
@@ -295,7 +175,7 @@ export default function JobBoardPage() {
               rel="noopener noreferrer"
               className="btn btn-primary btn-sm"
             >
-              Browse All 6,700+ Internships on LMS ↗
+              Browse Curated Internships on LMS ↗
             </a>
             <a
               href="https://lms.dbert.in/jobs"
@@ -313,8 +193,9 @@ export default function JobBoardPage() {
       <div className="container pad-block">
         <div className="doclabel mb-2">§ 03 — FEATURED VENTURE SPRINT ROLES</div>
         <h2 className="section-title">
-          Featured Production Sprints
+          Current openings
         </h2>
+        {jobs.length === 0 && <p role="status">{liveFeed ? "No current openings were returned." : "The vacancy feed is temporarily unavailable."} <a href="https://lms.dbert.in/jobs">Check the job board</a></p>}
         <div className={s.jobList}>
           {jobs.map((job) => (
             <div key={job.id} className={`bento-card ${s.jobCard}`}>
@@ -332,7 +213,7 @@ export default function JobBoardPage() {
                 <span className={s.jobType}>{job.type}</span>
                 <div className="flex gap-2">
                   <a
-                    href={(job as { externalUrl?: string }).externalUrl || `https://lms.dbert.in/apply/${job.id}`}
+                    href={(job as { applyUrl?: string; externalUrl?: string }).applyUrl || (job as { externalUrl?: string }).externalUrl || `https://lms.dbert.in/apply/${job.id}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn btn-primary btn-sm"
@@ -346,6 +227,67 @@ export default function JobBoardPage() {
         </div>
       </div>
 
+      {/* Domain & 223-City SEO Discovery Directory */}
+      <div className="container pad-block" style={{ paddingTop: 0 }}>
+        <div className="doclabel mb-2">§ 03B — EXPLORE TECH JOBS BY 11 DOMAINS &amp; 223 INDIAN CITIES</div>
+        <h2 className="section-title">Browse Jobs by Domain &amp; City</h2>
+        <div className="flex flex-wrap gap-3 my-4">
+          <Link href="/remote-jobs" className="btn btn-primary btn-sm">Browse Remote Jobs by Domain &amp; City →</Link>
+          <Link href="/remote-internships" className="btn btn-outline btn-sm">Explore Remote Internships →</Link>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 my-6">
+          {Object.values(GEO_ROLES).map((role) => (
+            <Link
+              key={role.slug}
+              href={`/learners/jobs/${role.slug}`}
+              className="bento-card p-5 hover:border-accent transition-colors block"
+              style={{ textDecoration: 'none' }}
+            >
+              <div className="text-xs font-mono text-accent font-semibold mb-1">{role.title} Jobs &rarr;</div>
+              <p className="text-xs text-muted mb-2">{role.desc}</p>
+              <div className="text-[11px] font-mono text-[var(--text-secondary)]">
+                {role.skills.slice(0, 4).join(' · ')}
+              </div>
+            </Link>
+          ))}
+        </div>
+
+        <div className="bento-card p-6 mt-4">
+          <div className="text-xs font-mono uppercase tracking-wider text-accent mb-3">
+            Primary Tech Hubs &amp; 223 Indian Cities
+          </div>
+          <div className="flex flex-wrap gap-2 mb-4">
+            {PRIMARY_HUB_CITY_SLUGS.filter((c) => Boolean(GEO_CITIES[c])).map((cSlug) => (
+              <Link
+                key={cSlug}
+                href={`/learners/jobs/${cSlug}`}
+                className="tag-chip text-xs font-mono"
+              >
+                {GEO_CITIES[cSlug].name}
+              </Link>
+            ))}
+          </div>
+          <details>
+            <summary className="cursor-pointer text-xs font-mono text-accent font-semibold">
+              Explore All {Object.keys(GEO_CITIES).length} Tier-1, Tier-2 &amp; Tier-3 City Job Hubs &rarr;
+            </summary>
+            <div className="flex flex-wrap gap-2 mt-3" style={{ maxHeight: 280, overflowY: 'auto' }}>
+              {Object.values(GEO_CITIES)
+                .filter((c) => !PRIMARY_HUB_CITY_SLUGS.includes(c.slug))
+                .map((c) => (
+                  <Link
+                    key={c.slug}
+                    href={`/learners/jobs/${c.slug}`}
+                    className="tag-chip text-[11px] font-mono"
+                  >
+                    {c.name}
+                  </Link>
+                ))}
+            </div>
+          </details>
+        </div>
+      </div>
+
       {/* Action Call (Secondary BG) */}
       <div className="band-top">
         <div className="container">
@@ -353,7 +295,7 @@ export default function JobBoardPage() {
           <div className="bento-card cta-panel">
             <h2 className="card-title">Fast-Track Your Technical Placement</h2>
             <p className="page-lede">
-              Applications are reviewed and prioritized for DBERT Fellowship and course graduates. Pass technical evaluations or enter via selection screening to build live software systems.
+              For optional mentored practice, compare the paid learning programs. External vacancies remain open to applicants independently of enrollment.
             </p>
             <div className="flex justify-center gap-3 flex-wrap mt-4">
               <a
@@ -365,7 +307,7 @@ export default function JobBoardPage() {
                 Apply for Remote Internship (Track Auto-Selected) ↗
               </a>
               <Link href="/enroll/1999" className="btn btn-outline btn-lg">
-                Confirm Fellowship Seat (₹1,500 Balance) →
+                Confirm Fellowship Seat (₹1,999) →
               </Link>
             </div>
           </div>

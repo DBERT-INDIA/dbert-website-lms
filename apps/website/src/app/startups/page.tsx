@@ -8,6 +8,9 @@ import FastCalculator from '@/components/ui/FastCalculator';
 import StudioInPractice from '@/components/ui/StudioInPractice';
 import AudienceDoors, { type Door } from '@/components/ui/AudienceDoors';
 import TrackedLink from '@/components/ui/TrackedLink';
+import StarsAmbient from '@/components/home-r3/StarsAmbient';
+import StartupTestBuilder from '@/components/r3-pages/StartupTestBuilder';
+import VentureStackShowcase from '@/components/r3-pages/VentureStackShowcase';
 import Link from 'next/link';
 import { pageMetadata } from '@/lib/seo';
 import s from './startups.module.css';
@@ -53,7 +56,7 @@ export default function StartupsLandingPage() {
         description: 'Equity-based artificial intelligence startup incubation in Delhi NCR, providing dedicated software engineering squads, sovereign infrastructure seed grants (₹50K–₹5L), and audited AI developer recruitment without cash burn.',
         provider: {
           '@type': 'Organization',
-          name: 'DBBERT (Digital Blinc Education Research And Technology)',
+          name: 'DBERT (Digital Blinc Education Research And Technology)',
           url: 'https://dbert.in'
         },
         areaServed: {
@@ -107,10 +110,11 @@ export default function StartupsLandingPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <CohortBanner deadlineDate="October 15th, 2026" />
+      <CohortBanner deadlineDate="Rolling 2026/2027 Cohort" />
 
       {/* ══════════ SECTION 1: HERO (2-COLUMN GRID) ══════════ */}
-      <section className="section-subpage-hero">
+      <section className="section-subpage-hero" style={{ overflow: 'hidden' }}>
+        <StarsAmbient />
         <div className="wrap subpage-hero-grid">
           <div>
             <div className="doclabel">
@@ -141,10 +145,12 @@ export default function StartupsLandingPage() {
         </div>
       </section>
 
-      {/* ══════════ SECTION 3: FOUNDER STAGE DOORS ══════════ */}
+      {/* ══════════ SECTION 3: FOUNDER STAGE DOORS + 3D STACK + TEST BUILDER ══════════ */}
       <section className="subpage-section">
         <div className="wrap">
-          <div className="section-head-sub">
+          <StartupTestBuilder />
+          <VentureStackShowcase />
+          <div className="section-head-sub" style={{ marginTop: '48px' }}>
             <div className="doclabel">02 / Incubation pathways</div>
             <h2>Three Pathways From Concept to Production</h2>
             <p>Skip agency cash burn and trade engineering execution for aligned equity.</p>
@@ -176,7 +182,7 @@ export default function StartupsLandingPage() {
           </div>
           <div className="grid gap-6 md:grid-cols-2 mb-10">
             <div className="card border-l-4 border-emerald-500">
-              <h3 className="card-heading-lg mb-2 text-emerald-400">Who Incubation Is Built For:</h3>
+              <h3 className="card-heading-lg mb-2 text-[var(--ok)]">Who Incubation Is Built For:</h3>
               <ul className="list-disc pl-5 text-sm text-muted space-y-2">
                 <li><strong>Technical founders needing agile execution squads:</strong> You understand systems architecture but require immediate, reliable engineering muscle to ship frontend interfaces, data pipelines, and testing suites.</li>
                 <li><strong>Domain experts with validated proprietary datasets:</strong> You possess industry-specific training workflows or distribution channels (e.g., healthcare, fintech, legal) but lack an internal MLOps team to operationalize local LLMs.</li>
@@ -184,7 +190,7 @@ export default function StartupsLandingPage() {
               </ul>
             </div>
             <div className="card border-l-4 border-amber-500">
-              <h3 className="card-heading-lg mb-2 text-amber-400">Who Should Look Elsewhere:</h3>
+              <h3 className="card-heading-lg mb-2 text-[var(--signal)]">Who Should Look Elsewhere:</h3>
               <ul className="list-disc pl-5 text-sm text-muted space-y-2">
                 <li><strong>Founders seeking instant cash-only VC investment:</strong> We are hands-on software developers and operational co-builders, not passive financial venture funds or speculative institutional bankers.</li>
                 <li><strong>Projects without core AI/ML technical leverage:</strong> If your startup is a simple e-commerce storefront or basic agency wrap without algorithmic value differentiation, our specialized MLOps infrastructure is not a match.</li>

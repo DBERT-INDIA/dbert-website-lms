@@ -9,7 +9,7 @@ import s from './TrackLeadCaptureForm.module.css';
 export interface TrackLeadCaptureFormProps {
   initialDomain?: string;
   initialCity?: string;
-  initialProgram?: 'fellowship' | 'course' | 'both';
+  initialProgram?: 'fellowship' | 'accelerate' | 'launchpad' | 'course' | 'both';
   title?: string;
   subtitle?: string;
 }
@@ -23,9 +23,14 @@ export default function TrackLeadCaptureForm({
   initialDomain = 'ai-agent-development',
   initialCity = '',
   initialProgram = 'fellowship',
-  title = 'Fast-Track Admissions & Syllabus Access',
-  subtitle = 'Get immediate syllabus access, cohort fee details, and speak with an engineering mentor.'
+  title = 'Cohort Admissions & Syllabus Qualification',
+  subtitle = 'For serious learners ready for structured 2-month applied engineering cohorts (₹1,999–₹7,999).'
 }: TrackLeadCaptureFormProps) {
+  const resolvedInitProgram =
+    initialProgram === 'course' || initialProgram === 'both'
+      ? 'fellowship'
+      : initialProgram;
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -33,7 +38,11 @@ export default function TrackLeadCaptureForm({
     college: '',
     graduationYear: '2026',
     domain: initialDomain,
-    programInterest: initialProgram,
+    programInterest: resolvedInitProgram as 'fellowship' | 'accelerate' | 'launchpad',
+    skillLevel: 'project-ready',
+    weeklyHours: '10-15',
+    portfolioUrl: '',
+    feeAcknowledged: false,
     city: initialCity
   });
 
@@ -69,12 +78,18 @@ export default function TrackLeadCaptureForm({
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleProgramChange = (prog: 'fellowship' | 'course') => {
-    setFormData((prev) => ({ ...prev, programInterest: prog }));
+  const handleProgramChange = (prog: 'fellowship' | 'accelerate' | 'launchpad') => {
+    const defaultSkill =
+      prog === 'launchpad' ? 'beginner' : prog === 'accelerate' ? 'intermediate' : 'project-ready';
+    setFormData((prev) => ({ ...prev, programInterest: prog, skillLevel: defaultSkill }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!formData.feeAcknowledged) {
+      setErrorMsg('Please confirm the cohort fee disclosure checkbox before submitting.');
+      return;
+    }
     if (!formData.name.trim() || formData.name.trim().length < 2) {
       setErrorMsg('Please enter your full legal name.');
       return;
@@ -122,7 +137,7 @@ export default function TrackLeadCaptureForm({
           <h3 className={s.successTitle}>Admissions Request Received</h3>
           <p className={s.successDesc}>
             Thank you, <strong>{formData.name}</strong>! Your application token is{' '}
-            <code style={{ color: '#10b981', background: 'rgba(16,185,129,0.1)', padding: '2px 6px', borderRadius: 4 }}>
+            <code style={{ color: 'var(--ok)', background: 'var(--ok-soft)', padding: '2px 6px', borderRadius: 4 }}>
               {leadId}
             </code>
             . Our senior engineering admissions squad is preparing your custom syllabus dossier.
@@ -164,24 +179,53 @@ export default function TrackLeadCaptureForm({
       </div>
 
       <form onSubmit={handleSubmit} className={s.formGrid}>
+        <div
+          style={{
+            padding: '10px 12px',
+            borderRadius: 10,
+            background: 'rgba(14, 165, 233, 0.08)',
+            border: '1px solid rgba(14, 165, 233, 0.28)',
+            fontSize: '0.78rem',
+            lineHeight: 1.45,
+          }}
+        >
+          <strong>Looking only for zero-fee external company jobs?</strong>{' '}
+          <a
+            href="https://lms.dbert.in/internships"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: 'var(--accent)', textDecoration: 'underline', fontWeight: 600 }}
+          >
+            Browse curated LMS openings →
+          </a>{' '}
+          Use this form if applying for DBERT&apos;s paid mentored engineering cohorts.
+        </div>
+
         {errorMsg && <div className={s.errorBanner}>{errorMsg}</div>}
 
         <div className={s.inputGroup}>
-          <label className={s.label}>Program Track Interest</label>
-          <div className={s.radioGroup}>
+          <label className={s.label}>Select Paid Cohort Track (2 Months)</label>
+          <div className={s.radioGroup} style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
             <div
               className={`${s.radioLabel} ${formData.programInterest === 'fellowship' ? s.radioLabelActive : ''}`}
               onClick={() => handleProgramChange('fellowship')}
             >
-              <span>2-Mo Fellowship</span>
-              <span>₹1,999 · 100% Guaranteed Production Internship</span>
+              <span>Fellowship</span>
+              <span>₹1,999 · Live Repo PRs</span>
             </div>
             <div
-              className={`${s.radioLabel} ${formData.programInterest === 'course' ? s.radioLabelActive : ''}`}
-              onClick={() => handleProgramChange('course')}
+              className={`${s.radioLabel} ${formData.programInterest === 'accelerate' ? s.radioLabelActive : ''}`}
+              onClick={() => handleProgramChange('accelerate')}
             >
-              <span>3-Mo Professional Course</span>
-              <span>Full Stack Mastery · EMI</span>
+              <span>Accelerate</span>
+              <span>₹4,999 · Applied Sprints</span>
+            </div>
+            <div
+              className={`${s.radioLabel} ${formData.programInterest === 'launchpad' ? s.radioLabelActive : ''}`}
+              onClick={() => handleProgramChange('launchpad')}
+            >
+              <span>Launchpad</span>
+              <span>₹7,999 · 0-to-1 Track</span>
             </div>
           </div>
         </div>
@@ -273,6 +317,73 @@ export default function TrackLeadCaptureForm({
           </div>
         </div>
 
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+          <div className={s.inputGroup}>
+            <label htmlFor="skill-select" className={s.label}>Current Coding Level</label>
+            <select
+              id="skill-select"
+              name="skillLevel"
+              value={formData.skillLevel}
+              onChange={handleChange}
+              className={s.select}
+            >
+              <option value="beginner">Beginner (0-to-1 Fundamentals)</option>
+              <option value="intermediate">Intermediate (Built Basic Apps)</option>
+              <option value="project-ready">Project-Ready (Know Git + Stack)</option>
+            </select>
+          </div>
+          <div className={s.inputGroup}>
+            <label htmlFor="hours-select" className={s.label}>Weekly Commitment</label>
+            <select
+              id="hours-select"
+              name="weeklyHours"
+              value={formData.weeklyHours}
+              onChange={handleChange}
+              className={s.select}
+            >
+              <option value="10-15">10–15 hrs / week (Standard)</option>
+              <option value="15+">15+ hrs / week (Fast-Track)</option>
+            </select>
+          </div>
+        </div>
+
+        <div className={s.inputGroup}>
+          <label htmlFor="portfolio-input" className={s.label}>GitHub or LinkedIn Profile (Optional — prioritizes review)</label>
+          <input
+            id="portfolio-input"
+            type="url"
+            name="portfolioUrl"
+            placeholder="https://github.com/username or linkedin.com/in/..."
+            value={formData.portfolioUrl}
+            onChange={handleChange}
+            className={s.input}
+          />
+        </div>
+
+        <label
+          style={{
+            display: 'flex',
+            alignItems: 'flex-start',
+            gap: 8,
+            fontSize: '0.76rem',
+            lineHeight: 1.45,
+            cursor: 'pointer',
+            color: 'var(--text-muted)',
+          }}
+        >
+          <input
+            type="checkbox"
+            checked={formData.feeAcknowledged}
+            onChange={(e) => setFormData((prev) => ({ ...prev, feeAcknowledged: e.target.checked }))}
+            required
+            style={{ marginTop: 3 }}
+          />
+          <span>
+            I confirm I am evaluating a <strong>paid 2-month cohort</strong> (Fellowship ₹1,999, Accelerate ₹4,999, Launchpad ₹7,999, or ₹499 refundable LMS caution deposit) and reviewed{' '}
+            <Link href="/refund" style={{ color: 'var(--accent)', textDecoration: 'underline' }}>dbert.in/refund</Link>.
+          </span>
+        </label>
+
         <button type="submit" disabled={loading} className={s.submitBtn}>
           {loading ? (
             'Submitting...'
@@ -287,16 +398,16 @@ export default function TrackLeadCaptureForm({
           href={`/enroll/1999?domain=${encodeURIComponent(formData.domain)}`}
           className={s.fastTrackLink}
         >
-          <Zap size={13} style={{ color: '#f59e0b' }} /> Confirm Your Seat Now (₹1,999) →
+          <Zap size={13} style={{ color: 'var(--signal)' }} /> Confirm Your Seat Now (₹1,999) →
         </Link>
 
-        <div style={{ marginTop: 14, textAlign: 'center', fontSize: '0.8rem', color: '#94a3b8' }}>
+        <div style={{ marginTop: 14, textAlign: 'center', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
           Applying directly for an internship?{' '}
           <a
             href="https://lms.dbert.in/apply"
             target="_blank"
             rel="noopener noreferrer"
-            style={{ color: '#38bdf8', textDecoration: 'underline', fontWeight: 600 }}
+            style={{ color: 'var(--accent)', textDecoration: 'underline', fontWeight: 600 }}
           >
             Apply on the LMS Portal →
           </a>

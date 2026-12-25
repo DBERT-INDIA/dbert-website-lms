@@ -21,7 +21,7 @@
 }
 
 .capabilityCard:hover {
-  border-color: rgba(0, 229, 255, 0.4);
+  border-color: var(--border-accent);
   transform: translateY(-2px);
 }
 
@@ -125,12 +125,12 @@
 }
 
 .econCardCloud {
-  border-color: rgba(255, 180, 84, 0.35);
+  border-color: var(--signal-border);
 }
 
 .econCardSovereign {
-  border-color: rgba(0, 229, 255, 0.4);
-  box-shadow: 0 0 20px rgba(0, 229, 255, 0.06);
+  border-color: var(--border-accent);
+  box-shadow: var(--elev-card);
 }
 
 .econTitle {

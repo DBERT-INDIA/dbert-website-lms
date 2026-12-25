@@ -12,7 +12,6 @@ const PROGRAM_CATALOGUE: Record<string, number> = {
   'fellowship': 199900,                 // ₹1999 (DBERT Fellowship)
   'accelerate': 499900,                 // ₹4999 (DBERT Accelerate)
   'launchpad': 799900,                  // ₹7999 (DBERT Launchpad)
-  'certification_verification': 29900,  // ₹299 (Statutory Verification Unlock)
 };
 
 function resolveServerAuthoritativeAmount(programName: string, requestedAmount?: number): number {
@@ -28,7 +27,6 @@ function resolveServerAuthoritativeAmount(programName: string, requestedAmount?:
     (requestedAmount === 49900 ||
       requestedAmount === 150000 ||
       requestedAmount === 199900 ||
-      requestedAmount === 29900 ||
       requestedAmount === 499900 ||
       requestedAmount === 799900)
   ) {
@@ -46,6 +44,21 @@ export async function POST(request: Request) {
 
     if (!programName || !name || !email || !phone) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
+    }
+
+    const normProgram = String(programName).toLowerCase();
+    if (
+      normProgram.includes('certification_verification') ||
+      normProgram.includes('verification_299') ||
+      Number(amount) === 29900
+    ) {
+      return NextResponse.json(
+        {
+          error: 'Standalone verification checkout is permanently discontinued. Enroll via https://dbert.in/enroll/1999.',
+          redirectTo: '/enroll/1999',
+        },
+        { status: 410 }
+      );
     }
 
     // Server-side authoritative price determination (Finding DBERT-007)

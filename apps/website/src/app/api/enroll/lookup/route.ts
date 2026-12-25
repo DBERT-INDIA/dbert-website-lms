@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
-import path from 'path';
+import { getDbertDataPath } from '@/lib/data-store';
 import raw409 from '@/data/all_409_provisional_registry.json';
 import raw56 from '@/data/certificates_registry.json';
 import raw1593 from '@/data/sheet_1593_provisional_registry.json';
 import { getNextCohortStandup } from '@/lib/cohortCalendar';
+import { verifyCandidatePaid499 } from '@/lib/verifyServer';
 
 interface CandidateRecord {
   certId: string;
@@ -40,42 +41,29 @@ interface BalanceEnrollment {
 }
 
 function getBalanceEnrollments(): BalanceEnrollment[] {
-  const possiblePaths = [
-    path.join(process.cwd(), 'data', 'balance_enrollments_1500.json'),
-    path.join(process.cwd(), '..', '..', 'data', 'balance_enrollments_1500.json'),
-    '/var/www/dbert-website-lms/data/balance_enrollments_1500.json'
-  ];
-
-  for (const p of possiblePaths) {
-    if (fs.existsSync(/*turbopackIgnore: true*/ p)) {
-      try {
-        const raw = fs.readFileSync(/*turbopackIgnore: true*/ p, 'utf-8');
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) return parsed;
-      } catch {
-        // continue
-      }
+  const target = getDbertDataPath('balance_enrollments_1500.json');
+  if (fs.existsSync(/*turbopackIgnore: true*/ target)) {
+    try {
+      const raw = fs.readFileSync(/*turbopackIgnore: true*/ target, 'utf-8');
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed;
+    } catch {
+      // Leave malformed authoritative ledgers visible to operators; do not
+      // silently read a stale copy from the website working directory.
     }
   }
   return [];
 }
 
 function getVerificationSubmissions(): any[] {
-  const possiblePaths = [
-    path.join(process.cwd(), 'data', 'verification_submissions_299.json'),
-    path.join(process.cwd(), '..', '..', 'data', 'verification_submissions_299.json'),
-    '/var/www/dbert-website-lms/data/verification_submissions_299.json'
-  ];
-
-  for (const p of possiblePaths) {
-    if (fs.existsSync(/*turbopackIgnore: true*/ p)) {
-      try {
-        const raw = fs.readFileSync(/*turbopackIgnore: true*/ p, 'utf-8');
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) return parsed;
-      } catch {
-        // continue
-      }
+  const target = getDbertDataPath('verification_submissions_299.json');
+  if (fs.existsSync(/*turbopackIgnore: true*/ target)) {
+    try {
+      const raw = fs.readFileSync(/*turbopackIgnore: true*/ target, 'utf-8');
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed;
+    } catch {
+      // Do not fall back to an older working-directory copy.
     }
   }
   return [];
@@ -228,11 +216,39 @@ export async function GET(request: NextRequest) {
       }
     }
 
+    // 5. Fallback: Query live EC2 Portal PostgreSQL via localhost internal endpoint
+    if (!match) {
+      try {
+        const portalBase = process.env.PORTAL_INTERNAL_URL || 'http://127.0.0.1:5001';
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 3000);
+        const resp = await fetch(
+          `${portalBase}/api/internal/enroll-lookup?q=${encodeURIComponent(query)}`,
+          { signal: ctrl.signal, cache: 'no-store' }
+        );
+        clearTimeout(timer);
+        if (resp.ok) {
+          const data = await resp.json();
+          if (data?.found && data?.candidate) {
+            match = data.candidate;
+          }
+        }
+      } catch {
+        // Ignore internal fallback timeout/connection errors and fall through to 404
+      }
+    }
+
     if (match) {
+      const eligibleFor1500Upgrade = await verifyCandidatePaid499({
+        email: match.email,
+        certId: match.certId,
+        internId: match.internId,
+      });
       return NextResponse.json({
         found: true,
         enrollmentStatus: 'UNENROLLED',
         isApproved: false,
+        eligibleFor1500Upgrade,
         verificationStatus: verMatch ? verMatch.status : (match.isProvisional ? 'UNVERIFIED' : 'VERIFIED'),
         verificationSubmission: verMatch || null,
         rejectionRemarks: verMatch?.status === 'REJECTED' ? (verMatch.adminRemarks || 'Payment not verified. Repayment required.') : null,

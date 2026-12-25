@@ -2,11 +2,14 @@
 
 import React, { useState } from 'react';
 import { Check, Copy, Terminal } from 'lucide-react';
+import AdSenseSlot from '@/components/ads/AdSenseSlot';
+import { ADSENSE_SLOTS, isValidAdSlot } from '@/lib/adsense';
 import s from './StandardMarkdownRenderer.module.css';
 
 interface StandardMarkdownRendererProps {
   content: string;
   titleToStrip?: string;
+  enableInArticleAds?: boolean;
 }
 
 function CodeBlock({ code, lang }: { code: string; lang: string }) {
@@ -100,6 +103,7 @@ function renderInline(text: string): React.ReactNode {
 export default function StandardMarkdownRenderer({
   content,
   titleToStrip,
+  enableInArticleAds = true,
 }: StandardMarkdownRendererProps) {
   if (!content) return null;
 
@@ -150,14 +154,63 @@ export default function StandardMarkdownRenderer({
   ];
 
 
-  // 3. Split by blocks
-  // Blocks can be: ```code blocks```, tables (|...|), lists, headers, blockquotes, or paragraphs
-  const rawBlocks = clean.split(/\n\s*\n/);
+  // 3. Split by non-empty blocks and plan policy-safe in-article ad insertion points
+  const blocks = clean
+    .split(/\n\s*\n/)
+    .map((b) => b.trim())
+    .filter(Boolean);
+
+  const isProseBlock = (trimmed: string): boolean => {
+    if (trimmed.startsWith('```')) return false;
+    if (trimmed === '---' || trimmed === '***' || trimmed === '___') return false;
+    if (/^#{1,4}\s+/.test(trimmed)) return false;
+    const numberedHeaderMatch = trimmed.match(/^(\d+\.\s+[A-Z][^\n]+)$/);
+    if ((numberedHeaderMatch && trimmed.length < 100) || commonHeaders.includes(trimmed)) return false;
+    if (trimmed.startsWith('>')) return false;
+    if (trimmed.startsWith('|') && trimmed.includes('\n|')) return false;
+    if (trimmed.startsWith('- ') || trimmed.startsWith('* ') || /^\d+\.\s+/.test(trimmed)) return false;
+    return true;
+  };
+
+  const adBlockIndices = new Set<number>();
+  if (enableInArticleAds && isValidAdSlot(ADSENSE_SLOTS.blogInArticle) && blocks.length >= 6) {
+    const proseIndices: number[] = [];
+    blocks.forEach((b, idx) => {
+      if (isProseBlock(b) && idx <= blocks.length - 3) {
+        proseIndices.push(idx);
+      }
+    });
+
+    if (proseIndices.length >= 3) {
+      const firstAdIdx = proseIndices[2]; // After 3rd written paragraph
+      adBlockIndices.add(firstAdIdx);
+
+      if (blocks.length >= 14) {
+        const targetSecond = Math.floor(blocks.length * 0.65);
+        const secondAdIdx = proseIndices.find(
+          (idx) => idx >= Math.max(firstAdIdx + 5, targetSecond) && idx <= blocks.length - 3
+        );
+        if (secondAdIdx !== undefined) {
+          adBlockIndices.add(secondAdIdx);
+        }
+      }
+    }
+  }
+
   const elements: React.ReactNode[] = [];
 
-  rawBlocks.forEach((block, bIdx) => {
-    const trimmed = block.trim();
-    if (!trimmed) return;
+  blocks.forEach((trimmed, bIdx) => {
+    const maybePushInArticleAd = () => {
+      if (adBlockIndices.has(bIdx)) {
+        elements.push(
+          <AdSenseSlot
+            key={`in-article-ad-${bIdx}`}
+            slotId={ADSENSE_SLOTS.blogInArticle}
+            variant="in-article"
+          />
+        );
+      }
+    };
 
     // A. Code Block (```lang ... ```)
     if (trimmed.startsWith('```')) {
@@ -311,6 +364,7 @@ export default function StandardMarkdownRenderer({
         {renderInline(trimmed)}
       </p>
     );
+    maybePushInArticleAd();
   });
 
   return <div className={s.articleRoot}>{elements}</div>;

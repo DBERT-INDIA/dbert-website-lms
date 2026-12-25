@@ -1,21 +1,19 @@
-/* Horizontal ladder: an amber rail across the top with rungs hanging from it.
-   Replaces the v1 vertical stack. */
 .ladder {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
+  gap: 16px;
   position: relative;
-  padding-top: 78px;
+  padding-top: 64px;
 }
 
 .ladder::before {
   content: '';
   position: absolute;
-  top: 27px;
-  left: calc(12.5% - 10px);
-  right: calc(12.5% - 10px);
-  height: 2px;
-  background: linear-gradient(90deg, rgba(255, 180, 84, .15), var(--signal) 30%, var(--signal) 70%, rgba(255, 180, 84, .15));
+  top: 20px;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: var(--border-strong);
 }
 
 .rung {
@@ -25,27 +23,22 @@
 }
 
 .node {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: var(--ink);
-  border: 1px solid rgba(255, 180, 84, .45);
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-sm);
+  background: var(--surface-card);
+  border: 1px solid var(--border-strong);
   display: grid;
   place-items: center;
   font-family: var(--font-m);
-  font-size: .78rem;
-  color: var(--signal);
+  font-size: .8rem;
+  font-weight: 500;
+  color: var(--accent);
   z-index: 1;
   position: absolute;
-  top: -78px;
+  top: -64px;
   left: 50%;
   transform: translateX(-50%);
-  transition: all .3s var(--ease);
-}
-
-.rung:hover .node {
-  border-color: var(--signal);
-  box-shadow: 0 0 24px rgba(255, 180, 84, .3);
 }
 
 /* Connector dropping from the rail to the card. */
@@ -56,51 +49,52 @@
   left: 50%;
   width: 1px;
   height: 24px;
-  background: rgba(255, 180, 84, .35);
+  background: var(--border-subtle);
 }
 
 .body {
   flex-grow: 1;
-  background: var(--card);
-  border: 1px solid var(--line);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--r-md);
-  padding: 24px 22px;
-  transition: all .3s var(--ease);
+  padding: 24px;
+  transition: border-color .16s var(--ease), background-color .16s var(--ease);
   display: flex;
   flex-direction: column;
+  box-shadow: var(--elev-card);
 }
 
 .rung:hover .body {
-  border-color: rgba(255, 180, 84, .3);
-  transform: translateY(-4px);
+  border-color: var(--border-strong);
 }
 
 .top {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   margin-bottom: 10px;
 }
 
 .body h3 {
-  font-size: 1.06rem;
+  font-size: 1.05rem;
+  font-weight: 500;
 }
 
 .phase {
   font-family: var(--font-m);
-  font-size: .66rem;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--signal);
+  font-size: .72rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-muted);
 }
 
 .featuredTag {
-  background: rgba(255, 180, 84, .13);
-  color: var(--signal);
-  border-radius: 5px;
-  padding: 2px 9px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 4px;
+  padding: 2px 8px;
   font-family: var(--font-m);
-  font-size: .64rem;
+  font-size: .72rem;
   width: fit-content;
 }
 
@@ -179,24 +173,9 @@
   .node {
     position: static;
     transform: none;
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
     flex-shrink: 0;
     margin-top: 4px;
   }
 }
-
-.ladder::before { background: linear-gradient(90deg, transparent, var(--signal) 24%, var(--signal) 76%, transparent); }
-.node {
-  border-radius: 6px 50% 50% 50%;
-  background: var(--surface-base);
-  border-color: rgba(183, 102, 75, .45);
-  font-family: var(--font-d);
-  font-size: .95rem;
-}
-.rung:hover .node { box-shadow: none; }
-.rung::after { background: rgba(183, 102, 75, .45); }
-.body { border-radius: 4px 12px 4px 10px; box-shadow: 0 4px 16px rgba(36, 42, 33, .035); }
-.rung:hover .body { border-color: var(--border-strong); transform: translateY(-2px); }
-.phase, .featuredTag, .price { font-family: var(--font-b); letter-spacing: .01em; }
-.featuredTag { background: rgba(183, 102, 75, .1); border-radius: 3px 7px 3px 6px; }

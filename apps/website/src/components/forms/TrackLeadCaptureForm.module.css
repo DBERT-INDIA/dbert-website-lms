@@ -1,11 +1,11 @@
 .leadCard {
-  background: var(--surface-card, #12151b);
-  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--r-md, 12px);
   padding: 24px;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.36);
+  box-shadow: var(--elev-card);
 }
 
 .leadHeader {
@@ -18,9 +18,9 @@
   gap: 6px;
   font-size: 0.75rem;
   font-family: var(--font-m, monospace);
-  color: #10b981;
-  background: rgba(16, 185, 129, 0.1);
-  border: 1px solid rgba(16, 185, 129, 0.25);
+  color: var(--ok);
+  background: var(--ok-soft);
+  border: 1px solid var(--ok-border);
   padding: 4px 10px;
   border-radius: 999px;
   margin-bottom: 10px;
@@ -32,13 +32,13 @@
   font-family: var(--font-d, sans-serif);
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--text-primary, #ffffff);
+  color: var(--text-primary);
   margin-bottom: 6px;
 }
 
 .leadSubtitle {
   font-size: 0.85rem;
-  color: var(--text-muted, #94a3b8);
+  color: var(--text-muted);
   line-height: 1.5;
 }
 
@@ -58,7 +58,7 @@
   font-size: 0.78rem;
   font-weight: 600;
   font-family: var(--font-m, monospace);
-  color: var(--text-secondary, #cbd5e1);
+  color: var(--text-secondary);
   letter-spacing: 0.02em;
 }
 
@@ -66,9 +66,9 @@
   width: 100%;
   padding: 10px 14px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #ffffff;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
   font-size: 0.88rem;
   font-family: inherit;
   transition: all 0.2s ease;
@@ -77,14 +77,14 @@
 
 .input:focus, .select:focus {
   outline: none;
-  border-color: #3b82f6;
-  background: rgba(59, 130, 246, 0.04);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  border-color: var(--accent);
+  background: var(--surface-card);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .select option {
-  background: #12151b;
-  color: #ffffff;
+  background: var(--surface-card);
+  color: var(--text-primary);
 }
 
 .radioGroup {
@@ -99,33 +99,33 @@
   flex-direction: column;
   padding: 10px 12px;
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-tint);
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .radioLabelActive {
-  border-color: #10b981;
-  background: rgba(16, 185, 129, 0.08);
+  border-color: var(--ok);
+  background: var(--ok-soft);
 }
 
 .radioLabel span:first-child {
   font-size: 0.82rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .radioLabel span:last-child {
   font-size: 0.72rem;
-  color: var(--text-muted, #94a3b8);
+  color: var(--text-muted);
   margin-top: 2px;
 }
 
 .errorBanner {
-  background: rgba(239, 68, 68, 0.1);
-  border: 1px solid rgba(239, 68, 68, 0.3);
-  color: #fca5a5;
+  background: var(--err-soft);
+  border: 1px solid var(--err-border);
+  color: var(--err);
   font-size: 0.8rem;
   padding: 8px 12px;
   border-radius: 6px;
@@ -139,8 +139,8 @@
   gap: 8px;
   width: 100%;
   padding: 12px 18px;
-  background: #10b981;
-  color: #000000;
+  background: var(--ok);
+  color: var(--text-on-accent);
   font-weight: 700;
   font-size: 0.9rem;
   border-radius: 8px;
@@ -151,9 +151,9 @@
 }
 
 .submitBtn:hover:not(:disabled) {
-  background: #34d399;
+  filter: brightness(1.08);
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+  box-shadow: var(--elev-card);
 }
 
 .submitBtn:disabled {
@@ -167,14 +167,14 @@
   justify-content: center;
   gap: 6px;
   font-size: 0.78rem;
-  color: var(--text-muted, #94a3b8);
+  color: var(--text-muted);
   text-decoration: none;
   margin-top: 12px;
   text-align: center;
 }
 
 .fastTrackLink:hover {
-  color: #38bdf8;
+  color: var(--accent);
   text-decoration: underline;
 }
 
@@ -186,20 +186,20 @@
 .successIcon {
   width: 48px;
   height: 48px;
-  color: #10b981;
+  color: var(--ok);
   margin: 0 auto 14px;
 }
 
 .successTitle {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-primary);
   margin-bottom: 8px;
 }
 
 .successDesc {
   font-size: 0.85rem;
-  color: var(--text-secondary, #cbd5e1);
+  color: var(--text-secondary);
   line-height: 1.6;
   margin-bottom: 20px;
 }

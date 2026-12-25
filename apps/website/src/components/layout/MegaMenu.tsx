@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import styles from './MegaMenu.module.css';
 import navConfigJson from '@/data/nav.config.json';
 import NavDrawer, { type DrawerGroup, type DrawerLink } from './NavDrawer';
+import ThemeToggle from './ThemeToggle';
 import { trackEvent } from '@/lib/analytics';
 
 type NavColumn = { title: string; links: DrawerLink[] };
@@ -159,13 +160,10 @@ export default function MegaMenu() {
       <header className={styles.navbar}>
         <div className={styles.navContainer} ref={navRef}>
           <Link href="/" className={styles.navLogo} onClick={() => trackEvent('nav_logo_click')}>
-            <span className={styles.logoMark} aria-hidden="true">
-              D
-            </span>
+            <span className={styles.logoMark} aria-hidden="true">DB</span>
             <span className={styles.brandContainer}>
               DBERT
             </span>
-            <span className={styles.statusChip}>Delhi NCR</span>
           </Link>
 
           <nav className={styles.navLinks} aria-label="Primary">
@@ -206,7 +204,7 @@ export default function MegaMenu() {
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      strokeWidth="2.5"
+                      strokeWidth="1.5"
                       strokeLinecap="round"
                       strokeLinejoin="round"
                       aria-hidden="true"
@@ -267,6 +265,8 @@ export default function MegaMenu() {
           </nav>
 
           <div className={styles.navActions}>
+            <ThemeToggle compactOnMobile />
+
             {navConfig.signIn && (
               <a
                 href={navConfig.signIn.href}
@@ -286,7 +286,6 @@ export default function MegaMenu() {
                 rel={navConfig.cta.external ? 'noopener noreferrer' : undefined}
                 onClick={() => trackEvent('incubation_apply_click', { location: 'navbar_cta' })}
               >
-                <span className={styles.ctaPulseDot} aria-hidden="true" />
                 <span>{navConfig.cta.label}</span>
                 <span className={styles.ctaArrow} aria-hidden="true">↗</span>
               </a>

@@ -116,7 +116,7 @@ export const SPECIALIZED_FELLOWSHIP_TRACKS: FellowshipTrack[] = [
         roleDescription: 'Build Figma design systems, prototypes, and accessibility specs.',
         cityTag: 'Remote',
         location: 'Virtual · Anywhere India',
-        placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+        placement: 'Live Production Repo Assignment & Dedicated Placement Support',
         href: 'https://lms.dbert.in/internships/ui-ux-design',
         tags: ['Figma', 'Design Systems', 'WCAG', 'Prototyping'],
       },
@@ -237,7 +237,7 @@ export const SPECIALIZED_FELLOWSHIP_TRACKS: FellowshipTrack[] = [
         roleDescription: 'Maintain Docker builds, GitHub Actions CI, and Linux deployment scripts.',
         cityTag: 'Remote',
         location: 'Virtual · Anywhere India',
-        placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+        placement: 'Live Production Repo Assignment & Dedicated Placement Support',
         href: 'https://lms.dbert.in/internships/devops-cloud',
         tags: ['Docker', 'GitHub Actions', 'Linux', 'Nginx'],
       },
@@ -357,7 +357,7 @@ export const SPECIALIZED_FELLOWSHIP_TRACKS: FellowshipTrack[] = [
         roleDescription: 'Build Flutter/React Native screens, offline caching, and API integrations.',
         cityTag: 'Remote',
         location: 'Virtual · Anywhere India',
-        placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+        placement: 'Live Production Repo Assignment & Dedicated Placement Support',
         href: 'https://lms.dbert.in/internships/mobile-app-development',
         tags: ['Flutter', 'React Native', 'SQLite', 'REST APIs'],
       },
@@ -377,14 +377,14 @@ export const SPECIALIZED_FELLOWSHIP_TRACKS: FellowshipTrack[] = [
     duration: '2 Months (8 Weeks)',
     weeklyCommitment: '12–15 hours / week (remote, milestone-driven)',
     heroOutcome:
-      'Identify web and infrastructure vulnerabilities, harden applications against OWASP Top 10 risks, and write actionable security audit reports.',
+      'Master AppSec, OWASP Top 10 remediation PRs, Wazuh SIEM sandbox log triage, and Wireshark/Burp Suite audits on real venture codebases.',
     shortDescription:
-      'OWASP Top 10 testing, network packet analysis with Wireshark, Linux hardening, security headers, and defensive SOC log triage.',
+      'AppSec + Wazuh SIEM sandbox log triage, OWASP Top 10 code remediation PRs, Wireshark packet inspection, Burp Suite, and Linux/Nginx hardening.',
     fullDescription:
-      'Cybersecurity & Threat Defense teaches practical defensive and offensive fundamentals on authorized, isolated targets and real web application codebases. Fellows learn how vulnerabilities happen in code, how to verify them safely, and how to submit remediation PRs.',
+      'Cybersecurity & Threat Defense is an AppSec and Wazuh SIEM sandbox engineering track built on authorized isolated targets and live web application codebases (DBERT-INDIA/Internshipportal & Gayatri-Demo). Fellows audit OWASP Top 10 flaws, correlate Wazuh/Linux/Nginx security logs, and submit code-level remediation PRs reviewed by Lead Architect Abhinav Sharma — without claiming proprietary Splunk/Sentinel licenses or third-party Tier-1 SOC job guarantees.',
     whoShouldApply: [
-      'CS/IT students and developers aiming for AppSec, SOC Analyst, or Junior Security Engineer roles.',
-      'Software engineers who want to master secure coding and vulnerability remediation.',
+      'CS/IT students and developers aiming for AppSec Engineer, Junior Security Engineer, or DevSecOps roles.',
+      'Software engineers who want hands-on OWASP Top 10 remediation PRs and Wazuh SIEM sandbox log analysis.',
     ],
     prerequisites: [
       'Basic understanding of HTTP, TCP/IP, DNS, and Linux command line.',
@@ -470,6 +470,16 @@ export const SPECIALIZED_FELLOWSHIP_TRACKS: FellowshipTrack[] = [
         answer:
           'Never. All offensive testing exercises run strictly on isolated, authorized sandbox environments.',
       },
+      {
+        question: 'Does this track use Splunk or Microsoft Sentinel, or guarantee an external Tier-1 SOC Analyst job?',
+        answer:
+          'No. The track is explicitly scoped to AppSec (OWASP Top 10 remediation PRs on DBERT-INDIA/Internshipportal and Gayatri-Demo), Burp Suite Community, Wireshark, Linux/Nginx hardening, and Wazuh SIEM sandbox log correlation. It does not include proprietary Splunk/Sentinel enterprise licenses or guarantee third-party corporate Tier-1 SOC Analyst jobs — placement is guaranteed on DBERT or partner engineering projects upon completion.',
+      },
+      {
+        question: 'Who reviews Cybersecurity pull requests and signs the LOR?',
+        answer:
+          'All AppSec and security-fix pull requests are reviewed by Lead Architect Abhinav Sharma (Founder & CTO, github.com/ainabhinavsharma) and DBERT Engineering Practice Mentors, who issue your signed Offer Letter, 9-dimension Evaluation Rubric, and LOR.',
+      },
     ],
     relatedSlugs: ['devops-cloud', 'full-stack-development', 'python-automation'],
     regionalOpportunities: [
@@ -478,7 +488,7 @@ export const SPECIALIZED_FELLOWSHIP_TRACKS: FellowshipTrack[] = [
         roleDescription: 'Perform OWASP audits, harden HTTP headers, and triage security logs.',
         cityTag: 'Remote',
         location: 'Virtual · Anywhere India',
-        placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+        placement: 'Live Production Repo Assignment & Dedicated Placement Support',
         href: 'https://lms.dbert.in/internships/cybersecurity',
         tags: ['OWASP', 'Wireshark', 'Burp Suite', 'Linux'],
       },
@@ -598,7 +608,7 @@ export const SPECIALIZED_FELLOWSHIP_TRACKS: FellowshipTrack[] = [
         roleDescription: 'Audit sitemaps, GA4 funnels, and conversion copy for venture products.',
         cityTag: 'Remote',
         location: 'Virtual · Anywhere India',
-        placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
+        placement: 'Live Production Repo Assignment & Dedicated Placement Support',
         href: 'https://lms.dbert.in/internships/digital-marketing',
         tags: ['Technical SEO', 'GA4', 'CRO', 'Content'],
       },

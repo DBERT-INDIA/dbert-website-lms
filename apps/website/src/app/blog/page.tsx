@@ -12,7 +12,11 @@ import BlogClientView from '@/components/blog/BlogClientView';
 export const metadata = pageMetadata('/blog');
 
 export default async function BlogIndexPage() {
-  const articles = await getAllBlogPostsWithDynamic();
+  const allArticles = await getAllBlogPostsWithDynamic();
+  const articles = allArticles.slice(0, 48).map((a) => ({
+    ...a,
+    desc: (a.desc || '').slice(0, 140),
+  }));
 
   const blogTelemetryFeed: FeedLine[] = [
     {

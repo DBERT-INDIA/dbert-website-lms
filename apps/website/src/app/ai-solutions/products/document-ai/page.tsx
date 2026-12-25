@@ -3,6 +3,7 @@ import Link from 'next/link';
 import DemoRequestForm from '@/components/ui/DemoRequestForm';
 import PricingNotice from '@/components/ui/PricingNotice';
 import FAQAccordion from '@/components/ui/FAQAccordion';
+import DocumentAiInvoiceDemo from '@/components/r3-pages/DocumentAiInvoiceDemo';
 import { pageMetadata } from '@/lib/seo';
 import s from '../../ai-solutions.module.css';
 import { FileText, CheckCircle, Database, Shield, Webhook, Layers } from 'lucide-react';
@@ -86,6 +87,11 @@ export default function DocumentAIPage() {
         <p className="lede-wide">
           An enterprise document parsing architecture that continuously ingests unstructured invoices, PDF corporate contracts, MSME tax registers, and operational logs, converting them directly into predictable, type-safe JSON schema structures with automatic mathematical validation.
         </p>
+      </div>
+
+      {/* Interactive Fictional Invoice Review Demo (P018) */}
+      <div className="container pad-block border-t border-line">
+        <DocumentAiInvoiceDemo />
       </div>
 
       {/* Born-From Origin Section (Operational Provenance) */}
@@ -198,13 +204,13 @@ export default function DocumentAIPage() {
 
         <div className="grid gap-6 md:grid-cols-2 my-4">
           <div className="card p-6 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-2">Volatile Memory Sandboxing</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">Volatile Memory Sandboxing</h3>
             <p className="text-xs text-muted">
               Invoices and contracts are parsed within ephemeral RAM sandboxes. Once extracted schema values are acknowledged by your client server via webhook, temporary processing images are purged from operational buffers immediately.
             </p>
           </div>
           <div className="card p-6 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-2">Air-Gapped On-Premise Execution</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">Air-Gapped On-Premise Execution</h3>
             <p className="text-xs text-muted">
               For financial auditors and government compliance operations, Document AI can be instantiated wholly entirely offline within your localized Docker or Kubernetes clusters, guaranteeing zero public cloud exposure.
             </p>
@@ -237,7 +243,7 @@ export default function DocumentAIPage() {
           <div className="card p-6 bg-card border border-line flex flex-col justify-between">
             <div>
               <span className="font-mono text-xs text-muted uppercase">Growth API Tier</span>
-              <div className="text-2xl font-mono font-bold text-white mt-2 mb-1">₹35,000 <span className="text-xs text-muted font-normal">/ month</span></div>
+              <div className="text-2xl font-mono font-bold text-[var(--text-primary)] mt-2 mb-1">₹35,000 <span className="text-xs text-muted font-normal">/ month</span></div>
               <p className="text-xs text-muted mt-2">Designed for high-growth startups automating vendor invoice processing and document onboarding.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>Up to 15,000 document extractions/mo</li>
@@ -249,10 +255,10 @@ export default function DocumentAIPage() {
           </div>
 
           <div className="card p-6 bg-card border-2 border-accent relative flex flex-col justify-between">
-            <div className="absolute -top-3 right-4 bg-accent text-zinc-950 font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded">High Throughput</div>
+            <div className="absolute -top-3 right-4 bg-[var(--accent)] text-white font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded">High Throughput</div>
             <div>
               <span className="font-mono text-xs text-accent uppercase">Enterprise Scale</span>
-              <div className="text-2xl font-mono font-bold text-emerald-400 mt-2 mb-1">₹95,000 <span className="text-xs text-muted font-normal">/ month</span></div>
+              <div className="text-2xl font-mono font-bold text-[var(--ok)] mt-2 mb-1">₹95,000 <span className="text-xs text-muted font-normal">/ month</span></div>
               <p className="text-xs text-muted mt-2">Dedicated high-speed extraction processing lines with prioritized SLA and custom mathematical audit logic.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>Up to 75,000 document extractions/mo</li>
@@ -266,7 +272,7 @@ export default function DocumentAIPage() {
           <div className="card p-6 bg-card border border-line flex flex-col justify-between">
             <div>
               <span className="font-mono text-xs text-muted uppercase">On-Premise Container</span>
-              <div className="text-2xl font-mono font-bold text-white mt-2 mb-1">Custom Scope</div>
+              <div className="text-2xl font-mono font-bold text-[var(--text-primary)] mt-2 mb-1">Custom Scope</div>
               <p className="text-xs text-muted mt-2">Deploy self-contained offline Docker extraction bundles within localized high-security data centers.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>Air-gapped zero-internet runtime operation</li>
@@ -294,17 +300,17 @@ export default function DocumentAIPage() {
         <h2 className="section-title mb-4">Explore Complementary DBERT Platforms</h2>
         <div className="grid gap-4 md:grid-cols-3">
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">DBERT Chat Console</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">DBERT Chat Console</h3>
             <p className="text-xs text-muted mb-3">Deploy conversational chat interfaces over extracted corporate document archives with pgvector RAG.</p>
             <Link href="/ai-solutions/products/dbert-chat" className="accent-link text-xs">View DBERT Chat &rarr;</Link>
           </div>
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Certificate Verification API</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Certificate Verification API</h3>
             <p className="text-xs text-muted mb-3">Cryptographically check employee completion credentials and training diplomas via ultra-fast API.</p>
             <Link href="/ai-solutions/products/certificate-verification-api" className="accent-link text-xs">View Verification API &rarr;</Link>
           </div>
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Technical Architecture Review</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Technical Architecture Review</h3>
             <p className="text-xs text-muted mb-3">Audit startup technology stacks, codebase repositories, and architectural debt before venture rounds.</p>
             <Link href="/startups/services/technical" className="accent-link text-xs">View Technical Services &rarr;</Link>
           </div>

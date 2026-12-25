@@ -2,15 +2,18 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getPostMeta, getPostContent, getBlogSlugs } from '@/lib/blog';
+import { getPostMeta, getPostContent, getCoreBlogSlugsForBuild, inferAuthorType, inferCategory } from '@/lib/blog';
 import AuthorBox from '@/components/blog/AuthorBox';
 import AuthorDossierBox from '@/components/blog/AuthorDossierBox';
 import StandardMarkdownRenderer from '@/components/blog/StandardMarkdownRenderer';
 import ArticleSchema from '@/components/seo/ArticleSchema';
+import HowToSchema from '@/components/seo/HowToSchema';
 import Faq from '@/components/seo/Faq';
+import CityProgramsNavigator from '@/components/blog/CityProgramsNavigator';
 import HandNote from '@/components/ui/HandNote';
 import TrackedLink from '@/components/ui/TrackedLink';
 import AdSenseSlot from '@/components/ads/AdSenseSlot';
+import { ADSENSE_SLOTS } from '@/lib/adsense';
 import { GEO_CITIES, GEO_ROLES } from '@/data/geo_domains.config';
 import publishedArticles from '@/data/published_articles.json';
 import s from '../blog.module.css';
@@ -53,8 +56,11 @@ function pickGeoLinksForSlug(slug: string, tags: string[], domain?: string) {
   };
 }
 
+export const dynamicParams = true;
+export const revalidate = 86400;
+
 export async function generateStaticParams() {
-  const slugs = getBlogSlugs();
+  const slugs = getCoreBlogSlugsForBuild();
   return slugs.map((slug) => ({ slug }));
 }
 
@@ -106,20 +112,31 @@ export async function generateMetadata({ params }: BlogPostProps): Promise<Metad
         authorBio: dyn.authorBio || 'DBERT Engineering Fellow',
         tags: dyn.tags || ['Engineering', 'Research'],
         canonicalUrl: dyn.canonicalUrl,
+        authorType: 'fellow',
+        category: dyn.category || 'Fellow & Intern Spotlights',
+        categorySlug: dyn.categorySlug || 'fellow-spotlights',
+        domain: dyn.domain,
       };
     }
   }
 
   if (!meta) {
     return {
-      title: 'Insight Not Found | DBERT Labs',
+      title: 'Insight Not Found',
       description: 'The requested technical insight could not be located in our research archive.',
     };
   }
 
   return {
-    title: `${meta.title} | DBERT Engineering Blog`,
+    title: meta.title,
     description: meta.desc,
+    robots: meta.noindex ? { index: false, follow: true } : undefined,
+    alternates: {
+      canonical: `https://dbert.in/blog/${meta.slug}`,
+      types: {
+        'text/markdown': `https://dbert.in/md/blog/${meta.slug}`,
+      },
+    },
     openGraph: {
       title: meta.title,
       description: meta.desc,
@@ -140,6 +157,14 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
     dynamicPost = await fetchDynamicPost(slug);
     if (dynamicPost) {
       isDynamic = true;
+      const inferredCat = inferCategory({
+        slug: dynamicPost.slug,
+        title: dynamicPost.title,
+        tags: dynamicPost.tags,
+        authorRole: dynamicPost.authorRole,
+        categorySlug: dynamicPost.categorySlug,
+        category: dynamicPost.category,
+      });
       meta = {
         slug: dynamicPost.slug,
         title: dynamicPost.title,
@@ -149,6 +174,9 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
         author: dynamicPost.author,
         authorRole: dynamicPost.authorRole,
         authorBio: dynamicPost.authorBio || 'DBERT Engineering Fellow',
+        authorType: dynamicPost.authorType || inferAuthorType(dynamicPost.author || '', dynamicPost.authorRole || ''),
+        category: inferredCat.category,
+        categorySlug: inferredCat.categorySlug,
         tags: dynamicPost.tags || ['Engineering', 'Technical Guide'],
         canonicalUrl: dynamicPost.canonicalUrl,
       };
@@ -171,6 +199,8 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
     notFound();
   }
 
+  const mesh = pickGeoLinksForSlug(meta.slug, meta.tags || [], dynamicPost?.domain);
+
   return (
     <div className="container pad-block">
       <ArticleSchema
@@ -182,10 +212,23 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
         certId={dynamicPost?.certId}
         domain={dynamicPost?.domain}
       />
+      {meta.howToSteps && meta.howToSteps.length > 0 && (
+        <HowToSchema
+          name={meta.title}
+          description={meta.desc}
+          slug={meta.slug}
+          steps={meta.howToSteps}
+        />
+      )}
       <div className="measure">
         <div className={s.postHead}>
-          <div className="stack-h justify-between align-center mb-2">
-            <span className={s.readTime}>{meta.readTime}</span>
+          <div className="stack-h justify-between align-center mb-2 flex-wrap gap-2">
+            <div className="stack-h align-center gap-2 flex-wrap">
+              <Link href={`/blog/category/${meta.categorySlug}`} className="tag-chip" style={{ borderColor: 'var(--border-accent)', color: 'var(--accent)', fontWeight: 700 }}>
+                {meta.category}
+              </Link>
+              <span className={s.readTime}>{meta.readTime}</span>
+            </div>
             <time dateTime={meta.date} className="faint-label">
               {meta.date}
             </time>
@@ -238,7 +281,7 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
           </div>
         )}
 
-        <AdSenseSlot slotId="blog-post-bottom" />
+        <AdSenseSlot slotId={ADSENSE_SLOTS.blogBottom} variant="banner" />
 
         {isDynamic && dynamicPost ? (
           <AuthorDossierBox
@@ -260,57 +303,60 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
           />
         )}
 
+        {/* ── 18 Indian Tech Hubs Navigator (Launchpad, Accelerate, Internship & LMS Jobs) ── */}
+        <CityProgramsNavigator currentRoleSlug={mesh.primaryRole.slug} articleSlug={meta.slug} />
+
         {/* ── High-Authority Trust Mesh & Ecosystem Cross-Linking ── */}
         <div style={{
-          background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(20, 26, 35, 0.95) 100%)',
+          background: 'linear-gradient(135deg, var(--surface-card) 0%, var(--surface-raised) 100%)',
           border: '1.5px solid rgba(226, 185, 111, 0.3)',
           borderRadius: '16px',
           padding: '1.75rem',
           marginTop: '2.5rem',
-          boxShadow: '0 12px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(226, 185, 111, 0.08)'
+          boxShadow: 'var(--elev-card-hover)'
         }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: '#E2B96F', fontSize: '0.8125rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.75rem' }}>
-            <span>🛡️</span> DBERT Institutional Quality Guarantee &bull; Academic Peer Review
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: 'var(--accent-warm)', fontSize: '0.8125rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.75rem' }}>
+            Practical next steps for startup teams
           </div>
-          <p style={{ color: '#E2E8F0', fontSize: '0.9375rem', lineHeight: '1.6', margin: '0 0 1.25rem' }}>
-            This technical publication represents an authenticated production milestone engineered during the DBERT Incubation Fellowship. The underlying codebase, automated test suites, and system architecture have undergone independent rubric evaluation with Turnitin originality validation (&lt; 3.0% similarity index).
+          <p style={{ color: 'var(--text-secondary)', fontSize: '0.9375rem', lineHeight: '1.6', margin: '0 0 1.25rem' }}>
+            Explore DBERT’s startup engineering services or review the public directory when your team needs technical support or hiring options. Check each page for its current scope and terms.
           </p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem', borderTop: '1px solid rgba(255, 255, 255, 0.08)', paddingTop: '1.25rem' }}>
-            <div style={{ background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '12px', padding: '1.25rem' }}>
-              <div style={{ color: '#38BDF8', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.35rem' }}>
-                For Aspiring Engineers &bull; ₹1,999 Incubation
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem', borderTop: '1px solid var(--border-subtle)', paddingTop: '1.25rem' }}>
+            <div style={{ background: 'var(--surface-tint)', border: '1px solid var(--border-subtle)', borderRadius: '12px', padding: '1.25rem' }}>
+              <div style={{ color: 'var(--accent)', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.35rem' }}>
+                For Startup Teams
               </div>
-              <h4 style={{ color: '#fff', fontSize: '1.05rem', margin: '0 0 0.5rem', fontWeight: 700 }}>
-                Certificate &rarr; ₹5,000 Stipend (5,000 Coins) &rarr; Placement
-              </h4>
-              <p style={{ color: '#94A3B8', fontSize: '0.8125rem', lineHeight: '1.5', margin: '0 0 1rem' }}>
-                Unlock ₹5,000 (5,000 Coins via UPI) after 2-month completion (10 hrs/wk, 2 certifications, 75 tasks &amp; approved capstone) + up to ₹18,000 Ambassador bonus and Round-1 hiring waivers.
+              <h2 style={{ color: 'var(--text-primary)', fontSize: '1.05rem', margin: '0 0 0.5rem', fontWeight: 700 }}>
+                Plan and build your startup product
+              </h2>
+              <p style={{ color: 'var(--text-muted)', fontSize: '0.8125rem', lineHeight: '1.5', margin: '0 0 1rem' }}>
+                Review technical architecture, MVP, and product engineering support for your startup.
               </p>
               <TrackedLink
-                href="/enroll/1999"
+                href="/startups/services/technical"
                 eventName="blog_cta_click"
-                eventParams={{ slug: meta.slug, destination: '/enroll/1999', label: 'apply_fellowship' }}
-                style={{ color: '#E2B96F', fontSize: '0.8125rem', fontWeight: 700, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}
+                eventParams={{ slug: meta.slug, destination: '/startups/services/technical', label: 'startup_technical_services' }}
+                style={{ color: 'var(--accent-warm)', fontSize: '0.8125rem', fontWeight: 700, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}
               >
-                Enroll in ₹1,999 Incubation &rarr;
+                Explore startup technical services &rarr;
               </TrackedLink>
             </div>
 
-            <div style={{ background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '12px', padding: '1.25rem' }}>
-              <div style={{ color: '#34D399', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.35rem' }}>
+            <div style={{ background: 'var(--surface-tint)', border: '1px solid var(--border-subtle)', borderRadius: '12px', padding: '1.25rem' }}>
+              <div style={{ color: 'var(--ok)', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.35rem' }}>
                 For Tech Recruiters &amp; Employers
               </div>
-              <h4 style={{ color: '#fff', fontSize: '1.05rem', margin: '0 0 0.5rem', fontWeight: 700 }}>
+              <h2 style={{ color: 'var(--text-primary)', fontSize: '1.05rem', margin: '0 0 0.5rem', fontWeight: 700 }}>
                 Hire Pre-Vetted Fellows
-              </h4>
-              <p style={{ color: '#94A3B8', fontSize: '0.8125rem', lineHeight: '1.5', margin: '0 0 1rem' }}>
+              </h2>
+              <p style={{ color: 'var(--text-muted)', fontSize: '0.8125rem', lineHeight: '1.5', margin: '0 0 1rem' }}>
                 Discover engineers with verified code rubrics, live deployment URLs, and zero recruiter markup fees.
               </p>
               <TrackedLink
                 href="/verify/directory"
                 eventName="blog_cta_click"
                 eventParams={{ slug: meta.slug, destination: '/verify/directory', label: 'browse_directory' }}
-                style={{ color: '#34D399', fontSize: '0.8125rem', fontWeight: 700, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}
+                style={{ color: 'var(--ok)', fontSize: '0.8125rem', fontWeight: 700, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}
               >
                 Browse Pre-Vetted Directory &rarr;
               </TrackedLink>
@@ -325,17 +371,17 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
             <section
               aria-label="Remote Courses and Regional Internship Hubs"
               style={{
-                background: 'rgba(15, 23, 42, 0.85)',
-                border: '1px solid rgba(56, 189, 248, 0.22)',
+                background: 'var(--surface-card)',
+                border: '1px solid var(--border-accent)',
                 borderRadius: '16px',
                 padding: '1.5rem',
                 marginTop: '2rem',
               }}
             >
-              <div style={{ color: '#38BDF8', fontSize: '0.78rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '0.65rem' }}>
-                Remote Online Courses &amp; Hosted Internship Tracks (All 9+ Domains)
+              <div style={{ color: 'var(--accent)', fontSize: '0.78rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '0.65rem' }}>
+                Remote Online Courses &amp; Hosted Internship Tracks (All 11 Engineering Domains)
               </div>
-              <p style={{ color: '#CBD5E1', fontSize: '0.88rem', lineHeight: 1.6, margin: '0 0 1rem' }}>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', lineHeight: 1.6, margin: '0 0 1rem' }}>
                 Looking for a structured remote online course with a live production internship? Explore our remote tracks and regional tech hubs:
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.15rem' }}>
@@ -349,9 +395,9 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
                       fontSize: '0.78rem',
                       padding: '0.35rem 0.7rem',
                       borderRadius: '999px',
-                      background: 'rgba(56, 189, 248, 0.1)',
-                      border: '1px solid rgba(56, 189, 248, 0.25)',
-                      color: '#E2E8F0',
+                      background: 'var(--accent-soft)',
+                      border: '1px solid var(--border-accent)',
+                      color: 'var(--text-secondary)',
                       textDecoration: 'none',
                     }}
                   >
@@ -360,8 +406,8 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
                 ))}
               </div>
 
-              <div style={{ borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '1rem', marginBottom: '1rem' }}>
-                <div style={{ color: '#94A3B8', fontSize: '0.76rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.5rem' }}>
+              <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: '1rem', marginBottom: '1rem' }}>
+                <div style={{ color: 'var(--text-muted)', fontSize: '0.76rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.5rem' }}>
                   {mesh.primaryRole.title} — Remote &amp; City Internship Hubs
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem 1.1rem', fontSize: '0.84rem' }}>
@@ -369,7 +415,7 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
                     href={`/internships/${mesh.primaryRole.slug}/remote`}
                     eventName="blog_ecosystem_link_click"
                     eventParams={{ slug: meta.slug, targetType: 'geo_internship', city: 'remote', domain: mesh.primaryRole.slug }}
-                    style={{ color: '#38BDF8', textDecoration: 'underline' }}
+                    style={{ color: 'var(--accent)', textDecoration: 'underline' }}
                   >
                     Remote / Work From Home →
                   </TrackedLink>
@@ -379,7 +425,7 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
                       href={`/internships/${mesh.primaryRole.slug}/${city.slug}`}
                       eventName="blog_ecosystem_link_click"
                       eventParams={{ slug: meta.slug, targetType: 'geo_internship', city: city.slug, domain: mesh.primaryRole.slug }}
-                      style={{ color: '#93C5FD', textDecoration: 'underline' }}
+                      style={{ color: 'var(--accent)', textDecoration: 'underline' }}
                     >
                       {city.name} →
                     </TrackedLink>
@@ -388,24 +434,24 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
               </div>
 
               {mesh.recentPublications.length > 0 && (
-                <div style={{ borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '1rem' }}>
-                  <div style={{ color: '#E2B96F', fontSize: '0.76rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.5rem' }}>
+                <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: '1rem' }}>
+                  <div style={{ color: 'var(--accent-warm)', fontSize: '0.76rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.5rem' }}>
                     Verified Intern-Published Case Studies
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', fontSize: '0.84rem' }}>
                     {mesh.recentPublications.map((pub) => (
-                      <div key={pub.slug} style={{ color: '#CBD5E1' }}>
+                      <div key={pub.slug} style={{ color: 'var(--text-secondary)' }}>
                         <TrackedLink
                           href={`/blog/${pub.slug}`}
                           eventName="blog_ecosystem_link_click"
                           eventParams={{ slug: meta.slug, targetType: 'intern_publication', targetSlug: pub.slug }}
-                          style={{ color: '#F8FAFC', textDecoration: 'underline', fontWeight: 600 }}
+                          style={{ color: 'var(--text-primary)', textDecoration: 'underline', fontWeight: 600 }}
                         >
                           {pub.title}
                         </TrackedLink>{' '}
-                        <span style={{ color: '#94A3B8' }}>
+                        <span style={{ color: 'var(--text-muted)' }}>
                           — {pub.author} ({pub.domain} ·{' '}
-                          <Link href={`/verify/${pub.certId}`} style={{ color: '#34D399', textDecoration: 'underline' }}>
+                          <Link href={`/verify/${pub.certId}`} style={{ color: 'var(--ok)', textDecoration: 'underline' }}>
                             {pub.certId}
                           </Link>
                           )
@@ -413,7 +459,7 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
                       </div>
                     ))}
                     <div style={{ marginTop: '0.25rem' }}>
-                      <Link href="/fellows/verified" style={{ color: '#E2B96F', fontSize: '0.82rem', fontWeight: 700, textDecoration: 'none' }}>
+                      <Link href="/fellows/verified" style={{ color: 'var(--accent-warm)', fontSize: '0.82rem', fontWeight: 700, textDecoration: 'none' }}>
                         Explore 135+ Verified Fellows &amp; Publications &rarr;
                       </Link>
                     </div>

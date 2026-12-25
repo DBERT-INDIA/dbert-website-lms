@@ -70,7 +70,7 @@ export default function CourseInteractiveShell({ course, domain, alumni = [] }: 
         <span>·</span>
         <span>Limited to 25 Vetted Fellows</span>
         <span>·</span>
-        <span style={{ color: '#fbbf24', fontWeight: 600 }}>🏛️ Govt. of India MSME Registered</span>
+        <span style={{ color: 'var(--signal)', fontWeight: 600 }}>🏛️ Govt. of India MSME Registered</span>
         <span>·</span>
         <span style={{ color: '#34d399', fontWeight: 600 }}>⭐ 4.9/5 Rating from 465+ Fellows</span>
       </div>
@@ -85,7 +85,7 @@ export default function CourseInteractiveShell({ course, domain, alumni = [] }: 
             <span className={`${s.badgePill} ${s.badgeAccredited}`}>
               <ShieldCheck size={13} /> MSME Accredited Certification
             </span>
-            <span style={{ fontSize: '0.78rem', color: '#94a3b8', fontFamily: 'monospace' }}>
+            <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontFamily: 'monospace' }}>
               BATCH CODE: 2026-T4
             </span>
           </div>
@@ -97,7 +97,7 @@ export default function CourseInteractiveShell({ course, domain, alumni = [] }: 
           {/* Value & Compensation Ribbon */}
           <div className={s.outcomeRibbon}>
             <div className={s.outcomeCard}>
-              <div className={s.outcomeIcon} style={{ color: '#38bdf8' }}>
+              <div className={s.outcomeIcon} style={{ color: 'var(--accent)' }}>
                 <Banknote size={18} />
               </div>
               <div>
@@ -107,17 +107,17 @@ export default function CourseInteractiveShell({ course, domain, alumni = [] }: 
             </div>
 
             <div className={s.outcomeCard}>
-              <div className={s.outcomeIcon} style={{ color: '#10b981' }}>
+              <div className={s.outcomeIcon} style={{ color: 'var(--ok)' }}>
                 <Zap size={18} />
               </div>
               <div>
                 <div className={s.outcomeLabel}>Career Outcome</div>
-                <div className={s.outcomeValue}>100% Guaranteed Production Internship with Dedicated Placement Assistance</div>
+                <div className={s.outcomeValue}>Live Production Repo Assignment & Dedicated Placement Support</div>
               </div>
             </div>
 
             <div className={s.outcomeCard}>
-              <div className={s.outcomeIcon} style={{ color: '#f59e0b' }}>
+              <div className={s.outcomeIcon} style={{ color: 'var(--signal)' }}>
                 <Award size={18} />
               </div>
               <div>
@@ -146,10 +146,10 @@ export default function CourseInteractiveShell({ course, domain, alumni = [] }: 
                   fontSize: '0.78rem',
                   fontFamily: 'monospace',
                   background: 'rgba(255, 255, 255, 0.04)',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                  border: '1px solid var(--border-strong)',
                   padding: '4px 10px',
                   borderRadius: 6,
-                  color: '#e2e8f0'
+                  color: 'var(--text-secondary)'
                 }}
               >
                 {skill}
@@ -167,10 +167,10 @@ export default function CourseInteractiveShell({ course, domain, alumni = [] }: 
               onClick={() => setActiveTrack('fellowship')}
             >
               <div className={s.trackTabTitle}>
-                <Zap size={15} style={{ color: '#10b981' }} /> ⚡ Structure 1: 2-Month Fellowship
+                <Zap size={15} style={{ color: 'var(--ok)' }} /> ⚡ Structure 1: 2-Month Fellowship
               </div>
               <div className={s.trackTabSubtitle}>
-                Venture Sprints · 100% Guaranteed Production Internship with Dedicated Placement Assistance · ₹1,999
+                Venture Sprints · Live Production Repo Assignment & Dedicated Placement Support · ₹1,999
               </div>
             </button>
 
@@ -180,7 +180,7 @@ export default function CourseInteractiveShell({ course, domain, alumni = [] }: 
               onClick={() => setActiveTrack('course')}
             >
               <div className={s.trackTabTitle}>
-                <BookOpen size={15} style={{ color: '#38bdf8' }} /> 🎓 Structure 2: 2-Month Applied Accelerate Track
+                <BookOpen size={15} style={{ color: 'var(--accent)' }} /> 🎓 Structure 2: 2-Month Applied Accelerate Track
               </div>
               <div className={s.trackTabSubtitle}>
                 Applied Industrial Sprints · 8 Weeks · ₹4,999
@@ -190,7 +190,7 @@ export default function CourseInteractiveShell({ course, domain, alumni = [] }: 
 
           <div className={s.guaranteeBanner}>
             <i className="fa-solid fa-code-commit" />
-            <span>100% Guaranteed Production Internship with Dedicated Placement Assistance</span>
+            <span>Live Production Repo Assignment & Dedicated Placement Support</span>
           </div>
         </section>
 
@@ -207,43 +207,43 @@ export default function CourseInteractiveShell({ course, domain, alumni = [] }: 
                   <span className={s.structureBadge}>
                     {activeTrack === 'fellowship' ? 'FELLOWSHIP SPRINT PATHWAY' : 'COMPREHENSIVE LEARNER PATHWAY'}
                   </span>
-                  <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#ffffff', marginTop: 8 }}>
+                  <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', marginTop: 8 }}>
                     {activeTrack === 'fellowship' 
                       ? '2-Month Applied Engineering Fellowship' 
                       : '2-Month Applied Accelerate Sprint Track'}
                   </h2>
                 </div>
                 <div style={{ textAlign: 'right' }}>
-                  <div style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase' }}>Program Investment</div>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Program Investment</div>
                   <div style={{ fontSize: '1.35rem', fontWeight: 800, color: activeTrack === 'fellowship' ? '#10b981' : '#38bdf8', fontFamily: 'monospace' }}>
                     {activeTrack === 'fellowship' ? '₹1,999 Total' : '₹4,999 Total'}
                   </div>
                 </div>
               </div>
 
-              <p style={{ fontSize: '0.88rem', color: '#cbd5e1', lineHeight: 1.6, marginBottom: 16 }}>
+              <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: 16 }}>
                 {activeTrack === 'fellowship'
                   ? 'Designed for engineers with foundational syntax competence. Work directly on production codebases, receive senior pull-request evaluations, and secure 100% guaranteed production internship with dedicated placement assistance across internal DBERT portfolio ventures (Gayatri AI, Alkame, Aivara) or verified corporate hiring partners.'
                   : 'An intensive 2-month (8-week) applied engineering track covering intermediate domain architecture, live API & data pipelines, and evaluated code walkthroughs.'}
               </p>
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
-                <div style={{ padding: 12, background: 'rgba(255, 255, 255, 0.03)', borderRadius: 8, border: '1px solid rgba(255, 255, 255, 0.06)' }}>
-                  <div style={{ fontSize: '0.72rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 700 }}>Duration</div>
-                  <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#ffffff', marginTop: 2 }}>
+                <div style={{ padding: 12, background: 'var(--surface-tint)', borderRadius: 8, border: '1px solid var(--border-subtle)' }}>
+                  <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>Duration</div>
+                  <div style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: 2 }}>
                     8 Weeks (2 Months)
                   </div>
                 </div>
-                <div style={{ padding: 12, background: 'rgba(255, 255, 255, 0.03)', borderRadius: 8, border: '1px solid rgba(255, 255, 255, 0.06)' }}>
-                  <div style={{ fontSize: '0.72rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 700 }}>Commitment</div>
-                  <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#ffffff', marginTop: 2 }}>
+                <div style={{ padding: 12, background: 'var(--surface-tint)', borderRadius: 8, border: '1px solid var(--border-subtle)' }}>
+                  <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>Commitment</div>
+                  <div style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: 2 }}>
                     {activeTrack === 'fellowship' ? '10–12 Hours / Week' : '8–10 Hours / Week'}
                   </div>
                 </div>
-                <div style={{ padding: 12, background: 'rgba(255, 255, 255, 0.03)', borderRadius: 8, border: '1px solid rgba(255, 255, 255, 0.06)' }}>
-                  <div style={{ fontSize: '0.72rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 700 }}>Outcome</div>
-                  <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#ffffff', marginTop: 2 }}>
-                    {activeTrack === 'fellowship' ? '100% Guaranteed Production Internship with Dedicated Placement Assistance' : 'Enterprise Placement Ready'}
+                <div style={{ padding: 12, background: 'var(--surface-tint)', borderRadius: 8, border: '1px solid var(--border-subtle)' }}>
+                  <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>Outcome</div>
+                  <div style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: 2 }}>
+                    {activeTrack === 'fellowship' ? 'Live Production Repo Assignment & Dedicated Placement Support' : 'Enterprise Placement Ready'}
                   </div>
                 </div>
               </div>
@@ -251,11 +251,11 @@ export default function CourseInteractiveShell({ course, domain, alumni = [] }: 
               {activeTrack === 'fellowship' && (
                 <ul className={s.trackFeaturesList}>
                   <li>
-                    <CheckCircle2 size={16} style={{ color: '#10b981', flexShrink: 0, marginTop: 2 }} />
+                    <CheckCircle2 size={16} style={{ color: 'var(--ok)', flexShrink: 0, marginTop: 2 }} />
                     <span><strong>Active Production Repositories:</strong> Hands-on commits and architect PR reviews on Gayatri AI &amp; Alkame.</span>
                   </li>
                   <li>
-                    <CheckCircle2 size={16} style={{ color: '#10b981', flexShrink: 0, marginTop: 2 }} />
+                    <CheckCircle2 size={16} style={{ color: 'var(--ok)', flexShrink: 0, marginTop: 2 }} />
                     <span><strong>Placement Assistance:</strong> Direct indexing on <code>/verify/directory</code> and recruiter pipeline matching.</span>
                   </li>
                 </ul>
@@ -267,12 +267,12 @@ export default function CourseInteractiveShell({ course, domain, alumni = [] }: 
               <div className={s.sectionHeading}>
                 {activeTrack === 'fellowship' ? (
                   <>
-                    <Clock size={20} style={{ color: '#10b981' }} />
+                    <Clock size={20} style={{ color: 'var(--ok)' }} />
                     <span>2-Month Fellowship Sprint Milestones</span>
                   </>
                 ) : (
                   <>
-                    <BookOpen size={20} style={{ color: '#38bdf8' }} />
+                    <BookOpen size={20} style={{ color: 'var(--accent)' }} />
                     <span>2-Month Applied Syllabus</span>
                   </>
                 )}
@@ -301,10 +301,10 @@ export default function CourseInteractiveShell({ course, domain, alumni = [] }: 
             {alumni.length > 0 && (
               <section className={s.alumniSection}>
                 <div className={s.sectionHeading}>
-                  <Users size={20} style={{ color: '#10b981' }} />
+                  <Users size={20} style={{ color: 'var(--ok)' }} />
                   <span>Verified Alumni &amp; Evaluated Fellows</span>
                 </div>
-                <p style={{ fontSize: '0.85rem', color: '#94a3b8', marginBottom: 16 }}>
+                <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: 16 }}>
                   Graduates evaluated under senior review and cryptographically verified on our ledger:
                 </p>
 
@@ -328,13 +328,13 @@ export default function CourseInteractiveShell({ course, domain, alumni = [] }: 
             {/* Upstream Production Partner Repository */}
             <div className={s.repoBox}>
               <div className={s.repoTitle}>
-                <GitPullRequest size={18} style={{ color: '#10b981' }} />
+                <GitPullRequest size={18} style={{ color: 'var(--ok)' }} />
                 <span>Official Upstream Partner Repository</span>
               </div>
               <p className={s.repoDesc}>
                 Fellows contribute production code directly to <strong>{course.partnerRepo.name}</strong>. Personal forks without upstream PR merges are rejected by the CI grading daemon.
               </p>
-              <div style={{ fontSize: '0.8rem', color: '#94a3b8', marginBottom: 8 }}>
+              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: 8 }}>
                 Repository Focus: {course.partnerRepo.focus}
               </div>
               <a 
@@ -374,11 +374,11 @@ export default function CourseInteractiveShell({ course, domain, alumni = [] }: 
             />
 
             {/* Direct Instant Confirmation Card */}
-            <div style={{ marginTop: 20, padding: 18, background: 'rgba(15, 23, 42, 0.75)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: 10 }}>
-              <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#fbbf24', textTransform: 'uppercase', marginBottom: 4 }}>
+            <div style={{ marginTop: 20, padding: 18, background: 'var(--surface-card)', border: '1px solid var(--border-subtle)', borderRadius: 10 }}>
+              <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--signal)', textTransform: 'uppercase', marginBottom: 4 }}>
                 ⚡ Fast-Track Seat Confirmation
               </div>
-              <p style={{ fontSize: '0.82rem', color: '#cbd5e1', lineHeight: 1.5, margin: '0 0 12px' }}>
+              <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.5, margin: '0 0 12px' }}>
                 Ready to confirm your December 2026 seat immediately? Complete program admission directly for ₹1,999.
               </p>
               <Link 

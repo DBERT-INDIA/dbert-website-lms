@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import styles from './Footer.module.css';
 import { trackEvent } from '@/lib/analytics';
+import ThemeToggle from './ThemeToggle';
 
 interface FooterLink {
   label: string;
@@ -18,82 +19,42 @@ interface FooterColumn {
 
 const columns: FooterColumn[] = [
   {
-    label: 'Startups & Equity',
+    label: 'Programs & Verification',
     links: [
-      { label: 'Hire Pre-Vetted Engineers', href: '/hire/pre-vetted-engineers' },
-      { label: 'Pre-Vetted Engineers Directory', href: '/verify/directory' },
-      { label: 'Full Stack Talent Directory', href: '/verify/directory/full-stack-development' },
-      { label: 'AI & ML Talent Directory', href: '/verify/directory/ai-machine-learning' },
-      { label: 'Data Analysts Directory', href: '/verify/directory/data-analytics' },
-      { label: 'AI Venture Incubation', href: '/startups' },
-      { label: 'Services Directory', href: '/startups/services' },
-      { label: 'Services Against Equity', href: '/startups/services/equity' },
-      { label: 'FAST Agreement & Term Sheets', href: '/startups/services/equity/term-sheets' },
-      { label: 'Technical Co-Founder', href: '/startups/services/technical' },
-      { label: 'Pre-Seed Grants & Compute', href: '/startups/services/funding' },
-      { label: 'Portfolio Startups', href: '/startups/portfolio' },
-    ],
-  },
-  {
-    label: 'Enterprise AI',
-    links: [
-      { label: 'Enterprise Solutions Overview', href: '/ai-solutions' },
-      { label: 'Products Directory', href: '/ai-solutions/products' },
-      { label: 'DBERT Chat (VPC LLM)', href: '/ai-solutions/products/dbert-chat' },
-      { label: 'Document AI OCR Pipeline', href: '/ai-solutions/products/document-ai' },
-      { label: 'Certificate Verification API', href: '/ai-solutions/products/certificate-verification-api' },
-      { label: 'AI Hiring Suite & ATS', href: '/ai-solutions/products/hiring-automation-suite' },
-      { label: 'Intern Management Software', href: '/ai-solutions/products/intern-management-system' },
-    ],
-  },
-  {
-    label: 'AI Academy',
-    links: [
-      { label: 'AI Career Roadmap', href: '/learners' },
-      { label: 'Free AI Resume Checker', href: '/learners/resume-checker' },
-      { label: 'AI Agent Development', href: '/learners/courses/ai-agent-development' },
-      { label: 'Full Stack AI Development', href: '/learners/courses/full-stack-development' },
-      { label: 'Data Analytics & Power BI', href: '/learners/courses/data-analytics' },
-      { label: 'Python Automation & Scraping', href: '/learners/courses/python-automation' },
-      { label: 'UI/UX Design & Prototyping', href: '/learners/courses/ui-ux-design' },
-      { label: 'DevOps & Cloud Engineering', href: '/learners/courses/devops-cloud' },
-      { label: 'Mobile App Development', href: '/learners/courses/mobile-app-development' },
-      { label: 'Cybersecurity & Defense', href: '/learners/courses/cybersecurity' },
-      { label: 'Digital Marketing & Growth', href: '/learners/courses/digital-marketing' },
-      { label: 'Paid AI Fellowship Track', href: '/learners/fellowship' },
-      { label: 'All Engineering Tracks', href: '/learners/courses' },
-    ],
-  },
-  {
-    label: 'Labs & Trust',
-    links: [
-      { label: 'DBERT Applied Labs', href: '/labs' },
+      { label: 'AI Career Programs', href: '/learners' },
+      { label: '120h College OJT Guide', href: '/ojt' },
+      { label: 'Applied Fellowship (₹1,999)', href: '/learners/fellowship' },
+      { label: 'All 11 Engineering Tracks', href: '/learners/courses' },
+      { label: '30s Track Finder Quiz', href: '/learners/track-finder' },
       { label: 'Verify Credential ID', href: '/verify' },
-      { label: 'Pre-Vetted Candidate Directory', href: '/verify/directory' },
-      { label: 'MSME Statutory Audit', href: '/about/credentials' },
-      { label: 'Technical Q&A Hub', href: '/qa' },
-      { label: 'Open Source Repositories', href: '/labs/opensource' },
-      { label: 'Engineering Team & Leadership', href: '/about/team' },
-      { label: 'Lead Architect GitHub', href: 'https://github.com/ainabhinavsharma', external: true },
-      { label: 'Balance Enrollment Portal', href: '/enroll/1999' },
-      { label: 'Commercial Retainers', href: '/pricing' },
+      { label: 'Pre-Vetted Engineers Directory', href: '/verify/directory' },
+      { label: 'Free External Jobs Board', href: 'https://lms.dbert.in/internships', external: true },
     ],
   },
   {
-    label: 'Live Sourced Opportunities',
+    label: 'Startups & Enterprise AI',
     links: [
-      { label: 'AI Agent Roles Remote', href: 'https://lms.dbert.in/internships/ai-agent-development', external: true },
-      { label: 'Full Stack Remote Sprints', href: 'https://lms.dbert.in/internships/full-stack-development', external: true },
-      { label: 'Data Analyst Bangalore / WFH', href: 'https://lms.dbert.in/internships/data-analyst', external: true },
-      { label: 'Python Automation Pune / WFH', href: 'https://lms.dbert.in/internships/python-automation', external: true },
-      { label: 'UI/UX Design Remote Roles', href: 'https://lms.dbert.in/internships/ui-ux-design', external: true },
-      { label: 'DevOps & Cloud Internships', href: 'https://lms.dbert.in/internships/devops-cloud', external: true },
-      { label: 'Mobile App Developer Roles', href: 'https://lms.dbert.in/internships/mobile-app-development', external: true },
-      { label: 'Cybersecurity SOC Internships', href: 'https://lms.dbert.in/internships/cybersecurity', external: true },
-      { label: 'Digital Marketing & SEO', href: 'https://lms.dbert.in/internships/digital-marketing', external: true },
-      { label: 'Virtual Remote Sprints', href: 'https://lms.dbert.in/internships/virtual-remote-internships', external: true },
-      { label: 'Paid Internships (₹5k–₹18k)', href: 'https://lms.dbert.in/internships/paid-internships', external: true },
-      { label: 'Sourced Job Board', href: 'https://lms.dbert.in/jobs', external: true },
+      { label: 'AI Venture Incubation', href: '/startups' },
+      { label: 'Services Against Equity', href: '/startups/services/equity' },
+      { label: 'Portfolio Startups', href: '/startups/portfolio' },
+      { label: 'Hire Pre-Vetted Engineers', href: '/hire/pre-vetted-engineers' },
+      { label: 'Enterprise AI Solutions', href: '/ai-solutions' },
+      { label: 'Products Directory', href: '/ai-solutions/products' },
+      { label: 'Open Source & Labs', href: '/labs/opensource' },
+    ],
+  },
+  {
+    label: 'Transparency & Support',
+    links: [
+      { label: 'Verified Facts & Audit', href: '/facts' },
+      { label: 'Audited Outcomes', href: '/outcomes' },
+      { label: 'MSME Statutory Audit', href: '/about/credentials' },
+      { label: 'Engineering Team', href: '/about/team' },
+      { label: 'Institute Partnerships', href: '/partnerships?src=footer_careers' },
+      { label: 'Careers & WFH Hiring', href: '/about/careers?src=footer_careers' },
+      { label: 'Refund Policy', href: '/refund' },
+      { label: 'Grievance (48h SLA)', href: '/grievance' },
+      { label: 'Contact & Admissions Desk', href: '/about/contact' },
     ],
   },
 ];
@@ -105,9 +66,7 @@ export default function Footer() {
         <div className={styles.grid}>
           <div className={styles.brandCol}>
             <Link href="/" className={styles.logo}>
-              <span className={styles.logoMark} aria-hidden="true">
-                D
-              </span>
+              <span className={styles.logoMark} aria-hidden="true" />
               <span className={styles.brandName}>DBERT</span>
             </Link>
             <p className={styles.blurb}>
@@ -115,24 +74,38 @@ export default function Footer() {
               equity-based startup incubation, enterprise sovereign products, and production engineering fellowship under one roof.
             </p>
 
-            <div style={{ marginTop: '14px', marginBottom: '8px' }}>
-              <span className="stamp-seal">MSME REGISTERED · NCR-HQ</span>
+            <div className={styles.stampRow}>
+              <span className="stamp-seal">MSME registered · Delhi NCR</span>
             </div>
 
             <address className={styles.contact}>
               <a
+                href="mailto:support@dbert.in"
+                onClick={() => trackEvent('contact_email_click')}
+              >
+                support@dbert.in (Support)
+              </a>
+              <a
                 href="mailto:contactus@dbert.in"
                 onClick={() => trackEvent('contact_email_click')}
               >
-                contactus@dbert.in
+                contactus@dbert.in (General)
               </a>
               <a
                 href="tel:+918958006294"
                 onClick={() => trackEvent('contact_phone_click')}
               >
-                +91 89580 06294
+                +91 89580 06294 (Support)
               </a>
-              <span className={styles.addressLine}>Delhi NCR, India · Sovereign AI Studio</span>
+              <a
+                href="https://wa.me/918192911360"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent('contact_phone_click')}
+              >
+                +91 81929 11360 (Admissions WA)
+              </a>
+              <span className={styles.addressLine}>Delhi NCR (Noida/Ghaziabad), India · 100% Remote Studio</span>
             </address>
 
             <div className={styles.social}>
@@ -207,7 +180,7 @@ export default function Footer() {
 
         {/* ═══ REGIONAL SEO KEYWORD MESH BAR ═══ */}
         <div className={styles.seoMeshBar}>
-          <div className={styles.seoMeshTitle}>POPULAR SEARCH TOPICS &amp; REGIONAL DIRECTORY</div>
+          <div className={styles.seoMeshTitle}>Popular search topics &amp; regional directory</div>
           <div className={styles.seoMeshLinks}>
             <a href="https://lms.dbert.in/internships/full-stack-development" target="_blank" rel="noopener noreferrer">Full Stack Internships Mumbai &amp; Bangalore</a>
             <span className={styles.dot}>·</span>
@@ -236,14 +209,12 @@ export default function Footer() {
         </div>
 
         <div className={styles.base}>
-          <span>© {new Date().getFullYear()} DBERT · dbert.in · All rights reserved</span>
-          <span className={styles.made}>
-            handmade in Delhi <b>·</b> fueled by chai ☕
-          </span>
+          <span>© {new Date().getFullYear()} DBERT · dbert.in · MSME UDYAM-UP-29-0109046</span>
           <span className={styles.legal}>
             <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link> ·{' '}
-            <Link href="/refund">Refund Policy</Link>
+            <Link href="/refund">Refund Policy</Link> · <Link href="/grievance">Grievance Redressal</Link>
           </span>
+          <ThemeToggle compactOnMobile={false} />
         </div>
 
         <div className={styles.domainNoticeBar}>

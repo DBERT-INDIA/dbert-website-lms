@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 import styles from './FounderNote.module.css';
 import Reveal from './Reveal';
 
@@ -12,11 +13,12 @@ type FounderNoteProps = {
   signature: string;
   /** Mono attribution beneath the signature. */
   attribution: React.ReactNode;
+  /** Optional founder portrait image URL. */
+  avatarSrc?: string;
 };
 
 /**
- * The founder's letter: taped to the page, very slightly rotated, signed in
- * Caveat. Deliberately reads as a letter rather than a marketing section.
+ * The founder's letter rendered as a grounded studio note.
  */
 export default function FounderNote({
   label,
@@ -24,11 +26,26 @@ export default function FounderNote({
   paragraphs,
   signature,
   attribution,
+  avatarSrc,
 }: FounderNoteProps) {
   return (
     <Reveal className={styles.card}>
-      <div className="doclabel">{label}</div>
-      <h2>{heading}</h2>
+      <div className={styles.headerRow}>
+        {avatarSrc && (
+          <Image
+            src={avatarSrc}
+            alt="Abhinav Sharma, Founder of DBERT"
+            width={56}
+            height={56}
+            loading="eager"
+            className={styles.avatar}
+          />
+        )}
+        <div>
+          <div className="doclabel">{label}</div>
+          <h2>{heading}</h2>
+        </div>
+      </div>
       <div className={styles.body}>
         {paragraphs.map((paragraph, index) => (
           <p key={index}>{paragraph}</p>

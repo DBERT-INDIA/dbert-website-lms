@@ -5,7 +5,7 @@ import QAClient, { type QAItem } from './QAClient';
 import qaKnowledgeBase from '@/data/qa_knowledge_base.json';
 
 export const metadata: Metadata = {
-  title: 'Technical Knowledge & Career Q&A Hub | DBERT',
+  title: 'Technical Knowledge & Career Q&A Hub',
   description:
     'Peer-reviewed architectural case studies, production AI agent blueprints, financial data pipelines, and career guidance for DBERT Incubation Fellows and software engineers.',
   keywords: [

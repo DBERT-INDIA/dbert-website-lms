@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import HandNote from '@/components/ui/HandNote';
+import VerifiedPRShowcase from '@/components/programs/VerifiedPRShowcase';
 import { pageMetadata } from '@/lib/seo';
 import s from '../labs.module.css';
 
@@ -193,6 +194,17 @@ export default function LabsOpensourcePage() {
               </div>
             </div>
           </div>
+        </section>
+
+        {/* Audited Intern Pull Requests */}
+        <section className="mb-lg">
+          <div className="doclabel mb-2">§ 03B — AUDITED INTERN PULL REQUESTS</div>
+          <VerifiedPRShowcase
+            trackSlug="python-automation"
+            limit={6}
+            heading="Merged Intern Pull Requests & Senior Review Proof"
+            subheading="Rather than self-reported numbers alone, inspect actual public Pull Requests merged by @ainabhinavsharma across DBERT-INDIA/Internshipportal, Alkame, Gayatri-Demo, and the DBERT monorepo."
+          />
         </section>
 
         {/* Lead Architect & Maintainer Spotlight */}

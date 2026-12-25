@@ -4,6 +4,8 @@ import Link from 'next/link';
 import HandNote from '../ui/HandNote';
 import ContributorCards from '../ui/ContributorCards';
 import ContributorForm from '../ui/ContributorForm';
+import VentureProjectTeamSection from '../ui/VentureProjectTeamSection';
+import PortfolioInteractiveLab from '@/components/r3-pages/PortfolioInteractiveLab';
 import f from '../ui/forms.module.css';
 import s from './CaseStudyTemplate.module.css';
 
@@ -54,6 +56,8 @@ export default function CaseStudyTemplate({
         </p>
       </div>
 
+      <PortfolioInteractiveLab slug={slug} />
+
       <div className={s.body}>
         <section className="card">
           <h2 className="card-title">The Challenge</h2>
@@ -77,6 +81,9 @@ export default function CaseStudyTemplate({
           </section>
         )}
 
+        {/* Live Venture Founding Team */}
+        {slug && <VentureProjectTeamSection projectSlug={slug} projectName={name} />}
+
         {/* Contributing Research & Engineering Team */}
         {slug && (
           <section id="team" className="card" style={{ padding: '2rem' }}>
@@ -93,6 +100,19 @@ export default function CaseStudyTemplate({
             </div>
           </section>
         )}
+
+        <section className={s.section} style={{ marginTop: '2rem', padding: '1.5rem', border: '1px solid var(--border-accent)', borderRadius: '14px', background: 'var(--surface-card)' }}>
+          <div className="doclabel mb-2">§ FOUNDER &amp; VENTURE STUDIO DEEP-DIVES</div>
+          <h2 className={s.sectionTitle}>Read the Full Engineering &amp; Founder Story</h2>
+          <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap', marginTop: '0.85rem' }}>
+            <Link href={`/blog/${slug}-founder-story-problem-solution-dbert-2026`} className="btn btn-outline btn-sm">
+              Founding Team Story: Problem, Ops &amp; Hiring &rarr;
+            </Link>
+            <Link href={`/blog/dbert-venture-studio-${slug}-engineering-architecture-2026`} className="btn btn-outline btn-sm">
+              DBERT Venture Studio Architecture &amp; Solutions &rarr;
+            </Link>
+          </div>
+        </section>
 
         <div className={s.foot}>
           <Link href="/startups/register" className="btn btn-primary">Get Similar Support for Your Startup</Link>

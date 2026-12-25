@@ -17,6 +17,7 @@ import {
   TrendingUp
 } from 'lucide-react';
 import ProgramDetailTemplate from '@/components/layout/ProgramDetailTemplate';
+import LaunchpadBlueprint3D from '@/components/3d/LaunchpadBlueprint3D';
 import { LAUNCHPAD_DOMAINS, LaunchpadDomain } from '@/data/launchpadDomains';
 import { GEO_CITIES } from '@/data/geo_domains.config';
 import s from './LaunchpadDomainView.module.css';
@@ -37,17 +38,24 @@ const DOMAIN_ICONS: Record<string, React.ReactNode> = {
 
 const DOMAIN_KEYS = Object.keys(LAUNCHPAD_DOMAINS);
 
-function DomainSelectorContent() {
+function DomainSelectorContent({ initialDomain }: { initialDomain?: string }) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
 
   const domainParam = searchParams.get('domain') || searchParams.get('track');
-  const selectedDomainId = domainParam && LAUNCHPAD_DOMAINS[domainParam] 
-    ? domainParam 
-    : 'ai-agent-development';
+  const selectedDomainId =
+    domainParam && LAUNCHPAD_DOMAINS[domainParam]
+      ? domainParam
+      : initialDomain && LAUNCHPAD_DOMAINS[initialDomain]
+      ? initialDomain
+      : 'ai-agent-development';
 
   const handleSelectDomain = (domainId: string) => {
+    if (initialDomain) {
+      router.push(`/learners/launchpad/${domainId}`);
+      return;
+    }
     const params = new URLSearchParams(searchParams.toString());
     params.set('domain', domainId);
     router.replace(`${pathname}?${params.toString()}`, { scroll: false });
@@ -62,7 +70,17 @@ function DomainSelectorContent() {
         {DOMAIN_KEYS.map((key) => {
           const domain = LAUNCHPAD_DOMAINS[key];
           const isActive = selectedDomainId === key;
-          return (
+          return initialDomain ? (
+            <Link
+              key={key}
+              href={`/learners/launchpad/${key}`}
+              className={`${s.tabItem} ${isActive ? s.tabItemActive : ''}`}
+            >
+              {DOMAIN_ICONS[key]}
+              <span>{domain.shortName}</span>
+              {isActive && <span className={s.activeDot} aria-hidden="true" />}
+            </Link>
+          ) : (
             <button
               key={key}
               role="tab"
@@ -89,6 +107,9 @@ function DomainSelectorContent() {
           </Link>
         ))}
       </div>
+      <div className="mt-4" style={{ borderRadius: '12px', border: '1px solid #3a4547', background: 'radial-gradient(ellipse at 50% 45%, #162831, #070b0e)', padding: '12px' }}>
+        <LaunchpadBlueprint3D domain={currentDomain} />
+      </div>
     </div>
   );
 
@@ -109,14 +130,14 @@ function DomainSelectorContent() {
   );
 }
 
-export default function LaunchpadDomainView() {
+export default function LaunchpadDomainView({ initialDomain }: { initialDomain?: string }) {
   return (
     <Suspense fallback={
       <div className="container pad-block text-center text-muted">
         Loading domain curriculum...
       </div>
     }>
-      <DomainSelectorContent />
+      <DomainSelectorContent initialDomain={initialDomain} />
     </Suspense>
   );
 }

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import db from '@/lib/db';
+import { buildContactInquiryTemplate, dispatchWebsiteEmail } from '@/lib/email';
 
 function isValidEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
@@ -49,6 +50,22 @@ export async function POST(request: Request) {
         sourcePage: cleanSource,
       }
     });
+
+    try {
+      const tpl = buildContactInquiryTemplate({
+        name: name.trim(),
+        subject: subject.trim(),
+        inquiryId: submission.id,
+      });
+      await dispatchWebsiteEmail({
+        to: email.trim().toLowerCase(),
+        recipientName: name.trim(),
+        template: tpl,
+        dedupeKey: `website:contact:${submission.id}`,
+      });
+    } catch (emailErr) {
+      console.warn('[Contact Email]', emailErr);
+    }
 
     return NextResponse.json({ success: true, id: submission.id }, { status: 201 });
   } catch (err) {

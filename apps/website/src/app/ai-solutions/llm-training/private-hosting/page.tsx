@@ -115,10 +115,10 @@ export default function PrivateHostingPage() {
           While most public AI vendors conceal enterprise deployment infrastructure expenses, we publish verified empirical Indian operational estimates below. Transitioning from third-party APIs to sovereign hosting dramatically flattens unit economics at production scaling volume.
         </p>
 
-        <div className="overflow-x-auto my-6 border border-line rounded-lg bg-card">
+        <div className="overflow-x-auto my-6 border border-line rounded-lg bg-card" tabIndex={0} role="region" aria-label="Sovereign AI hardware hosting options">
           <table className="w-full text-left border-collapse text-xs md:text-sm font-mono">
             <thead>
-              <tr className="border-b border-line bg-zinc-900/80 text-zinc-300">
+              <tr className="border-b border-line bg-[var(--surface-raised)] text-[var(--text-secondary)]">
                 <th className="p-4">Deployment Tier &amp; Use Case</th>
                 <th className="p-4">Recommended Architecture &amp; Hardware</th>
                 <th className="p-4 text-accent">Est. Monthly Infrastructure (₹ INR)</th>
@@ -126,44 +126,44 @@ export default function PrivateHostingPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-line text-muted">
-              <tr className="hover:bg-zinc-900/30 transition-colors">
-                <td className="p-4 font-semibold text-white">
+              <tr className="hover:bg-[var(--surface-raised)] transition-colors">
+                <td className="p-4 font-semibold text-[var(--text-primary)]">
                   <strong>Tier 1 &middot; Departmental Pilot</strong><br />
                   <span className="text-xs text-muted font-normal">Internal knowledge RAG &amp; document parsing (4–15 concurrent users)</span>
                 </td>
                 <td className="p-4">
                   AWS AP-South-1 (Mumbai) G4dn.xlarge (NVIDIA T4 GPU) or local on-premises workstation w/ single RTX 4090 24GB.
                 </td>
-                <td className="p-4 text-emerald-400 font-bold">
+                <td className="p-4 text-[var(--ok)] font-bold">
                   ₹38,000 &ndash; ₹55,000 / mo
                 </td>
-                <td className="p-4 text-emerald-400">₹0.00 (Unlimited Queries)</td>
+                <td className="p-4 text-[var(--ok)]">₹0.00 (Unlimited Queries)</td>
               </tr>
-              <tr className="hover:bg-zinc-900/30 transition-colors bg-zinc-900/20">
-                <td className="p-4 font-semibold text-white">
+              <tr className="hover:bg-[var(--surface-raised)] transition-colors bg-[var(--surface-raised)]/60">
+                <td className="p-4 font-semibold text-[var(--text-primary)]">
                   <strong>Tier 2 &middot; Sovereign Enterprise Production</strong><br />
                   <span className="text-xs text-muted font-normal">High-throughput custom agent chat &amp; real-time contract OCR (50–250 users)</span>
                 </td>
                 <td className="p-4">
                   Multi-GPU AWS G5.2xlarge / G5.4xlarge cluster (A10G Tensor Core) with automated vLLM container inference &amp; Nginx load balancing.
                 </td>
-                <td className="p-4 text-emerald-400 font-bold">
+                <td className="p-4 text-[var(--ok)] font-bold">
                   ₹1,45,000 &ndash; ₹2,80,000 / mo
                 </td>
-                <td className="p-4 text-emerald-400">₹0.00 (Unlimited Queries)</td>
+                <td className="p-4 text-[var(--ok)]">₹0.00 (Unlimited Queries)</td>
               </tr>
-              <tr className="hover:bg-zinc-900/30 transition-colors">
-                <td className="p-4 font-semibold text-white">
+              <tr className="hover:bg-[var(--surface-raised)] transition-colors">
+                <td className="p-4 font-semibold text-[var(--text-primary)]">
                   <strong>Tier 3 &middot; Dedicated On-Premises Rack</strong><br />
                   <span className="text-xs text-muted font-normal">Air-gapped datacenter hosting for financial, legal &amp; defense operations</span>
                 </td>
                 <td className="p-4">
                   Dedicated local server hardware deployment: Dual NVIDIA RTX 6000 Ada (96GB VRAM) or H100 PCIe enclosures with local vector indexing array.
                 </td>
-                <td className="p-4 text-emerald-400 font-bold">
+                <td className="p-4 text-[var(--ok)] font-bold">
                   ₹6,50,000+ (One-Time CapEx / Financing)
                 </td>
-                <td className="p-4 text-emerald-400">₹0.00 (Unlimited Queries)</td>
+                <td className="p-4 text-[var(--ok)]">₹0.00 (Unlimited Queries)</td>
               </tr>
             </tbody>
           </table>
@@ -240,7 +240,7 @@ export default function PrivateHostingPage() {
       <div className="container pb-block">
         <div className="bento-card callout-plain p-8 border border-line bg-card text-center">
           <div className="doclabel mb-1">§ 05 — INITIALIZE INFRASTRUCTURE AUDIT</div>
-          <h2 className="card-title text-2xl font-bold text-white mb-2">Deploy Your Private Sovereign AI Infrastructure</h2>
+          <h2 className="card-title text-2xl font-bold text-[var(--text-primary)] mb-2">Deploy Your Private Sovereign AI Infrastructure</h2>
           <p className="page-lede text-sm text-muted max-w-xl mx-auto mb-6">
             Ready to permanently eliminate recurring commercial token fees and secure strict Indian data sovereignty across your custom enterprise models? Engage our engineering advisory board today.
           </p>

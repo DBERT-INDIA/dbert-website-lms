@@ -1,7 +1,7 @@
 .pageWrapper {
   min-height: 100vh;
   background: #090d16;
-  color: #f1f5f9;
+  color: var(--text-primary);
   padding: 80px 24px 120px;
   position: relative;
   overflow: hidden;
@@ -55,7 +55,7 @@
   line-height: 1.15;
   letter-spacing: -0.02em;
   margin-bottom: 16px;
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .goldGradient {
@@ -67,14 +67,14 @@
 .subtitle {
   font-size: 17px;
   line-height: 1.6;
-  color: #94a3b8;
+  color: var(--text-muted);
   max-width: 680px;
   margin: 0 auto 32px;
 }
 
 /* Learner-First CTA Banner */
 .ctaBanner {
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.12) 0%, rgba(15, 23, 42, 0.8) 100%);
+  background: linear-gradient(135deg, var(--accent-warm-soft) 0%, var(--surface-card) 100%);
   border: 1px solid rgba(212, 175, 55, 0.35);
   border-radius: 16px;
   padding: 24px 32px;
@@ -90,13 +90,13 @@
 .ctaText h3 {
   font-size: 18px;
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--text-primary);
   margin-bottom: 6px;
 }
 
 .ctaText p {
   font-size: 14px;
-  color: #cbd5e1;
+  color: var(--text-secondary);
   margin: 0;
   line-height: 1.5;
 }
@@ -131,9 +131,9 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #f1f5f9;
+  background: var(--surface-tint);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
   font-weight: 600;
   font-size: 14px;
   padding: 12px 18px;
@@ -170,12 +170,12 @@
 
 .searchInput {
   width: 100%;
-  background: rgba(15, 23, 42, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--surface-card);
+  border: 1px solid var(--border-strong);
   border-radius: 12px;
   padding: 14px 20px 14px 48px;
   font-size: 15px;
-  color: #f8fafc;
+  color: var(--text-primary);
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
@@ -192,20 +192,20 @@
 }
 
 .filterBtn {
-  background: rgba(15, 23, 42, 0.6);
+  background: var(--surface-card);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
   padding: 8px 16px;
   font-size: 13px;
   font-weight: 600;
-  color: #94a3b8;
+  color: var(--text-muted);
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .filterBtn:hover {
   border-color: rgba(255, 255, 255, 0.25);
-  color: #e2e8f0;
+  color: var(--text-secondary);
 }
 
 .filterBtnActive {
@@ -222,8 +222,8 @@
 }
 
 .qaCard {
-  background: rgba(15, 23, 42, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
   border-radius: 14px;
   overflow: hidden;
   transition: border-color 0.2s, background 0.2s;
@@ -236,7 +236,7 @@
 
 .qaCardOpen {
   border-color: rgba(212, 175, 55, 0.45);
-  background: rgba(15, 23, 42, 0.85);
+  background: var(--surface-card);
 }
 
 .qaHeader {
@@ -267,7 +267,7 @@
   padding: 3px 8px;
   border-radius: 4px;
   background: rgba(14, 165, 233, 0.15);
-  color: #38bdf8;
+  color: var(--accent);
   border: 1px solid rgba(14, 165, 233, 0.3);
 }
 
@@ -279,13 +279,13 @@
 .questionText {
   font-size: 17px;
   font-weight: 700;
-  color: #f1f5f9;
+  color: var(--text-primary);
   line-height: 1.4;
   margin: 0;
 }
 
 .toggleIcon {
-  color: #94a3b8;
+  color: var(--text-muted);
   flex-shrink: 0;
   margin-top: 4px;
   transition: transform 0.2s;
@@ -298,7 +298,7 @@
 
 .qaBody {
   padding: 0 24px 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .shortAnswerBox {
@@ -315,7 +315,7 @@
 .detailedText {
   font-size: 14.5px;
   line-height: 1.7;
-  color: #cbd5e1;
+  color: var(--text-secondary);
   white-space: pre-line;
   margin-bottom: 20px;
 }
@@ -327,7 +327,7 @@
   justify-content: space-between;
   gap: 16px;
   padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .tagGroup {
@@ -338,8 +338,8 @@
 
 .tagPill {
   font-size: 11px;
-  color: #94a3b8;
-  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  background: var(--surface-tint);
   padding: 2px 8px;
   border-radius: 4px;
 }
@@ -364,13 +364,13 @@
 .emptyState {
   text-align: center;
   padding: 60px 20px;
-  background: rgba(15, 23, 42, 0.5);
+  background: var(--surface-card);
   border-radius: 16px;
-  border: 1px dashed rgba(255, 255, 255, 0.15);
+  border: 1px dashed var(--border-strong);
 }
 
 .emptyState p {
-  color: #94a3b8;
+  color: var(--text-muted);
   font-size: 15px;
   margin-top: 8px;
 }

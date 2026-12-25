@@ -144,7 +144,7 @@ export default function InfrastructureServicePage() {
         </h2>
         <div className="bento-grid-3">
           <div className="bento-card">
-            <h3 className="block-title font-mono text-sm uppercase text-white mb-2">
+            <h3 className="block-title font-mono text-sm uppercase text-[var(--text-primary)] mb-2">
               1. GPU Compute Provisioning
             </h3>
             <p className="prose-sm text-muted">
@@ -158,7 +158,7 @@ export default function InfrastructureServicePage() {
           </div>
 
           <div className="bento-card">
-            <h3 className="block-title font-mono text-sm uppercase text-white mb-2">
+            <h3 className="block-title font-mono text-sm uppercase text-[var(--text-primary)] mb-2">
               2. Private Serving Environments
             </h3>
             <p className="prose-sm text-muted">
@@ -172,7 +172,7 @@ export default function InfrastructureServicePage() {
           </div>
 
           <div className="bento-card">
-            <h3 className="block-title font-mono text-sm uppercase text-white mb-2">
+            <h3 className="block-title font-mono text-sm uppercase text-[var(--text-primary)] mb-2">
               3. Vector Database Clustering
             </h3>
             <p className="prose-sm text-muted">
@@ -197,13 +197,13 @@ export default function InfrastructureServicePage() {
 
         <div className="grid gap-6 md:grid-cols-2 my-4">
           <div className="card p-6 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-2">Zero-Trust Network Zoning</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">Zero-Trust Network Zoning</h3>
             <p className="text-xs text-muted">
               We implement rigid zero-trust security perimeter policies. Database read/write replicas and localized GPU inference ports remain isolated inside private subnet firewalls, accessible exclusively via authenticated SSH Bastion gates and mutual TLS connections.
             </p>
           </div>
           <div className="card p-6 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-2">Rate-Limit Burst Throttling</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">Rate-Limit Burst Throttling</h3>
             <p className="text-xs text-muted">
               By standing up specialized algorithmic rate-limiting reverse proxies at the ingress gate, our architecture absorbs unexpected spikes in incoming client traffic—protecting backend inference containers from out-of-memory kernel panics and computational freeze-ups.
             </p>
@@ -223,7 +223,7 @@ export default function InfrastructureServicePage() {
           <div className="card p-6 bg-card border border-line flex flex-col justify-between">
             <div>
               <span className="font-mono text-xs text-muted uppercase">VPC Setup Sprint</span>
-              <div className="text-2xl font-mono font-bold text-white mt-2 mb-1">₹55,00,0 <span className="text-xs text-muted font-normal">flat fee</span></div>
+              <div className="text-2xl font-mono font-bold text-[var(--text-primary)] mt-2 mb-1">₹55,000 <span className="text-xs text-muted font-normal">flat fee</span></div>
               <p className="text-xs text-muted mt-2">Concentrated 7-day engineering sprint to stand up isolated Virtual Private Cloud boundaries and Nginx gateways.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>AWS/GCP Virtual Private Cloud network setup</li>
@@ -235,10 +235,10 @@ export default function InfrastructureServicePage() {
           </div>
 
           <div className="card p-6 bg-card border-2 border-accent relative flex flex-col justify-between">
-            <div className="absolute -top-3 right-4 bg-accent text-zinc-950 font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded">High Throughput</div>
+            <div className="absolute -top-3 right-4 bg-[var(--accent)] text-white font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded">High Throughput</div>
             <div>
               <span className="font-mono text-xs text-accent uppercase">Full Local LLM Suite</span>
-              <div className="text-2xl font-mono font-bold text-emerald-400 mt-2 mb-1">₹1,25,000 <span className="text-xs text-muted font-normal">package</span></div>
+              <div className="text-2xl font-mono font-bold text-[var(--ok)] mt-2 mb-1">₹1,25,000 <span className="text-xs text-muted font-normal">package</span></div>
               <p className="text-xs text-muted mt-2">Comprehensive bare-metal GPU clustering and open-weights localized serving deployment for scaling SaaS systems.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>RunPod/AWS multi-node GPU cluster setup</li>
@@ -252,7 +252,7 @@ export default function InfrastructureServicePage() {
           <div className="card p-6 bg-card border border-line flex flex-col justify-between">
             <div>
               <span className="font-mono text-xs text-muted uppercase">Incubated Venture</span>
-              <div className="text-2xl font-mono font-bold text-white mt-2 mb-1">Included</div>
+              <div className="text-2xl font-mono font-bold text-[var(--text-primary)] mt-2 mb-1">Included</div>
               <p className="text-xs text-muted mt-2">Full end-to-end cloud GPU infrastructure design and persistent MLOps monitoring bundled directly into DBERT equity incubation.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>0% out-of-pocket setup engineering fees</li>
@@ -291,17 +291,17 @@ export default function InfrastructureServicePage() {
         <h2 className="section-title mb-4">Explore Complementary Venture Services</h2>
         <div className="grid gap-4 md:grid-cols-3">
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Private LLM Hosting</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Private LLM Hosting</h3>
             <p className="text-xs text-muted mb-3">Learn about our physical bare-metal enterprise hosting arrays designed for sovereign AI operational secrecy.</p>
             <Link href="/ai-solutions/llm-training/private-hosting" className="accent-link text-xs">View Hardware Hosting &rarr;</Link>
           </div>
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Technical Architecture Build</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Technical Architecture Build</h3>
             <p className="text-xs text-muted mb-3">Pair infrastructure setups directly with senior software engineering squads writing features for your main codebase.</p>
             <Link href="/startups/services/technical" className="accent-link text-xs">View Technical Service &rarr;</Link>
           </div>
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Funding &amp; Micro-Grants</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Funding &amp; Micro-Grants</h3>
             <p className="text-xs text-muted mb-3">Access dilution-free micro-grants ranging up to ₹5,00,000 directly allocated to offset your GPU server bills.</p>
             <Link href="/startups/services/funding" className="accent-link text-xs">View Funding Support &rarr;</Link>
           </div>

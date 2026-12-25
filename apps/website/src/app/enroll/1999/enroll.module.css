@@ -14,24 +14,24 @@
   align-items: center;
   gap: 8px;
   font-size: 0.85rem;
-  color: #8A9AB5;
+  color: var(--text-muted);
   text-decoration: none;
   margin-bottom: 20px;
   transition: color 0.15s ease;
 }
 
 .breadcrumb:hover {
-  color: #E2B96F;
+  color: var(--accent);
 }
 
 /* Header & Announcement Block */
 .headerCard {
-  background: linear-gradient(135deg, #141A23 0%, #0D1527 100%);
-  border: 1px solid #1E2633;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
   border-radius: 14px;
   padding: 32px 28px;
   margin-bottom: 24px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--elev-card);
 }
 
 .badgeRow {
@@ -52,9 +52,9 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  background: rgba(226, 185, 111, 0.12);
-  color: #E2B96F;
-  border: 1px solid rgba(226, 185, 111, 0.3);
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--border-accent);
 }
 
 .sovereignBadge {
@@ -65,15 +65,16 @@
   border-radius: 20px;
   font-size: 0.75rem;
   font-weight: 600;
-  background: rgba(56, 189, 248, 0.1);
-  color: #38BDF8;
-  border: 1px solid rgba(56, 189, 248, 0.25);
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--border-accent);
 }
 
 .pageTitle {
-  font-size: 1.85rem;
-  font-weight: 800;
-  color: #F0F4F8;
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+  font-weight: 400;
+  color: var(--text-primary);
   letter-spacing: -0.02em;
   margin: 0 0 10px 0;
   line-height: 1.25;
@@ -81,7 +82,7 @@
 
 .pageSubtitle {
   font-size: 0.96rem;
-  color: #94A3B8;
+  color: var(--text-secondary);
   line-height: 1.6;
   margin: 0 0 24px 0;
   max-width: 820px;
@@ -89,8 +90,8 @@
 
 /* Financial Ledger Breakdown */
 .ledgerBox {
-  background: rgba(11, 15, 23, 0.85);
-  border: 1px solid #2A364B;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-strong);
   border-radius: 12px;
   padding: 20px 24px;
   display: grid;
@@ -109,41 +110,41 @@
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #8A9AB5;
+  color: var(--text-muted);
   font-weight: 600;
 }
 
 .ledgerValue {
   font-size: 1.45rem;
   font-weight: 800;
-  color: #F0F4F8;
+  color: var(--text-primary);
   font-family: Menlo, Consolas, monospace;
 }
 
 .ledgerDeduction {
-  color: #10B981;
+  color: var(--ok);
 }
 
 .ledgerPayable {
-  color: #E2B96F;
+  color: var(--accent);
 }
 
 .ledgerNote {
   grid-column: 1 / -1;
   font-size: 0.82rem;
-  color: #CBD5E1;
-  background: rgba(226, 185, 111, 0.08);
-  border-left: 3px solid #E2B96F;
+  color: var(--text-secondary);
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
   padding: 10px 14px;
-  border-radius: 0 6px 6px 0;
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
   margin-top: 4px;
   line-height: 1.5;
 }
 
 /* Quick Autofill Lookup Bar */
 .lookupSection {
-  background: #141A23;
-  border: 1px solid #1E2633;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
   border-radius: 12px;
   padding: 20px 24px;
   margin-bottom: 24px;
@@ -152,7 +153,7 @@
 .lookupTitle {
   font-size: 0.92rem;
   font-weight: 700;
-  color: #F0F4F8;
+  color: var(--text-primary);
   margin: 0 0 4px 0;
   display: flex;
   align-items: center;
@@ -161,7 +162,7 @@
 
 .lookupSubtitle {
   font-size: 0.82rem;
-  color: #8A9AB5;
+  color: var(--text-muted);
   margin: 0 0 14px 0;
 }
 
@@ -173,12 +174,14 @@
 
 .lookupInput {
   flex: 1;
-  min-width: 260px;
-  background: #080C14;
-  border: 1px solid #2A364B;
+  min-width: min(100%, 220px);
+  max-width: 100%;
+  box-sizing: border-box;
+  background: var(--surface-base);
+  border: 1px solid var(--border-strong);
   border-radius: 8px;
   padding: 12px 14px;
-  color: #F0F4F8;
+  color: var(--text-primary);
   font-size: 0.9rem;
   font-family: inherit;
   outline: none;
@@ -186,12 +189,12 @@
 }
 
 .lookupInput:focus {
-  border-color: #E2B96F;
+  border-color: var(--accent);
 }
 
 .btnLookup {
-  background: #E2B96F;
-  color: #080C14;
+  background: var(--accent);
+  color: var(--text-on-accent);
   border: none;
   border-radius: 8px;
   padding: 12px 20px;
@@ -203,7 +206,7 @@
 }
 
 .btnLookup:hover:not(:disabled) {
-  background: #ECC988;
+  background: var(--accent-hover);
   transform: translateY(-1px);
 }
 
@@ -225,13 +228,13 @@
 .lookupAlertSuccess {
   background: rgba(16, 185, 129, 0.12);
   border: 1px solid rgba(16, 185, 129, 0.35);
-  color: #6EE7B7;
+  color: var(--ok);
 }
 
 .lookupAlertError {
   background: rgba(239, 68, 68, 0.12);
   border: 1px solid rgba(239, 68, 68, 0.35);
-  color: #FCA5A5;
+  color: var(--err);
 }
 
 /* Two Column Layout: Details Form vs Payment Gateway */
@@ -250,9 +253,10 @@
 
 /* Card Styling */
 .sectionCard {
-  background: #141A23;
-  border: 1px solid #1E2633;
-  border-radius: 14px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
+  box-shadow: var(--elev-card);
   padding: 24px 26px;
   display: flex;
   flex-direction: column;
@@ -264,7 +268,7 @@
   gap: 10px;
   margin-bottom: 20px;
   padding-bottom: 14px;
-  border-bottom: 1px solid #1E2633;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .sectionIcon {
@@ -278,30 +282,30 @@
 }
 
 .iconAmber {
-  background: rgba(226, 185, 111, 0.15);
-  color: #E2B96F;
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .iconCyan {
-  background: rgba(56, 189, 248, 0.15);
-  color: #38BDF8;
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .iconEmerald {
-  background: rgba(16, 185, 129, 0.15);
-  color: #10B981;
+  background: var(--ok-soft);
+  color: var(--ok);
 }
 
 .sectionTitle {
   font-size: 1.1rem;
   font-weight: 700;
-  color: #F0F4F8;
+  color: var(--text-primary);
   margin: 0;
 }
 
 .sectionSubtitle {
   font-size: 0.8rem;
-  color: #8A9AB5;
+  color: var(--text-muted);
   margin: 2px 0 0 0;
 }
 
@@ -314,23 +318,23 @@
   display: block;
   font-size: 0.82rem;
   font-weight: 600;
-  color: #CBD5E1;
+  color: var(--text-secondary);
   margin-bottom: 6px;
 }
 
 .requiredAsterisk {
-  color: #F43F5E;
+  color: var(--err);
 }
 
 .formInput,
 .formSelect,
 .formTextarea {
   width: 100%;
-  background: #080C14;
-  border: 1px solid #2A364B;
+  background: var(--surface-base);
+  border: 1px solid var(--border-strong);
   border-radius: 8px;
   padding: 11px 13px;
-  color: #F0F4F8;
+  color: var(--text-primary);
   font-size: 0.88rem;
   font-family: inherit;
   outline: none;
@@ -341,20 +345,20 @@
 .formInput:focus,
 .formSelect:focus,
 .formTextarea:focus {
-  border-color: #E2B96F;
-  box-shadow: 0 0 0 2px rgba(226, 185, 111, 0.2);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
 }
 
 .formHint {
   font-size: 0.74rem;
-  color: #64748B;
+  color: var(--text-muted);
   margin-top: 4px;
 }
 
 /* Readonly Auto-filled badges */
 .autofilledNotice {
   font-size: 0.72rem;
-  color: #38BDF8;
+  color: var(--accent);
   margin-left: 6px;
   font-weight: normal;
 }
@@ -362,8 +366,8 @@
 /* Payment & QR Column */
 .qrCard {
   text-align: center;
-  background: #0B0F17;
-  border: 1px solid #2A364B;
+  background: var(--surface-base);
+  border: 1px solid var(--border-strong);
   border-radius: 12px;
   padding: 20px;
   margin-bottom: 20px;
@@ -373,8 +377,9 @@
   display: inline-block;
   background: #FFFFFF;
   padding: 12px;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--elev-card);
   margin-bottom: 12px;
 }
 
@@ -389,12 +394,12 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #141A23;
-  border: 1px solid #1E2633;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
   border-radius: 6px;
   padding: 6px 12px;
   font-size: 0.82rem;
-  color: #F0F4F8;
+  color: var(--text-primary);
   font-family: Menlo, Consolas, monospace;
   margin-bottom: 10px;
 }
@@ -402,7 +407,7 @@
 .copyVpaBtn {
   background: transparent;
   border: none;
-  color: #38BDF8;
+  color: var(--accent);
   cursor: pointer;
   font-size: 0.76rem;
   font-weight: 600;
@@ -416,9 +421,9 @@
 
 .btnDownloadQr {
   background: transparent;
-  color: #E2B96F;
-  border: 1px solid rgba(226, 185, 111, 0.4);
-  border-radius: 6px;
+  color: var(--accent);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--r-sm);
   padding: 8px 16px;
   font-size: 0.8rem;
   font-weight: 600;
@@ -427,11 +432,12 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  margin-bottom: 16px;
 }
 
 .btnDownloadQr:hover {
-  background: rgba(226, 185, 111, 0.1);
-  border-color: #E2B96F;
+  background: var(--accent-soft);
+  border-color: var(--accent);
 }
 
 /* Mobile UPI Intent Buttons */
@@ -439,7 +445,7 @@
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #8A9AB5;
+  color: var(--text-muted);
   font-weight: 600;
   margin: 0 0 10px 0;
   text-align: center;
@@ -467,7 +473,7 @@
 }
 
 .intentGpay {
-  background: #1A73E8;
+  background: #1D4ED8;
   color: #FFFFFF;
 }
 
@@ -477,12 +483,12 @@
 }
 
 .intentPaytm {
-  background: #00BAF2;
+  background: #0369A1;
   color: #FFFFFF;
 }
 
 .intentGeneric {
-  background: #10B981;
+  background: var(--ok);
   color: #FFFFFF;
 }
 
@@ -493,8 +499,8 @@
 
 /* UTR Submission Box */
 .utrBox {
-  background: #0B0F17;
-  border: 1px solid #2A364B;
+  background: var(--surface-base);
+  border: 1px solid var(--border-strong);
   border-radius: 12px;
   padding: 18px 20px;
   margin-top: auto;
@@ -503,7 +509,7 @@
 .utrTitle {
   font-size: 0.9rem;
   font-weight: 700;
-  color: #F0F4F8;
+  color: var(--text-primary);
   margin: 0 0 6px 0;
   display: flex;
   align-items: center;
@@ -512,15 +518,15 @@
 
 .utrDesc {
   font-size: 0.78rem;
-  color: #8A9AB5;
+  color: var(--text-muted);
   line-height: 1.5;
   margin: 0 0 14px 0;
 }
 
 .btnSubmit {
   width: 100%;
-  background: linear-gradient(135deg, #E2B96F 0%, #D4A352 100%);
-  color: #080C14;
+  background: var(--accent);
+  color: var(--text-on-accent);
   border: none;
   border-radius: 8px;
   padding: 14px 20px;
@@ -532,14 +538,14 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  box-shadow: 0 4px 16px rgba(226, 185, 111, 0.25);
+  box-shadow: 0 4px 16px var(--border-accent);
   margin-top: 14px;
 }
 
 .btnSubmit:hover:not(:disabled) {
-  background: linear-gradient(135deg, #ECC988 0%, #E2B96F 100%);
+  background: var(--accent-hover);
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(226, 185, 111, 0.35);
+  box-shadow: var(--elev-modal);
 }
 
 .btnSubmit:disabled {
@@ -549,8 +555,8 @@
 
 /* Success Card */
 .successCard {
-  background: #0F172A;
-  border: 2px solid #10B981;
+  background: var(--surface-card);
+  border: 2px solid var(--ok);
   border-radius: 16px;
   padding: 40px 32px;
   text-align: center;
@@ -563,33 +569,33 @@
   width: 64px;
   height: 64px;
   background: rgba(16, 185, 129, 0.15);
-  border: 2px solid #10B981;
+  border: 2px solid var(--ok);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 2rem;
-  color: #10B981;
+  color: var(--ok);
   margin: 0 auto 20px;
 }
 
 .successTitle {
   font-size: 1.6rem;
   font-weight: 800;
-  color: #F0F4F8;
+  color: var(--text-primary);
   margin: 0 0 10px 0;
 }
 
 .successDesc {
   font-size: 0.92rem;
-  color: #94A3B8;
+  color: var(--text-secondary);
   line-height: 1.6;
   margin: 0 0 24px 0;
 }
 
 .receiptDetails {
-  background: #080C14;
-  border: 1px solid #1E2633;
+  background: var(--surface-base);
+  border: 1px solid var(--border-subtle);
   border-radius: 10px;
   padding: 16px 20px;
   margin-bottom: 24px;
@@ -601,7 +607,7 @@
   justify-content: space-between;
   padding: 6px 0;
   font-size: 0.85rem;
-  border-bottom: 1px solid #141A23;
+  border-bottom: 1px solid var(--surface-card);
 }
 
 .receiptRow:last-child {
@@ -609,11 +615,11 @@
 }
 
 .receiptLabel {
-  color: #8A9AB5;
+  color: var(--text-muted);
 }
 
 .receiptVal {
-  color: #F0F4F8;
+  color: var(--text-primary);
   font-weight: 600;
   font-family: Menlo, Consolas, monospace;
 }
@@ -643,21 +649,21 @@
 .backVerifyLink {
   display: inline-block;
   font-size: 0.85rem;
-  color: #8A9AB5;
+  color: var(--text-muted);
   text-decoration: none;
   transition: color 0.15s ease;
 }
 
 .backVerifyLink:hover {
-  color: #E2B96F;
+  color: var(--accent);
 }
 
 /* Secondary Link to Google Form */
 .fallbackSection {
   text-align: center;
   padding: 24px;
-  background: #141A23;
-  border: 1px dashed #2A364B;
+  background: var(--surface-card);
+  border: 1px dashed var(--border-strong);
   border-radius: 12px;
   margin-top: 24px;
 }
@@ -665,19 +671,19 @@
 .fallbackTitle {
   font-size: 0.86rem;
   font-weight: 600;
-  color: #CBD5E1;
+  color: var(--text-secondary);
   margin: 0 0 6px 0;
 }
 
 .fallbackDesc {
   font-size: 0.78rem;
-  color: #64748B;
+  color: var(--text-muted);
   margin: 0 0 12px 0;
 }
 
 .fallbackBtn {
   font-size: 0.82rem;
-  color: #38BDF8;
+  color: var(--accent);
   text-decoration: none;
   font-weight: 600;
   display: inline-flex;
@@ -692,7 +698,7 @@
 
 /* ── Approved Enrollment & Live Countdown Styles ── */
 .approvedCard {
-  background: #141A23;
+  background: var(--surface-card);
   border: 1px solid rgba(16, 185, 129, 0.4);
   border-radius: 16px;
   padding: 40px 32px;
@@ -710,7 +716,7 @@
   left: 0;
   right: 0;
   height: 4px;
-  background: linear-gradient(90deg, #10B981, #38BDF8, #E2B96F);
+  background: linear-gradient(90deg, var(--ok), var(--accent), var(--accent));
 }
 
 .approvedBadge {
@@ -719,7 +725,7 @@
   gap: 8px;
   background: rgba(16, 185, 129, 0.15);
   border: 1px solid rgba(16, 185, 129, 0.35);
-  color: #10B981;
+  color: var(--ok);
   font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 1.5px;
@@ -733,8 +739,8 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #10B981;
-  box-shadow: 0 0 10px #10B981;
+  background: var(--ok);
+  box-shadow: 0 0 10px var(--ok);
   animation: pulseApprove 2s infinite ease-in-out;
 }
 
@@ -746,14 +752,14 @@
 .approvedTitle {
   font-size: 1.85rem;
   font-weight: 800;
-  color: #F0F4F8;
+  color: var(--text-primary);
   margin: 0 0 12px 0;
   letter-spacing: -0.5px;
 }
 
 .approvedSubtitle {
   font-size: 0.95rem;
-  color: #8A9AB5;
+  color: var(--text-muted);
   max-width: 640px;
   margin: 0 auto 30px auto;
   line-height: 1.6;
@@ -761,8 +767,8 @@
 
 /* Countdown Container */
 .countdownBox {
-  background: #0B0F17;
-  border: 1px solid #1E2633;
+  background: var(--surface-base);
+  border: 1px solid var(--border-subtle);
   border-radius: 14px;
   padding: 24px;
   margin: 0 auto 32px auto;
@@ -776,7 +782,7 @@
   gap: 8px;
   font-size: 0.8rem;
   font-weight: 700;
-  color: #E2B96F;
+  color: var(--accent);
   letter-spacing: 1.5px;
   text-transform: uppercase;
   margin-bottom: 6px;
@@ -784,7 +790,7 @@
 
 .countdownKickoffDate {
   font-size: 0.92rem;
-  color: #F0F4F8;
+  color: var(--text-primary);
   font-weight: 600;
   margin-bottom: 18px;
 }
@@ -796,8 +802,8 @@
 }
 
 .countdownTile {
-  background: #141A23;
-  border: 1px solid #232A36;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
   border-radius: 10px;
   padding: 14px 8px;
   display: flex;
@@ -811,7 +817,7 @@
   font-family: var(--font-jetbrains-mono, monospace);
   font-size: 2.2rem;
   font-weight: 800;
-  color: #38BDF8;
+  color: var(--accent);
   line-height: 1.1;
   text-shadow: 0 0 16px rgba(56, 189, 248, 0.4);
 }
@@ -819,7 +825,7 @@
 .countdownLabel {
   font-size: 0.65rem;
   font-weight: 700;
-  color: #64748B;
+  color: var(--text-muted);
   letter-spacing: 1.2px;
   text-transform: uppercase;
   margin-top: 4px;
@@ -827,8 +833,8 @@
 
 /* Roadmap */
 .roadmapBox {
-  background: #0F141C;
-  border: 1px solid #1E2633;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
   border-radius: 12px;
   padding: 24px;
   margin-top: 24px;
@@ -838,7 +844,7 @@
 .roadmapHeader {
   font-size: 0.85rem;
   font-weight: 700;
-  color: #E2B96F;
+  color: var(--accent);
   letter-spacing: 1.2px;
   text-transform: uppercase;
   margin-bottom: 16px;
@@ -860,8 +866,8 @@
 }
 
 .stepBadge {
-  background: #1E2633;
-  color: #38BDF8;
+  background: var(--border-subtle);
+  color: var(--accent);
   font-family: monospace;
   font-size: 0.75rem;
   font-weight: 700;
@@ -880,12 +886,12 @@
 .stepTitle {
   font-size: 0.88rem;
   font-weight: 600;
-  color: #F0F4F8;
+  color: var(--text-primary);
 }
 
 .stepDesc {
   font-size: 0.8rem;
-  color: #8A9AB5;
+  color: var(--text-muted);
   line-height: 1.5;
 }
 
@@ -914,7 +920,7 @@
 .btnResetCheck {
   background: transparent;
   border: none;
-  color: #64748B;
+  color: var(--text-muted);
   font-size: 0.8rem;
   margin-top: 18px;
   cursor: pointer;
@@ -922,7 +928,7 @@
 }
 
 .btnResetCheck:hover {
-  color: #94A3B8;
+  color: var(--text-secondary);
 }
 
 @media (max-width: 640px) {
@@ -939,6 +945,9 @@
 
 @media (max-width: 768px) {
   .lookupInput,
+  .formInput,
+  .formSelect,
+  .formTextarea,
   .input {
     font-size: 16px !important; /* iOS Safari auto-zoom prevention */
   }
@@ -947,6 +956,73 @@
   .btnLookup {
     min-height: 44px;
   }
+}
+
+.stepThreeCard {
+  margin-bottom: 32px;
+}
+
+.agreementSection {
+  max-width: 1040px;
+  margin: 0 auto 48px;
+  padding: 0 16px;
+}
+
+.agreementCard {
+  padding: 22px 24px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-card);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  box-shadow: var(--elev-card);
+}
+
+.agreementHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.agreementTitle {
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.agreementLink {
+  color: var(--accent);
+  text-decoration: underline;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.agreementInlineLink {
+  color: var(--accent);
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.agreementList {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  color: var(--text-secondary);
+}
+
+.agreementList strong {
+  color: var(--text-primary);
+}
+
+.agreementCyber {
+  color: var(--accent-warm);
+  font-weight: 500;
 }
 
 @media (max-width: 480px) {

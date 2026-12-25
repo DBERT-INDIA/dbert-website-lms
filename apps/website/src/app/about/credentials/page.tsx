@@ -35,7 +35,7 @@ export default function CredentialsPage() {
             the parent corporate enterprise <strong>Digital Blinc Education Research And Technology</strong> (MSME Udyam Registration: <code>UDYAM-UP-29-0109046</code> &middot; Statutory Category: Micro Enterprise &middot; NIC: Computer Programming, Consultancy &amp; Educational Research).
           </p>
           <div className="card p-3 bg-muted/20 border border-line/60 rounded text-xs text-muted mb-4">
-            <strong>Statutory Distinction:</strong> MSME registration validates our legal enterprise status and commercial operations under Indian law. It establishes formal corporate compliance but does not constitute UGC or AICTE degree accreditation. Our credentials represent validated production software engineering experience, senior pull-request code reviews, and tangible codebase commits.
+            <strong>Statutory Distinction &amp; Registration Clarification:</strong> Active Government of India MSME Udyam Registration is strictly <code>UDYAM-UP-29-0109046</code> (any older or cached external reference to <code>UDYAM-UP-28-0105315</code> is retired and superseded). MSME registration validates our legal enterprise status and commercial operations under Indian law. It establishes formal corporate compliance but does not constitute UGC or AICTE degree accreditation. Our credentials represent validated production software engineering experience, senior pull-request code reviews, and tangible codebase commits.
           </div>
           <div className="pt-3 border-t border-line stack-h gap-4 flex-wrap">
             <a 

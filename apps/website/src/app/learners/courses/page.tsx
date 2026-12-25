@@ -60,15 +60,15 @@ export default function CoursesHubPage() {
         <CoursesCatalogueClient tracks={publishedTracks} formattedFee={FELLOWSHIP_FEE.formattedTotal} />
 
         {/* ₹1,999 Tiered Value Ladder Banner */}
-        <div className="card p-6 bg-card border border-accent/40 mt-10 mb-8" style={{ background: 'linear-gradient(135deg, rgba(245,158,11,0.08), rgba(15,23,42,0.95))' }}>
+        <div className="card p-6 bg-card border border-[var(--border-strong)] mt-10 mb-8">
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
             <div>
               <span className="doclabel text-xs text-accent">₹1,999 TECHNICAL INCUBATION · 2027 COHORT</span>
-              <h2 className="text-xl font-bold font-mono text-white mt-1">
-                Verified Certificate &rarr; ₹5,000 Stipend (5,000 Coins) &rarr; 100% Placement Assistance
+              <h2 className="text-xl font-bold font-mono text-[var(--text-primary)] mt-1">
+                Verified Certificate &rarr; Live Venture PRs &rarr; Dedicated Placement Support
               </h2>
               <p className="text-xs text-[var(--text-secondary)] max-w-2xl mt-2 leading-relaxed">
-                Every track shares the same transparent {FELLOWSHIP_FEE.formattedTotal} all-inclusive program fee (2 months, 1:1 mentor reviews, verified certificate, ₹5,000 stipend / 5,000 Coins via UPI unlocked after 2-month completion with 10 hrs/wk, 2 certifications, 75 tasks &amp; approved capstone + up to ₹18,000 Ambassador bonus, and Round-1 hiring waivers).
+                Every track shares the same transparent {FELLOWSHIP_FEE.formattedTotal} all-inclusive program fee (2 months, 1:1 mentor reviews, verified 3-doc credentials, internal 4-gate LMS milestone rewards after 2-month completion with 10 hrs/wk, 75 tasks, 1 merged GitHub PR &amp; 2 certifications, and Round-1 hiring waivers).
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
@@ -85,7 +85,7 @@ export default function CoursesHubPage() {
         {/* Multi-City Target Hubs Strip */}
         <div className="card p-6 bg-card border border-line mt-8 mb-8">
           <div className="doclabel text-xs mb-2">§ 01B — MULTI-CITY SPRINT HUBS (18 TECH CORRIDORS)</div>
-          <h2 className="text-lg font-bold font-mono text-white mb-2">
+          <h2 className="text-lg font-bold font-mono text-[var(--text-primary)] mb-2">
             Explore Courses &amp; Internships Across 18 Indian Tech Hubs
           </h2>
           <p className="text-xs text-muted mb-4">
@@ -109,11 +109,11 @@ export default function CoursesHubPage() {
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
             <div>
               <span className="doclabel text-xs">§ 02 — LIVE SPRINT DISCOVERY &amp; ENROLLMENT</span>
-              <h2 className="text-xl font-bold font-mono text-white mt-1">
+              <h2 className="text-xl font-bold font-mono text-[var(--text-primary)] mt-1">
                 Explore Domain Tracks Across Remote &amp; Metro Hubs
               </h2>
               <p className="text-xs text-muted max-w-2xl mt-1">
-                Ready for hands-on production sprints with 100% Guaranteed Production Internship and Dedicated Placement Assistance across internal DBERT ventures or partner teams? Select your remote track or enroll directly for ₹1,999.
+                Ready for hands-on production sprints with Live Production Repo Assignment & Dedicated Placement Support across internal DBERT ventures or partner teams? Select your remote track or enroll directly for ₹1,999.
               </p>
             </div>
             <Link

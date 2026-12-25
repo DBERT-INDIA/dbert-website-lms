@@ -3,6 +3,7 @@ import Link from 'next/link';
 import DemoRequestForm from '@/components/ui/DemoRequestForm';
 import PricingNotice from '@/components/ui/PricingNotice';
 import FAQAccordion from '@/components/ui/FAQAccordion';
+import ProductInteractiveDemo from '@/components/r3-pages/ProductInteractiveDemo';
 import { pageMetadata } from '@/lib/seo';
 import s from '../../ai-solutions.module.css';
 import { ShieldCheck, Database, Lock, Key, CheckCircle, Terminal } from 'lucide-react';
@@ -109,6 +110,10 @@ export default function CertificateVerificationAPIPage() {
         </div>
       </div>
 
+      <div className="container pb-10">
+        <ProductInteractiveDemo slug="certificate-verification-api" />
+      </div>
+
       {/* Code Simulator Block (Secondary BG) - How It Works */}
       <div className="section-band border-t border-b border-line">
         <div className={`container ${s.codeWrap}`}>
@@ -191,13 +196,13 @@ export default function CertificateVerificationAPIPage() {
 
         <div className="grid gap-6 md:grid-cols-2 my-4">
           <div className="card p-6 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-2">Immutable Relational Indexes</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">Immutable Relational Indexes</h3>
             <p className="text-xs text-muted">
               Once an engineered completion record or Letter of Recommendation is cryptographically committed to our relational ledger, modifying historical records requires multi-signature administrative authorization, rendering fraudulent credential injection impossible.
             </p>
           </div>
           <div className="card p-6 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-2">Defensive Anti-Enumeration</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">Defensive Anti-Enumeration</h3>
             <p className="text-xs text-muted">
               To protect candidate privacy against uninvited marketing aggregators, our gateway monitors access patterns. Sequential serial enumeration attempts are instantly trapped, ensuring only valid corporate recruiters access achievement verification data.
             </p>
@@ -230,7 +235,7 @@ export default function CertificateVerificationAPIPage() {
           <div className="card p-6 bg-card border border-line flex flex-col justify-between">
             <div>
               <span className="font-mono text-xs text-muted uppercase">Corporate HR Tier</span>
-              <div className="text-2xl font-mono font-bold text-white mt-2 mb-1">₹25,000 <span className="text-xs text-muted font-normal">/ month</span></div>
+              <div className="text-2xl font-mono font-bold text-[var(--text-primary)] mt-2 mb-1">₹25,000 <span className="text-xs text-muted font-normal">/ month</span></div>
               <p className="text-xs text-muted mt-2">Designed for startup HR departments and regional staffing agencies automating developer background audits.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>Up to 5,000 API verification checks/mo</li>
@@ -242,10 +247,10 @@ export default function CertificateVerificationAPIPage() {
           </div>
 
           <div className="card p-6 bg-card border-2 border-accent relative flex flex-col justify-between">
-            <div className="absolute -top-3 right-4 bg-accent text-zinc-950 font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded">High Volume</div>
+            <div className="absolute -top-3 right-4 bg-[var(--accent)] text-white font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded">High Volume</div>
             <div>
               <span className="font-mono text-xs text-accent uppercase">Platform Partner</span>
-              <div className="text-2xl font-mono font-bold text-emerald-400 mt-2 mb-1">₹65,000 <span className="text-xs text-muted font-normal">/ month</span></div>
+              <div className="text-2xl font-mono font-bold text-[var(--ok)] mt-2 mb-1">₹65,000 <span className="text-xs text-muted font-normal">/ month</span></div>
               <p className="text-xs text-muted mt-2">Engineered for large employment portals and enterprise recruiters conducting batch candidate onboarding.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>Up to 50,000 API verification checks/mo</li>
@@ -259,7 +264,7 @@ export default function CertificateVerificationAPIPage() {
           <div className="card p-6 bg-card border border-line flex flex-col justify-between">
             <div>
               <span className="font-mono text-xs text-muted uppercase">Institutional Issuer</span>
-              <div className="text-2xl font-mono font-bold text-white mt-2 mb-1">Custom Scope</div>
+              <div className="text-2xl font-mono font-bold text-[var(--text-primary)] mt-2 mb-1">Custom Scope</div>
               <p className="text-xs text-muted mt-2">For universities and technical academies requiring custom database tables to host and authenticate student records.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>Custom institutional issuer branding</li>
@@ -287,17 +292,17 @@ export default function CertificateVerificationAPIPage() {
         <h2 className="section-title mb-4">Explore Complementary DBERT Platforms</h2>
         <div className="grid gap-4 md:grid-cols-3">
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Hiring Automation Suite</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Hiring Automation Suite</h3>
             <p className="text-xs text-muted mb-3">Integrate credential validation with automated git repository code audits and technical resume scoring.</p>
             <Link href="/ai-solutions/products/hiring-automation-suite" className="accent-link text-xs">View Hiring Suite &rarr;</Link>
           </div>
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Intern Management System</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Intern Management System</h3>
             <p className="text-xs text-muted mb-3">Track student task logs, supervise mentor pull-request code reviews, and issue verified completion LORs.</p>
             <Link href="/ai-solutions/products/intern-management-system" className="accent-link text-xs">View Intern Portal &rarr;</Link>
           </div>
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Document AI Extraction</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Document AI Extraction</h3>
             <p className="text-xs text-muted mb-3">Convert unstructured PDF invoices and complex legal contracts directly into validated JSON schemas.</p>
             <Link href="/ai-solutions/products/document-ai" className="accent-link text-xs">View Document AI &rarr;</Link>
           </div>

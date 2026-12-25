@@ -144,7 +144,7 @@ export default function LegalServicePage() {
         </h2>
         <div className="bento-grid-3">
           <div className="bento-card">
-            <h3 className="block-title font-mono text-sm uppercase text-white mb-2">
+            <h3 className="block-title font-mono text-sm uppercase text-[var(--text-primary)] mb-2">
               1. Business Incorporation
             </h3>
             <p className="prose-sm text-muted">
@@ -158,7 +158,7 @@ export default function LegalServicePage() {
           </div>
 
           <div className="bento-card">
-            <h3 className="block-title font-mono text-sm uppercase text-white mb-2">
+            <h3 className="block-title font-mono text-sm uppercase text-[var(--text-primary)] mb-2">
               2. Statutory Benefit Registrations
             </h3>
             <p className="prose-sm text-muted">
@@ -172,7 +172,7 @@ export default function LegalServicePage() {
           </div>
 
           <div className="bento-card">
-            <h3 className="block-title font-mono text-sm uppercase text-white mb-2">
+            <h3 className="block-title font-mono text-sm uppercase text-[var(--text-primary)] mb-2">
               3. AI Contract &amp; IP Drafting
             </h3>
             <p className="prose-sm text-muted">
@@ -197,13 +197,13 @@ export default function LegalServicePage() {
 
         <div className="grid gap-6 md:grid-cols-2 my-4">
           <div className="card p-6 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-2">Cap Table Integrity Defense</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">Cap Table Integrity Defense</h3>
             <p className="text-xs text-muted">
               By enforcing clear equity cliff thresholds and milestone-contingent share issuances, we ensure your cap table remains clean, transparent, and institutionally investable throughout subsequent seed and Series A valuation rounds.
             </p>
           </div>
           <div className="card p-6 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-2">AI Dataset Copyright Compliance</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-2">AI Dataset Copyright Compliance</h3>
             <p className="text-xs text-muted">
               We conduct preemptive procedural reviews of your web data pipelines and open-source model licenses (MIT, Apache 2.0, Llama Community) to ensure your deployed conversational systems remain safe from copyright infringement litigation.
             </p>
@@ -223,7 +223,7 @@ export default function LegalServicePage() {
           <div className="card p-6 bg-card border border-line flex flex-col justify-between">
             <div>
               <span className="font-mono text-xs text-muted uppercase">Core Incorporation</span>
-              <div className="text-2xl font-mono font-bold text-white mt-2 mb-1">₹25,000 <span className="text-xs text-muted font-normal">flat fee</span></div>
+              <div className="text-2xl font-mono font-bold text-[var(--text-primary)] mt-2 mb-1">₹25,000 <span className="text-xs text-muted font-normal">flat fee</span></div>
               <p className="text-xs text-muted mt-2">Complete end-to-end Private Limited or LLP company incorporation including government statutory filing charges.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>SPICe+ MCA forms, DIN, DSC &amp; PAN/GST</li>
@@ -235,10 +235,10 @@ export default function LegalServicePage() {
           </div>
 
           <div className="card p-6 bg-card border-2 border-accent relative flex flex-col justify-between">
-            <div className="absolute -top-3 right-4 bg-accent text-zinc-950 font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded">Complete Protection</div>
+            <div className="absolute -top-3 right-4 bg-[var(--accent)] text-white font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded">Complete Protection</div>
             <div>
               <span className="font-mono text-xs text-accent uppercase">Venture Legal Suite</span>
-              <div className="text-2xl font-mono font-bold text-emerald-400 mt-2 mb-1">₹60,000 <span className="text-xs text-muted font-normal">package</span></div>
+              <div className="text-2xl font-mono font-bold text-[var(--ok)] mt-2 mb-1">₹60,000 <span className="text-xs text-muted font-normal">package</span></div>
               <p className="text-xs text-muted mt-2">Comprehensive legal scaffolding for high-growth AI startups preparing for external investor pitching.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>DPIIT Startup India tax recognition onboarding</li>
@@ -252,7 +252,7 @@ export default function LegalServicePage() {
           <div className="card p-6 bg-card border border-line flex flex-col justify-between">
             <div>
               <span className="font-mono text-xs text-muted uppercase">Incubated Venture</span>
-              <div className="text-2xl font-mono font-bold text-white mt-2 mb-1">Included</div>
+              <div className="text-2xl font-mono font-bold text-[var(--text-primary)] mt-2 mb-1">Included</div>
               <p className="text-xs text-muted mt-2">Full corporate entity formation and continuous contractual guidance bundled directly into DBERT equity incubation.</p>
               <ul className="list-disc pl-4 text-xs text-muted space-y-1 my-4">
                 <li>0% out-of-pocket professional service fees</li>
@@ -291,17 +291,17 @@ export default function LegalServicePage() {
         <h2 className="section-title mb-4">Explore Complementary Venture Services</h2>
         <div className="grid gap-4 md:grid-cols-3">
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Annotated Term Sheets</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Annotated Term Sheets</h3>
             <p className="text-xs text-muted mb-3">Inspect detailed venture capital term sheet templates for Indian founders with clause-by-clause breakdowns.</p>
             <Link href="/startups/services/equity/term-sheets" className="accent-link text-xs">View Term Sheets &rarr;</Link>
           </div>
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Equity-Based Incubation</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Equity-Based Incubation</h3>
             <p className="text-xs text-muted mb-3">Learn how our bilateral software co-development model works—what we deliver, what we take, and what you keep.</p>
             <Link href="/startups/services/equity" className="accent-link text-xs">View Equity Incubation &rarr;</Link>
           </div>
           <div className="card p-4 bg-card border border-line">
-            <h3 className="font-mono text-sm font-bold text-white mb-1">Technical Architecture Build</h3>
+            <h3 className="font-mono text-sm font-bold text-[var(--text-primary)] mb-1">Technical Architecture Build</h3>
             <p className="text-xs text-muted mb-3">Connect legal protection directly to production engineering squads writing code for your core AI product.</p>
             <Link href="/startups/services/technical" className="accent-link text-xs">View Technical Service &rarr;</Link>
           </div>

@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-12-02T07:10:44.195385+00:00",
+  "target_domains": 11,
+  "target_city_and_remote_targets": 223,
+  "target_remote_pages": 4906,
+  "reused_domain_guides": 11,
+  "reused_city_profiles": 168,
+  "city_targets_using_geo_config_fallback": 55,
+  "city_domain_copy_records_available": 520,
+  "reused_city_domain_copy": 0,
+  "city_domain_copy_exclusion_reason": "Existing copy was not freshness-verified; sampled records contained unverified listing counts, company names, and hiring claims.",
+  "missing_domain_guides": 0,
+  "gemini_calls_made": 0,
+  "gemini_calls_succeeded": 0,
+  "healthy_keys_at_start": null,
+  "keys_used": 0,
+  "status": "complete_reused"
+}

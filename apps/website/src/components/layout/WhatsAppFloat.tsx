@@ -18,7 +18,7 @@ const TOPICS: TopicOption[] = [
     id: 'admissions',
     label: 'Admissions & ₹1,999 Program',
     icon: '🎓',
-    defaultMsg: 'Hi, I want to know more about the ₹1,999 Incubation Program and 100% Guaranteed Production Internship with Dedicated Placement Assistance.',
+    defaultMsg: 'Hi, I want to know more about the ₹1,999 Incubation Program and Live Production Repo Assignment & Dedicated Placement Support.',
   },
   {
     id: 'internship',

@@ -201,7 +201,7 @@ export default function ResumeCheckerClient() {
             onChange={handleFileChange}
           />
           <div style={{ fontSize: '2.5rem', marginBottom: '8px' }}>☁️</div>
-          <div style={{ fontWeight: 700, color: '#f8fafc', fontSize: '1.05rem' }}>
+          <div style={{ fontWeight: 700, color: 'var(--text-primary)', fontSize: '1.05rem' }}>
             {selectedFile
               ? `Selected: ${selectedFile.name} (${(selectedFile.size / 1024).toFixed(1)} KB)`
               : 'Click to browse or drop your PDF resume'}
@@ -303,11 +303,11 @@ export default function ResumeCheckerClient() {
           {scanResult.locked ? (
             <div className={s.gateWrap}>
               <div className={s.blurOverlay}>
-                <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#f59e0b' }}>
+                <div style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--signal)' }}>
                   CRITICAL MISSING TECH STACK KEYWORDS (5)
                 </div>
                 <p>Docker containerization, PostgreSQL indexing, Next.js App Router, Jest automated tests...</p>
-                <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#f59e0b', marginTop: '12px' }}>
+                <div style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--signal)', marginTop: '12px' }}>
                   AI BULLET POINT REWRITES WITH METRICS
                 </div>
                 <p>Architected responsive Next.js frontend reducing latency by 32% for 5,000+ users...</p>
@@ -382,7 +382,7 @@ export default function ResumeCheckerClient() {
 
               <div className={s.sectionBox}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-                  <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#10b981', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--ok)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                     💼 Verified Partner Roles Matching Your Profile
                   </div>
                   <Link href="https://lms.dbert.in/jobs" className="t-gold t-sm" style={{ fontWeight: 700 }}>
@@ -402,10 +402,35 @@ export default function ResumeCheckerClient() {
                     </div>
                   ))
                 ) : (
-                  <p style={{ color: '#94a3b8', fontSize: '0.85rem' }}>
+                  <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
                     No exact title matches right now — check our live internship discovery board on LMS.
                   </p>
                 )}
+              </div>
+
+              <div className={s.sectionBox} style={{ borderColor: 'rgba(14, 165, 233, 0.35)', background: 'rgba(14, 165, 233, 0.05)' }}>
+                <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0284c7', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '8px' }}>
+                  🎯 Recommended DBERT Paid Cohort Based on Your ATS Score ({scanResult.score}/100)
+                </div>
+                <p style={{ fontSize: '0.88rem', lineHeight: 1.55, marginBottom: '12px' }}>
+                  {scanResult.score >= 65
+                    ? 'Your base resume is project-ready. Add live client GitHub PRs, Turnitin originality seals, and recruiter-verifiable proof via the ₹1,999 Applied Fellowship.'
+                    : 'Build missing production keywords and real GitHub repository experience first before applying to external companies — start with Guided Foundations or Applied Sprints.'}
+                </p>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+                  {scanResult.score >= 65 ? (
+                    <Link href="/enroll/1999" className="btn btn-primary" style={{ padding: '10px 18px', fontSize: '0.85rem' }}>
+                      Enroll in ₹1,999 Applied Fellowship →
+                    </Link>
+                  ) : (
+                    <Link href="/learners/accelerate" className="btn btn-primary" style={{ padding: '10px 18px', fontSize: '0.85rem' }}>
+                      Explore Accelerate Sprints (₹4,999) →
+                    </Link>
+                  )}
+                  <Link href="/learners/track-finder" className="btn btn-secondary" style={{ padding: '10px 18px', fontSize: '0.85rem' }}>
+                    Take 30s Track Finder
+                  </Link>
+                </div>
               </div>
 
               <div style={{ textAlign: 'center', marginTop: '24px' }}>

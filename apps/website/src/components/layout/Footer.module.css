@@ -3,7 +3,7 @@
 
 .footer {
   border-top: 1px solid var(--border-subtle);
-  background: linear-gradient(180deg, rgba(11, 17, 32, 0.6) 0%, var(--surface-base) 100%);
+  background: var(--surface-footer);
   padding: 64px 0 36px;
   position: relative;
   z-index: 10;
@@ -11,9 +11,9 @@
 
 .grid {
   display: grid;
-  grid-template-columns: 1.4fr repeat(5, 1fr);
-  gap: 28px;
-  margin-bottom: 40px;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  gap: 32px;
+  margin-bottom: 36px;
 }
 
 .brandCol {
@@ -22,30 +22,30 @@
 }
 
 .logo {
-  font-family: var(--font-d);
-  font-weight: 800;
-  font-size: 1.35rem;
-  letter-spacing: -.02em;
+  font-family: var(--font-b);
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: -.03em;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   color: var(--text-primary);
   text-decoration: none;
 }
 
 .logoMark {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
   background: var(--accent);
-  display: grid;
-  place-items: center;
-  color: #050811;
-  font-size: .95rem;
-  font-family: var(--font-d);
-  font-weight: 800;
+  display: inline-block;
   flex-shrink: 0;
-  box-shadow: 0 0 16px rgba(0, 242, 254, 0.35);
+  box-shadow: none;
+}
+
+.stampRow {
+  margin-top: 16px;
+  margin-bottom: 8px;
 }
 
 .brandName {
@@ -71,7 +71,7 @@
 }
 
 .contact a {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   text-decoration: none;
   transition: color .2s;
 }
@@ -81,8 +81,8 @@
 }
 
 .addressLine {
-  color: var(--text-faint);
-  font-size: 0.72rem;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
 }
 
 .social {
@@ -90,11 +90,11 @@
   display: flex;
   gap: 14px;
   font-family: var(--font-m);
-  font-size: .74rem;
+  font-size: .78rem;
 }
 
 .social a {
-  color: var(--text-faint);
+  color: var(--text-secondary);
   text-decoration: none;
   transition: color .2s;
 }
@@ -109,13 +109,13 @@
 }
 
 .colLabel {
-  font-family: var(--font-m);
-  font-size: .72rem;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 14px;
-  font-weight: 700;
+  font-family: var(--font-b);
+  font-size: .82rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  font-weight: 500;
 }
 
 .linkList {
@@ -129,16 +129,15 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: .83rem;
-  color: var(--text-muted);
+  font-size: .84rem;
+  color: var(--text-secondary);
   padding: 3px 0;
   text-decoration: none;
-  transition: all .2s;
+  transition: color .15s var(--ease);
 }
 
 .footerLink:hover {
-  color: var(--accent);
-  transform: translateX(2px);
+  color: var(--text-primary);
 }
 
 .externalMark {
@@ -160,11 +159,11 @@
 
 .seoMeshTitle {
   font-family: var(--font-m);
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent);
-  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-primary);
+  font-weight: 500;
   margin-bottom: 10px;
 }
 
@@ -256,14 +255,15 @@
 }
 
 /* The footer reads as a quiet index, not a second navigation dashboard. */
-.footer { padding: 60px 0 28px; border-top-color: var(--border-strong); }
-.logo { font-family: var(--font-b); font-size: 1.2rem; }
-.logoMark { color: var(--text-on-accent); border-radius: 6px; box-shadow: none; }
+.footer { padding: 64px 0 32px; border-top-color: var(--border-subtle); }
+.logo { font-family: var(--font-b); font-size: 1.15rem; }
+.logoMark { width: 10px; height: 10px; border-radius: 2px; box-shadow: none; }
 .blurb { color: var(--text-secondary); }
 .contact, .social, .base, .domainNoticeBar { font-family: var(--font-b); }
-.colLabel, .seoMeshTitle { font-family: var(--font-b); letter-spacing: .035em; color: var(--accent); }
+.colLabel { font-family: var(--font-b); letter-spacing: 0; color: var(--text-primary); }
+.seoMeshTitle { font-family: var(--font-m); letter-spacing: 0; color: var(--text-primary); }
 .footerLink { color: var(--text-secondary); }
-.footerLink:hover { color: var(--accent); }
+.footerLink:hover { color: var(--text-primary); }
 .seoMeshBar { border-top-color: var(--border-subtle); }
 .domainNoticeBar { border-top: 1px solid var(--border-subtle); }
 .domainNoticeLink:hover { color: var(--signal); }

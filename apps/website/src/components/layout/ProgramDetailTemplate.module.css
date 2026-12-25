@@ -112,8 +112,8 @@
   text-transform: uppercase;
   letter-spacing: 0.8px;
   color: var(--accent);
-  background: rgba(91, 140, 255, 0.1);
-  border: 1px solid rgba(91, 140, 255, 0.25);
+  background: var(--accent-soft);
+  border: 1px solid var(--border-accent);
   padding: 3px 10px;
   border-radius: 6px;
 }
@@ -237,8 +237,8 @@
   font-family: var(--font-m);
   font-size: 0.72rem;
   color: var(--accent);
-  background: rgba(91, 140, 255, 0.1);
-  border: 1px solid rgba(91, 140, 255, 0.25);
+  background: var(--accent-soft);
+  border: 1px solid var(--border-accent);
   padding: 2px 8px;
   border-radius: 4px;
 }

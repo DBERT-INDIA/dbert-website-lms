@@ -17,6 +17,7 @@ import {
   TrendingUp
 } from 'lucide-react';
 import ProgramDetailTemplate from '@/components/layout/ProgramDetailTemplate';
+import LaunchpadOrbit3D from '@/components/3d/LaunchpadOrbit3D';
 import { ACCELERATE_DOMAINS, AccelerateDomain } from '@/data/accelerateDomains';
 import { GEO_CITIES } from '@/data/geo_domains.config';
 import s from '@/components/launchpad/LaunchpadDomainView.module.css';
@@ -37,17 +38,24 @@ const DOMAIN_ICONS: Record<string, React.ReactNode> = {
 
 const DOMAIN_KEYS = Object.keys(ACCELERATE_DOMAINS);
 
-function AccelerateDomainContent() {
+function AccelerateDomainContent({ initialDomain }: { initialDomain?: string }) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
 
   const domainParam = searchParams.get('domain') || searchParams.get('track');
-  const selectedDomainId = domainParam && ACCELERATE_DOMAINS[domainParam]
-    ? domainParam
-    : 'ai-agent-development';
+  const selectedDomainId =
+    domainParam && ACCELERATE_DOMAINS[domainParam]
+      ? domainParam
+      : initialDomain && ACCELERATE_DOMAINS[initialDomain]
+      ? initialDomain
+      : 'ai-agent-development';
 
   const handleSelectDomain = (domainId: string) => {
+    if (initialDomain) {
+      router.push(`/learners/accelerate/${domainId}`);
+      return;
+    }
     const params = new URLSearchParams(searchParams.toString());
     params.set('domain', domainId);
     router.replace(`${pathname}?${params.toString()}`, { scroll: false });
@@ -65,7 +73,17 @@ function AccelerateDomainContent() {
         {DOMAIN_KEYS.map((key) => {
           const domain = ACCELERATE_DOMAINS[key];
           const isActive = selectedDomainId === key;
-          return (
+          return initialDomain ? (
+            <Link
+              key={key}
+              href={`/learners/accelerate/${key}`}
+              className={`${s.tabItem} ${isActive ? s.tabItemActive : ''}`}
+            >
+              {DOMAIN_ICONS[key]}
+              <span>{domain.shortName}</span>
+              {isActive && <span className={s.activeDot} aria-hidden="true" />}
+            </Link>
+          ) : (
             <button
               key={key}
               role="tab"
@@ -92,6 +110,9 @@ function AccelerateDomainContent() {
           </Link>
         ))}
       </div>
+      <div className="mt-4" style={{ borderRadius: '12px', border: '1px solid #3a4547', background: 'radial-gradient(ellipse at 50% 45%, #162831, #070b0e)', padding: '12px' }}>
+        <LaunchpadOrbit3D activeTrack={Math.max(0, DOMAIN_KEYS.indexOf(selectedDomainId))} />
+      </div>
     </div>
   );
 
@@ -112,7 +133,7 @@ function AccelerateDomainContent() {
   );
 }
 
-export default function AccelerateDomainView() {
+export default function AccelerateDomainView({ initialDomain }: { initialDomain?: string }) {
   return (
     <Suspense
       fallback={
@@ -121,7 +142,7 @@ export default function AccelerateDomainView() {
         </div>
       }
     >
-      <AccelerateDomainContent />
+      <AccelerateDomainContent initialDomain={initialDomain} />
     </Suspense>
   );
 }
