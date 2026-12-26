@@ -33,6 +33,8 @@ dbert-api-package/.env
 *credentials*
 !**/credentials/
 !**/credentials/**
+!apps/website/src/components/r3-pages/FellowshipCredentialShowcase.tsx
+!apps/website/src/content/blog/*credentials*.mdx
 *secret*
 *.csv
 !.env.example
