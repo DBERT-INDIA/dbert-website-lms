@@ -5,7 +5,6 @@ import styles from './homeR3.module.css';
 import { AudienceKind } from './r3Data';
 import HeroMotionStage from './HeroMotionStage';
 import StudioCardsSection from './StudioCardsSection';
-import UploadAuditDemo from './UploadAuditDemo';
 import AudienceSelectorSection from './AudienceSelectorSection';
 import VenturesGallery from './VenturesGallery';
 import FounderAboutSection from './FounderAboutSection';
@@ -71,7 +70,6 @@ export default function HomeR3Shell() {
           onSelectFounder={selectFounder}
           isMoving={isMoving}
         />
-        <UploadAuditDemo />
         <AudienceSelectorSection
           audience={audience}
           onAudienceChange={setAudience}

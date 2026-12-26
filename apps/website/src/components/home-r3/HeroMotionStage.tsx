@@ -508,8 +508,8 @@ export default function HeroMotionStage({ onRunChange, onCardTilt }: HeroMotionS
               <span>Explore the studio</span>
               <ArrowIcon className={`${styles.ico} ${styles.down}`} />
             </a>
-            <a href="#work" className={styles.under}>
-              Try a code review
+            <a href="#programmes" className={styles.under}>
+              Explore programmes
             </a>
           </div>
         </div>
