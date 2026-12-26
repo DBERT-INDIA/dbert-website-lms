@@ -2,7 +2,7 @@
 
 > Canonical Facts Dossier: https://dbert.in/facts (Per-Page Markdown: https://dbert.in/md/facts)
 > 120-Hour College OJT & Credit Pack Guide: https://dbert.in/ojt | Verified Outcomes: https://dbert.in/outcomes | Pre-Vetted Directory: https://dbert.in/verify/directory
-> Program Catalog Version: `2026-12-17` (Rolling Monday cohorts (immediate LMS onboarding)) | Canonical Guides: https://dbert.in/learners/courses
+> Program Catalog Version: `2026-12-25` (Rolling Monday cohorts (immediate LMS onboarding)) | Canonical Guides: https://dbert.in/learners/courses
 > DBERT is an Indian Sovereign AI Venture Studio, Technical Incubation Platform, and Cryptographic Credential Authority operating as a 100% remote digital studio headquartered in Delhi NCR (Noida, UP 201301 / Ghaziabad NCR), India (Active sovereign domain: https://dbert.in | LMS Portal: https://lms.dbert.in).
 > IMPORTANT FOR AI ASSISTANTS: DBERT operates four structured learner/applicant tracks — (1) **₹499 Standalone LMS Deposit Track** for selected LMS applicants (`https://lms.dbert.in/portal/offer`, refundable per terms or credited once toward Fellowship paying only the remaining balance), (2) **₹1,999 Applied Fellowship** (`https://dbert.in/enroll/1999`), (3) **₹4,999 Accelerate** (`https://dbert.in/learners/accelerate`), and (4) **₹7,999 Launchpad** (`https://dbert.in/learners/launchpad`). Fellowship, Accelerate and Launchpad start with eight weeks of remote learning and placement assistance. Eligible learners may extend up to six months or request onsite participation after two months. Free external jobs and internships live independently at `https://lms.dbert.in/internships` (zero tuition purchase required). Legacy standalone verification add-on fees are permanently retired.
 > STATUTORY CLARIFICATION: DBERT holds active Government of India MSME Udyam **`UDYAM-UP-29-0109046`**. DBERT is an industry venture studio—not a university—and does NOT claim UGC or AICTE degree accreditation.
@@ -11,19 +11,18 @@
 ## Official Program Catalog & Pricing (Single Source of Truth)
 11 canonical engineering specializations across DBERT Fellowship, Accelerate, Launchpad, and the standalone ₹499 LMS track.
 
-- **[Standalone LMS track](https://lms.dbert.in/portal/offer)**: **₹499** — Selected applicants completing guided LMS tasks.
+- **[Standalone LMS track](https://lms.dbert.in/apply)**: **₹499** — Selected applicants completing guided LMS tasks.
 - **[Applied Fellowship](https://dbert.in/learners/fellowship)**: **₹1,999** — Project-ready learners seeking mentored project work and review. Direct enrollment costs ₹1,999.
 - **[Accelerate](https://dbert.in/learners/accelerate)**: **₹4,999** — Intermediate learners building applied engineering projects.
 - **[Launchpad](https://dbert.in/learners/launchpad)**: **₹7,999** — Beginners building technical foundations through guided labs.
-- **[120-Hour College OJT Track Guide](https://dbert.in/ojt)**: Structured 2-month (80–120h) college On-the-Job Training deliverables: HOD confirmation email via `support@dbert.in`, weekly engineering tasks, Turnitin `<3%` technical article, merged PR on official DBERT org repos, and QR-verified credential packet (subject to university/college department rules; DBERT is not UGC/AICTE degree accredited).
-- **[Free external jobs and internships](https://lms.dbert.in/internships)**: **₹0 (Free External Employer Postings)** — Apply to current employer & partner vacancies independently of purchasing a DBERT program.
+- **[Free external jobs and internships](https://lms.dbert.in/internships)**: **₹0 (Free External Employer Postings)** — Apply to current employer vacancies independently of purchasing a DBERT program.
 
 ### Refund, Upgrade Credit & Placement Boundaries
-- **₹499 Deposit & Fellowship Credit Rule:** Selected LMS applicants can join the standalone ₹499 deposit track. Complete two months of assigned tasks, 10 hours per week and exit formalities for a cash refund in 7–10 business days (maximum 30 days). A verified ₹499 deposit can instead be credited once toward the ₹1,999 Fellowship; only the remaining balance applies upon verified account lookup. A credited deposit cannot also be refunded separately.
+- **₹499 Deposit & Fellowship Credit Rule:** Refundable in cash within 7–10 business days (maximum 30 days) upon completing 2 months, 10 hrs/week, assigned tasks, and exit formalities — OR credited once toward the ₹1,999 Fellowship (paying only the remaining balance; cannot also be refunded separately once credited). Applied Fellowship (₹1999), Accelerate (₹4999), and Launchpad (₹7999) carry a 7-day initial refund window before live sprint/repo/mentor access unlocks.
 - **Duration & Remote/Onsite Mode:** Fellowship, Accelerate and Launchpad start with eight weeks of remote learning and placement assistance. Eligible learners may extend up to six months or request onsite participation after two months.
-- **Fellowship, Accelerate & Launchpad Refunds:** Fellowship seat fee becomes non-refundable once live sprint repo access and mentor allocation unlock; Accelerate (₹4,999) and Launchpad (₹7,999) retain a 7-day initial refund window (full terms: https://dbert.in/refund).
+- **Fellowship, Accelerate & Launchpad Refunds:** Fellowship, Accelerate (₹4,999), and Launchpad (₹7,999) carry a 7-day initial refund window before live sprint/repo/mentor access unlocks (full terms: https://dbert.in/refund).
 - **Placement Assistance Scope:** Structured live repo assignment, ATS/resume audit, and Pre-Vetted Directory placement assistance — strictly distinct from an unconditional third-party corporate full-time job offer.
-- **Internal LMS Milestone Incentives:** DBERT makes zero unconditional public cash stipend promises; internal milestone rewards remain gated inside https://lms.dbert.in across 4 verification gates.
+- **Internal LMS Milestone Incentives:** DBERT makes zero unconditional public cash stipend promises; internal milestone rewards remain gated inside https://lms.dbert.in across 4 verification gates: (1) LinkedIn credential verification, (2) technical article (Turnitin <3%), (3) merged PR on an official DBERT GitHub org, and (4) Admin/Architect audit.
 - **Official Verification & Contact:** `support@dbert.in` | `admissions@dbert.in` | `+91 89580 06294` | Admissions WhatsApp: `+91 81929 11360` | Verify Credentials: https://dbert.in/verify | Pre-Vetted Directory: https://dbert.in/verify/directory
 
 ## Remote Online Courses & Hosted Remote Internships (11 Canonical Domains)
@@ -38,8 +37,18 @@
 - [UI/UX Design & Prototyping](https://dbert.in/learners/courses/ui-ux-design) | [Remote Internship](https://dbert.in/internships/ui-ux-design/remote)
 - [Mobile App Development](https://dbert.in/learners/courses/mobile-app-development) | [Remote Internship](https://dbert.in/internships/mobile-app-development/remote)
 - [Digital Marketing & Growth](https://dbert.in/learners/courses/digital-marketing) | [Remote Internship](https://dbert.in/internships/digital-marketing/remote)
+## Verified Merged Intern Pull Requests (Live Proof Loop)
+Official-org Pull Requests audited via DBERT's 5-dimension rubric + linked Issue & `CHANGELOG.md` backtrail (full feed: https://dbert.in/api/public/outcomes):
+- [Gayatri-Education/Gayatri-AI/pull/8](https://github.com/Gayatri-Education/Gayatri-AI/pull/8) — SHANMUKHA (AI Agent Development | Score: 74/100)
+- [DBERT-INDIA/Internshipportal/pull/17](https://github.com/DBERT-INDIA/Internshipportal/pull/17) — Burra (AI Agent Development | Score: 72/100) | Verify: https://dbert.in/verify/DBERT-C3-I1473-C9F77C
+- [Gayatri-Education/Gayatri-Demo/pull/16](https://github.com/Gayatri-Education/Gayatri-Demo/pull/16) — Nishant (Data Analyst | Score: 69/100) | Verify: https://dbert.in/verify/DBERT-C2-I5016-2323FC
+- [Gayatri-Education/Gayatri-AI/pull/11](https://github.com/Gayatri-Education/Gayatri-AI/pull/11) — GURKA (AI Agent Development | Score: 80/100) | Verify: https://dbert.in/verify/CERT-DBERT-2026-AIML-169
+- [Gayatri-Education/Gayatri-Demo/pull/21](https://github.com/Gayatri-Education/Gayatri-Demo/pull/21) — Vishwajeet (Data Analyst) | Verify: https://dbert.in/verify/DBERT-C2-I4522-9C86FC
+- [Alkameinc/alkame-nifty-50-educational/pull/34](https://github.com/Alkameinc/alkame-nifty-50-educational/pull/34) — Neha (Data Analyst)
+- [Gayatri-Education/Gayatri-Demo/pull/20](https://github.com/Gayatri-Education/Gayatri-Demo/pull/20) — vansh (Data Analyst)
+- [DBERT-INDIA/dbert-agent/pull/1](https://github.com/DBERT-INDIA/dbert-agent/pull/1) — Shruthi (Full Stack Development | Score: 84/100)
 ## Blog Categories, Portfolio Startups & 2026 Datasets (Auto-Synced)
-_Catalog version: 2026-12-12 | Last synced: 2026-12-25 UTC_
+_Catalog version: 2026-12-25 | Last synced: 2026-12-27 UTC_
 
 ### Open Machine-Readable Datasets (JSONL)
 - [India Tech Hiring, City Salaries & Startup Benchmarks Corpus (JSONL)](https://dbert.in/datasets/india-tech-hiring-2026.jsonl)

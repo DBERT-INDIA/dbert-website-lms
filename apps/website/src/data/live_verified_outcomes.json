@@ -1,5 +1,5 @@
 {
-  "synced_at_ist": "2026-12-15 23:14:43 IST",
+  "synced_at_ist": "2026-12-27 00:09:57 IST",
   "approved_pr_submissions": [
     {
       "submission_id": 150,
@@ -142,7 +142,7 @@
       "ai_evaluation_score": 80,
       "verified_github_org": null,
       "reviewed_at": "2026-11-11 13:40:28",
-      "cert_id": "DBERT-C6-I5220-F008E2"
+      "cert_id": "DBERT-C4-I5220-2DD8E9"
     }
   ],
   "consented_partners": [
@@ -152,7 +152,7 @@
       "website": "https://lms.dbert.in",
       "consent_signed_at": "2026-12-15 22:22:36 IST",
       "active_posts": 77,
-      "applications_received": 228
+      "applications_received": 252
     },
     {
       "id": 2,
@@ -160,7 +160,7 @@
       "website": "https://www.cognitivesolutions.site/",
       "consent_signed_at": "2026-12-15 22:22:36 IST",
       "active_posts": 71,
-      "applications_received": 96
+      "applications_received": 118
     },
     {
       "id": 3,
@@ -168,7 +168,7 @@
       "website": "https://gayatrieducation.tech/",
       "consent_signed_at": "2026-12-15 22:22:36 IST",
       "active_posts": 59,
-      "applications_received": 186
+      "applications_received": 205
     },
     {
       "id": 4,
@@ -176,7 +176,7 @@
       "website": "https://github.com/Alkameinc",
       "consent_signed_at": "2026-12-15 22:22:36 IST",
       "active_posts": 50,
-      "applications_received": 239
+      "applications_received": 260
     },
     {
       "id": 5,
@@ -184,15 +184,15 @@
       "website": "https://github.com/Aivara-Technologies",
       "consent_signed_at": "2026-12-15 22:22:36 IST",
       "active_posts": 48,
-      "applications_received": 147
+      "applications_received": 167
     },
     {
       "id": 121,
       "name": "Dhanvee",
       "website": "https://dhanvee.info",
       "consent_signed_at": "2026-12-15 22:22:36 IST",
-      "active_posts": 34,
-      "applications_received": 9
+      "active_posts": 38,
+      "applications_received": 15
     }
   ],
   "opt_in_alumni_outcomes": []

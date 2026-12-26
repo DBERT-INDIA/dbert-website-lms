@@ -35,7 +35,7 @@ export const VERIFIED_VENTURE_REPOS = [
     name: 'DBERT-INDIA / dbert-website-lms',
     url: 'https://github.com/DBERT-INDIA/dbert-website-lms',
     focus: 'Next.js 16 SSR/SSG portal, Flask API, Playwright automation scripts (`scripts/`) & SQLite/Postgres verification',
-    mergedPrSampleUrl: 'https://github.com/DBERT-INDIA/dbert-website-lms/pull/2',
+    mergedPrSampleUrl: 'https://github.com/DBERT-INDIA/Internshipportal/pull/16',
   },
   {
     name: 'Alkameinc / alkame-nifty-50-educational',
@@ -52,6 +52,24 @@ export const VERIFIED_VENTURE_REPOS = [
 ] as const;
 
 export const VERIFIED_INTERN_PRS: VerifiedPullRequest[] = [
+  {
+    id: 'internshipportal-19',
+    repo: 'DBERT-INDIA/Internshipportal',
+    repoUrl: 'https://github.com/DBERT-INDIA/Internshipportal',
+    prNumber: 19,
+    prUrl: 'https://github.com/DBERT-INDIA/Internshipportal/pull/19',
+    title: 'Improve security regression tests and enable Security Scan workflow',
+    status: 'in-review',
+    reviewerHandle: '@ainabhinavsharma',
+    contributorName: 'Kasapu Prabhudeep',
+    contributorGithub: 'kasapuprabhudeep',
+    certId: 'DBERT-C3-I6140-9476F9',
+    trackSlugs: ['cybersecurity', 'devops-cloud', 'data-analytics', 'python-automation', 'full-stack-development'],
+    engineeringSummary:
+      'Hardened Phase 2 concurrency security regression tests and enabled the automated GitHub Actions Security Scan CI workflow (+28/-15 lines across 2 files).',
+    mentorReviewNote:
+      'Approved (90/100) as grandfathered reference contribution; awaiting maintainer UI squash-merge (modifies .github/workflows/).',
+  },
   {
     id: 'internshipportal-16',
     repo: 'DBERT-INDIA/Internshipportal',
