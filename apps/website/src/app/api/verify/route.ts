@@ -6,6 +6,30 @@ import {
 } from '@/lib/verifyServer';
 import { getProjectRepoInfo, MENTOR_PROFILE } from '@/lib/verification';
 
+function maskEmailForPublic(raw: unknown): string | undefined {
+  if (typeof raw !== 'string') return undefined;
+  const clean = raw.trim();
+  if (!clean.includes('@')) return undefined;
+  const [local, domain] = clean.split('@');
+  if (!local || !domain) return undefined;
+  const visible = local.slice(0, Math.min(3, local.length));
+  return `${visible}***@${domain}`;
+}
+
+function sanitizePublicVerifyRecord<T extends Record<string, any>>(record: T): T {
+  const out = { ...record };
+  if ('email' in out) {
+    const masked = maskEmailForPublic(out.email);
+    if (masked) {
+      (out as Record<string, unknown>).email = masked;
+    } else {
+      delete (out as Record<string, unknown>).email;
+    }
+  }
+  delete (out as Record<string, unknown>).phone;
+  return out;
+}
+
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
@@ -23,7 +47,7 @@ export async function GET(request: Request) {
     // 1. Authoritative lookup (PG intern_certificates + verified registry; provisional certs strictly purged/hidden)
     const verifiedRecord = await lookupVerifiedCertificate(certId);
     if (verifiedRecord) {
-      return NextResponse.json(verifiedRecord, { status: 200 });
+      return NextResponse.json(sanitizePublicVerifyRecord(verifiedRecord as Record<string, any>), { status: 200 });
     }
 
     // 2. Fallback to Prisma Certificate table (only verified records)
@@ -68,11 +92,11 @@ export async function GET(request: Request) {
         const tier = String(lmsData?.tier || '').toLowerCase();
         if (lmsData?.verified && !lmsData?.isProvisional && tier !== 'provisional') {
           return NextResponse.json(
-            {
+            sanitizePublicVerifyRecord({
               ...lmsData,
               isProvisional: false,
               certificateCategory: classifyCertificateCategory(lmsData.certId || certId),
-            },
+            }),
             { status: 200 }
           );
         }

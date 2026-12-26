@@ -30,8 +30,8 @@
 
 ## 4. Cron Jobs, Symlinks & Backups (`P0-006`, `P0-008`)
 
-- `0 2 * * * /var/www/dbert-website-lms/deploy/backup_to_s3.sh >> /var/log/dbert_backup.log 2>&1` (`chmod +x` applied 2026-12-25)
-- `*/15 * * * * /var/www/dbert-website-lms/deploy/run_cron_tasks.sh >> /var/log/dbert_cron.log 2>&1`
+- `0 2 * * * /var/www/dbert-website-lms/deploy/backup_to_s3.sh >> /var/www/dbert-website-lms/logs/dbert_backup.log 2>&1` (`chmod +x` applied 2026-12-25)
+- `*/15 * * * * /var/www/dbert-website-lms/deploy/run_cron_tasks.sh >> /var/www/dbert-website-lms/logs/dbert_cron.log 2>&1`
 - Mandatory standalone symlink recreated after every `apps/website` build: `/var/www/dbert-website-lms/apps/website/.next/standalone/data -> /var/www/dbert-website-lms/data`
 - Pre-R3 verified snapshot: `/var/www/backups/pre-r3-20261225_180238/{dbert_lms.dump,website_live.tgz,website_env.sha256}`
 - Do **not** run `prisma migrate deploy` or `prisma db push` on live `dbert_lms` (`public._prisma_migrations` absent; schema already live).
