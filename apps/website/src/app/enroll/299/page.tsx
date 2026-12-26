@@ -1,4 +1,4 @@
-import { redirect } from 'next/navigation';
+import { permanentRedirect } from 'next/navigation';
 
 export default async function Enroll299RedirectPage({
   searchParams
@@ -13,5 +13,5 @@ export default async function Enroll299RedirectPage({
     }
   }
   const qs = query.toString();
-  redirect(`/enroll/1999${qs ? `?${qs}` : ''}`);
+  permanentRedirect(`/enroll/1999${qs ? `?${qs}` : ''}`);
 }

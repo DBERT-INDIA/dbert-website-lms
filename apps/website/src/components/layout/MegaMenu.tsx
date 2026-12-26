@@ -234,7 +234,7 @@ export default function MegaMenu() {
                         <div className={styles.megaGrid}>
                           {item.columns.map((column) => (
                             <div key={column.title} className={styles.megaColumn}>
-                              <h2 className={styles.megaColTitle}>{column.title}</h2>
+                              <div className={styles.megaColTitle}>{column.title}</div>
                               <ul className={styles.linkList}>
                                 {column.links.map((link) => (
                                   <li key={`${link.href}-${link.label}`}>{renderNavLink(link)}</li>

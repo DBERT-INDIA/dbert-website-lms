@@ -223,7 +223,7 @@ export default function CourseInteractiveShell({ course, domain, alumni = [] }: 
 
               <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: 16 }}>
                 {activeTrack === 'fellowship'
-                  ? 'Designed for engineers with foundational syntax competence. Work directly on production codebases, receive senior pull-request evaluations, and secure 100% guaranteed production internship with dedicated placement assistance across internal DBERT portfolio ventures (Gayatri AI, Alkame, Aivara) or verified corporate hiring partners.'
+                  ? 'Designed for engineers with foundational syntax competence. Work directly on production codebases, receive senior pull-request evaluations, and secure Live Production Repo Assignment & Dedicated Placement Support across internal DBERT portfolio ventures (Gayatri AI, Alkame, Aivara) or verified corporate hiring partners.'
                   : 'An intensive 2-month (8-week) applied engineering track covering intermediate domain architecture, live API & data pipelines, and evaluated code walkthroughs.'}
               </p>
 

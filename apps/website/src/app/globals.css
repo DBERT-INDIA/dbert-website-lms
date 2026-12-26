@@ -89,11 +89,11 @@ html[data-color-mode="daylight"] {
   --elev-btn-primary: 0 1px 2px rgba(15, 23, 42, 0.08);
   --elev-btn-primary-hover: 0 2px 6px rgba(29, 78, 216, 0.18);
 
-  /* Typography — R3.0 Space Grotesk body + JetBrains Mono headings */
+  /* Typography — Space Grotesk display/body + JetBrains Mono code/labels/metrics */
   --font-serif: var(--font-serif-src), Georgia, serif;
-  --font-d: var(--font-jetbrains-src), ui-monospace, SFMono-Regular, Consolas, monospace;
+  --font-d: var(--font-space-src), -apple-system, BlinkMacSystemFont, sans-serif;
   --font-b: var(--font-space-src), -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-tech: var(--font-jetbrains-src), ui-monospace, SFMono-Regular, Consolas, monospace;
+  --font-tech: var(--font-space-src), -apple-system, BlinkMacSystemFont, sans-serif;
   --font-m: var(--font-jetbrains-src), ui-monospace, SFMono-Regular, Consolas, monospace;
   --font-h: var(--font-space-src), -apple-system, BlinkMacSystemFont, sans-serif;
 
@@ -1421,6 +1421,8 @@ a.card { display: block; }
 .text-accent { color: var(--accent); }
 .text-ok { color: var(--ok); }
 .text-muted { color: var(--muted); }
+.text-signal { color: var(--signal); }
+.hover\:underline:hover { text-decoration: underline; }
 .text-emerald-400 { color: var(--ok); }
 .text-amber-300 { color: var(--signal); }
 .text-amber-400 { color: var(--signal); }
@@ -1474,6 +1476,7 @@ a.card { display: block; }
   .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 768px) {
+  .md\:block { display: block; }
   .md\:flex-row { flex-direction: row; }
   .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }

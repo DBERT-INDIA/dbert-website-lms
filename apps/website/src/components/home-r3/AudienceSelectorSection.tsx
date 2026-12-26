@@ -69,7 +69,7 @@ export default function AudienceSelectorSection({
       if (!sw || !sh) return;
       sky.clearRect(0, 0, sw, sh);
       sky.fillStyle = '#d4ecfc';
-      const count = small ? 540 : 1520;
+      const count = small ? 220 : 900;
       for (let k = 0; k < count; k++) {
         const [u, v, r, a, b] = dust[k];
         const x = (u + time * 0.004 * r) % 1;

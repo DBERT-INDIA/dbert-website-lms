@@ -90,6 +90,7 @@ export default function RefundPage() {
               </div>
               <ul className="list-disc list-inside space-y-1 mt-1">
                 <li><strong>100% Bank/UPI Cash Refund Guarantee:</strong> When you complete the 2-month ₹499 LMS track cleanly (10 hrs/week logged, all assigned LMS tasks &amp; exit formalities with zero policy violations), your full ₹499 is refunded back to your verified UPI ID / bank account within 7–10 business days of audit clearance (max 30 days). Submit your LMS completion ID &amp; UTR via <a href="mailto:support@dbert.in" className="text-accent underline">support@dbert.in</a> (zero hidden deductions).</li>
+                <li><strong>One-Time Credit Option:</strong> A verified ₹499 deposit may instead be credited once toward the ₹1,999 Applied Fellowship (paying only the remaining balance); once credited toward ₹1,999, it cannot also be refunded separately.</li>
                 <li><strong>Non-Completion Note:</strong> If a candidate drops out mid-cohort without completing required milestones, or breaches academic integrity rules, the commitment deposit is forfeited.</li>
               </ul>
             </div>

@@ -77,8 +77,8 @@ export async function POST(request: NextRequest) {
     if (!candidatePhone || candidatePhone.replace(/\D/g, '').length < 10) {
       return NextResponse.json({ success: false, error: 'A valid 10-digit contact / WhatsApp number is required.' }, { status: 400 });
     }
-    if (!cleanUtr || cleanUtr.length < 6) {
-      return NextResponse.json({ success: false, error: 'A valid 12-digit UPI UTR / Transaction Reference number is required.' }, { status: 400 });
+    if (!/^\d{12}$/.test(cleanUtr)) {
+      return NextResponse.json({ success: false, error: 'A valid 12-digit numeric UPI UTR / Transaction Reference number is required.' }, { status: 400 });
     }
 
     const timestamp = new Date().toISOString();
@@ -96,7 +96,7 @@ export async function POST(request: NextRequest) {
       courseTitle: (courseTitle || '').trim() || undefined,
       programType: resolvedFee.programType,
       amountExpected: resolvedFee.amount,
-      amountPaid: resolvedFee.amount,
+      amountPaid: 0, // Verified only after human bank/Razorpay reconciliation
       utrNumber: cleanUtr,
       status: 'SUBMITTED',
       ipAddress: request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip') || undefined,
@@ -107,9 +107,18 @@ export async function POST(request: NextRequest) {
     const targetFile = resolveCourseDataFilePath();
     const existing = readDbertJsonArray<CourseDepositSubmission>(targetFile);
 
-    // Check duplicate UTR
-    const duplicate = existing.find(e => e.utrNumber === cleanUtr);
+    // Strict single-use UTR deduplication (reject cross-account or already-VERIFIED reuse cleanly)
+    const duplicate = existing.find((e) => (e.utrNumber || '').trim().toUpperCase() === cleanUtr);
     if (duplicate) {
+      if (duplicate.status === 'VERIFIED' || (duplicate.email || '').trim().toLowerCase() !== candidateEmail) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: 'This UTR has already been recorded or verified and cannot be reused.',
+          },
+          { status: 409 }
+        );
+      }
       return NextResponse.json({
         success: true,
         alreadySubmitted: true,
@@ -125,12 +134,13 @@ export async function POST(request: NextRequest) {
     fs.writeFileSync(tempFile, JSON.stringify(existing, null, 2), 'utf-8');
     fs.renameSync(tempFile, targetFile);
 
-    // Synchronize to LMS PostgreSQL
+    // Synchronize to LMS PostgreSQL (must keep secret aligned with untouched apps/portal/app.py:11301 until coordinated rotation)
+    let lmsSynced = false;
     try {
-      const syncEndpoint = process.env.INTERNAL_LMS_SYNC_URL || 'https://lms.dbert.in/api/internal/enrollment-sync';
+      const syncEndpoint = process.env.INTERNAL_LMS_SYNC_URL || `${process.env.LMS_INTERNAL_URL || 'http://127.0.0.1:5001'}/api/internal/enrollment-sync`;
       const syncSecret = process.env.INTERNAL_SYNC_SECRET || 'dbert-secure-sync-token-2026';
-      
-      await fetch(syncEndpoint, {
+
+      const syncRes = await fetch(syncEndpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -149,6 +159,30 @@ export async function POST(request: NextRequest) {
         }),
         signal: AbortSignal.timeout(4000)
       });
+
+      if (!syncRes.ok) {
+        const errJson = await syncRes.json().catch(() => ({}));
+        console.error('[Course Deposit Sync HTTP Error]', syncRes.status, errJson.message || '');
+        if (syncRes.status >= 400 && syncRes.status < 500) {
+          try {
+            const rolled = readDbertJsonArray<CourseDepositSubmission>(targetFile).filter((x) => x.id !== submissionId);
+            const rbTmp = `${targetFile}.rb.${Date.now()}`;
+            fs.writeFileSync(rbTmp, JSON.stringify(rolled, null, 2), 'utf-8');
+            fs.renameSync(rbTmp, targetFile);
+          } catch {
+            // non-blocking cleanup
+          }
+          return NextResponse.json(
+            {
+              success: false,
+              error: errJson.message || 'Enrollment submission rejected during verification check.',
+            },
+            { status: syncRes.status === 409 ? 409 : 400 }
+          );
+        }
+      } else {
+        lmsSynced = true;
+      }
     } catch (syncErr) {
       console.error('[Course Deposit Sync Warning - Handled]', syncErr instanceof Error ? syncErr.message : syncErr);
     }
@@ -161,6 +195,7 @@ export async function POST(request: NextRequest) {
       domain: candidateDomain,
       utrNumber: cleanUtr,
       amount: resolvedFee.amount,
+      lmsSynced,
       redirectUrl: 'https://lms.dbert.in/portal',
       message: 'Enrollment & UTR recorded! Your LMS account confirmation is queued.'
     });

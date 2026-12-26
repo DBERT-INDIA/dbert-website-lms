@@ -83,7 +83,7 @@ export default async function UnslopGeoInternshipPage({
       <RuleStatStrip
         stats={[
           { label: 'Cohort duration', value: '2 Months', sub: 'extendable up to 6 mo campus credit' },
-          { label: 'Fellowship fee', value: '₹1,999', sub: '₹499 deposit credited to ₹1,500' },
+          { label: 'Fellowship fee', value: '₹1,999', sub: 'All-inclusive · 7-day pre-unlock window' },
           { label: 'Stipend benchmark', value: cityCtx.market.internStipendRange, sub: `${cityName} market reference` },
           { label: 'Alumni dossiers', value: '465+', sub: 'public SHA-256 verification' },
         ]}

@@ -158,14 +158,17 @@ const projects = [
     // Script-disabled fallback check
     const noJsPage = await b.newPage({ javaScriptEnabled: false, viewport: { width: 1280, height: 780 } });
     await noJsPage.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
-    const hasBackupSvg = (await noJsPage.locator('#main svg path').count()) > 0;
+    const hasBackupSvg = (await noJsPage.locator('#hero-stage svg path').count()) > 0;
     const hasFounderVisible = await noJsPage.locator('#founding').isVisible();
     const hasDiagram = (await noJsPage.locator('#diagram path').count()) > 0;
-    const hasAdSenseSsr = await noJsPage.evaluate(() =>
+    const hasAdSenseMeta = await noJsPage.evaluate(() =>
       Boolean(
-        document.querySelector(
-          'head script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5714066818023852"]'
-        )
+        document.querySelector('meta[name="google-adsense-account"][content="ca-pub-5714066818023852"]')
+      )
+    );
+    const hasAdSenseScriptOnHome = await noJsPage.evaluate(() =>
+      Boolean(
+        document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')
       )
     );
     const hasNoIndex = await noJsPage.evaluate(() =>
@@ -175,11 +178,12 @@ const projects = [
     assert(hasBackupSvg, 'script-free D silhouette missing');
     assert(hasFounderVisible, 'script-free founder panel hidden');
     assert(hasDiagram, 'script-free project artwork missing');
-    assert(hasAdSenseSsr, 'AdSense script missing from SSR <head>');
+    assert(hasAdSenseMeta, 'AdSense account meta tag missing from SSR <head>');
+    assert(!hasAdSenseScriptOnHome, 'AdSense script leaked onto non-allowlisted homepage');
     assert(!hasNoIndex, 'prototype noindex leaked into production homepage');
 
     await noJsPage.close();
-    console.log('script-free fallback, SSR AdSense head script, and noindex exclusion verified');
+    console.log('script-free fallback, AdSense meta allowlist, and noindex exclusion verified');
     assert(!errors.length, errors.join(' / '));
     console.log('PASS');
   } finally {

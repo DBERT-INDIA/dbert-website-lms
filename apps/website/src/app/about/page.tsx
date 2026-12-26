@@ -112,12 +112,14 @@ export default function AboutPage() {
             <div className="doclabel">
               § 01 — INSTITUTIONAL ARCHITECTURE <span className="rev">rev: 2026.2</span>
             </div>
-            <h1 className="relative inline-block">
+            <h1>
               Applied AI Incubation &amp; Research
-              <HandNote className="absolute -right-8 -top-6 text-lg hidden md:block" tone="blue">
+            </h1>
+            <div style={{ margin: '6px 0 12px' }}>
+              <HandNote tone="blue">
                 registered MSME ✎
               </HandNote>
-            </h1>
+            </div>
             <p className="intro-copy">
               Digital Blinc Education Research And Technology (DBERT) — Engineering live systems, incubating venture cohorts, and training production software engineers from Delhi NCR.
             </p>

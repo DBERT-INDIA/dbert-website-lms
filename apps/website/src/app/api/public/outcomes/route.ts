@@ -13,7 +13,27 @@ import {
 export const dynamic = 'force-static';
 export const revalidate = 3600;
 
+const OFFICIAL_GITHUB_ORGS = new Set([
+  'alkameinc',
+  'ainabhinavsharma',
+  'gayatri-education',
+  'dbert-india',
+  'aivara-technologies',
+  'aivaratechinfomatics',
+]);
+
+function filterOfficialPrs(raw: typeof liveVerifiedOutcomes) {
+  const prs = Array.isArray(raw?.approved_pr_submissions)
+    ? raw.approved_pr_submissions.filter((pr: { github_repo_url?: string }) => {
+        const m = String(pr?.github_repo_url || '').match(/github\.com\/([^/]+)\/[^/]+\/pull\/\d+/i);
+        return Boolean(m && OFFICIAL_GITHUB_ORGS.has(m[1].toLowerCase()));
+      })
+    : [];
+  return { ...raw, approved_pr_submissions: prs };
+}
+
 export async function GET() {
+  const sanitizedOutcomes = filterOfficialPrs(liveVerifiedOutcomes);
   return NextResponse.json(
     {
       organization: PROGRAM_FACTS.entityName,
@@ -40,7 +60,7 @@ export async function GET() {
         terms: 'https://dbert.in/terms',
       },
       transparencyLedger: transparencyData,
-      liveVerifiedOutcomes,
+      liveVerifiedOutcomes: sanitizedOutcomes,
       policySummary: {
         freeTrackAvailable: PROGRAM_FACTS.freeTrackAvailable,
         depositTrackFeeInr: PROGRAM_FACTS.fees.depositTrackInr,

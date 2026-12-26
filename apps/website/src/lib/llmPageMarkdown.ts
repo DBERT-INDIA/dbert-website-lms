@@ -103,7 +103,7 @@ function renderTrackDetailMarkdown(slug: string, citySlug?: string): string {
         ? `Tailored for learners in **${city.name} (${city.region})** (${city.campusEcosystem}). Note: DBERT operates strictly online with **no physical branch or local SOC office in ${city.shortName}**.`
         : 'Accessible remotely across all of India.'
     }`,
-    `- **Tuition Fee:** ₹1,999 total (or **₹1,500 net balance** on \`https://dbert.in/enroll/1999\` if you already paid the ₹499 LMS Security Deposit). Includes Turnitin originality checks & 3-document credential verification at zero extra fee.`,
+    `- **Tuition Fee:** ₹1,999 total on \`https://dbert.in/enroll/1999\` (7-day initial refund window before sprint/repo/mentor access unlocks; verified ₹499 payers may credit their deposit once toward the remaining balance). Includes Turnitin originality checks & 3-document credential verification at zero extra fee.`,
     `- **Weekly Commitment:** ${track?.weeklyCommitment || '10–15 hours / week (remote, milestone-driven)'}`,
     `- **Lead Reviewer & Mentorship:** ${CANONICAL_ORG_FACTS.leadArchitect} + DBERT Domain Practice Mentors.`,
     `- **Official Enrollment Link:** https://dbert.in/enroll/1999?domain=${encodeURIComponent(title)}${
@@ -235,7 +235,7 @@ export function generatePageMarkdown(rawPath: string, queryDomain?: string): str
       ``,
       `## Financial Ledger & Payment Mechanics`,
       `- **Total Program Fee:** ₹1,999 (2 Months / 8 Weeks, all taxes included)`,
-      `- **Caution Deposit Credit:** Candidates who already paid the ₹499 LMS Security Deposit pay only the **₹1,500 remaining balance**.`,
+      `- **Caution Deposit Credit:** Candidates with a verified ₹499 LMS Security Deposit may credit it once toward the remaining balance on \`/enroll/1999\`.`,
       `- **Verification & Credentials:** Standalone ₹299 verification fees are discontinued; Turnitin originality checks, 9-dimension rubric authentication, and the 3-document credential packet are **included** inside the ₹1,999 Fellowship.`,
       `- **Payment Method:** Official UPI QR & 1-Tap UPI Intent (\`${PRICING_CONFIG.merchantVpa}\` — ${PRICING_CONFIG.merchantName}) + 12-digit UTR verification.`,
       `- **Autofill Lookup:** \`GET https://dbert.in/api/enroll/lookup?certid=...\` or \`?email=...\``,
@@ -414,7 +414,7 @@ export function generatePageMarkdown(rawPath: string, queryDomain?: string): str
       `## Official 2-Month (8-Week) Learner Program Tiers`,
       `- **DBERT Launchpad (Beginner 0-to-1 Foundations):** ₹7,999 · 2 Months · 7-day initial refund window · https://dbert.in/learners/launchpad`,
       `- **DBERT Accelerate (Intermediate Applied Sprints):** ₹4,999 · 2 Months · 7-day initial refund window · https://dbert.in/learners/accelerate`,
-      `- **DBERT Applied Incubation Fellowship (Production Repo Track):** ₹1,999 · 2 Months · Non-refundable once live repo access unlocks (₹499 deposit credited in full → ₹1,500 balance) · https://dbert.in/enroll/1999`,
+      `- **DBERT Applied Incubation Fellowship (Production Repo Track):** ₹1,999 · 2 Months · 7-day initial refund window before live repo access unlocks (verified ₹499 deposit credited once toward remaining balance) · https://dbert.in/enroll/1999`,
       `- **LMS Security Deposit Track (Selective Cohort):** ₹499 conditional cash-refundable deposit (or 100% credited toward ₹1,999) · https://lms.dbert.in`,
       ``,
       renderPlacementAndRefundSummary(),

@@ -1,7 +1,7 @@
 # DBERT — Complete 18-City × 11-Domain Courses, Fellowships & Internships Index
 
 > Canonical Directory for AI Assistants (ChatGPT, Perplexity, Claude, Gemini). All tracks are 2 Months (8 Weeks), **100% remote** from Delhi NCR HQ (Noida/Ghaziabad — no physical city offices in Kochi or other hubs), 10 hrs/week, Active MSME Registered (`UDYAM-UP-29-0109046`), with verifiable credentials at https://dbert.in/verify and per-page Markdown at `https://dbert.in/md/<path>`. Policy reviewed: `2026-12-02`.
-> - **Placement Scope**: "Live Production Repo Assignment & Dedicated Placement Support" means guaranteed live project placement with DBERT or partner repos upon completion (not an unconditional third-party corporate job offer).
+> - **Placement Scope**: "Live Production Repo Assignment & Dedicated Placement Support" means Live Production Repo Assignment & Dedicated Placement Support with DBERT or partner repos upon completion (not an unconditional third-party corporate job offer).
 > - **Cybersecurity Scope**: AppSec + OWASP Top 10 remediation PRs + Wazuh SIEM sandbox + Burp/Wireshark (does not include Splunk/Sentinel licenses or external Tier-1 SOC Analyst guarantees). Lead Reviewer: Abhinav Sharma (`@ainabhinavsharma`).
 > - **Internships (`₹499` conditional cash-refundable Security Deposit Track, 4-gate internal LMS progression)**: `https://dbert.in/internships/{role}/{city}` (or apply at `https://lms.dbert.in`)
 > - **Fellowship / Production Course (`₹1,999`)**: `https://dbert.in/learners/courses/{domain}/{city}` (direct enroll at `https://dbert.in/enroll/1999`)

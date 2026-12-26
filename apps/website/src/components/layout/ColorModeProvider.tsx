@@ -6,7 +6,7 @@ import { trackEvent } from '@/lib/analytics';
 export type ColorMode = 'daylight' | 'nightlight';
 
 export const COLOR_MODE_STORAGE_KEY = 'dbert_color_mode';
-export const DEFAULT_COLOR_MODE: ColorMode = 'nightlight';
+export const DEFAULT_COLOR_MODE: ColorMode = 'daylight';
 
 interface ColorModeContextValue {
   mode: ColorMode;

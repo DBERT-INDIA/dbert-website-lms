@@ -90,17 +90,6 @@
       "cert_id": null
     },
     {
-      "submission_id": 87,
-      "first_name": "Kundan",
-      "domain": "Full Stack Development",
-      "github_repo_url": "https://github.com/DBERT-INDIA/Internshipportal",
-      "live_demo_url": "",
-      "ai_evaluation_score": 80,
-      "verified_github_org": null,
-      "reviewed_at": "2026-11-22 15:29:12",
-      "cert_id": "DBERT-C6-I5220-F008E2"
-    },
-    {
       "submission_id": 80,
       "first_name": "SHANU",
       "domain": "AI Agent Development",
@@ -154,17 +143,6 @@
       "verified_github_org": null,
       "reviewed_at": "2026-11-11 13:40:28",
       "cert_id": "DBERT-C6-I5220-F008E2"
-    },
-    {
-      "submission_id": 37,
-      "first_name": "Suraj",
-      "domain": "Full Stack Development",
-      "github_repo_url": "https://github.com/sjha0940-design/alkame-nifty-50-educational",
-      "live_demo_url": "",
-      "ai_evaluation_score": 75,
-      "verified_github_org": "Alkameinc",
-      "reviewed_at": "2026-11-10 16:50:01",
-      "cert_id": null
     }
   ],
   "consented_partners": [

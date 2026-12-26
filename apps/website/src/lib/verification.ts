@@ -32,9 +32,9 @@ export function getProjectRepoInfo(project?: string): ProjectRepoInfo {
 
   if (p.includes('alkame')) {
     return {
-      url: 'https://github.com/ainabhinavsharma/alkame-nifty-50-educational',
-      label: 'ainabhinavsharma / alkame-nifty-50-educational',
-      org: 'ainabhinavsharma',
+      url: 'https://github.com/Alkameinc/alkame-nifty-50-educational',
+      label: 'Alkameinc / alkame-nifty-50-educational',
+      org: 'Alkameinc',
       repo: 'alkame-nifty-50-educational',
       description: 'Quantitative market analytics, conformal prediction risk models, and algorithmic time-series backtesting.',
       defaultBranch: 'main',

@@ -24,32 +24,32 @@ export const metadata: Metadata = {
 const OJT_GATES = [
   {
     index: 'GATE 01',
-    title: 'HOD & Academic OJT Confirmation',
-    body: 'Request an official joining confirmation email to your Head of Department or TPO via support@dbert.in with your Intern Reference ID, domain track, and 120-hour schedule.',
+    title: 'LinkedIn Credential Verification',
+    body: 'Anchor your verified DBERT credential ID on LinkedIn and confirm public resolution at dbert.in/verify/<certId>. For college OJT credit, request an official HOD/TPO confirmation email via support@dbert.in.',
   },
   {
     index: 'GATE 02',
-    title: 'Turnitin-Verified Technical Article (<3%)',
+    title: 'Technical Article / Case Study (Turnitin <3%)',
     body: 'Publish a technical architecture write-up documenting your implementation decisions, verified under a strict <3% Turnitin similarity threshold.',
   },
   {
     index: 'GATE 03',
-    title: '2 LMS Certifications & 120h Attendance',
-    body: 'Complete your domain coursework, module assessments, and 120 hours of tracked academic effort (80 hours standard benchmark) inside lms.dbert.in.',
+    title: 'Merged Pull Request on Official DBERT Orgs',
+    body: 'Ship production code via an upstream Pull Request on official DBERT organization repositories (DBERT-INDIA, Alkameinc, Gayatri-Education, and partner orgs), reviewed against a 100-point rubric.',
   },
   {
     index: 'GATE 04',
-    title: 'Merged Pull Request on Official DBERT Orgs',
-    body: 'Ship production code via an upstream Pull Request on DBERT-INDIA, Alkameinc, or Gayatri-Education repositories, reviewed against a 100-point rubric.',
+    title: 'Admin / Architect Audit (80h / 120h & 2 Certs)',
+    body: 'Final audit verifying 120 hours of tracked academic effort (80 hours standard benchmark), 75 bounty tasks, and 2 LMS certifications inside lms.dbert.in.',
   },
 ];
 
 export default function CollegeOjtPage() {
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <section className={styles.hero}>
         <div className={styles.eyebrow}>
-          120H COLLEGE OJT · JAN 2027 COHORT CLOSING DEC 21 (5:00 PM IST) · MSME UDYAM-UP-29-0109046
+          120H COLLEGE OJT · ROLLING MONDAY COHORTS · MSME UDYAM-UP-29-0109046
         </div>
         <h1 className={styles.h1}>
           Structured 120-Hour College OJT &amp; Mentored Engineering Fellowship
@@ -139,9 +139,9 @@ export default function CollegeOjtPage() {
       </section>
 
       <aside className={styles.footnote}>
-        <strong>Expectation &amp; Academic Documentation Clarity:</strong> Aligned with 60–120 hour college OJT logbook/HOD evaluation workflows (credit award remains subject to your university department norms; DBERT is an MSME venture studio, not UGC/AICTE degree accredited). DBERT paid cohorts are structured educational fellowships — not salaried employment. Internal LMS milestone incentives are capped at ₹5,000 total post-monetization after Admin Audit. Full terms at{' '}
+        <strong>Expectation &amp; Academic Documentation Clarity:</strong> Aligned with 60–120 hour college OJT logbook/HOD evaluation workflows (credit award remains subject to your university department norms; DBERT is an MSME venture studio, not UGC/AICTE degree accredited). DBERT paid cohorts are structured educational fellowships — not salaried employment. Any internal LMS milestone incentives are tracked solely inside lms.dbert.in after all 4 gates and Admin Audit. Full terms at{' '}
         <Link href="/refund">dbert.in/refund</Link>, real PRs at <Link href="/outcomes">dbert.in/outcomes</Link>, and grievance desk at <Link href="/grievance">dbert.in/grievance</Link>.
       </aside>
-    </main>
+    </div>
   );
 }

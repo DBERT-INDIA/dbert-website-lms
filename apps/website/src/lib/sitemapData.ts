@@ -34,7 +34,7 @@ export interface SitemapUrlEntry {
 }
 
 const BASE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://dbert.in').replace(/\/+$/, '');
-const POLICY_RELEASE_DATE = '2026-11-24';
+const POLICY_RELEASE_DATE = '2026-12-25';
 const FACTS_RELEASE_DATE = '2026-12-03';
 const SCHEMA_MIGRATION_DATE = '2026-12-03';
 const CATALOG_RELEASE_DATE = '2026-11-28';
@@ -153,7 +153,8 @@ export function getSitemapEntries(section: SitemapSection): SitemapUrlEntry[] {
         { route: '/facts', lastmod: FACTS_RELEASE_DATE },
         { route: '/outcomes', lastmod: '2026-12-10' },
         { route: '/ojt', lastmod: '2026-12-16' },
-        { route: '/faq', lastmod: '2026-12-18' },
+        { route: '/faq', lastmod: '2026-12-25' },
+        { route: '/grievance', lastmod: '2026-12-25' },
         { route: '/fellows/verified', lastmod: CATALOG_RELEASE_DATE },
         { route: '/verify/directory', lastmod: CATALOG_RELEASE_DATE },
         ...seoCore,

@@ -615,7 +615,7 @@ export const seoConfig: Record<string, SeoEntry> = {
     keyword: 'DBERT authorized study center',
     title: '223-City Institutional Partnerships Hub',
     description:
-      'Launch a DBERT authorized study center in your city with 9 technical curricula, hosted LMS infrastructure, and verified credentials. Partner now.',
+      'Launch a DBERT authorized study center in your city with 11 technical curricula, hosted LMS infrastructure, and verified credentials. Partner now.',
   },
   '/partnerships/proposal': {
     keyword: 'institutional partnership proposal',
@@ -635,6 +635,13 @@ export const seoConfig: Record<string, SeoEntry> = {
     title: 'Recruitment & Partnership CRM',
     description:
       'Restricted DBERT recruitment CRM console for internal coordinators tracking telecalling candidates and college partnership leads. Sign in now.',
+    noindex: true,
+  },
+  '/payment-return': {
+    keyword: 'DBERT payment return confirmation',
+    title: 'Payment Return Confirmation',
+    description:
+      'Confirm your DBERT payment return reference so admissions can verify your enrollment submission against bank or gateway records safely.',
     noindex: true,
   },
 };

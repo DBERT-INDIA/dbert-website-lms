@@ -121,7 +121,7 @@ export default function PortfolioInteractiveLab({ slug }: { slug?: string }) {
   return (
     <section className={s.panel} aria-labelledby={`venture-lab-${slug}`}>
       <div className={s.panelHead}>
-        <span className={s.eyebrow}>{lab.briefId} · Interactive Venture Walkthrough</span>
+        <span className={s.eyebrow}>Interactive Venture Walkthrough</span>
         <span className={s.badge}>Annotated build illustration</span>
       </div>
 

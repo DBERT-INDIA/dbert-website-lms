@@ -1,10 +1,13 @@
 import { NextResponse } from 'next/server';
 import db from '@/lib/db';
-import { verifyAdminSession } from '@/lib/adminAuth';
+import { verifyAdminSession, isSameOriginMutation } from '@/lib/adminAuth';
 import { convertCvToCrm } from '@/lib/cvParser';
 import type { CareerJobRoleKey } from '@/data/careersRoles';
 
 export async function POST(request: Request) {
+  if (!isSameOriginMutation(request)) {
+    return NextResponse.json({ error: 'Cross-origin request denied' }, { status: 403 });
+  }
   const auth = await verifyAdminSession();
   if (!auth.ok) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });

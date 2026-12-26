@@ -498,7 +498,7 @@ function VerifyFormContent() {
                     </div>
                     <div className={s.repoName}>{repoInfo.label}</div>
                     <p className={s.repoDesc}>
-                      {repoInfo.description} {result.holderName} completed 45 days of engineering sprints, code reviews, and milestone deliverables against this repository.
+                      {repoInfo.description} {result.holderName} completed 2 months (8 weeks) of engineering sprints, code reviews, and milestone deliverables against this repository.
                     </p>
                   </div>
                   <div className={s.repoFeatureRight}>
@@ -567,7 +567,7 @@ function VerifyFormContent() {
                   Mentor Endorsement Excerpt
                 </div>
                 <blockquote className={s.endorseQuote}>
-                  &ldquo;During the 2-month internship tenure from July to September 2026, {result.holderName} demonstrated exemplary problem-solving skills and technical rigor on the {result.project} core engineering project. The candidate consistently adhered to production engineering standards and exhibits outstanding potential for high-impact analytics and engineering roles.&rdquo;
+                  &ldquo;During the {result.duration || '2-month'} internship tenure {result.startDate && result.endDate ? `from ${result.startDate} to ${result.endDate}` : 'in the 2026 cohort'}, {result.holderName} demonstrated exemplary problem-solving skills and technical rigor on the {result.project} core engineering project. The candidate consistently adhered to production engineering standards and exhibits outstanding potential for high-impact analytics and engineering roles.&rdquo;
                 </blockquote>
                 <div className={s.endorseAuthor}>
                   — <strong style={{ color: 'var(--text-primary)' }}>{result.signatory || 'Mr. Abhinav Sharma'}</strong>, Program Head & Project Mentor, DBERT

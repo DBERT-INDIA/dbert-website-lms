@@ -9,11 +9,12 @@ export function proxy(request: NextRequest) {
   if (
     pathname.startsWith('/_next') ||
     pathname.startsWith('/api') ||
+    pathname.startsWith('/admin') ||
     pathname.startsWith('/md') ||
     pathname.startsWith('/images') ||
     pathname.startsWith('/certificates') ||
     pathname.startsWith('/datasets') ||
-    pathname.startsWith('/reports') ||
+    pathname.startsWith('/payment-return') ||
     pathname === '/llms.txt' ||
     pathname === '/llms-full.txt' ||
     pathname === '/llms-cities.txt' ||

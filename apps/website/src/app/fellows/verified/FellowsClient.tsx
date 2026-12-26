@@ -46,6 +46,7 @@ export interface VerifiedFellowItem {
   articleSlug?: string | null;
   articleUrl?: string | null;
   githubUrl?: string | null;
+  githubLinkLabel?: string | null;
   demoUrl?: string | null;
   previewUrl?: string;
 }
@@ -295,7 +296,7 @@ export default function FellowsClient({ fellows }: FellowsClientProps) {
                         className={styles.btnSocial}
                       >
                         <GithubIcon size={13} />
-                        GitHub ↗
+                        {fellow.githubLinkLabel || 'GitHub ↗'}
                       </a>
                     ) : (
                       <Link

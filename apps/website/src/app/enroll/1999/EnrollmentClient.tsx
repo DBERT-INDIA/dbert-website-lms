@@ -52,7 +52,9 @@ interface ApprovedRecord {
 
 const DOMAIN_OPTIONS = [
   'Data Analyst',
-  'Artificial Intelligence (AI) & Machine Learning (ML)',
+  'AI Agent Development',
+  'Generative AI',
+  'Machine Learning',
   'Full Stack Web Development',
   'Python Automation & Scripting',
   'Mobile App Development (Android/iOS)',
@@ -60,7 +62,6 @@ const DOMAIN_OPTIONS = [
   'Cloud Computing & DevOps',
   'UI/UX Design & Prototyping',
   'Digital Marketing & Business Branding',
-  'Embedded Systems & IoT'
 ];
 
 function resolveTrackSpec(selectedDomain: string) {
@@ -101,9 +102,9 @@ function resolveInitialDomainOption(paramDomain: string): string {
   if (q.includes('mobile') || q.includes('flutter')) return 'Mobile App Development (Android/iOS)';
   if (q.includes('ui') || q.includes('ux')) return 'UI/UX Design & Prototyping';
   if (q.includes('market')) return 'Digital Marketing & Business Branding';
-  if (q.includes('ai') || q.includes('ml') || q.includes('agent') || q.includes('gen')) {
-    return 'Artificial Intelligence (AI) & Machine Learning (ML)';
-  }
+  if (q.includes('agent')) return 'AI Agent Development';
+  if (q.includes('gen')) return 'Generative AI';
+  if (q.includes('ai') || q.includes('ml') || q.includes('machine')) return 'Machine Learning';
   return paramDomain;
 }
 
@@ -120,7 +121,7 @@ export default function EnrollmentClient() {
   const paramInternId = searchParams.get('intern_id') || '';
   const isRejoin = searchParams.get('rejoin') === '1';
   const paramQuery = searchParams.get('q') || paramCertId || paramEmail || '';
-  const isLegacyRedirect = Boolean(paramCertId) && !isRejoin;
+  const isLegacyRedirect = searchParams.get('from') === 'verify-unlock' || searchParams.get('legacy') === '299';
 
   // Strictly gate ₹1,500 upgrade view to users confirmed as having a verified ₹499 payment
   const [eligibleFor1500Upgrade, setEligibleFor1500Upgrade] = useState(false);
@@ -184,7 +185,7 @@ export default function EnrollmentClient() {
           channel: 'internal',
           sessionChannel: 'internal',
           device: deviceType === 'desktop' ? 'Desktop' : 'Mobile',
-          eventType: 'application_started',
+          eventType: 'cta_click',
           ctaCode: `micro_survey:${reasonKey}`,
           timestamp: new Date().toISOString(),
         }),
@@ -235,8 +236,8 @@ export default function EnrollmentClient() {
           domain: c.domain || 'Full Stack Web Development',
           certId: c.certId,
           internId: c.internId,
-          utrNumber: c.utrNumber || 'VERIFIED-UPI',
-          amountPaid: c.amountPaid || PRICING_CONFIG.balancePayable,
+          utrNumber: c.utrNumber || 'Recorded (verified)',
+          amountPaid: c.amountPaid || PRICING_CONFIG.totalProgramFee,
           batchStartDate: startDate,
           batchStartDisplay: displayDate
         });
@@ -425,7 +426,7 @@ export default function EnrollmentClient() {
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = `DBERT-Payment-QR-${certId || PRICING_CONFIG.balancePayable}.jpeg`;
+      link.download = `DBERT-Payment-QR-${certId || 'Fellowship'}.jpeg`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -476,8 +477,8 @@ export default function EnrollmentClient() {
       setSubmitError('Please enter a valid 10-digit WhatsApp/contact number.');
       return;
     }
-    if (!utrNumber.trim() || utrNumber.trim().length < 6) {
-      setSubmitError('Please enter your 12-digit UPI UTR / Transaction Reference number.');
+    if (!/^\d{12}$/.test(utrNumber.trim())) {
+      setSubmitError('Please enter your 12-digit numeric UPI UTR / Transaction Reference number.');
       return;
     }
 
@@ -665,7 +666,7 @@ export default function EnrollmentClient() {
             <div className={s.receiptRow}>
               <span className={s.receiptLabel}>Program Fee Settlement</span>
               <span className={s.receiptVal} style={{ color: 'var(--ok)' }}>
-                ₹1,999 Paid in Full (Incubation Program Fee Reconciled)
+                {formatINR(approvedRecord.amountPaid)} Verified &amp; Reconciled
               </span>
             </div>
             <div className={s.receiptRow}>
@@ -677,13 +678,13 @@ export default function EnrollmentClient() {
             <div className={s.receiptRow}>
               <span className={s.receiptLabel}>Permanent Intern ID</span>
               <span className={s.receiptVal} style={{ fontFamily: 'monospace', color: 'var(--accent)' }}>
-                {approvedRecord.internId || 'DBERT-2026-INT-1412'}
+                {approvedRecord.internId || 'Assigned at kickoff'}
               </span>
             </div>
             <div className={s.receiptRow}>
               <span className={s.receiptLabel}>Certificate Identifier</span>
               <span className={s.receiptVal} style={{ fontFamily: 'monospace', color: 'var(--accent)' }}>
-                {approvedRecord.certId || 'CERT-DBERT-2026-FSD-156'}
+                {approvedRecord.certId || 'Issued upon completion'}
               </span>
             </div>
             <div className={s.receiptRow}>
@@ -789,8 +790,8 @@ export default function EnrollmentClient() {
               <span className={s.receiptVal}>{submissionResult.domain}</span>
             </div>
             <div className={s.receiptRow}>
-              <span className={s.receiptLabel}>Amount Paid (Balance)</span>
-              <span className={s.receiptVal} style={{ color: 'var(--ok)' }}>₹1,999 Paid in Full</span>
+              <span className={s.receiptLabel}>Amount Submitted</span>
+              <span className={s.receiptVal} style={{ color: 'var(--signal)' }}>{formatINR(submissionResult.amount || payableAmount)} (Pending Verification)</span>
             </div>
             <div className={s.receiptRow}>
               <span className={s.receiptLabel}>12-Digit UTR / Ref ID</span>
@@ -839,12 +840,12 @@ export default function EnrollmentClient() {
 
       {isRejoin && (
         <div style={{
-          background: '#fffbeb',
-          border: '1px solid #fcd34d',
+          background: 'var(--signal-soft)',
+          border: '1px solid var(--signal-border)',
           borderRadius: '10px',
           padding: '14px 18px',
           marginBottom: '20px',
-          color: '#92400e',
+          color: 'var(--text-primary)',
           fontSize: '13.5px',
           lineHeight: '1.6'
         }}>
@@ -854,12 +855,12 @@ export default function EnrollmentClient() {
 
       {isLegacyRedirect && (
         <div style={{
-          background: '#ecfdf5',
-          border: '1px solid #6ee7b7',
+          background: 'var(--ok-soft)',
+          border: '1px solid var(--ok-border)',
           borderRadius: '10px',
           padding: '14px 18px',
           marginBottom: '20px',
-          color: '#065f46',
+          color: 'var(--text-primary)',
           fontSize: '13.5px',
           lineHeight: '1.6'
         }}>
@@ -895,14 +896,14 @@ export default function EnrollmentClient() {
           color: 'var(--text-secondary)'
         }}>
           <div>
-            <strong style={{ color: 'var(--accent)' }}>Jan 2027 Cohort Window:</strong> Priority seats close <strong>21 Dec 2026, 5:00 PM IST</strong>.
+            <strong style={{ color: 'var(--accent)' }}>Cohort Cadence:</strong> <strong>Rolling Monday cohorts</strong> with immediate LMS onboarding.
           </div>
           <div>
             <strong style={{ color: 'var(--text-primary)' }}>University OJT Pack:</strong> HOD confirmation letter, weekly logbook, merged PR &amp; QR dossier (subject to college department norms; MSME <code>UDYAM-UP-29-0109046</code>, not UGC/AICTE accredited).
           </div>
           <div>
             <strong style={{ color: 'var(--text-primary)' }}>Prefer Trial Deposit?</strong> Selected applicants can start via{' '}
-            <a href="https://lms.dbert.in/apply" style={{ color: 'var(--accent)', textDecoration: 'underline', fontWeight: 600 }}>₹499 Refundable Deposit</a>{' '}
+            <a href="https://lms.dbert.in/portal/offer" style={{ color: 'var(--accent)', textDecoration: 'underline', fontWeight: 600 }}>₹499 Refundable Deposit</a>{' '}
             or compare tracks on <Link href="/ojt" style={{ color: 'var(--accent)', textDecoration: 'underline', fontWeight: 600 }}>/ojt</Link>.
           </div>
         </div>
@@ -911,7 +912,7 @@ export default function EnrollmentClient() {
           margin: '0 0 18px',
           padding: '12px 16px',
           borderRadius: '10px',
-          background: 'rgba(15, 23, 42, 0.35)',
+          background: 'var(--surface-raised)',
           border: '1px solid var(--border-subtle)',
           fontSize: '0.84rem',
           lineHeight: '1.6'
@@ -920,7 +921,7 @@ export default function EnrollmentClient() {
             Before You Confirm: Quick Written FAQ &amp; UPI Bank-Limit Tip
           </summary>
           <ul style={{ margin: '10px 0 6px', paddingLeft: '18px' }}>
-            <li><strong>Live Venture Repo PRs &amp; 1:1 Reviews (§03):</strong> Included in this ₹1,999 Applied Fellowship (optional ₹1,500 balance after verified ₹499). Looking only for LMS modules + conditional deposit refund (§01)? Check <a href="https://lms.dbert.in/portal/offer" style={{ color: 'var(--accent)', textDecoration: 'underline' }}>₹499 Offer Portal</a>.</li>
+            <li><strong>Live Venture Repo PRs &amp; 1:1 Reviews:</strong> Included in the ₹1,999 Applied Fellowship (carries a 7-day initial refund window before sprint/repo/mentor access unlocks). Looking only for LMS modules + conditional deposit refund? Check <a href="https://lms.dbert.in/portal/offer" style={{ color: 'var(--accent)', textDecoration: 'underline' }}>₹499 Offer Portal</a>.</li>
             <li><strong>If Your UPI App Blocks or Hits Daily Bank Limit:</strong> Click <strong>Download QR</strong> below and scan inside <strong>BHIM, PhonePe, Google Pay, or Paytm</strong> from an alternate bank account, then paste your unique 12-digit UTR once.</li>
             <li><strong>Verify Corporate Legitimacy:</strong> MSME <code>UDYAM-UP-29-0109046</code> · <Link href="/faq" style={{ color: 'var(--accent)', textDecoration: 'underline', fontWeight: 700 }}>Open Full Transparency &amp; FAQ Matrix →</Link></li>
           </ul>

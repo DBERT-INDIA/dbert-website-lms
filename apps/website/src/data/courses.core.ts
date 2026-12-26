@@ -641,7 +641,7 @@ export const CORE_FELLOWSHIP_TRACKS: FellowshipTrack[] = [
       {
         question: 'Does the ₹499 Security Deposit Track give the same live repo PR access & 1:1 reviews as the ₹1,999 Fellowship?',
         answer:
-          'No — DBERT separates the two tracks explicitly. The ₹499 LMS Security Deposit Track covers guided LMS tasks, milestone projects, and internal LMS progression on lms.dbert.in, with Certificate of Completion & performance-based LOR provided to everyone. Direct GitHub Pull Request submissions on DBERT-INDIA/Internshipportal & DBERT-INDIA/dbert-website-lms, weekly 1:1 code reviews by Abhinav Sharma (@ainabhinavsharma), Turnitin credentialing, and guaranteed partner-project placement are included in the ₹1,999 Applied Fellowship at dbert.in/enroll/1999.',
+          'No — DBERT separates the two tracks explicitly. The ₹499 LMS Security Deposit Track covers guided LMS tasks, milestone projects, and internal LMS progression on lms.dbert.in, with Certificate of Completion & performance-based LOR provided to everyone. Direct GitHub Pull Request submissions on DBERT-INDIA/Internshipportal & DBERT-INDIA/dbert-website-lms, weekly 1:1 code reviews by Abhinav Sharma (@ainabhinavsharma), Turnitin credentialing, and Live Production Repo Assignment & Dedicated Placement Support are included in the ₹1,999 Applied Fellowship at dbert.in/enroll/1999.',
       },
       {
         question: 'Where can I inspect actual merged intern Pull Requests and senior mentor reviews for Python Automation?',

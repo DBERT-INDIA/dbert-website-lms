@@ -50,7 +50,7 @@ export const PROGRAM_FACTS = {
   fees: {
     depositTrackInr: catalog.deposit,
     fellowshipInr: catalog.fellowship,
-    fellowshipCreditBalanceInr: catalog.balance,
+    fellowshipCreditBalanceInr: catalog.fellowship - catalog.deposit,
     accelerateInr: catalog.accelerate,
     launchpadInr: catalog.launchpad,
     legacyVerificationRetired: true,

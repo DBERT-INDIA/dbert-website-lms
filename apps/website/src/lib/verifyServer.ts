@@ -119,7 +119,7 @@ export async function lookupVerifiedCertificate(certId: string): Promise<Verifie
         LEFT JOIN dbert_internship.applications ap
           ON (c.email IS NOT NULL AND LOWER(ap.email) = LOWER(c.email))
         WHERE LOWER(c.cert_id) = LOWER($1)
-          AND LOWER(COALESCE(c.tier, '')) <> 'provisional'
+          AND LOWER(COALESCE(c.tier, '')) NOT IN ('provisional', 'pending', 'locked')
         ORDER BY c.id DESC
         LIMIT 1
         `,
@@ -140,8 +140,8 @@ export async function lookupVerifiedCertificate(certId: string): Promise<Verifie
           status: 'VERIFIED',
         });
       }
-    } catch {
-      // Fallback safely to static verified registry (never provisional files)
+    } catch (err) {
+      console.warn('[verifyServer cert lookup PG error]', err instanceof Error ? err.message : String(err));
     }
   }
 
@@ -175,8 +175,8 @@ export async function verifyCandidatePaid499(params: {
         [email]
       );
       if (r.rows.length > 0) return true;
-    } catch {
-      // ignore and fall back
+    } catch (err) {
+      console.warn('[verifyServer paid499 PG error]', err instanceof Error ? err.message : String(err));
     }
   }
 
@@ -208,7 +208,7 @@ export async function verifyCandidatePaid499(params: {
     const match = items.find((item) => {
       const st = String(item?.status || '').trim().toUpperCase();
       const amt = Number(item?.amountPaid || item?.amountExpected || 0);
-      if (!['VERIFIED', 'APPROVED', 'ACCEPTED'].includes(st) || amt < 499) return false;
+      if (!['VERIFIED', 'APPROVED', 'ACCEPTED'].includes(st) || amt < 499 || amt >= 1999) return false;
       const itemEmail = String(item?.email || '').trim().toLowerCase();
       return Boolean(email && itemEmail === email);
     });

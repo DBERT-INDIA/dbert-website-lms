@@ -55,7 +55,8 @@ function getOrCreateSessionId(): string {
   if (typeof document !== 'undefined') {
     const isDbertDomain = window.location.hostname.includes('dbert.in');
     const domainAttr = isDbertDomain ? ';domain=.dbert.in' : '';
-    document.cookie = `${COOKIE_KEY}=${encodeURIComponent(sid)};max-age=2592000;path=/${domainAttr};SameSite=Lax`;
+    const secureAttr = window.location.protocol === 'https:' ? ';Secure' : '';
+    document.cookie = `${COOKIE_KEY}=${encodeURIComponent(sid)};max-age=2592000;path=/${domainAttr};SameSite=Lax${secureAttr}`;
   }
   return sid;
 }
@@ -258,7 +259,8 @@ export default function TrafficAttributionTracker() {
             ts: Date.now(),
           })
         );
-        document.cookie = `${COOKIE_NAME}=${cookieVal};max-age=2592000;path=/${domainAttr};SameSite=Lax`;
+        const secureAttr = window.location.protocol === 'https:' ? ';Secure' : '';
+        document.cookie = `${COOKIE_NAME}=${cookieVal};max-age=2592000;path=/${domainAttr};SameSite=Lax${secureAttr}`;
         sendBeaconSafe(firstPayload);
       } else {
         sendBeaconSafe({

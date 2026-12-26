@@ -134,7 +134,7 @@ export default function PricingPage() {
     'transparent flat fee structures · 0 hidden agency margins',
     '7-day initial refund window on Fellowship (₹1,999 before sprint/repo/mentor access unlocks), Launchpad (₹7,999), & Accelerate (₹4,999); ₹499 conditional cash-refundable deposit',
     '₹0 cash burn for incubated startups under services-against-equity (2-8%)',
-    'flexible monthly installment payment EMIs available at checkout',
+    'flat transparent INR tuition (zero salary ISAs)',
     '₹50,000 to ₹5,00,000 non-dilutive compute grants for qualifying ventures',
     'statutory GST invoice & verified MSME vendor documentation on all transactions',
   ];
@@ -177,12 +177,14 @@ export default function PricingPage() {
             <div className="doclabel">
               § 01 — COMMERCIAL STRUCTURES <span className="rev">rev: 2026.2</span>
             </div>
-            <h1 className="relative inline-block">
+            <h1>
               Transparent, Outcome-Focused Model
-              <HandNote className="absolute -right-8 -top-6 text-lg hidden md:block" tone="amber">
+            </h1>
+            <div style={{ margin: '6px 0 12px' }}>
+              <HandNote tone="amber">
                 flat-rate · zero income share ✎
               </HandNote>
-            </h1>
+            </div>
             <p className="intro-copy">
               We reject hidden tuition markups, predatory lock-ins, and ambiguous hourly billing. Explore how we structure apprentice pathways, startup co-development equity tracks, and enterprise AI sprints.
             </p>
@@ -296,7 +298,7 @@ export default function PricingPage() {
                 href: '/enroll/1999',
                 cta: 'Enroll in Fellowship (₹1,999) &rarr;',
                 bullets: [
-                  'Production Internship Guarantee',
+                  'Live Production Repo Assignment',
                   'Dedicated Placement Assistance',
                   'Zero Public Cash Handout / Performance-indexed internal bounties only'
                 ]

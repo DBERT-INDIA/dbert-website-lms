@@ -1,26 +1,10 @@
 import { NextResponse } from 'next/server';
-import { cookies } from 'next/headers';
-import jwt from 'jsonwebtoken';
 import db from '@/lib/db';
-import { getJwtSecret } from '@/lib/env';
+import { verifyAdminSession, isSameOriginMutation } from '@/lib/adminAuth';
 import { callCohortEmailApi, CohortDecisionType } from '@/lib/email';
 
-async function verifyAdmin(): Promise<{ ok: boolean; username?: string }> {
-  const cookieStore = await cookies();
-  const token = cookieStore.get('admin_token')?.value;
-
-  if (!token) return { ok: false };
-
-  try {
-    const decoded = jwt.verify(token, getJwtSecret()) as { username?: string };
-    return { ok: true, username: decoded.username || 'admin' };
-  } catch {
-    return { ok: false };
-  }
-}
-
 export async function GET(request: Request) {
-  const auth = await verifyAdmin();
+  const auth = await verifyAdminSession();
   if (!auth.ok) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
@@ -61,7 +45,10 @@ export async function GET(request: Request) {
 }
 
 export async function PATCH(request: Request) {
-  const auth = await verifyAdmin();
+  if (!isSameOriginMutation(request)) {
+    return NextResponse.json({ error: 'Cross-origin request denied' }, { status: 403 });
+  }
+  const auth = await verifyAdminSession();
   if (!auth.ok) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }

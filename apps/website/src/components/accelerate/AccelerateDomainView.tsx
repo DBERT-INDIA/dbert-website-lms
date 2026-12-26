@@ -16,9 +16,12 @@ import {
   Shield,
   TrendingUp
 } from 'lucide-react';
+import dynamic from 'next/dynamic';
 import ProgramDetailTemplate from '@/components/layout/ProgramDetailTemplate';
-import LaunchpadOrbit3D from '@/components/3d/LaunchpadOrbit3D';
+import { Lazy3DStage } from '@/components/3d/Lazy3DStage';
 import { ACCELERATE_DOMAINS, AccelerateDomain } from '@/data/accelerateDomains';
+
+const LaunchpadOrbit3D = dynamic(() => import('@/components/3d/LaunchpadOrbit3D'), { ssr: false });
 import { GEO_CITIES } from '@/data/geo_domains.config';
 import s from '@/components/launchpad/LaunchpadDomainView.module.css';
 
@@ -110,8 +113,10 @@ function AccelerateDomainContent({ initialDomain }: { initialDomain?: string }) 
           </Link>
         ))}
       </div>
-      <div className="mt-4" style={{ borderRadius: '12px', border: '1px solid #3a4547', background: 'radial-gradient(ellipse at 50% 45%, #162831, #070b0e)', padding: '12px' }}>
-        <LaunchpadOrbit3D activeTrack={Math.max(0, DOMAIN_KEYS.indexOf(selectedDomainId))} />
+      <div className="mt-4" style={{ borderRadius: '12px', border: '1px solid var(--border-strong)', background: 'var(--surface-raised)', padding: '12px' }}>
+        <Lazy3DStage label="Interactive track overview" minHeight={300}>
+          <LaunchpadOrbit3D activeTrack={Math.max(0, DOMAIN_KEYS.indexOf(selectedDomainId))} />
+        </Lazy3DStage>
       </div>
     </div>
   );

@@ -39,7 +39,7 @@ export default function StarsAmbient() {
       if (!width || !height) return;
       ctx.clearRect(0, 0, width, height);
       ctx.fillStyle = '#d4ecfc';
-      const count = small ? 280 : 760;
+      const count = small ? 120 : 480;
       for (let k = 0; k < count; k++) {
         const [u, v, r, a, b] = dust[k];
         const x = (u + time * 0.004 * r) % 1;

@@ -104,7 +104,7 @@ export default async function Enrollment1999Page({
           </div>
           <ul className={s.agreementList}>
             <li>
-              <strong>Program &amp; Fee:</strong> ₹1,999 all-inclusive for the 2-month Applied Incubation Fellowship (extendable up to 6 months) across all 11 tracks including <strong>{track.name}</strong>. <strong>Turnitin originality checks &amp; 3-document credential verification are included</strong> (standalone ₹299 verification fees are discontinued). Committed seat fee is non-refundable once live repo access unlocks (<Link href="/refund" className={s.agreementInlineLink}>dbert.in/refund</Link>).
+              <strong>Program &amp; Fee:</strong> ₹1,999 all-inclusive for the 2-month Applied Incubation Fellowship (extendable up to 6 months) across all 11 tracks including <strong>{track.name}</strong>. <strong>Turnitin originality checks &amp; 3-document credential verification are included</strong> (standalone ₹299 verification fees are discontinued). Carries a 7-day initial refund window before live repo access unlocks; non-refundable once unlocked or after 7 days (<Link href="/refund" className={s.agreementInlineLink}>dbert.in/refund</Link>).
             </li>
             <li>
               <strong>Assigned Repo &amp; Lead Reviewer:</strong> {track.capstone.ventureName} ({track.capstone.repositoryUrl || 'https://github.com/DBERT-INDIA/Internshipportal'}), reviewed by Lead Architect <strong>Abhinav Sharma</strong> (Founder &amp; CTO, <a href="https://github.com/ainabhinavsharma" target="_blank" rel="noopener noreferrer" className={s.agreementInlineLink}>@ainabhinavsharma</a>) and DBERT mentors.

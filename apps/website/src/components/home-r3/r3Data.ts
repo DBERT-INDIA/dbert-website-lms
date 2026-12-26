@@ -77,7 +77,7 @@ export const R3_TRACKS: Record<LearnerTrackId, R3TrackSpec> = {
       'Already comfortable with a project? Submit a change, discuss the review and revise your work with a mentor.',
     ctaLabel: 'View the Fellowship',
     terms:
-      'This is paid training. A job or stipend is not guaranteed. Program fees are non-refundable once sprint access, repository permissions, or mentor allocation begin.',
+      'This is paid training. A job or stipend is not guaranteed. Carries a 7-day initial refund window before live sprint access, private repository permissions, and senior mentor allocation unlock; non-refundable once unlocked or after 7 days.',
   },
   accelerate: {
     id: 'accelerate',
@@ -90,7 +90,7 @@ export const R3_TRACKS: Record<LearnerTrackId, R3TrackSpec> = {
       'If you can build a basic project, learn how to test it, handle errors and improve the design with feedback.',
     ctaLabel: 'Explore Accelerate',
     terms:
-      'This is paid training with placement support. Employment is not guaranteed. Program fees are non-refundable once sprint access, repository permissions, or mentor allocation begin.',
+      'This is paid training with placement support. Employment is not guaranteed. Carries a 7-day initial refund window before live sprint access, private repository permissions, and senior mentor allocation unlock; non-refundable once unlocked or after 7 days.',
   },
   launchpad: {
     id: 'launchpad',
@@ -103,7 +103,7 @@ export const R3_TRACKS: Record<LearnerTrackId, R3TrackSpec> = {
       'Starting from scratch? Learn the tools one step at a time and put them to use in a guided first project.',
     ctaLabel: 'Explore Launchpad',
     terms:
-      'This is paid training for beginners. Employment is not guaranteed. Program fees are non-refundable once sprint access, repository permissions, or mentor allocation begin.',
+      'This is paid training for beginners. Employment is not guaranteed. Carries a 7-day initial refund window before live sprint access, private repository permissions, and senior mentor allocation unlock; non-refundable once unlocked or after 7 days.',
   },
 };
 
@@ -183,13 +183,13 @@ export const R3_PRODUCTS = [
   {
     title: 'DBERT Chat',
     desc: 'Secure LLM chat over your internal knowledge base inside your VPC.',
-    meta: 'SOC2-ready · self-host',
+    meta: 'VPC · self-host',
     href: '/ai-solutions/products/dbert-chat',
   },
   {
     title: 'Document AI',
     desc: 'OCR and structured parsing for contracts, invoices, and PDFs at pipeline scale.',
-    meta: '99.2% field acc.',
+    meta: 'Schema-validated JSON',
     href: '/ai-solutions/products/document-ai',
   },
   {
@@ -233,7 +233,7 @@ export const R3_HIRING_ROLES = [
   },
   {
     title: 'Institute Owners: Authorized Study Center',
-    sub: 'License DBERT 9-domain curriculum & LMS in your city',
+    sub: 'License DBERT 11-domain curriculum & LMS in your city',
     href: '/partnerships?src=home_hiring_strip',
     target: 'partnerships_hub',
   },

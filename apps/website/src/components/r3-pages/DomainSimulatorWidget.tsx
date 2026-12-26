@@ -249,7 +249,7 @@ export default function DomainSimulatorWidget({ slug }: { slug: string }) {
   return (
     <section className={s.panel} aria-labelledby={`sim-title-${slug}`}>
       <div className={s.panelHead}>
-        <span className={s.eyebrow}>{lab.briefId} · Interactive Track Exercise</span>
+        <span className={s.eyebrow}>Interactive Track Exercise</span>
         <span className={s.badge}>Synthetic scenario · Try it</span>
       </div>
 

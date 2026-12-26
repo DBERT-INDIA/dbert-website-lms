@@ -55,20 +55,6 @@ function getBalanceEnrollments(): BalanceEnrollment[] {
   return [];
 }
 
-function getVerificationSubmissions(): any[] {
-  const target = getDbertDataPath('verification_submissions_299.json');
-  if (fs.existsSync(/*turbopackIgnore: true*/ target)) {
-    try {
-      const raw = fs.readFileSync(/*turbopackIgnore: true*/ target, 'utf-8');
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) return parsed;
-    } catch {
-      // Do not fall back to an older working-directory copy.
-    }
-  }
-  return [];
-}
-
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
@@ -143,16 +129,6 @@ export async function GET(request: NextRequest) {
         }
       });
     }
-
-    // 1.5 Check if submitted in verification_submissions_299.json
-    const verSubmissions = getVerificationSubmissions();
-    const verMatch = verSubmissions.find((v) => {
-      const vEmail = (v.email || '').toLowerCase().trim();
-      const vPhone = (v.phone || '').replace(/\D/g, '');
-      const vCert = (v.certId || '').toLowerCase().trim();
-      const cleanQ = query.replace(/\D/g, '');
-      return vEmail === query || vCert === query || (cleanQ.length >= 10 && vPhone === cleanQ);
-    });
 
     // 2. Secondary Check: Search in 409 provisional registry
     const provCandidates: CandidateRecord[] = raw409 as any[];
@@ -244,20 +220,27 @@ export async function GET(request: NextRequest) {
         certId: match.certId,
         internId: match.internId,
       });
+      const rawEmail = match.email || '';
+      const maskedEmail = rawEmail.includes('@')
+        ? `${rawEmail.split('@')[0].slice(0, 3)}***@${rawEmail.split('@')[1]}`
+        : '';
+      const rawPhone = (match.phone || '').replace(/\D/g, '');
+      const maskedPhone = rawPhone.length >= 4
+        ? `+91 ******${rawPhone.slice(-4)}`
+        : '';
       return NextResponse.json({
         found: true,
         enrollmentStatus: 'UNENROLLED',
         isApproved: false,
         eligibleFor1500Upgrade,
-        verificationStatus: verMatch ? verMatch.status : (match.isProvisional ? 'UNVERIFIED' : 'VERIFIED'),
-        verificationSubmission: verMatch || null,
-        rejectionRemarks: verMatch?.status === 'REJECTED' ? (verMatch.adminRemarks || 'Payment not verified. Repayment required.') : null,
+        verificationStatus: match.isProvisional ? 'UNVERIFIED' : 'VERIFIED',
+        rejectionRemarks: null,
         candidate: {
           certId: match.certId,
           internId: match.internId || '',
           holderName: match.holderName,
-          email: match.email || '',
-          phone: match.phone || '',
+          email: maskedEmail,
+          phone: maskedPhone,
           college: match.college || '',
           domain: match.domain || '',
           project: match.project || '',

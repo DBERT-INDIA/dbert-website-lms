@@ -76,10 +76,26 @@ export default function PrivacyPage() {
           </div>
 
           <div className="card card-lift">
-            <span className="doclabel text-xs mb-1">§ 06 — UPDATES &amp; AUDITS</span>
-            <h2 className="card-title my-2">5. Changes to This Policy</h2>
+            <span className="doclabel text-xs mb-1">§ 06 — DPDP ACT 2023 RIGHTS, RETENTION &amp; PROCESSORS</span>
+            <h2 className="card-title my-2">5. Your Rights, Retention &amp; Third-Party Processors</h2>
+            <ul className="list-disc pl-5 space-y-2 text-sm text-[var(--text-secondary)]">
+              <li><strong>Statutory Framework:</strong> Processed in accordance with India&apos;s Digital Personal Data Protection (DPDP) Act, 2023, and applicable IT Rules.</li>
+              <li><strong>Data Principal Rights:</strong> You may request <strong>access</strong>, <strong>correction</strong>, <strong>erasure</strong>, or <strong>withdrawal of consent</strong> at any time by emailing <a href="mailto:support@dbert.in" className="text-accent underline">support@dbert.in</a> or filing a ticket at <a href="/grievance" className="text-accent underline">dbert.in/grievance</a>. Note: publicly anchored certificate UUIDs may retain minimal verification metadata (name, credential ID, domain, issue date) unless erasure is legally mandated.</li>
+              <li><strong>Retention Periods:</strong> Unselected inquiry/contact forms are retained for up to 24 months; active candidate/fellowship, tax, and payment reconciliation records are retained as required by Indian accounting and audit laws (up to 7 years); transient traffic telemetry buffers are rotated periodically.</li>
+              <li><strong>Third-Party Processors:</strong> Infrastructure hosting (AWS EC2), email delivery (cPanel / <code>mailer.dbert.in</code>), optional payment gateways (Razorpay, UPI banks), analytics (Google Analytics 4), and contextual ads (Google AdSense on permitted blog/guide pages only).</li>
+              <li><strong>Minors:</strong> Our cohorts and recruitment portals are intended for adults (18+) or college learners applying with verifiable parental/institutional consent where required by law.</li>
+            </ul>
+          </div>
+
+          <div className="card card-lift">
+            <span className="doclabel text-xs mb-1">§ 07 — GRIEVANCE OFFICER &amp; UPDATES</span>
+            <h2 className="card-title my-2">6. Grievance Redressal &amp; Policy Changes</h2>
             <p className="body-copy">
-              We periodically update our policies to align with evolving statutory guidelines. Any modifications are posted directly to this page with the active revision date.
+              <strong>Data Protection &amp; Grievance Officer:</strong> Abhinav Sharma · <a href="mailto:support@dbert.in" className="text-accent underline">support@dbert.in</a> · +91 89580 06294 · Delhi NCR (Noida, UP 201301 — 100% Remote Studio).<br />
+              Acknowledgement SLA: <strong>48 hours</strong> · Reasoned Resolution SLA: <strong>7 business days</strong> via <a href="/grievance" className="text-accent underline">dbert.in/grievance</a>.
+            </p>
+            <p className="body-copy mt-2">
+              We periodically update this policy to align with statutory guidelines. Material updates are posted directly on this page with the active revision label (<code>rev: 2026.3</code>).
             </p>
           </div>
         </div>

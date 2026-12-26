@@ -64,7 +64,7 @@ export default function TrackFinderClient() {
       tierKey: 'fellowship' as const,
       badge: 'PROJECT-READY PRODUCTION COHORT',
       title: 'DBERT Applied Incubation Fellowship (2 Months)',
-      price: '₹1,999 all-inclusive (₹1,500 balance after ₹499 LMS credit)',
+      price: '₹1,999 all-inclusive (verified ₹499 credit applied only on lookup)',
       reason: `With ${hours} hrs/week and Git/stack readiness, you can immediately ship verified PRs on production repositories, pass Turnitin originality checks, and unlock a public /verify/directory dossier.`,
       ctaLabel: 'Confirm Fellowship Seat (₹1,999) →',
       ctaHref: `/enroll/1999?domain=${encodeURIComponent(domain)}`,

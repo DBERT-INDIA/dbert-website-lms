@@ -38,6 +38,11 @@ export default function AuthorDossierBox({
   const linkedInShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`https://dbert.in/blog/${slug}`)}`;
 
   const certRecord = certId ? (certificatesRegistry as Record<string, any>)[certId] : null;
+  const isVerifiedCredential = Boolean(
+    certRecord &&
+      !certRecord.isProvisional &&
+      String(certRecord.status || '').toLowerCase() !== 'provisional'
+  );
   const certifiedScore = certRecord?.score || (rubricScore ?? null);
   const certifiedGrade = certRecord?.grade || 'Grade: A+ (Outstanding Performance)';
   const showPreScreenSeparately = rubricScore && certRecord?.score && rubricScore !== certRecord.score;
@@ -78,7 +83,7 @@ export default function AuthorDossierBox({
               transition: 'all 0.2s',
             }}
           >
-            <ShieldCheck size={16} /> Verified Credential: {certId} &rarr;
+            <ShieldCheck size={16} /> {isVerifiedCredential ? 'Verified Credential' : 'Credential Record'}: {certId} &rarr;
           </Link>
         )}
       </div>

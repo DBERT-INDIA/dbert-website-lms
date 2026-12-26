@@ -1,7 +1,13 @@
 import { NextResponse } from 'next/server';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync, renameSync, writeFileSync, existsSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
+import { getDbertDataPath } from '@/lib/data-store';
+import {
+  buildGrievanceInternalAlertTemplate,
+  buildGrievanceTicketTemplate,
+  dispatchWebsiteEmail,
+} from '@/lib/email';
+import { checkRateLimit, extractClientIp } from '@/lib/rateLimit';
 
 export const runtime = 'nodejs';
 
@@ -19,24 +25,29 @@ interface GrievanceRecord {
   resolutionSlaBusinessDays: number;
 }
 
-function getDataFile(): string {
-  if (process.platform !== 'win32') {
-    return '/var/www/dbert-website-lms/data/grievance_tickets.json';
-  }
-  return join(process.cwd(), 'data', 'grievance_tickets.json');
-}
-
 export async function POST(req: Request) {
+  const ip = extractClientIp(req);
+  const rl = checkRateLimit('grievance', ip, 5, 10 * 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: 'Too many submissions. Please wait a few minutes before retrying.' },
+      { status: 429, headers: { 'Retry-After': String(rl.retryAfterSec) } }
+    );
+  }
+
   try {
     const body = (await req.json()) as Record<string, unknown>;
-    const name = String(body.name || '').trim();
-    const email = String(body.email || '').trim().toLowerCase();
-    const phone = String(body.phone || '').trim();
-    const category = String(body.category || 'refund_or_utr').trim();
-    const referenceId = String(body.referenceId || '').trim();
+    if (body.website || body.company_hp) {
+      return NextResponse.json({ ok: true, message: 'Ticket logged.' });
+    }
+    const name = String(body.name || '').trim().slice(0, 140);
+    const email = String(body.email || '').trim().toLowerCase().slice(0, 180);
+    const phone = String(body.phone || '').trim().slice(0, 24);
+    const category = String(body.category || 'refund_or_utr').trim().slice(0, 60);
+    const referenceId = String(body.referenceId || '').trim().slice(0, 80);
     const summary = String(body.summary || '').trim();
 
-    if (name.length < 2 || !email.includes('@') || summary.length < 15) {
+    if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || summary.length < 15) {
       return NextResponse.json(
         {
           error: 'Please enter a valid name, email address, and grievance summary (minimum 15 characters).',
@@ -65,16 +76,42 @@ export async function POST(req: Request) {
       resolutionSlaBusinessDays: 7,
     };
 
-    const target = getDataFile();
-    mkdirSync(join(/*turbopackIgnore: true*/ target, '..'), { recursive: true });
+    const target = getDbertDataPath('grievance_tickets.json', true);
     let existing: GrievanceRecord[] = [];
-    try {
-      existing = JSON.parse(readFileSync(/*turbopackIgnore: true*/ target, 'utf-8')) as GrievanceRecord[];
-    } catch {
-      existing = [];
+    if (existsSync(target)) {
+      const parsed: unknown = JSON.parse(readFileSync(target, 'utf-8'));
+      if (!Array.isArray(parsed)) {
+        throw new Error('Grievance ledger is invalid.');
+      }
+      existing = parsed as GrievanceRecord[];
     }
     existing.unshift(record);
-    writeFileSync(/*turbopackIgnore: true*/ target, JSON.stringify(existing.slice(0, 500), null, 2), 'utf-8');
+    const tmp = `${target}.tmp.${Date.now()}.${randomBytes(2).toString('hex')}`;
+    writeFileSync(tmp, JSON.stringify(existing, null, 2), 'utf-8');
+    renameSync(tmp, target);
+
+    // Best-effort acknowledgement & internal alert (nch-ca@gov.in blocked inside dispatchWebsiteEmail)
+    void Promise.allSettled([
+      dispatchWebsiteEmail({
+        to: email,
+        recipientName: name,
+        template: buildGrievanceTicketTemplate({ name, ticketId, category }),
+        dedupeKey: `grv-ack-${ticketId}`,
+      }),
+      dispatchWebsiteEmail({
+        to: 'support@dbert.in',
+        recipientName: 'DBERT Grievance Officer',
+        template: buildGrievanceInternalAlertTemplate({
+          ticketId,
+          name,
+          email,
+          category,
+          referenceId,
+          summary: record.summary,
+        }),
+        dedupeKey: `grv-alert-${ticketId}`,
+      }),
+    ]);
 
     return NextResponse.json({
       ok: true,

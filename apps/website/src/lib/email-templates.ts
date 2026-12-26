@@ -29,6 +29,13 @@ function escapeHtml(value: string): string {
     .replace(/'/g, '&#39;');
 }
 
+const AI_DISCLOSURE_TEXT = 'This is an AI-generated response. AI can make mistakes.';
+const AI_DISCLOSURE_HTML = `<p style="font-size:8px;color:#9ca3af;margin:14px 0 0;text-align:center;line-height:1.4;">${AI_DISCLOSURE_TEXT}</p>`;
+
+function withAiTextFooter(text: string): string {
+  return `${text}\n\nDigital Blinc Education Research And Technology (DBERT) | MSME UDYAM-UP-29-0109046 | Noida, UP 201301 (100% Remote)\nGrievance desk: https://dbert.in/grievance\n${AI_DISCLOSURE_TEXT}`;
+}
+
 function wrapWebsiteShell(eyebrow: string, heading: string, bodyHtml: string, ctaLabel?: string, ctaUrl?: string): string {
   const cta = ctaLabel && ctaUrl
     ? `<div style="margin: 26px 0 8px; text-align: center;">
@@ -45,9 +52,10 @@ function wrapWebsiteShell(eyebrow: string, heading: string, bodyHtml: string, ct
       ${bodyHtml}
       ${cta}
       <p style="margin-top: 28px; padding-top: 16px; border-top: 1px solid #e4e4e7; font-size: 12px; color: #71717a;">
-        Digital Blinc Education Research &amp; Technology (DBERT) &middot; <a href="https://dbert.in" style="color: #18181b;">dbert.in</a><br/>
-        Need help? Reply to this email or WhatsApp Admissions at +91 81929 11360.
+        Digital Blinc Education Research And Technology (DBERT) &middot; MSME <code>UDYAM-UP-29-0109046</code> &middot; Delhi NCR (Noida, UP 201301) &middot; <a href="https://dbert.in" style="color: #18181b;">dbert.in</a><br/>
+        Need help? Reply to this email, WhatsApp Admissions at +91 81929 11360, or visit our <a href="https://dbert.in/grievance" style="color: #18181b;">Grievance Desk</a>.
       </p>
+      ${AI_DISCLOSURE_HTML}
     </div>
   `;
 }
@@ -95,7 +103,7 @@ export function buildCohortDecisionTemplate(params: {
           'Open DBERT Portal',
           'https://lms.dbert.in/portal'
         ),
-        text: `Dear ${name},\n\nYour application for the ${cohortName} in ${domain} has been Approved.${notesText}\n\nNext Steps:\n1. Join the cohort communication channels.\n2. Complete onboarding within 48 hours.\n3. Attend orientation.\n\nWarm regards,\nAivara Technologies & DBERT Team`,
+        text: withAiTextFooter(`Dear ${name},\n\nYour application for the ${cohortName} in ${domain} has been Approved.${notesText}\n\nNext Steps:\n1. Join the cohort communication channels.\n2. Complete onboarding within 48 hours.\n3. Attend orientation.\n\nWarm regards,\nAivara Technologies & DBERT Team`),
         campaign: 'cohort_decision',
         preferredAccount: 'admissions@dbert.in',
         replyTo: 'admissions@dbert.in',
@@ -110,7 +118,7 @@ export function buildCohortDecisionTemplate(params: {
           `
             <p>Dear <strong>${safeName}</strong>,</p>
             <p>Congratulations! Following our evaluation of your submission, you have been <strong>Approved for Admission with Certification</strong> in the <strong>${safeCohort}</strong> (${safeDomain} track).</p>
-            <p>This dual track pairs active cohort sprint participation with structured milestone evaluation and an accredited DBERT experience credential independently verifiable at <code>https://dbert.in/verify</code>.</p>
+            <p>This dual track pairs active cohort sprint participation with structured milestone evaluation and a DBERT experience credential independently verifiable at <code>https://dbert.in/verify</code>.</p>
             ${notes}
             <div style="background: #faf5ff; border: 1px solid #e9d5ff; border-radius: 6px; padding: 16px; margin: 20px 0;">
               <h3 style="margin-top: 0; font-size: 15px; color: #6b21a8;">Track Highlights:</h3>
@@ -124,7 +132,7 @@ export function buildCohortDecisionTemplate(params: {
           'Verify Credentials & Portal',
           'https://dbert.in/verify'
         ),
-        text: `Dear ${name},\n\nCongratulations! You have been Approved for Admission with Certification in ${cohortName} (${domain}).${notesText}\n\nWarm regards,\nAivara Technologies & DBERT Labs`,
+        text: withAiTextFooter(`Dear ${name},\n\nCongratulations! You have been Approved for Admission with Certification in ${cohortName} (${domain}).${notesText}\n\nWarm regards,\nAivara Technologies & DBERT Labs`),
         campaign: 'cohort_decision',
         preferredAccount: 'admissions@dbert.in',
         replyTo: 'admissions@dbert.in',
@@ -141,12 +149,12 @@ export function buildCohortDecisionTemplate(params: {
             <p>Thank you for applying to the <strong>${safeCohort}</strong> in the <strong>${safeDomain}</strong> track.</p>
             <p>Due to squad capacity limits and high applicant volume for this cycle, we are unfortunately unable to offer you a cohort seat at this time.</p>
             ${notes}
-            <p>We encourage you to continue building projects or explore our guaranteed-track DBERT Technical Incubation cohort.</p>
+            <p>We encourage you to continue building projects or explore our mentored DBERT Applied Fellowship cohort.</p>
           `,
           'Explore Incubation Cohort',
           'https://dbert.in/enroll/1999'
         ),
-        text: `Dear ${name},\n\nThank you for applying to ${cohortName} (${domain}). Due to squad capacity limits, we are unable to offer you a seat in this cycle.${notesText}\n\nSincerely,\nDBERT Admissions Committee`,
+        text: withAiTextFooter(`Dear ${name},\n\nThank you for applying to ${cohortName} (${domain}). Due to squad capacity limits, we are unable to offer you a seat in this cycle.${notesText}\n\nSincerely,\nDBERT Admissions Committee`),
         campaign: 'cohort_decision',
         preferredAccount: 'admissions@dbert.in',
         replyTo: 'admissions@dbert.in',
@@ -182,7 +190,7 @@ export function buildCohortApplicationReceivedTemplate(params: {
       'Explore DBERT Portal',
       'https://lms.dbert.in/portal'
     ),
-    text: `Dear ${params.applicantName},\n\nWe received your application for ${cohortName} (${params.domain}).\nReference ID: ${params.applicationId}\nStatus: Under Technical Review.\n\nRegards,\nDBERT Admissions`,
+    text: withAiTextFooter(`Dear ${params.applicantName},\n\nWe received your application for ${cohortName} (${params.domain}).\nReference ID: ${params.applicationId}\nStatus: Under Technical Review.\n\nRegards,\nDBERT Admissions`),
     campaign: 'cohort_application_received',
     preferredAccount: 'admissions@dbert.in',
     replyTo: 'admissions@dbert.in',
@@ -222,49 +230,73 @@ export function buildEnrollBalanceSubmittedTemplate(params: {
       'Open LMS Portal',
       'https://lms.dbert.in/portal'
     ),
-    text: `Dear ${params.candidateName},\n\nWe received your ₹${params.amount} enrollment balance submission (${params.submissionId}) for ${params.domain}.\nUTR: ${params.utrNumber}\n\nOur team will verify it within 24 hours.\n\nRegards,\nDBERT Admissions`,
+    text: withAiTextFooter(`Dear ${params.candidateName},\n\nWe received your ₹${params.amount} enrollment submission (${params.submissionId}) for ${params.domain}.\nUTR: ${params.utrNumber}\n\nOur team will verify it within 24 hours.\n\nRegards,\nDBERT Admissions`),
     campaign: 'enroll_balance_submitted',
     preferredAccount: 'admissions@dbert.in',
     replyTo: 'admissions@dbert.in',
   };
 }
 
-export function buildVerifyUnlockSubmittedTemplate(params: {
-  candidateName: string;
-  domain: string;
-  submissionId: string;
-  utrNumber: string;
-  certId?: string;
+export function buildGrievanceTicketTemplate(params: {
+  name: string;
+  ticketId: string;
+  category: string;
 }): RenderedWebsiteEmail {
-  const safeName = escapeHtml(params.candidateName);
-  const safeId = escapeHtml(params.submissionId);
-  const safeUtr = escapeHtml(params.utrNumber);
-  const verifyUrl = params.certId
-    ? `https://dbert.in/verify/${encodeURIComponent(params.certId)}`
-    : 'https://dbert.in/verify';
-
+  const safeName = escapeHtml(params.name);
+  const safeTicket = escapeHtml(params.ticketId);
+  const safeCategory = escapeHtml(params.category);
   return {
-    subject: `DBERT Credential Verification Request Received (${params.submissionId})`,
+    subject: `DBERT Grievance Ticket Logged (${params.ticketId})`,
     html: wrapWebsiteShell(
-      'DBERT Verification Registry',
-      'Legacy Verification Submission Received',
+      'DBERT Grievance Redressal Desk',
+      'Grievance Ticket Recorded',
       `
         <p>Dear <strong>${safeName}</strong>,</p>
-        <p>Your legacy project evaluation &amp; credential verification submission for <strong>${escapeHtml(params.domain)}</strong> has been received.</p>
+        <p>Your grievance ticket has been logged under category <strong>${safeCategory}</strong>.</p>
         <div style="background: #f4f4f5; border: 1px solid #e4e4e7; border-radius: 6px; padding: 14px 16px; margin: 18px 0;">
-          <p style="margin: 0;"><strong>Submission ID:</strong> <code>${safeId}</code></p>
-          <p style="margin: 6px 0 0;"><strong>12-Digit UTR:</strong> <code>${safeUtr}</code></p>
-          ${params.certId ? `<p style="margin: 6px 0 0;"><strong>Credential ID:</strong> <code>${escapeHtml(params.certId)}</code></p>` : ''}
+          <p style="margin: 0;"><strong>Ticket ID:</strong> <code>${safeTicket}</code></p>
+          <p style="margin: 6px 0 0;"><strong>Acknowledgement SLA:</strong> 48 hours</p>
+          <p style="margin: 6px 0 0;"><strong>Reasoned Resolution SLA:</strong> 7 business days</p>
         </div>
-        <p>Your UTR is queued for reconciliation. Upon approval, your verified 3-document credential packet will be unlocked on the DBERT Verification Registry.</p>
+        <p>Grievance Officer: Abhinav Sharma (<code>support@dbert.in</code>, +91 89580 06294).</p>
       `,
-      'Check Verification Registry',
-      verifyUrl
+      'View Grievance Policy',
+      'https://dbert.in/grievance'
     ),
-    text: `Dear ${params.candidateName},\n\nYour legacy credential verification submission (${params.submissionId}) with UTR ${params.utrNumber} has been recorded.\n\nCheck status at ${verifyUrl}\n\nRegards,\nDBERT Verification Desk`,
-    campaign: 'verify_unlock_submitted',
+    text: withAiTextFooter(`Dear ${params.name},\n\nYour grievance ticket ${params.ticketId} (${params.category}) has been logged.\nAcknowledgement SLA: 48 hours. Resolution SLA: 7 business days.\nGrievance Officer: Abhinav Sharma (support@dbert.in, +91 89580 06294).`),
+    campaign: 'grievance_ticket_ack',
     preferredAccount: 'support@dbert.in',
     replyTo: 'support@dbert.in',
+  };
+}
+
+export function buildGrievanceInternalAlertTemplate(params: {
+  ticketId: string;
+  name: string;
+  email: string;
+  category: string;
+  referenceId: string;
+  summary: string;
+}): RenderedWebsiteEmail {
+  return {
+    subject: `[GRIEVANCE] ${params.ticketId} — ${params.category}`,
+    html: wrapWebsiteShell(
+      'Internal Grievance Alert',
+      `New Ticket: ${params.ticketId}`,
+      `
+        <p><strong>Submitter:</strong> ${escapeHtml(params.name)} (${escapeHtml(params.email)})</p>
+        <p><strong>Category:</strong> ${escapeHtml(params.category)}</p>
+        <p><strong>Reference ID:</strong> ${escapeHtml(params.referenceId || 'N/A')}</p>
+        <p><strong>Summary:</strong></p>
+        <p style="background:#f4f4f5;padding:12px;border-radius:6px;white-space:pre-wrap;">${escapeHtml(params.summary)}</p>
+      `,
+      'Open Grievance Page',
+      'https://dbert.in/grievance'
+    ),
+    text: withAiTextFooter(`New grievance ticket ${params.ticketId}\nFrom: ${params.name} <${params.email}>\nCategory: ${params.category}\nRef: ${params.referenceId || 'N/A'}\n\n${params.summary}`),
+    campaign: 'grievance_internal_alert',
+    preferredAccount: 'support@dbert.in',
+    replyTo: params.email,
   };
 }
 
@@ -286,7 +318,7 @@ export function buildContactInquiryTemplate(params: {
       'Visit DBERT',
       'https://dbert.in'
     ),
-    text: `Hi ${params.name},\n\nThank you for contacting DBERT regarding "${params.subject}".\nReference ID: ${params.inquiryId}\nOur team will respond within 1 business day.\n\nRegards,\nDBERT Concierge`,
+    text: withAiTextFooter(`Hi ${params.name},\n\nThank you for contacting DBERT regarding "${params.subject}".\nReference ID: ${params.inquiryId}\nOur team will respond within 1 business day.\n\nRegards,\nDBERT Concierge`),
     campaign: 'contact_inquiry',
     preferredAccount: 'contactus@dbert.in',
     replyTo: 'contactus@dbert.in',
@@ -316,7 +348,7 @@ export function buildConsultationBookingTemplate(params: {
       'Explore DBERT Services',
       'https://dbert.in'
     ),
-    text: `Hi ${params.name},\n\nWe received your consultation request for ${params.serviceType} (Booking ID: ${params.bookingId}). Our engineering lead will share calendar slots shortly.\n\nRegards,\nDBERT Advisory`,
+    text: withAiTextFooter(`Hi ${params.name},\n\nWe received your consultation request for ${params.serviceType} (Booking ID: ${params.bookingId}). Our engineering lead will share calendar slots shortly.\n\nRegards,\nDBERT Advisory`),
     campaign: 'consultation_booking',
     preferredAccount: 'contactus@dbert.in',
     replyTo: 'contactus@dbert.in',
@@ -341,7 +373,7 @@ export function buildDemoRequestTemplate(params: {
       'Explore DBERT Labs',
       'https://dbert.in'
     ),
-    text: `Hi ${params.name},\n\nThank you for requesting a demo of ${params.productName} (Ref: ${params.requestId}). Our product specialist will reach out shortly.\n\nRegards,\nDBERT Concierge`,
+    text: withAiTextFooter(`Hi ${params.name},\n\nThank you for requesting a demo of ${params.productName} (Ref: ${params.requestId}). Our product specialist will reach out shortly.\n\nRegards,\nDBERT Concierge`),
     campaign: 'demo_request',
     preferredAccount: 'contactus@dbert.in',
     replyTo: 'contactus@dbert.in',

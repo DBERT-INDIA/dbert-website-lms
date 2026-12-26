@@ -188,7 +188,7 @@ export default function FactsPage() {
           <div className="flex flex-wrap gap-3 text-sm">
             <Link href="/verify" className="btn btn-primary btn-sm">Verify Certificate ID</Link>
             <Link href="/verify/directory" className="btn btn-outline btn-sm">Pre-Vetted Engineers</Link>
-            <Link href="/enroll/1999" className="btn btn-outline btn-sm">₹1,999 / ₹1,500 Enrollment</Link>
+            <Link href="/enroll/1999" className="btn btn-outline btn-sm">₹1,999 Enrollment</Link>
             <Link href="/refund" className="btn btn-outline btn-sm">Refund Policy</Link>
             <a href="https://lms.dbert.in/internships" target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm">Curated LMS Internships ↗</a>
           </div>

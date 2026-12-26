@@ -15,8 +15,8 @@ const SCENARIOS = [
   {
     id: 'deposit-credit',
     label: '₹499 -> ₹1,999 Fellowship Credit',
-    rule: 'Your ₹499 caution deposit is credited in full toward the ₹1,999 Applied Fellowship, leaving a ₹1,500 balance payable on /enroll/1999. Once credited toward ₹1,999, you cannot also claim a separate ₹499 cash refund.',
-    actionLabel: 'Complete ₹1,500 Balance on /enroll/1999',
+    rule: 'Your verified ₹499 caution deposit is credited in full once toward the ₹1,999 Applied Fellowship, leaving only the remaining balance payable on /enroll/1999. Once credited toward ₹1,999, you cannot also claim a separate ₹499 cash refund.',
+    actionLabel: 'Continue on /enroll/1999',
     href: '/enroll/1999',
   },
   {
@@ -29,9 +29,9 @@ const SCENARIOS = [
   {
     id: 'external-free',
     label: 'Free External Jobs (₹0)',
-    rule: 'Applying to external employer internships and job openings via /internships or lms.dbert.in/internships costs ₹0. No training fee or deposit is required to apply to external companies.',
+    rule: 'Applying to external employer internships and job openings via lms.dbert.in/internships costs ₹0. No training fee or deposit is required to apply to external companies.',
     actionLabel: 'Browse Free Internships',
-    href: '/internships',
+    href: 'https://lms.dbert.in/internships',
   },
 ];
 
@@ -42,7 +42,7 @@ export default function RefundNavigator() {
   return (
     <section className={s.panel} aria-labelledby="refund-nav-title">
       <div className={s.panelHead}>
-        <span className={s.eyebrow}>P068 · Interactive Policy Navigator</span>
+        <span className={s.eyebrow}>Interactive Policy Navigator</span>
         <span className={s.badge}>Check your exact scenario</span>
       </div>
 
@@ -65,9 +65,9 @@ export default function RefundNavigator() {
       </div>
 
       <div className={`${s.outcomeBox} ${s.outcomeOk}`} aria-live="polite">
-        <strong style={{ display: 'block', marginBottom: '6px', color: '#f0f7eb' }}>{current.label}</strong>
+        <strong style={{ display: 'block', marginBottom: '6px', color: 'var(--r3p-text)' }}>{current.label}</strong>
         <p style={{ margin: '0 0 12px 0' }}>{current.rule}</p>
-        {current.href.startsWith('mailto:') ? (
+        {current.href.startsWith('mailto:') || current.href.startsWith('http') ? (
           <a href={current.href} className="btn btn-primary btn-sm">
             {current.actionLabel}
           </a>

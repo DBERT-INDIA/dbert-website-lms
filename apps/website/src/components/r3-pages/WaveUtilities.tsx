@@ -283,7 +283,7 @@ export function LabsBenchmarkExplorer() {
           <div className={s.eyebrow}>DBERT LABS · INFERENCE BENCHMARK SIMULATOR</div>
           <h2 className={s.panelTitle}>Inspect Quantized Model Latency Across Hardware Tiers</h2>
         </div>
-        <span className={s.badge}>Zero External API Calls</span>
+        <span className={s.badge}>Illustrative Simulation · Zero External API Calls</span>
       </div>
 
       <div className={s.filterBar}>

@@ -69,12 +69,14 @@ export default async function BlogIndexPage() {
             <div className="doclabel">
               § 01 — TECHNICAL INSIGHTS &amp; RESEARCH <span className="rev">rev: 2026.2</span>
             </div>
-            <h1 className="relative inline-block">
+            <h1>
               AI Engineering Blog India
-              <HandNote className="absolute -right-12 -top-6 text-lg hidden md:block" tone="amber">
+            </h1>
+            <div style={{ margin: '6px 0 12px' }}>
+              <HandNote tone="amber">
                 benchmarks ✍
               </HandNote>
-            </h1>
+            </div>
             <p className="intro-copy">
               Verified research notes, implementation workflows, architectural diagrams, and Indian AI engineering benchmarks published directly by DBERT Labs staff.
             </p>

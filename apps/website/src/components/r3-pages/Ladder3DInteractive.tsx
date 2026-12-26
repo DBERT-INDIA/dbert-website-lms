@@ -24,7 +24,7 @@ export default function Ladder3DInteractive({ steps }: { steps: LadderStageItem[
   return (
     <div className={s.panel}>
       <div className={s.panelHead}>
-        <span className={s.eyebrow}>P039 · Interactive 3D Career Progression</span>
+        <span className={s.eyebrow}>Interactive 3D Career Progression</span>
         <span className={s.badge}>{detail.fee}</span>
       </div>
 

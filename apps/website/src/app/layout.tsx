@@ -13,6 +13,7 @@ import BackToTop from '@/components/ui/BackToTop'
 import WhatsAppWidget from '@/components/ui/WhatsAppWidget'
 import AttendanceHeartbeat from '@/components/analytics/AttendanceHeartbeat'
 import TrafficAttributionTracker from '@/components/analytics/TrafficAttributionTracker'
+import AdSenseHeadGuard from '@/components/ads/AdSenseHeadGuard'
 import { GA_MEASUREMENT_ID } from '@/lib/analytics'
 import { ADSENSE_CLIENT, isValidAdClient } from '@/lib/adsense'
 
@@ -79,24 +80,20 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-color-mode="nightlight" className={fontVariables} suppressHydrationWarning>
+    <html lang="en" data-color-mode="daylight" className={fontVariables} suppressHydrationWarning>
       <head>
         {/* Pre-paint Daylight/Nightlight initializer to prevent FOIT */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var m=localStorage.getItem('dbert_color_mode');document.documentElement.setAttribute('data-color-mode',(m==='nightlight'||m==='daylight')?m:'nightlight');}catch(e){document.documentElement.setAttribute('data-color-mode','nightlight');}})();`,
+            __html: `(function(){try{var m=localStorage.getItem('dbert_color_mode');document.documentElement.setAttribute('data-color-mode',(m==='nightlight'||m==='daylight')?m:'daylight');}catch(e){document.documentElement.setAttribute('data-color-mode','daylight');}})();`,
           }}
         />
         {/* Authoritative Global LLM Corpus Index (per-page Markdown alternates are emitted via page metadata) */}
         <link rel="alternate" type="text/plain" title="DBERT Global LLM Index (llms.txt)" href="/llms.txt" />
 
-        {/* Google AdSense — rendered directly in SSR <head> across dbert.in while AdSenseSlot suppresses ad units on /enroll, /eroll, /verify, and /admin */}
+        {/* Google AdSense ownership meta tag (SSR) without executing adsbygoogle.js on blocked checkout/verify/admin routes */}
         {isValidAdClient(ADSENSE_CLIENT) && (
-          <script
-            async
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
-            crossOrigin="anonymous"
-          />
+          <meta name="google-adsense-account" content={ADSENSE_CLIENT} />
         )}
 
         {/* GA4 Telemetry (G-MN7ME9X518) — load afterInteractive so fast clicks & AI referrals record cleanly */}
@@ -127,7 +124,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   var d = new Date(); d.setTime(d.getTime() + 30 * 864e5);
                   var isDbert = window.location.hostname.indexOf('dbert.in') !== -1;
                   var domain = isDbert ? ';domain=.dbert.in' : '';
-                  document.cookie = 'dbert_ref=' + encodeURIComponent(code) + ';expires=' + d.toUTCString() + ';path=/' + domain + ';SameSite=Lax';
+                  document.cookie = 'dbert_ref=' + encodeURIComponent(code) + ';expires=' + d.toUTCString() + ';path=/' + domain + ';SameSite=Lax' + (window.location.protocol === 'https:' ? ';Secure' : '');
                   if (window.localStorage) {
                     localStorage.setItem('dbert_ref', code);
                     localStorage.setItem('dbert_ref_exp', d.getTime().toString());
@@ -189,6 +186,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <ColorModeProvider>
+          <AdSenseHeadGuard />
           <a href="#main-content" className="skip-link">
             Skip to main content
           </a>

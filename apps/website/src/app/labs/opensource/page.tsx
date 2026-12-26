@@ -228,7 +228,7 @@ export default function LabsOpensourcePage() {
                 View Engineering Leadership Registry &rarr;
               </Link>
               <Link href="/verify/directory" className="btn btn-secondary">
-                Explore Verified Contributors (465+) &rarr;
+                Explore Verified Contributors &rarr;
               </Link>
             </div>
           </div>

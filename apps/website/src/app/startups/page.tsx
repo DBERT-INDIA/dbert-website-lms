@@ -3,7 +3,6 @@ import CohortBanner from '@/components/ui/CohortBanner';
 import StepTimeline from '@/components/ui/StepTimeline';
 import FAQAccordion from '@/components/ui/FAQAccordion';
 import HandNote from '@/components/ui/HandNote';
-import HandDrawnArrow from '@/components/ui/HandDrawnArrow';
 import FastCalculator from '@/components/ui/FastCalculator';
 import StudioInPractice from '@/components/ui/StudioInPractice';
 import AudienceDoors, { type Door } from '@/components/ui/AudienceDoors';
@@ -395,16 +394,10 @@ export default function StartupsLandingPage() {
                   href="/startups/register"
                   eventName="cta_click"
                   eventParams={{ location: 'startups_bottom_cta', target: 'apply_incubation' }}
-                  className="btn btn-primary relative z-10"
+                  className="btn btn-primary"
                 >
                   Apply for Incubation &rarr;
                 </TrackedLink>
-                <div className="absolute -right-12 -top-10 z-20 pointer-events-none transform rotate-12 hidden md:block">
-                  <HandDrawnArrow color="var(--signal)" width={55} height={55} className="transform rotate-90" />
-                </div>
-                <HandNote className="absolute -bottom-8 -right-4 whitespace-nowrap text-sm hidden md:block" tone="blue">
-                  Submit today!
-                </HandNote>
               </div>
               <Link href="/about/team" className="btn btn-ghost">Meet Technical Leadership</Link>
             </div>

@@ -15,25 +15,8 @@
     "articleUrl": "https://dbert.in/blog/architecting-gayatri-exam-portal-production-ai-agent-develop",
     "githubUrl": "https://github.com/sakthi220107-cmyk/Gayatri-Exam-Portal",
     "demoUrl": null,
-    "previewUrl": "/certificates/previews/CERT-DBERT-2026-DA-173.png"
-  },
-  {
-    "certId": "CERT-DBERT-2026-DA-019",
-    "name": "Radha Bhamodkar",
-    "domain": "Data Analyst",
-    "college": "Ssgmce",
-    "score": 87,
-    "grade": "Grade: A+ (Outstanding Performance)",
-    "project": "Alkame — Quantitative Market Intelligence & Conformal Prediction Platform",
-    "isVerified": true,
-    "verificationUrl": "https://dbert.in/verify?certid=CERT-DBERT-2026-DA-019",
-    "linkedinUrl": "https://www.linkedin.com/in/radha-bhamodkar-956776336",
-    "articleTitle": "Alkeme",
-    "articleSlug": "alkeme",
-    "articleUrl": "https://dbert.in/blog/alkeme",
-    "githubUrl": "https://github.com/radhabhamodkar/alkame-nifty-50-educational.git",
-    "demoUrl": "https://github.com/radhabhamodkar/alkame-nifty-50-educational.git",
-    "previewUrl": "/certificates/previews/CERT-DBERT-2026-DA-019.png"
+    "previewUrl": "/certificates/previews/CERT-DBERT-2026-DA-173.png",
+    "githubLinkLabel": "Contributor Profile"
   },
   {
     "certId": "CERT-DBERT-2026-FSD-028",
@@ -51,7 +34,8 @@
     "articleUrl": "https://dbert.in/blog/the-future-of-software-engineering-the-rise-of-ai-powered-de",
     "githubUrl": "https://github.com/Pravallikapotnuru18",
     "demoUrl": "https://github.com/Pravallikapotnuru18/AI-Powered-Software-Engineering/blob/main/live-demo-website%20",
-    "previewUrl": "/certificates/previews/CERT-DBERT-2026-FSD-028.png"
+    "previewUrl": "/certificates/previews/CERT-DBERT-2026-FSD-028.png",
+    "githubLinkLabel": "Contributor Profile"
   },
   {
     "certId": "CERT-DBERT-2026-AIML-018",
@@ -69,7 +53,8 @@
     "articleUrl": "https://dbert.in/blog/architecting-29-production-ai-agent-development-with-dbert-v",
     "githubUrl": "https://github.com/priyanshukalondia-svg",
     "demoUrl": null,
-    "previewUrl": "/certificates/previews/CERT-DBERT-2026-AIML-018.png"
+    "previewUrl": "/certificates/previews/CERT-DBERT-2026-AIML-018.png",
+    "githubLinkLabel": "Contributor Profile"
   },
   {
     "certId": "CERT-DBERT-2026-FSD-042",
@@ -87,7 +72,8 @@
     "articleUrl": "https://dbert.in/blog/alkame-nifty-50-ai-powered-market-intelligence",
     "githubUrl": "https://github.com/sjha0940-design/alkame-nifty-50-educational",
     "demoUrl": "https://alkame-nifty-50-educational-6udynjpgiy6vbhrsmzcn8i.streamlit.app/",
-    "previewUrl": "/certificates/previews/CERT-DBERT-2026-FSD-042.png"
+    "previewUrl": "/certificates/previews/CERT-DBERT-2026-FSD-042.png",
+    "githubLinkLabel": "Contributor Profile"
   },
   {
     "certId": "CERT-DBERT-2026-AIML-169",
@@ -105,7 +91,8 @@
     "articleUrl": "https://dbert.in/blog/gayatri-ai-enterprise-educational-intelligence-platform",
     "githubUrl": "https://github.com/vinay1105-git/Gayatri-AI-Educational-Platform",
     "demoUrl": "https://gayatri-ai-frontend-production.up.railway.app",
-    "previewUrl": "/certificates/previews/CERT-DBERT-2026-AIML-169.png"
+    "previewUrl": "/certificates/previews/CERT-DBERT-2026-AIML-169.png",
+    "githubLinkLabel": "Contributor Profile"
   },
   {
     "certId": "CERT-DBERT-2026-FSD-343",
@@ -141,7 +128,8 @@
     "articleUrl": "https://dbert.in/blog/architecting-gayatri-ai-production-ai-agent-development-with",
     "githubUrl": "https://github.com/editor-shannu/Gayatri-AI",
     "demoUrl": null,
-    "previewUrl": "/certificates/previews/CERT-DBERT-2026-AIML-002.png"
+    "previewUrl": "/certificates/previews/CERT-DBERT-2026-AIML-002.png",
+    "githubLinkLabel": "Contributor Profile"
   },
   {
     "certId": "CERT-DBERT-2026-DA-184",
@@ -177,7 +165,8 @@
     "articleUrl": "https://dbert.in/blog/architecting-incubacloud-production-full-stack-development-w",
     "githubUrl": "https://github.com/kundankumhar/IncubaCloud.git",
     "demoUrl": "https://incubacloud-web.onrender.com",
-    "previewUrl": "/certificates/previews/CERT-DBERT-2026-FSD-056.png"
+    "previewUrl": "/certificates/previews/CERT-DBERT-2026-FSD-056.png",
+    "githubLinkLabel": "Contributor Profile"
   },
   {
     "certId": "CERT-DBERT-2026-FSD-071",
@@ -195,7 +184,8 @@
     "articleUrl": null,
     "githubUrl": "https://github.com/Chandra99275",
     "demoUrl": null,
-    "previewUrl": "/certificates/previews/CERT-DBERT-2026-FSD-071.png"
+    "previewUrl": "/certificates/previews/CERT-DBERT-2026-FSD-071.png",
+    "githubLinkLabel": "Contributor Profile"
   },
   {
     "certId": "CERT-DBERT-2026-FSD-156",
@@ -231,7 +221,8 @@
     "articleUrl": null,
     "githubUrl": "https://github.com/sipun1220",
     "demoUrl": null,
-    "previewUrl": "/certificates/previews/CERT-DBERT-2026-FSD-007.png"
+    "previewUrl": "/certificates/previews/CERT-DBERT-2026-FSD-007.png",
+    "githubLinkLabel": "Contributor Profile"
   },
   {
     "certId": "CERT-DBERT-2026-PA-021",
@@ -267,7 +258,8 @@
     "articleUrl": null,
     "githubUrl": "https://github.com/moodrajesh10-U",
     "demoUrl": null,
-    "previewUrl": "/certificates/previews/CERT-DBERT-2026-FSD-037.png"
+    "previewUrl": "/certificates/previews/CERT-DBERT-2026-FSD-037.png",
+    "githubLinkLabel": "Contributor Profile"
   },
   {
     "certId": "CERT-DBERT-2026-AIML-038",
@@ -303,7 +295,8 @@
     "articleUrl": null,
     "githubUrl": "https://github.com/nishantmak04",
     "demoUrl": null,
-    "previewUrl": "/certificates/previews/CERT-DBERT-2026-DA-044.png"
+    "previewUrl": "/certificates/previews/CERT-DBERT-2026-DA-044.png",
+    "githubLinkLabel": "Contributor Profile"
   },
   {
     "certId": "CERT-DBERT-2026-FSD-046",
@@ -357,7 +350,8 @@
     "articleUrl": null,
     "githubUrl": "https://github.com/piyushsolanki6569",
     "demoUrl": null,
-    "previewUrl": "/certificates/previews/CERT-DBERT-2026-AIML-064.png"
+    "previewUrl": "/certificates/previews/CERT-DBERT-2026-AIML-064.png",
+    "githubLinkLabel": "Contributor Profile"
   },
   {
     "certId": "CERT-DBERT-2026-UIUX-034",
@@ -429,7 +423,8 @@
     "articleUrl": null,
     "githubUrl": "https://github.com/malavikasanthikrishna06-coder",
     "demoUrl": null,
-    "previewUrl": "/certificates/previews/CERT-DBERT-2026-FSD-025.png"
+    "previewUrl": "/certificates/previews/CERT-DBERT-2026-FSD-025.png",
+    "githubLinkLabel": "Contributor Profile"
   },
   {
     "certId": "CERT-DBERT-2026-DA-041",
@@ -465,7 +460,8 @@
     "articleUrl": null,
     "githubUrl": "https://github.com/piyushsolanki6569",
     "demoUrl": null,
-    "previewUrl": "/certificates/previews/CERT-DBERT-2026-DA-040.png"
+    "previewUrl": "/certificates/previews/CERT-DBERT-2026-DA-040.png",
+    "githubLinkLabel": "Contributor Profile"
   },
   {
     "certId": "CERT-DBERT-2026-DA-048",
@@ -519,7 +515,8 @@
     "articleUrl": null,
     "githubUrl": "https://github.com/NDeekshitha25",
     "demoUrl": null,
-    "previewUrl": "/certificates/previews/CERT-DBERT-2026-AIML-092.png"
+    "previewUrl": "/certificates/previews/CERT-DBERT-2026-AIML-092.png",
+    "githubLinkLabel": "Contributor Profile"
   },
   {
     "certId": "CERT-DBERT-2026-AIML-104",

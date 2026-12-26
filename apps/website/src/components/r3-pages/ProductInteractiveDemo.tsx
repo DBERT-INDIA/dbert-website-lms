@@ -107,7 +107,7 @@ export default function ProductInteractiveDemo({ slug }: { slug: string }) {
   return (
     <section className={s.panel} aria-labelledby={`prod-demo-${slug}`}>
       <div className={s.panelHead}>
-        <span className={s.eyebrow}>{spec.briefId} · Interactive Product Demonstration</span>
+        <span className={s.eyebrow}>Interactive Product Demonstration</span>
         <span className={s.badge}>Synthetic demo data</span>
       </div>
 

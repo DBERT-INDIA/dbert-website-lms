@@ -2,8 +2,11 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import VentureStack3D from '@/components/3d/VentureStack3D';
+import dynamic from 'next/dynamic';
+import { Lazy3DStage } from '@/components/3d/Lazy3DStage';
 import s from './r3Pages.module.css';
+
+const VentureStack3D = dynamic(() => import('@/components/3d/VentureStack3D'), { ssr: false });
 
 const BLADES = [
   { name: 'Alkame Inc.', sector: 'Fintech & Market Intelligence', metrics: '₹1.2Cr Seed | <100ms Latency', stack: 'Redis · Kafka · pgvector · 6,300+ Stocks', slug: 'alkame' },
@@ -39,11 +42,13 @@ export default function VentureStackShowcase() {
       </div>
 
       <div className={s.stage3DWrap}>
-        <VentureStack3D activeIndex={activeIndex} onSelect={setActiveIndex} blades={BLADES} />
+        <Lazy3DStage label="Interactive venture stack preview" minHeight={340}>
+          <VentureStack3D activeIndex={activeIndex} onSelect={setActiveIndex} blades={BLADES} />
+        </Lazy3DStage>
       </div>
 
       <div style={{ marginTop: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
-        <span style={{ fontFamily: 'var(--font-m)', fontSize: '13px', color: '#c3cdca' }}>
+        <span style={{ fontFamily: 'var(--font-m)', fontSize: '13px', color: 'var(--text-secondary)' }}>
           {current.name} — {current.stack}
         </span>
         <Link href={`/startups/portfolio/${current.slug}`} className="btn btn-outline btn-sm">

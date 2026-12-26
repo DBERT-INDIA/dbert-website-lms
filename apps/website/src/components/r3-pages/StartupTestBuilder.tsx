@@ -30,7 +30,7 @@ export default function StartupTestBuilder() {
   return (
     <section className={s.panel} aria-labelledby="startup-test-title">
       <div className={s.panelHead}>
-        <span className={s.eyebrow}>P071 · Founder Worksheet</span>
+        <span className={s.eyebrow}>Founder Worksheet</span>
         <span className={s.badge}>Local-only · Optional</span>
       </div>
 

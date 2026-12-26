@@ -1,26 +1,13 @@
 import { NextResponse } from 'next/server';
-import { cookies } from 'next/headers';
-import jwt from 'jsonwebtoken';
 import db from '@/lib/db';
-import { getJwtSecret } from '@/lib/env';
-
-async function requireAdmin(): Promise<boolean> {
-  const cookieStore = await cookies();
-  const token = cookieStore.get('admin_token')?.value;
-
-  if (!token) return false;
-
-  try {
-    jwt.verify(token, getJwtSecret());
-    return true;
-  } catch {
-    return false;
-  }
-}
+import { verifyAdminSession, isSameOriginMutation } from '@/lib/adminAuth';
 
 export async function PATCH(request: Request) {
-  const isAdmin = await requireAdmin();
-  if (!isAdmin) {
+  if (!isSameOriginMutation(request)) {
+    return NextResponse.json({ error: 'Cross-origin request denied' }, { status: 403 });
+  }
+  const auth = await verifyAdminSession();
+  if (!auth.ok) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 

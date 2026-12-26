@@ -18,9 +18,9 @@ const BUYER_TRACKS: Record<
     title: 'Learner & Job-Seeker Pathways',
     summary: 'External employer listings are free to apply. Structured DBERT training cohorts have transparent flat INR fees with zero salary ISAs.',
     rows: [
-      { name: 'External Employer Jobs & Internships', cost: '₹0 (Free)', notes: 'Apply directly to external employer listings without buying a course.', href: '/internships', cta: 'Browse Free Jobs' },
-      { name: 'Selected-Applicant LMS Security Deposit', cost: '₹499 Deposit', notes: '100% cash-refundable on clean 2-month completion or 1-time credit toward ₹1,999.', href: '/refund', cta: 'Read Deposit Rules' },
-      { name: 'DBERT Applied Fellowship (2 Months)', cost: '₹1,999', notes: 'Live venture PR reviews, Turnitin audit, 3-doc QR dossier (₹1,500 if ₹499 credited).', href: '/enroll/1999', cta: 'Enroll Fellowship' },
+      { name: 'External Employer Jobs & Internships', cost: '₹0 (Free)', notes: 'Apply directly to external employer listings without buying a course.', href: 'https://lms.dbert.in/internships', cta: 'Browse Free Jobs' },
+      { name: 'Selected-Applicant LMS Security Deposit', cost: '₹499 Deposit', notes: '100% cash-refundable on clean 2-month completion or 1-time credit toward the Applied Fellowship.', href: '/refund', cta: 'Read Deposit Rules' },
+      { name: 'DBERT Applied Fellowship (2 Months)', cost: '₹1,999', notes: 'Live venture PR reviews, Turnitin audit, and 3-doc QR dossier (verified ₹499 payers pay only the remaining balance after credit).', href: '/enroll/1999', cta: 'Enroll Fellowship' },
       { name: 'DBERT Accelerate (2 Months)', cost: '₹4,999', notes: 'Applied industrial modules, RAG/API systems, senior PR reviews.', href: '/learners/accelerate', cta: 'Explore Accelerate' },
       { name: 'DBERT Launchpad (2 Months)', cost: '₹7,999', notes: '0-to-1 beginner foundations in Python, Git, SQL, and guided first project.', href: '/learners/launchpad', cta: 'Explore Launchpad' },
     ],
@@ -52,7 +52,7 @@ export default function PricingBuyerSelector() {
   return (
     <section className={s.panel} aria-labelledby="pricing-buyer-title">
       <div className={s.panelHead}>
-        <span className={s.eyebrow}>P065 · Interactive Fee &amp; Scope Matrix</span>
+        <span className={s.eyebrow}>Interactive Fee &amp; Scope Matrix</span>
         <span className={s.badge}>Zero hidden charges or ISAs</span>
       </div>
 
@@ -79,12 +79,18 @@ export default function PricingBuyerSelector() {
         {current.rows.map((row) => (
           <article key={row.name} className={s.itemCard}>
             <span className={s.badge}>{row.cost}</span>
-            <h3 style={{ fontSize: '18px', color: '#f0f7eb', margin: 0 }}>{row.name}</h3>
-            <p style={{ fontSize: '13px', color: '#c3cdca', margin: 0, lineHeight: 1.5 }}>{row.notes}</p>
+            <h3 style={{ fontSize: '18px', color: 'var(--r3p-text)', margin: 0 }}>{row.name}</h3>
+            <p style={{ fontSize: '13px', color: 'var(--r3p-muted)', margin: 0, lineHeight: 1.5 }}>{row.notes}</p>
             <div style={{ marginTop: 'auto', paddingTop: '10px' }}>
-              <Link href={row.href} className="btn btn-outline btn-sm">
-                {row.cta} &rarr;
-              </Link>
+              {row.href.startsWith('http') ? (
+                <a href={row.href} className="btn btn-outline btn-sm">
+                  {row.cta} &rarr;
+                </a>
+              ) : (
+                <Link href={row.href} className="btn btn-outline btn-sm">
+                  {row.cta} &rarr;
+                </Link>
+              )}
             </div>
           </article>
         ))}

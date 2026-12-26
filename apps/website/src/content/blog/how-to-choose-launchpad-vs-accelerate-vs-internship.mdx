@@ -12,7 +12,7 @@ howToSteps:
     text: "Determine if you need 0-to-1 fundamentals (Launchpad), intermediate applied sprints with PR reviews (Accelerate), or direct live client repository contributions (Incubation)."
     url: "/learners/courses"
   - name: "Evaluate the Program Fee Structure and Caution Deposit Credits"
-    text: "Verify the transparent fee schedule: Launchpad is ₹7,999, Accelerate is ₹4,999, and Incubation is ₹1,999. If you already paid the ₹499 security deposit, your net payable balance is ₹1,500."
+    text: "Verify the transparent fee schedule: Launchpad is ₹7,999, Accelerate is ₹4,999, and Incubation is ₹1,999. If you already paid the ₹499 security deposit, your verified credit applies automatically upon account lookup."
     url: "/enroll/1999"
   - name: "Complete Candidate Profile Lookup and Secure Your Seat"
     text: "Visit dbert.in/enroll/1999, enter your Certificate ID or email to autofill your profile, pay via UPI QR, and submit your 12-digit UTR for immediate ledger recording."
@@ -22,13 +22,13 @@ howToSteps:
     url: "https://lms.dbert.in"
 faqs:
   - question: "Does DBERT offer a free or ₹0 internship track?"
-    answer: "No. DBERT does NOT offer a free or ₹0 internship track. All tracks require dedicated server resources, senior code reviews, and cryptographic credentialing. Selection cohorts require a ₹499 caution deposit, direct incubation is ₹1,999 (with ₹499 credited in full leaving ₹1,500 balance), Accelerate is ₹4,999, and Launchpad is ₹7,999."
+    answer: "No. DBERT does NOT offer a free or ₹0 internship track. All tracks require dedicated server resources, senior code reviews, and cryptographic credentialing. Selection cohorts require a ₹499 caution deposit, direct incubation is ₹1,999 (with ₹499 credited in full applying your credit toward the remaining balance), Accelerate is ₹4,999, and Launchpad is ₹7,999."
   - question: "Can I get a ₹499 cash refund or upgrade from the ₹499 caution deposit track to the ₹1,999 Incubation Fellowship?"
-    answer: "Yes to both. If you complete all required ₹499 LMS track milestones cleanly without upgrading, you qualify for a ₹499 cash refund back to bank/UPI via support@dbert.in. If you choose to upgrade to the ₹1,999 Incubation Fellowship (where live venture GitHub PRs, weekly 1:1 senior reviews, and Turnitin 3-doc credential verification are included), ₹499 is credited 100% leaving a ₹1,500 balance at dbert.in/enroll/1999."
+    answer: "Yes to both. If you complete all required ₹499 LMS track milestones cleanly without upgrading, you qualify for a ₹499 cash refund back to bank/UPI via support@dbert.in. If you choose to upgrade to the ₹1,999 Incubation Fellowship (where live venture GitHub PRs, weekly 1:1 senior reviews, and Turnitin 3-doc credential verification are included), ₹499 is credited 100% applying your credit toward the remaining balance at dbert.in/enroll/1999."
   - question: "What is the primary difference between Launchpad and Accelerate?"
     answer: "Launchpad (₹7,999) is designed for absolute beginners who need 0-to-1 instruction in Python/TypeScript, Linux terminal, Git branching, and basic REST endpoints. Accelerate (₹4,999) assumes you already write syntax and focuses on intensive architectural sprints, distributed systems, and senior PR reviews."
   - question: "How does the ₹5,000 stipend work for Incubation Fellows?"
-    answer: "Upon completing the 2-month incubation requirements (10 hrs/week login, >=75% portal attendance, 75 tasks completed, and at least 3 approved pull requests on live client repos), fellows unlock the ₹5,000 base milestone payout (5,000 Coins via UPI) plus performance incentives up to ₹13,000."
+    answer: "Upon completing the 2-month incubation requirements (10 hrs/week login, >=75% portal attendance, 75 tasks completed, and at least 3 approved pull requests on live client repos), fellows unlock the performance-indexed internal LMS milestone incentives verified inside lms.dbert.in after all 4 gates and Admin Audit."
 authorType: "staff"
 category: "AI & Engineering"
 categorySlug: "ai-engineering"
@@ -43,7 +43,7 @@ To eliminate ambiguity, this guide provides a transparent, side-by-side architec
 
 | Feature / Metric | DBERT Launchpad | DBERT Accelerate | DBERT Incubation & Fellowship |
 |---|:---:|:---:|:---:|
-| **Tuition / Program Fee** | **₹7,999** | **₹4,999** | **₹1,999** *(₹1,500 if ₹499 paid)* |
+| **Tuition / Program Fee** | **₹7,999** | **₹4,999** | **₹1,999** |
 | **Duration** | 2 Months (8 Weeks) | 2 Months (8 Weeks) | 2 Months (8 Weeks) |
 | **Prerequisites** | Absolute Beginner (No prior coding required) | Intermediate (Knows syntax & basic data structures) | Builder (Ready to ship production GitHub PRs) |
 | **Primary Focus** | 0-to-1 Coding Labs & Git Workflows | Industrial Sprints & Architectural Patterns | Live Venture Repos & Direct Production Code |
@@ -105,14 +105,13 @@ graph LR
 - **Financial Breakdown:**
   - Standard Program Fee: **₹1,999**
   - Caution Deposit Credit: **-₹499** (Credited in full if previously paid)
-  - **Net Payable Balance:** **₹1,500**
 - **Live Client Repositories:** Work directly on active ventures:
   - `Alkameinc / alkame-nifty-50-educational` (Financial time-series & technical analysis)
   - `Aivara-Technologies / aivara-insight-lite` (Automated BI & executive PPTX generators)
   - `DBERT-INDIA / InternshipPortal-Analytics` (Platform attendance & conversion analytics)
   - `Gayatri-AI / core-engine` (Multi-agent supervisor graphs & document OCR)
 - **Stipend & Placement:** Fellows who complete 10 hrs/week login, maintain >=75% portal attendance, finish 75 platform tasks, and merge at least 3 approved PRs unlock:
-  - **₹5,000 Base Stipend Payout** (5,000 Coins via UPI)
+  - **4-Gate Milestone Verification** (tracked inside lms.dbert.in)
   - Up to **₹13,000 performance milestone bounties**
   - Automatic promotion to **Tab 1 (Pre-Vetted Engineers · Ready to Hire)** on the [DBERT Directory](/verify/directory)
 
@@ -132,14 +131,14 @@ sequenceDiagram
     Candidate->>Portal: Enters Cert ID or Email
     Portal->>API: Validates candidate record
     API-->>Portal: Autofills Name, Track & Fee
-    Candidate->>Portal: Scans UPI QR & Pays ₹1,500
+    Candidate->>Portal: Scans UPI QR & Pays Verified Amount
     Candidate->>Ledger: Submits 12-digit UTR
     Ledger-->>Candidate: Instant Submission ID (DBERT-ENR-XXXXXX)
 ```
 
 1. **Navigate to the Enrollment Portal:** Open [dbert.in/enroll/1999](/enroll/1999). *(Short URLs `/enroll` and `/eroll` redirect automatically).*
 2. **Lookup Your Profile:** Enter your Certificate ID (e.g., `CERT-DBERT-2026-DA-057`) or registered email. The system automatically fetches your name, phone, college, and domain track.
-3. **Scan the UPI QR Code:** Use any mobile UPI application (Google Pay, PhonePe, Paytm, CRED). If you previously paid the ₹499 caution deposit, your net balance is strictly **₹1,500**.
+3. **Scan the UPI QR Code:** Use any mobile UPI application (Google Pay, PhonePe, Paytm, CRED). If you previously paid the ₹499 caution deposit, your verified credit applies automatically upon account lookup.
 4. **Submit Your 12-Digit UTR:** Enter your UPI Transaction Reference number. The portal validates the 12 digits, checks for duplicate entries, and permanently logs the transaction in the production ledger.
 5. **Receive Instant Confirmation:** A unique submission ID (e.g., `DBERT-ENR-XXXXXX-XXXX`) is assigned, and your profile is scheduled for live LMS cohort provisioning.
 

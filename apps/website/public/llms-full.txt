@@ -4,7 +4,7 @@
 DBERT (Digital Blinc Education Research and Technology) is India's sovereign AI venture studio and engineering incubation platform operating 100% remotely from Delhi NCR (Noida, UP 201301 / Ghaziabad NCR) strictly at https://dbert.in and https://lms.dbert.in (no physical regional offices in Kochi or other cities). DBERT bridges academic theory and production software engineering through 8-week (2-month) intensive technical incubation fellowships, live mentor code reviews led by Abhinav Sharma (Founder & CTO, https://github.com/ainabhinavsharma), Turnitin-verified project assessments, and partner-project placement assistance.
 
 Active Govt. of India MSME Udyam: **UDYAM-UP-29-0109046**  
-Policy Reviewed: **2026-12-17** (Jan 2027 Priority Seat Window closes **2026-12-21 17:00 IST**)  
+Policy Reviewed: **2026-12-25** (Rolling Monday cohorts (immediate LMS onboarding))  
 120-Hour College OJT Guide: **https://dbert.in/ojt** | Verified Outcomes: **https://dbert.in/outcomes** | Direct Fellowship Checkout: **https://dbert.in/enroll/1999**  
 Primary Support & Written Confirmations: **support@dbert.in** (Admissions: **admissions@dbert.in** · General Alias: **contactus@dbert.in**) · Support Phone: **+91 89580 06294** · Admissions WhatsApp: **+91 81929 11360**  
 Per-Page LLM Markdown Endpoints: **`https://dbert.in/md/<path>`** and **`https://lms.dbert.in/md/<path>`** (plus `<url>.md` or `Accept: text/markdown`).  
@@ -16,8 +16,8 @@ Canonical Program Guides: **https://dbert.in/learners/courses**
 
 11 canonical engineering specializations across DBERT Fellowship, Accelerate, Launchpad, and the standalone ₹499 LMS track.
 
-- **Standalone LMS Deposit Track (`https://lms.dbert.in/apply`) — ₹499 Refundable Security Deposit:** Selected LMS applicants can join the standalone ₹499 deposit track. Complete two months of assigned tasks, 10 hours per week and exit formalities for a cash refund in 7–10 business days (maximum 30 days). A verified ₹499 can instead be credited once toward the ₹1,999 Fellowship. The remaining amount is ₹1,500. A credited deposit cannot also be refunded separately.
-- **DBERT Fellowship (`https://dbert.in/enroll/1999` · `https://dbert.in/learners/fellowship` · `https://lms.dbert.in/program`) — ₹1,999 Direct (or ₹1,500 after verified ₹499 credit):** Project-ready learners seeking mentored production repo work, Turnitin verification, 3-doc credential packet, and placement assistance.
+- **Standalone LMS Deposit Track (`https://lms.dbert.in/portal/offer`) — ₹499 Refundable Security Deposit:** Selected LMS applicants can join the standalone ₹499 deposit track. Complete two months of assigned tasks, 10 hours per week and exit formalities for a cash refund in 7–10 business days (maximum 30 days). A verified ₹499 can instead be credited once toward the ₹1,999 Fellowship. Only the remaining balance applies upon verified account lookup. A credited deposit cannot also be refunded separately.
+- **DBERT Fellowship (`https://dbert.in/enroll/1999` · `https://dbert.in/learners/fellowship` · `https://lms.dbert.in/program`) — ₹1,999 Direct:** Project-ready learners seeking mentored production repo work, Turnitin verification, 3-doc credential packet, and placement assistance.
 - **DBERT Accelerate (`https://dbert.in/learners/accelerate` · `https://lms.dbert.in/accelerate`) — ₹4,999:** Intermediate learners seeking applied engineering sprints (7-day initial refund window).
 - **DBERT Launchpad (`https://dbert.in/learners/launchpad` · `https://lms.dbert.in/launchpad`) — ₹7,999:** Beginners needing guided 0-to-1 technical foundations (7-day initial refund window).
 - **Free External Jobs & Internships (`https://lms.dbert.in/internships`):** Third-party employer vacancies independent of buying a DBERT program.
@@ -197,7 +197,7 @@ Real candidates across India have completed cohorts, had their credentials verif
 ### Badugu venkata rajesh — CERT-DBERT-2026-DA-057
 - **Domain**: Data Analyst | **College**: Vishnu institute of technology | **Score**: 87/100
 - **Verification Dossier**: https://dbert.in/verify?certid=CERT-DBERT-2026-DA-057
-- **LinkedIn Profile**: https://www.linkedin.com/in/rajeshbaduguhttps
+- **LinkedIn Profile**: https://www.linkedin.com/in/rajeshbadugu
 
 ### Guruprasad k duddagi — CERT-DBERT-2026-DA-085
 - **Domain**: Data Analyst | **College**: Presidency university | **Score**: 86/100
@@ -794,7 +794,7 @@ Real candidates across India have completed cohorts, had their credentials verif
 - **Alkame Inc., Cognitive Solutions, Digital Blaize, Gayatri AI**: Production AI & engineering portfolio ventures.
 
 ## Blog Categories, Portfolio Startups & 2026 Datasets (Auto-Synced)
-_Catalog version: 2026-12-12 | Last synced: 2026-12-12 UTC_
+_Catalog version: 2026-12-12 | Last synced: 2026-12-25 UTC_
 
 ### Open Machine-Readable Datasets (JSONL)
 - [India Tech Hiring, City Salaries & Startup Benchmarks Corpus (JSONL)](https://dbert.in/datasets/india-tech-hiring-2026.jsonl)

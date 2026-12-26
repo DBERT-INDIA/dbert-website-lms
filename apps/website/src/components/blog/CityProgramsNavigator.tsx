@@ -43,7 +43,7 @@ const TIERS: TierMeta[] = [
     label: 'Technical Incubation',
     badge: '₹1,999 · Production PRs',
     tagline: 'Live Venture Repositories & Cryptographic Credentials',
-    fee: '₹1,999 (or ₹1,500 after ₹499 credit)',
+    fee: '₹1,999',
     accentColor: '#34D399',
   },
   {
@@ -261,7 +261,7 @@ export default function CityProgramsNavigator({
       {/* Pathway Callout Footer */}
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', marginTop: '1rem', paddingTop: '0.75rem', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
         <div style={{ color: 'var(--text-muted)', fontSize: '0.78rem' }}>
-          Already paid ₹499 caution deposit? Net remaining balance is strictly <strong style={{ color: 'var(--text-primary)' }}>₹1,500</strong> for technical incubation.
+          Already paid a verified ₹499 caution deposit? Look up your account on <strong style={{ color: 'var(--text-primary)' }}>/enroll/1999</strong> to apply your credit automatically.
         </div>
         <div style={{ display: 'flex', gap: '0.75rem' }}>
           <Link
@@ -273,7 +273,7 @@ export default function CityProgramsNavigator({
               textDecoration: 'none',
             }}
           >
-            Complete ₹1,500 Balance &rarr;
+            Enroll in Applied Fellowship &rarr;
           </Link>
           <span style={{ color: 'var(--text-faint)' }}>|</span>
           <Link

@@ -11,10 +11,23 @@ export default function robots(): MetadataRoute.Robots {
     '/enroll/299',
     '/enroll/balance',
     '/eroll',
+    '/payment-return',
     '/verify/unlock',
     '/enroll/1999?*',
     '/enroll?*',
     '/verify?*',
+  ];
+
+  const adsenseBlockedDisallow = [
+    '/admin',
+    '/login',
+    '/api',
+    '/enroll',
+    '/eroll',
+    '/verify',
+    '/portal',
+    '/stipend',
+    '/payment-return',
   ];
 
   const botAgents = [
@@ -39,7 +52,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: botAgents.map((userAgent) => ({
       userAgent,
       allow: '/',
-      disallow: sensitiveDisallow,
+      disallow: userAgent === 'Mediapartners-Google' ? adsenseBlockedDisallow : sensitiveDisallow,
     })),
     sitemap: [
       `${baseUrl}/sitemap.xml`,

@@ -4,19 +4,20 @@ import { usePathname } from 'next/navigation';
 import Script from 'next/script';
 import { ADSENSE_CLIENT, isValidAdClient } from '@/lib/adsense';
 
-const ADSENSE_BLOCKED_PREFIXES = [
-  '/enroll',
-  '/eroll',
-  '/verify',
-  '/portal',
-  '/stipend',
-  '/admin',
-  '/api',
-];
+// Strict allowlist per source_of_truth.json (blog & informational guides only).
+const ADSENSE_ALLOWED_PREFIXES = ['/blog'];
+const ADSENSE_ALLOWED_EXACT = new Set([
+  '/dbert-online',
+  '/facts',
+  '/faq',
+  '/qa',
+]);
 
 export function isAdSenseAllowedPath(pathname: string | null | undefined): boolean {
-  const path = (pathname || '/').toLowerCase();
-  return !ADSENSE_BLOCKED_PREFIXES.some((prefix) => path.startsWith(prefix));
+  const raw = (pathname || '/').toLowerCase();
+  const path = raw.length > 1 ? raw.replace(/\/+$/, '') : raw;
+  if (ADSENSE_ALLOWED_EXACT.has(path)) return true;
+  return ADSENSE_ALLOWED_PREFIXES.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
 }
 
 export default function AdSenseHeadGuard() {

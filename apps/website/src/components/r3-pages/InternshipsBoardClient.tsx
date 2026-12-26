@@ -29,10 +29,12 @@ export default function InternshipsBoardClient({ items, fetchError = false }: In
       const hay = `${item.title} ${item.company_name} ${item.description} ${item.domain}`.toLowerCase();
       if (q && !hay.includes(q)) return false;
       if (locationFilter && item.location !== locationFilter) return false;
-      if (modeFilter === 'remote' && !item.location.toLowerCase().includes('remote') && !item.location.toLowerCase().includes('wfh')) {
+      const modeText = `${item.work_mode || ''} ${item.location || ''}`.toLowerCase();
+      const isRemote = modeText.includes('remote') || modeText.includes('wfh') || modeText.includes('work from home');
+      if (modeFilter === 'remote' && !isRemote) {
         return false;
       }
-      if (modeFilter === 'onsite' && (item.location.toLowerCase().includes('remote') || item.location.toLowerCase().includes('wfh'))) {
+      if (modeFilter === 'onsite' && isRemote) {
         return false;
       }
       return true;
@@ -48,7 +50,7 @@ export default function InternshipsBoardClient({ items, fetchError = false }: In
   return (
     <section className={s.panel} aria-labelledby="internships-board-title">
       <div className={s.panelHead}>
-        <span className={s.eyebrow}>P033 · Free External Employer Listings</span>
+        <span className={s.eyebrow}>Free External Employer Listings</span>
         <span className={s.badge}>Free to apply · No phone gate</span>
       </div>
 
@@ -104,7 +106,7 @@ export default function InternshipsBoardClient({ items, fetchError = false }: In
             href="https://lms.dbert.in/internships"
             target="_blank"
             rel="noopener noreferrer"
-            style={{ color: '#ff8a6c', textDecoration: 'underline' }}
+            style={{ color: 'var(--r3p-accent)', textDecoration: 'underline' }}
           >
             open the DBERT Jobs board ↗
           </a>
@@ -116,7 +118,7 @@ export default function InternshipsBoardClient({ items, fetchError = false }: In
           <button
             type="button"
             onClick={clearFilters}
-            style={{ color: '#ff8a6c', textDecoration: 'underline', background: 'none', border: 0 }}
+            style={{ color: 'var(--r3p-accent)', textDecoration: 'underline', background: 'none', border: 0 }}
           >
             see all current openings
           </button>
@@ -128,17 +130,17 @@ export default function InternshipsBoardClient({ items, fetchError = false }: In
             <article key={opp.id} className={s.itemCard}>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
                 <span className={s.badge}>{opp.company_name}</span>
-                <span style={{ fontSize: '11px', fontFamily: 'var(--font-m)', color: '#9fb3af' }}>
+                <span style={{ fontSize: '11px', fontFamily: 'var(--font-m)', color: 'var(--r3p-faint)' }}>
                   {opp.location}
                 </span>
               </div>
-              <h3 style={{ fontSize: '17px', color: '#f0f7eb', margin: 0 }}>{opp.title}</h3>
-              <p style={{ fontSize: '13px', color: '#c3cdca', margin: 0, lineHeight: 1.5 }}>{opp.description}</p>
+              <h3 style={{ fontSize: '17px', color: 'var(--r3p-text)', margin: 0 }}>{opp.title}</h3>
+              <p style={{ fontSize: '13px', color: 'var(--r3p-muted)', margin: 0, lineHeight: 1.5 }}>{opp.description}</p>
               <div
                 style={{
                   marginTop: 'auto',
                   paddingTop: '12px',
-                  borderTop: '1px solid #2b383b',
+                  borderTop: '1px solid var(--r3p-divider)',
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center',
@@ -147,9 +149,9 @@ export default function InternshipsBoardClient({ items, fetchError = false }: In
                   fontFamily: 'var(--font-m)',
                 }}
               >
-                <span style={{ color: '#bccec9' }}>{opp.stipend_display || 'External listing'}</span>
+                <span style={{ color: 'var(--r3p-muted)' }}>{opp.stipend_display || 'External listing'}</span>
                 <a
-                  href={opp.url}
+                  href={/^https?:\/\//i.test(opp.url || '') ? opp.url : 'https://lms.dbert.in/internships'}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-primary btn-sm"
@@ -166,7 +168,7 @@ export default function InternshipsBoardClient({ items, fetchError = false }: In
         style={{
           marginTop: '24px',
           paddingTop: '16px',
-          borderTop: '1px solid #2b383b',
+          borderTop: '1px solid var(--r3p-divider)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -174,7 +176,7 @@ export default function InternshipsBoardClient({ items, fetchError = false }: In
           gap: '12px',
         }}
       >
-        <span style={{ fontSize: '13px', color: '#bccec9' }}>
+        <span style={{ fontSize: '13px', color: 'var(--r3p-muted)' }}>
           Looking for supervised engineering practice instead? <strong>Training is optional.</strong>
         </span>
         <Link href="/learners" className="btn btn-outline btn-sm">

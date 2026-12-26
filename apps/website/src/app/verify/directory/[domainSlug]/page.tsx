@@ -68,7 +68,7 @@ export default async function DomainDirectoryPage({ params }: DomainPageProps) {
   }
 
   const allVerifiedCandidates = (directoryData as CandidateDirectoryItem[])
-    .filter((c) => !c.isProvisional && (c.status?.toUpperCase() === 'VERIFIED' || c.verified === true))
+    .filter((c) => !c.isProvisional && (c.status?.toUpperCase() === 'VERIFIED' || c.verified === true) && !String(c.certId || '').toUpperCase().startsWith('DBERT-C'))
     .sort((a, b) => (b.score || 0) - (a.score || 0) || a.holderName.localeCompare(b.holderName) || a.certId.localeCompare(b.certId));
   const domainCandidates = allVerifiedCandidates.filter(
     (c) => normalizeDomainToSlug(c.domain) === domain.slug

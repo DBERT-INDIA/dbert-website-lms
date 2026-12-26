@@ -16,9 +16,12 @@ import {
   Shield,
   TrendingUp
 } from 'lucide-react';
+import dynamic from 'next/dynamic';
 import ProgramDetailTemplate from '@/components/layout/ProgramDetailTemplate';
-import LaunchpadBlueprint3D from '@/components/3d/LaunchpadBlueprint3D';
+import { Lazy3DStage } from '@/components/3d/Lazy3DStage';
 import { LAUNCHPAD_DOMAINS, LaunchpadDomain } from '@/data/launchpadDomains';
+
+const LaunchpadBlueprint3D = dynamic(() => import('@/components/3d/LaunchpadBlueprint3D'), { ssr: false });
 import { GEO_CITIES } from '@/data/geo_domains.config';
 import s from './LaunchpadDomainView.module.css';
 
@@ -107,8 +110,10 @@ function DomainSelectorContent({ initialDomain }: { initialDomain?: string }) {
           </Link>
         ))}
       </div>
-      <div className="mt-4" style={{ borderRadius: '12px', border: '1px solid #3a4547', background: 'radial-gradient(ellipse at 50% 45%, #162831, #070b0e)', padding: '12px' }}>
-        <LaunchpadBlueprint3D domain={currentDomain} />
+      <div className="mt-4" style={{ borderRadius: '12px', border: '1px solid var(--border-strong)', background: 'var(--surface-raised)', padding: '12px' }}>
+        <Lazy3DStage label="Interactive blueprint preview" minHeight={300}>
+          <LaunchpadBlueprint3D domain={currentDomain} />
+        </Lazy3DStage>
       </div>
     </div>
   );

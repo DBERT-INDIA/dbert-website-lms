@@ -67,8 +67,8 @@ export async function POST(request: NextRequest) {
     if (!domain || typeof domain !== 'string' || !domain.trim()) {
       return NextResponse.json({ success: false, error: 'Domain Track selection is required.' }, { status: 400 });
     }
-    if (!utrNumber || typeof utrNumber !== 'string' || utrNumber.trim().length < 6) {
-      return NextResponse.json({ success: false, error: 'A valid 12-digit UPI UTR / Transaction Reference number is required.' }, { status: 400 });
+    if (!utrNumber || typeof utrNumber !== 'string' || !/^\d{12}$/.test(utrNumber.trim())) {
+      return NextResponse.json({ success: false, error: 'A valid 12-digit numeric UPI UTR / Transaction Reference number is required.' }, { status: 400 });
     }
 
     const cleanUtr = utrNumber.trim().toUpperCase();
@@ -86,7 +86,7 @@ export async function POST(request: NextRequest) {
           {
             success: false,
             error:
-              'A verified ₹499 LMS deposit payment is required to unlock the ₹1,500 upgrade rate. Please proceed with direct ₹1,999 Fellowship enrollment.',
+              'A verified ₹499 LMS deposit payment is required for upgrade pricing. Please proceed with direct ₹1,999 Applied Fellowship enrollment.',
           },
           { status: 403 }
         );
@@ -156,9 +156,11 @@ export async function POST(request: NextRequest) {
     fs.writeFileSync(tempFile, JSON.stringify(existing, null, 2), 'utf-8');
     fs.renameSync(tempFile, targetFile);
 
-    // Also write to log file for easy auditing
+    // Masked audit log (zero raw email/phone/UTR in flat log)
     const logFile = path.join(path.dirname(targetFile), 'balance_enrollments.log');
-    const logLine = `[${timestamp}] SUBMISSION_RECEIVED: ID=${submissionId} CANDIDATE="${fullName}" EMAIL="${email}" PHONE="${phone}" UTR="${cleanUtr}" CERT="${cleanCertId}"\n`;
+    const safeEmailLog = cleanEmail.includes('@') ? `${cleanEmail.split('@')[0].slice(0, 3)}***@${cleanEmail.split('@')[1]}` : 'redacted';
+    const safeUtrTail = cleanUtr.slice(-4);
+    const logLine = `[${timestamp}] SUBMISSION_RECEIVED: ID=${submissionId} MODE=${paymentMode} EMAIL="${safeEmailLog}" UTR="****${safeUtrTail}" CERT="${cleanCertId}"\n`;
     try {
       fs.appendFileSync(logFile, logLine, 'utf-8');
     } catch {
@@ -169,7 +171,8 @@ export async function POST(request: NextRequest) {
     let lmsSynced = false;
     let lmsSyncError: string | null = null;
     try {
-      const syncEndpoint = process.env.INTERNAL_LMS_SYNC_URL || 'https://lms.dbert.in/api/internal/enrollment-sync';
+      // Keep fallback matched to untouched live apps/portal/app.py:11301 until coordinated secret rotation
+      const syncEndpoint = process.env.INTERNAL_LMS_SYNC_URL || `${process.env.LMS_INTERNAL_URL || 'http://127.0.0.1:5001'}/api/internal/enrollment-sync`;
       const syncSecret = process.env.INTERNAL_SYNC_SECRET || 'dbert-secure-sync-token-2026';
       
       const syncRes = await fetch(syncEndpoint, {

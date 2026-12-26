@@ -183,14 +183,12 @@ export async function POST(request: NextRequest) {
       orderBy: { createdAt: 'desc' },
     });
 
-    if (existing && !confirmUpdate) {
+    if (existing) {
       return NextResponse.json(
         {
           status: 'duplicate',
           duplicate: true,
-          referenceCode: existing.referenceCode,
-          createdAt: existing.createdAt,
-          message: `You already applied for ${roleSpec.shortTitle} (Ref: ${existing.referenceCode}). Confirm below if you want to update your existing application with this newer CV.`,
+          message: `An application for ${roleSpec.shortTitle} already exists for this email or phone number within the last 30 days. To submit an updated CV, email support@dbert.in from your registered email address.`,
         },
         { status: 409 }
       );
@@ -269,21 +267,14 @@ export async function POST(request: NextRequest) {
       extractedJson: parsed as unknown as object,
     };
 
-    if (existing && confirmUpdate) {
-      // Preserve crmStage, crmNotes, assignedCluster, and referenceCode
-      const updated = await db.careerJobApplication.update({
-        where: { id: existing.id },
-        data: commonData,
-      });
+    if (existing) {
       return NextResponse.json(
         {
-          success: true,
-          updated: true,
-          referenceCode: updated.referenceCode,
-          aiStatus: updated.aiStatus,
-          message: `Application updated successfully. Reference ID: ${updated.referenceCode}`,
+          status: 'duplicate',
+          duplicate: true,
+          message: 'An application already exists. Please email support@dbert.in to request an update.',
         },
-        { status: 200 }
+        { status: 409 }
       );
     }
 

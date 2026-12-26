@@ -153,8 +153,8 @@ export default function HeroMotionStage({ onRunChange, onCardTilt }: HeroMotionS
     }
 
     function initialise() {
-      cols = small ? 235 : 358;
-      rows = small ? 36 : 55;
+      cols = small ? 120 : 280;
+      rows = small ? 20 : 42;
       const n = cols * rows;
       delta = new Float32Array(n);
       brightness = new Float32Array(n);
@@ -184,7 +184,7 @@ export default function HeroMotionStage({ onRunChange, onCardTilt }: HeroMotionS
       ctx.fillRect(0, 0, width, height);
 
       ctx.fillStyle = '#d8efff';
-      for (let j = 0; j < (small ? 540 : 1560); j++) {
+      for (let j = 0; j < (small ? 220 : 960); j++) {
         const [x, y, z, a, b] = dust[j];
         const xx = (x + t * 0.007 * (z + 0.4)) % 1;
         let yy = (y - 0.5) * 0.54 + 0.47 + 0.164 * sin(6 * xx - 1.25 + 0.46 * t) + 0.035 * cos(xx * 14 + a * 5 + t * 0.62);
@@ -195,12 +195,12 @@ export default function HeroMotionStage({ onRunChange, onCardTilt }: HeroMotionS
       }
 
       ctx.globalAlpha = 1;
-      const strands = small ? 3 : 5;
+      const strands = small ? 2 : 4;
       for (let lane = 0; lane < strands; lane++) {
         const phase = lane * 0.045;
         ctx.fillStyle = lane === 1 ? '#ffc1aa' : '#bbdcee';
-        for (let j = 0; j < 320; j++) {
-          const f = j / 320;
+        for (let j = 0; j < (small ? 140 : 260); j++) {
+          const f = j / (small ? 140 : 260);
           const dx = f * width;
           const dy =
             height *
@@ -473,7 +473,7 @@ export default function HeroMotionStage({ onRunChange, onCardTilt }: HeroMotionS
   const motionTitle = isRunning ? 'Pause animation' : 'Play animation';
 
   return (
-    <div ref={heroRef} className={`${styles.hero} ${hasField ? styles.hasField : styles.noField}`} id="main">
+    <div ref={heroRef} className={`${styles.hero} ${hasField ? styles.hasField : styles.noField}`} id="hero-stage">
       <div className={styles.backup} aria-hidden="true">
         <BrandDMarkBackup />
       </div>

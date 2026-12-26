@@ -17,7 +17,7 @@ export const DBERT_TRACK_MATRIX: TrackMatrixRow[] = [
     feature: 'Upfront Fee',
     externalFree: '₹0 (External third-party employers)',
     lmsDeposit499: '₹499 Conditional Refundable Security Deposit (§01)',
-    fellowship1999: '₹1,999 All-Inclusive (or ₹1,500 after verified ₹499)',
+    fellowship1999: '₹1,999 All-Inclusive',
   },
   {
     feature: 'Primary Focus',
@@ -65,7 +65,7 @@ export const DBERT_FAQ_ITEMS: DbertFaqItem[] = [
     category: 'refunds',
     question: 'How and when is the ₹499 security deposit refunded?',
     answer:
-      'For the ₹499 Guided LMS Cohort, the deposit is refunded back to your UPI within 7–10 business days (maximum 30 days) once you complete the 2-month tenure (minimum 10 hours/week), assigned LMS milestone tasks, and exit formalities. Note: if a verified ₹499 deposit is credited once toward a ₹1,999 Fellowship upgrade (leaving ₹1,500 balance), it cannot also be refunded separately.',
+      'For the ₹499 Guided LMS Cohort, the deposit is refunded back to your UPI / bank account within 7–10 business days (maximum 30 days) once you complete the 2-month tenure (minimum 10 hours/week), assigned LMS milestone tasks, and exit formalities. Note: if a verified ₹499 deposit is credited once toward a ₹1,999 Fellowship upgrade (paying only the remaining balance), it cannot also be refunded separately.',
   },
   {
     id: 'upi-bank-blocks',

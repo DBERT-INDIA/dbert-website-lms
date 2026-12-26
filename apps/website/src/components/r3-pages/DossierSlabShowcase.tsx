@@ -2,8 +2,12 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import DossierSlab3D, { VERIFIED_SAMPLES } from '@/components/3d/DossierSlab3D';
+import dynamic from 'next/dynamic';
+import { VERIFIED_SAMPLES } from '@/components/3d/DossierSlab3D';
+import { Lazy3DStage } from '@/components/3d/Lazy3DStage';
 import s from './r3Pages.module.css';
+
+const DossierSlab3D = dynamic(() => import('@/components/3d/DossierSlab3D'), { ssr: false });
 
 export default function DossierSlabShowcase({
   onSelectCertId,
@@ -16,7 +20,7 @@ export default function DossierSlabShowcase({
   return (
     <div className={s.panel} style={{ marginBottom: '28px' }}>
       <div className={s.panelHead}>
-        <span className={s.eyebrow}>P089 · Cryptographic 3D Credential Plaque</span>
+        <span className={s.eyebrow}>Verified 3D Credential Plaque</span>
         <span className={s.badge}>SHA-256 Registry Preview</span>
       </div>
 
@@ -35,12 +39,14 @@ export default function DossierSlabShowcase({
       </div>
 
       <div className={s.stage3DWrap}>
-        <DossierSlab3D selectedIndex={selectedIndex} />
+        <Lazy3DStage label="Verified credential preview" minHeight={340}>
+          <DossierSlab3D selectedIndex={selectedIndex} />
+        </Lazy3DStage>
       </div>
 
       <div style={{ marginTop: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
-        <span style={{ fontFamily: 'var(--font-m)', fontSize: '13px', color: '#c3cdca' }}>
-          {active.certId} · {active.domain} · {active.prs} merged PRs
+        <span style={{ fontFamily: 'var(--font-m)', fontSize: '13px', color: 'var(--text-secondary)' }}>
+          {active.certId} · {active.domain} · {active.prs} merged PRs (Pre-Dec 2026 Legacy Cohort scores shown)
         </span>
         <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
           {onSelectCertId && (

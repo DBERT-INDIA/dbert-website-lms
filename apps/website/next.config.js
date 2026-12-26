@@ -120,8 +120,38 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/learners/jobs/gurgaon',
+        destination: '/learners/jobs/gurugram',
+        permanent: true,
+      },
+      {
         source: '/learners/jobs/:role/gurgaon',
         destination: '/learners/jobs/:role/gurugram',
+        permanent: true,
+      },
+      {
+        source: '/learners/accelerate/:slug/gurgaon',
+        destination: '/learners/accelerate/:slug/gurugram',
+        permanent: true,
+      },
+      {
+        source: '/learners/launchpad/:slug/gurgaon',
+        destination: '/learners/launchpad/:slug/gurugram',
+        permanent: true,
+      },
+      {
+        source: '/remote-internships/:domain/gurgaon',
+        destination: '/remote-internships/:domain/gurugram',
+        permanent: true,
+      },
+      {
+        source: '/remote-jobs/:domain/gurgaon',
+        destination: '/remote-jobs/:domain/gurugram',
+        permanent: true,
+      },
+      {
+        source: '/partners/educational/gurgaon',
+        destination: '/partners/educational/gurugram',
         permanent: true,
       },
       {
@@ -153,7 +183,12 @@ const nextConfig = {
           statusCode: 301,
         },
         {
-          source: `/learners/fellowship/${slug}/:city(remote|bengaluru|delhi-ncr|mumbai|pune|hyderabad|chennai|kolkata|ahmedabad|jaipur|lucknow|chandigarh|indore|coimbatore|kochi|bhubaneswar|noida|gurgaon)`,
+          source: `/learners/fellowship/${slug}/gurgaon`,
+          destination: `/learners/courses/${slug}/gurugram`,
+          statusCode: 301,
+        },
+        {
+          source: `/learners/fellowship/${slug}/:city(remote|bengaluru|delhi-ncr|mumbai|pune|hyderabad|chennai|kolkata|ahmedabad|jaipur|lucknow|chandigarh|indore|coimbatore|kochi|bhubaneswar|noida|gurugram)`,
           destination: `/learners/courses/${slug}/:city`,
           statusCode: 301,
         },

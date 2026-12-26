@@ -61,6 +61,9 @@ export async function POST(request: Request) {
     if (!challengeStmt || typeof challengeStmt !== 'string' || challengeStmt.trim().length < 10) {
       return NextResponse.json({ error: 'Please describe the engineering challenge or collaboration opportunity.' }, { status: 400 });
     }
+    if (consent !== true) {
+      return NextResponse.json({ error: 'Please confirm consent so our team can review your inquiry.' }, { status: 400 });
+    }
 
     const cleanServices = Array.isArray(servicesNeeded) ? servicesNeeded.filter(s => typeof s === 'string').slice(0, 20) : [];
 
@@ -78,7 +81,7 @@ export async function POST(request: Request) {
         servicesNeeded: cleanServices,
         description: description.trim().slice(0, 5000),
         challengeStmt: challengeStmt.trim().slice(0, 5000),
-        consent: Boolean(consent)
+        consent: true
       }
     });
 

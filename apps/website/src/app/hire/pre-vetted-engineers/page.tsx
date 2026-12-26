@@ -115,12 +115,14 @@ export default function HirePreVettedEngineersPage() {
             <div className="doclabel">
               § B2B HIRING — TALENT PLATFORM <span className="rev">rev: 2026.1</span>
             </div>
-            <h1 className="relative inline-block">
+            <h1>
               Hire Pre-Vetted AI &amp; Software Engineers in 48 Hours
-              <HandNote className="absolute -right-8 -top-6 text-lg hidden md:block" tone="blue">
+            </h1>
+            <div style={{ margin: '6px 0 12px' }}>
+              <HandNote tone="blue">
                 top 1% cohort fellows ✎
               </HandNote>
-            </h1>
+            </div>
             <p className="intro-copy">
               Vetted through live system builds, code reviews, and production commit histories — not resume keywords. Onboard deployment-ready engineering squads without agency recruitment markups.
             </p>

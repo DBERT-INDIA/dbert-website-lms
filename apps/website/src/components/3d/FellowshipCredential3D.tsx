@@ -28,9 +28,9 @@ export const CREDENTIAL_DOCS = [
   {
     id: 'eval',
     eyebrow: 'Document 02 · Staff Audit',
-    badge: '4 DIMENSIONS',
+    badge: '9 DIMENSIONS',
     title: 'Academic Project Evaluation',
-    subtitle: 'Graded across 4 objective production engineering dimensions',
+    subtitle: 'Graded across 9 objective production engineering dimensions (65–84 scale)',
     rows: [
       { label: 'Code Quality & Linting', value: 'PEP8 / ESLint / Typed', accent: true },
       { label: 'Architecture & Security', value: 'Zero Hardcoded Secrets' },
@@ -51,7 +51,7 @@ export const CREDENTIAL_DOCS = [
       { label: 'Placement Support', value: 'Internal & Hiring Partners' },
     ],
     footerLeft: 'Recruiter Auditable',
-    footerRight: '465+ Certified Fellows',
+    footerRight: '96+ Verified Fellows',
   },
 ];
 

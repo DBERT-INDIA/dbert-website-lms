@@ -152,26 +152,6 @@ export const VERIFIED_INTERN_PRS: VerifiedPullRequest[] = [
       'Approved & merged with schema consistency checks verifying evidence logs match inference outputs.',
   },
   {
-    id: 'alkame-31',
-    repo: 'Alkameinc/alkame-nifty-50-educational',
-    repoUrl: 'https://github.com/Alkameinc/alkame-nifty-50-educational',
-    prNumber: 31,
-    prUrl: 'https://github.com/Alkameinc/alkame-nifty-50-educational/pull/31',
-    title: 'DA-02: fix prediction history and outcome integrity',
-    status: 'merged',
-    mergedAt: '2026-09-16',
-    reviewerHandle: '@ainabhinavsharma',
-    contributorName: 'Radha Bhamodkar',
-    contributorGithub: 'radhabhamodkar',
-    certId: 'CERT-DBERT-2026-DA-019',
-    trackSlugs: ['data-analytics', 'machine-learning', 'python-automation'],
-    engineeringSummary:
-      'Repaired outcome reconciliation and historical metric integrity across 10 analytics pipeline files (+856/-91 lines) preventing backtest target contamination.',
-    mentorReviewNote:
-      'Approved & merged cleanly for high-integrity historical time-series verification.',
-    blogSlug: 'alkeme',
-  },
-  {
     id: 'gayatri-15',
     repo: 'Gayatri-Education/Gayatri-Demo',
     repoUrl: 'https://github.com/Gayatri-Education/Gayatri-Demo',

@@ -13,7 +13,7 @@ interface VerifiedPRShowcaseProps {
 export default function VerifiedPRShowcase({
   trackSlug = 'python-automation',
   limit = 4,
-  heading = 'Auditable Shipped Code: Merged Intern Pull Requests',
+  heading = 'Auditable Shipped Code: Merged & Reviewed Intern Pull Requests',
   subheading = 'Inspect actual public GitHub pull requests submitted by DBERT fellows, reviewed by senior engineers (@ainabhinavsharma), and linked directly to verified credentials and architectural writeups.',
 }: VerifiedPRShowcaseProps) {
   const prs = getPrsForTrack(trackSlug, limit);

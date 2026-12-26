@@ -81,11 +81,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (match) {
     const [, rSlug, cSlug] = match;
     if (GEO_ROLES[rSlug] && GEO_CITIES[cSlug]) {
+      const indexable = isIndexableTierCity(cSlug);
       const title = buildGeoJobTitle(rSlug, cSlug);
       const description = buildGeoJobDescription(rSlug, cSlug);
       return {
         title,
         description,
+        robots: indexable ? undefined : { index: false, follow: true },
         alternates: {
           canonical: `https://dbert.in/learners/jobs/${slug}`,
           types: { 'text/markdown': `https://dbert.in/md/learners/jobs/${slug}` },

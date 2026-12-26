@@ -5,7 +5,6 @@ import FAQAccordion from '@/components/ui/FAQAccordion';
 import { pageMetadata } from '@/lib/seo';
 import { Briefcase, Timer, Users, ShieldCheck, CheckCircle, Code } from 'lucide-react';
 import HandNote from '@/components/ui/HandNote';
-import HandDrawnArrow from '@/components/ui/HandDrawnArrow';
 
 export const metadata = pageMetadata('/startups/services/hiring');
 
@@ -85,12 +84,14 @@ export default function HiringServicePage() {
         <div className="doclabel">
           § 01 — VENTURE HIRING SERVICE <span className="rev">rev: 2026.2</span>
         </div>
-        <h1 className="page-title relative inline-block">
+        <h1 className="page-title">
           Assemble the AI Engineering Team That Ships
-          <HandNote className="absolute -right-12 -top-6 text-lg hidden md:block" tone="blue">
+        </h1>
+        <div style={{ margin: '6px 0 12px' }}>
+          <HandNote tone="blue">
             Zero risk!
           </HandNote>
-        </h1>
+        </div>
         <p className="lede-wide">
           Stop relying on generic recruitment boards and superficial whiteboard algorithmic puzzle tests. Access DBERT&apos;s exclusive directory of 1,500+ pre-vetted AI engineers and execute a zero-risk 15-day technical alignment sprint directly on your codebase before making formal hiring commitments.
         </p>
@@ -236,14 +237,11 @@ export default function HiringServicePage() {
                 <li>Full cryptographic background achievement audit</li>
               </ul>
             </div>
-            <div className="relative mt-4">
-              <Link href="/startups/register" className="btn btn-primary w-full relative z-10">Apply For Incubation &rarr;</Link>
-              <div className="absolute -right-8 -top-8 z-20 pointer-events-none transform -rotate-12">
-                <HandDrawnArrow color="var(--signal)" width={50} height={50} className="transform rotate-45" />
+            <div className="mt-4">
+              <Link href="/startups/register" className="btn btn-primary w-full">Apply For Incubation &rarr;</Link>
+              <div style={{ marginTop: '8px', textAlign: 'right' }}>
+                <HandNote tone="amber">Free for incubated!</HandNote>
               </div>
-              <HandNote className="absolute -bottom-6 right-0 whitespace-nowrap text-xs" tone="amber">
-                Free for incubated!
-              </HandNote>
             </div>
           </div>
 

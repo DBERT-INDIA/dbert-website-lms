@@ -1,12 +1,20 @@
 import { NextResponse } from 'next/server';
 import db from '@/lib/db';
 import { buildContactInquiryTemplate, dispatchWebsiteEmail } from '@/lib/email';
+import { checkRateLimit, extractClientIp } from '@/lib/rateLimit';
 
 function isValidEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 }
 
 export async function POST(request: Request) {
+  const rl = checkRateLimit('contact', extractClientIp(request), 6, 10 * 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: 'Too many messages sent recently. Please try again later.' },
+      { status: 429, headers: { 'Retry-After': String(rl.retryAfterSec) } }
+    );
+  }
   try {
     let body: any;
     try {
@@ -19,7 +27,10 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Request body must be a valid JSON object' }, { status: 400 });
     }
 
-    const { name, email, phone, subject, message, sourcePage } = body;
+    const { name, email, phone, subject, message, sourcePage, website, company_hp } = body;
+    if (website || company_hp) {
+      return NextResponse.json({ success: true, id: 'accepted' }, { status: 201 });
+    }
 
     if (!name || typeof name !== 'string' || name.trim().length < 2 || name.trim().length > 150) {
       return NextResponse.json({ error: 'Please enter a valid name (2-150 characters).' }, { status: 400 });

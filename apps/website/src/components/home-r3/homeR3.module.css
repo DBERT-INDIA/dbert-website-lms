@@ -23,7 +23,6 @@
   line-height: 1.55;
   background-color: #030505;
   color: #f0f7eb;
-  color-scheme: only dark;
   overflow-x: clip;
   position: relative;
 }
@@ -132,8 +131,8 @@
 .r3Root h1,
 .r3Root h2,
 .r3Root h3 {
-  font-family: var(--mono);
-  font-weight: 500;
+  font-family: var(--sans);
+  font-weight: 600;
   color: #f0f7eb;
 }
 
@@ -792,15 +791,15 @@
   color: #ff997e;
 }
 
-.trackDesc,
-.foundingLead,
-.terms {
+.r3Root .trackDesc,
+.r3Root .foundingLead,
+.r3Root .terms {
   max-width: 62ch;
   margin-inline: auto;
   text-wrap: balance;
 }
 
-.foundingLead {
+.r3Root .foundingLead {
   margin: 28px auto;
 }
 
@@ -1561,4 +1560,250 @@
   .feature { padding: 22px; }
   .textlink { font-size: 12px; }
   .switch button { padding: 10px 11px; }
+}
+
+/* ── Daylight Mode Overrides (Default theme — crisp paper & slate, WCAG AA >= 4.5:1) ── */
+:global(html[data-color-mode='daylight']) .r3Root {
+  --ink: #0f172a;
+  --text: #334155;
+  --line: #cbd5e1;
+  --bg: #ffffff;
+  --coral: #c2410c;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --muted: #475569;
+  --fg: #0f172a;
+  background-color: #ffffff;
+  color: #0f172a;
+  color-scheme: light;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root h1,
+:global(html[data-color-mode='daylight']) .r3Root h2,
+:global(html[data-color-mode='daylight']) .r3Root h3,
+:global(html[data-color-mode='daylight']) .r3Root li {
+  color: #0f172a;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .hero {
+  background-color: #0b1929;
+  background-image:
+    radial-gradient(ellipse 62% 65% at 74% 60%, #1d4ed855, transparent 77%),
+    linear-gradient(#0b1622 10%, #0f2438 55%, #193852 96%);
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .hero h1,
+:global(html[data-color-mode='daylight']) .r3Root .hero .under {
+  color: #f8fafc;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .hero h1 i {
+  color: #ff694b;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .hero .intro p {
+  color: #e2e8f0;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .cta,
+:global(html[data-color-mode='daylight']) .r3Root .cta:hover {
+  background: #c2410c;
+  color: #ffffff;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .cta:hover {
+  background: #9a3412;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .textlink,
+:global(html[data-color-mode='daylight']) .r3Root .productMore,
+:global(html[data-color-mode='daylight']) .r3Root .seoAbout a,
+:global(html[data-color-mode='daylight']) .r3Root .migrationTitle {
+  color: #c2410c;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .content,
+:global(html[data-color-mode='daylight']) .r3Root .ecosystemBand {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .overline,
+:global(html[data-color-mode='daylight']) .r3Root .expheader,
+:global(html[data-color-mode='daylight']) .r3Root .dim,
+:global(html[data-color-mode='daylight']) .r3Root .terms,
+:global(html[data-color-mode='daylight']) .r3Root .hiringSub,
+:global(html[data-color-mode='daylight']) .r3Root .productMeta,
+:global(html[data-color-mode='daylight']) .r3Root .about figcaption span,
+:global(html[data-color-mode='daylight']) .r3Root .briefConsent {
+  color: #334155;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .feature {
+  background: linear-gradient(145deg, #f8fafc, #f1f5f9);
+  background-color: #f8fafc;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .slot:nth-child(2) .feature,
+:global(html[data-color-mode='daylight']) .r3Root .slot:nth-child(3) .feature {
+  background: linear-gradient(145deg, #eff6ff, #f8fafc);
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .feature p,
+:global(html[data-color-mode='daylight']) .r3Root .feature h3,
+:global(html[data-color-mode='daylight']) .r3Root .featureFooter {
+  color: #0f172a;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .frame {
+  border-color: #94a3b8;
+  color: #1d4ed8;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .experiment,
+:global(html[data-color-mode='daylight']) .r3Root .sheet,
+:global(html[data-color-mode='daylight']) .r3Root .productCard,
+:global(html[data-color-mode='daylight']) .r3Root .hiringCard,
+:global(html[data-color-mode='daylight']) .r3Root .hiringLink,
+:global(html[data-color-mode='daylight']) .r3Root .migrationBanner,
+:global(html[data-color-mode='daylight']) .r3Root .briefDetails {
+  background: #f8fafc;
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .scantitle,
+:global(html[data-color-mode='daylight']) .r3Root .plate,
+:global(html[data-color-mode='daylight']) .r3Root .hiringTitle,
+:global(html[data-color-mode='daylight']) .r3Root .nums span,
+:global(html[data-color-mode='daylight']) .r3Root .nums strong,
+:global(html[data-color-mode='daylight']) .r3Root .terms a,
+:global(html[data-color-mode='daylight']) .r3Root .about figcaption,
+:global(html[data-color-mode='daylight']) .r3Root .briefDetails summary,
+:global(html[data-color-mode='daylight']) .r3Root .briefField,
+:global(html[data-color-mode='daylight']) .r3Root .briefStatus,
+:global(html[data-color-mode='daylight']) .r3Root .stepsList,
+:global(html[data-color-mode='daylight']) .r3Root .subject {
+  color: #0f172a;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .cells span {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .cells span.read {
+  background: #ffedd5;
+  color: #7c2d12;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .advance {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .advance:hover {
+  background: #1e293b;
+  color: #ffffff;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .choice {
+  background-color: #f1f5f9;
+  background-image:
+    radial-gradient(ellipse 74% 80% at 50% 100%, rgba(219, 234, 254, 0.72), transparent),
+    linear-gradient(#f8fafc, #eef2f6);
+  color: #0f172a;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .choice p,
+:global(html[data-color-mode='daylight']) .r3Root .experiment p,
+:global(html[data-color-mode='daylight']) .r3Root .feature .featureFooter {
+  color: #1e293b;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .choice .starsCanvas {
+  opacity: 0.14;
+  filter: invert(1);
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .switch {
+  background: #e2e8f0;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .switch button {
+  color: #334155;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .switch button[aria-pressed='true'] {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .tracks button,
+:global(html[data-color-mode='daylight']) .r3Root .list button {
+  color: #475569;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .tracks button:hover,
+:global(html[data-color-mode='daylight']) .r3Root .list button:hover {
+  color: #0f172a;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .tracks button[aria-pressed='true'],
+:global(html[data-color-mode='daylight']) .r3Root .list button[aria-pressed='true'] {
+  color: #c2410c;
+  border-color: #c2410c;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root select,
+:global(html[data-color-mode='daylight']) .r3Root .briefDetails textarea,
+:global(html[data-color-mode='daylight']) .r3Root .briefDetails input,
+:global(html[data-color-mode='daylight']) .r3Root .briefDetails select,
+:global(html[data-color-mode='daylight']) .r3Root select option {
+  background-color: #ffffff;
+  border-color: #94a3b8;
+  color: #0f172a;
+  color-scheme: light;
+  caret-color: #0f172a;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .briefField input::placeholder,
+:global(html[data-color-mode='daylight']) .r3Root .briefField textarea::placeholder {
+  color: #475569;
+  opacity: 1;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root select option:checked {
+  background-color: #0f172a;
+  color: #ffffff;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .briefStatusError {
+  color: #b91c1c;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .briefStatusOk {
+  color: #166534;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .sheet svg {
+  stroke: #0f172a;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .sheetGuide {
+  stroke: #64748b;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .closing {
+  background-color: #f1f5f9;
+  background-image: radial-gradient(ellipse 60% 108% at 47% 0%, #dbeafe, transparent);
+  color: #0f172a;
+}
+
+:global(html[data-color-mode='daylight']) .r3Root .closing .under {
+  color: #0f172a;
 }

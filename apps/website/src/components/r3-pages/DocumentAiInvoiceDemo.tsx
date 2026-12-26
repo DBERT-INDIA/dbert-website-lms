@@ -47,7 +47,7 @@ export default function DocumentAiInvoiceDemo() {
   return (
     <section className={s.panel} aria-labelledby="docai-demo-title">
       <div className={s.panelHead}>
-        <span className={s.eyebrow}>P018 · Interactive Extraction Review</span>
+        <span className={s.eyebrow}>Interactive Extraction Review</span>
         <span className={s.badge}>Fictional sample invoice · No upload needed</span>
       </div>
 

@@ -15,7 +15,7 @@ export default function EquityCalculatorWidget() {
   return (
     <section className={s.panel} aria-labelledby="equity-calc-title">
       <div className={s.panelHead}>
-        <span className={s.eyebrow}>P081 · Interactive Equity Split Arithmetic</span>
+        <span className={s.eyebrow}>Interactive Equity Split Arithmetic</span>
         <span className={s.badge}>FAST / Advisory Model · 2%–8%</span>
       </div>
 

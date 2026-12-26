@@ -190,7 +190,7 @@ export default function OutcomesPage() {
         </section>
 
         <section className="space-y-4">
-          <h2 className="text-2xl font-bold text-[var(--text-primary)]">Audited Merged Intern Pull Requests</h2>
+          <h2 className="text-2xl font-bold text-[var(--text-primary)]">Audited Merged &amp; Reviewed Intern Pull Requests</h2>
           <div className="grid sm:grid-cols-2 gap-4">
             {VERIFIED_INTERN_PRS.slice(0, 8).map((pr) => (
               <div key={`${pr.repo}-${pr.prNumber}`} className="p-4 rounded-xl bg-[var(--surface-card)]/60 border border-[var(--border-subtle)] space-y-2">

@@ -87,7 +87,7 @@ export default function UnslopCourseTrackPage({ track }: { track: FellowshipTrac
             headerLeft={`${track.slug} · track dossier`}
             headerRight={track.capstone.status === 'active' ? 'Live Repo Active' : 'Guided Project'}
             rows={[
-              { label: 'Program Fee', value: `${FELLOWSHIP_FEE.formattedTotal} (${FELLOWSHIP_FEE.formattedDeposit} deposit + ${FELLOWSHIP_FEE.formattedBalance} balance)`, accent: true },
+              { label: 'Program Fee', value: `${FELLOWSHIP_FEE.formattedTotal} (7-day initial refund window)`, accent: true },
               { label: 'Capstone Squad', value: track.capstone.ventureName },
               { label: 'Primary Stack', value: track.technologies.slice(0, 4).map((t) => t.name).join(' · ') },
               { label: 'Credential Proof', value: 'Certificate · Grade Card · Signed LOR' },
@@ -99,7 +99,7 @@ export default function UnslopCourseTrackPage({ track }: { track: FellowshipTrac
 
       <RuleStatStrip
         stats={[
-          { label: 'Total fee', value: FELLOWSHIP_FEE.formattedTotal, sub: '₹499 deposit credited to ₹1,500 balance' },
+          { label: 'Total fee', value: FELLOWSHIP_FEE.formattedTotal, sub: '7-day initial refund window before sprint unlock' },
           { label: 'Duration', value: track.duration, sub: track.weeklyCommitment },
           { label: 'Curriculum', value: `${track.curriculum.length} Modules`, sub: 'weekly senior PR code reviews' },
           { label: 'Credential tier', value: '3 Docs', sub: 'cryptographically verifiable on /verify' },

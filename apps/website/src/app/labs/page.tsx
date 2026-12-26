@@ -116,12 +116,14 @@ export default function DBERTLabsLandingPage() {
             <div className="doclabel">
               § 01 — LABS ARCHIVES <span className="rev">rev: 2026.3</span>
             </div>
-            <h1 className="relative inline-block">
+            <h1>
               Where Breakthrough Systems Begin
-              <HandNote className="absolute -right-12 -top-6 text-lg hidden md:block" tone="blue">
+            </h1>
+            <div style={{ margin: '6px 0 12px' }}>
+              <HandNote tone="blue">
                 peer-audited preprints ✍
               </HandNote>
-            </h1>
+            </div>
             <p className="intro-copy">
               DBERT Labs is the dedicated applied artificial intelligence engineering facility and technical research division of DBERT based in Delhi NCR. 
               We investigate multi-agent orchestration architectures, local LLM edge quantization, custom RAG evaluation harnesses, and algorithmic financial intelligence—open-sourcing our findings and feeding validated systems directly into our incubation and learning ecosystems.

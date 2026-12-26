@@ -164,7 +164,7 @@ export default function FellowshipTrackTemplate({ track }: FellowshipTrackTempla
               <span>{track.weeklyCommitment} Weekly</span>
             </span>
             <Link href="/learners/fellowship#placement-policy" className="proof-mark proof-mark-signal">
-              <span>100% Guaranteed Internship</span>
+              <span>Live Production Repo Assignment</span>
             </Link>
           </div>
 
@@ -194,10 +194,10 @@ export default function FellowshipTrackTemplate({ track }: FellowshipTrackTempla
               <div className="hero-metric-value">4</div>
               <div className="hero-metric-label">Live Venture Repos &amp; PRs &darr;</div>
             </a>
-            <a href="#track-comparison" className="hero-metric hover:border-accent transition-colors block">
+            <Link href="/ojt" className="hero-metric hover:border-accent transition-colors block">
               <div className="hero-metric-value">4 Gates</div>
-              <div className="hero-metric-label">Merit Verification &darr;</div>
-            </a>
+              <div className="hero-metric-label">Merit Verification &rarr;</div>
+            </Link>
             <a href="#curriculum" className="hero-metric hover:border-accent transition-colors block">
               <div className="hero-metric-value">2 Mo</div>
               <div className="hero-metric-label">8-Week Sprint Roadmap &darr;</div>
@@ -413,9 +413,9 @@ export default function FellowshipTrackTemplate({ track }: FellowshipTrackTempla
                 <Link href="/enroll/1999" className="text-accent underline">/enroll/1999</Link>.
               </p>
               <ul className="text-xs text-[var(--text-primary)] space-y-2 mb-5">
-                <li>✅ <strong>1. Verified Certificate:</strong> Plagiarism-checked certificate &amp; recommendation letter on <Link href="/verify" className="underline">/verify</Link> (included)</li>
-                <li>⚙️ <strong>2. 4-Gate LMS Milestone Progression:</strong> Performance-indexed internal LMS rewards unlocked after 2-month completion (10 hrs/wk, 75 tasks, 1 merged GitHub PR &amp; 2 certifications)</li>
-                <li>🎯 <strong>3. 100% Placement Assistance:</strong> Fast-track interviews + verified graduate profile</li>
+                <li><strong>1. Verified Certificate:</strong> Plagiarism-checked certificate &amp; recommendation letter on <Link href="/verify" className="underline">/verify</Link> (included)</li>
+                <li><strong>2. 4-Gate LMS Milestone Progression:</strong> Performance-indexed internal LMS milestones verified inside lms.dbert.in (80h/120h, 75 tasks, 1 merged GitHub PR &amp; 2 certifications)</li>
+                <li><strong>3. Dedicated Placement Support:</strong> Verified graduate profile &amp; partner referrals</li>
               </ul>
               <div className="flex flex-wrap gap-2 items-center mb-4">
                 <Link

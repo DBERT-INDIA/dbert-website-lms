@@ -335,7 +335,7 @@ export default async function ProgrammaticInternshipPage({ params }: PageProps) 
                 1. Verified 3-Doc Credential &rarr; 2. Performance-indexed internal LMS milestone progression across 4 verification gates (10 hrs/wk, 75 tasks, 1 merged GitHub PR &amp; 2 certifications) &rarr; 3. Direct Round-1 Screening Waiver &amp; Live Production Repo Assignment & Dedicated Placement Support.
               </p>
               <p className="text-xs text-muted leading-relaxed mb-4">
-                <strong>Scope Clarification:</strong> Placement guarantees assignment to a live production project with DBERT or verified hiring/channel partners upon successful milestone completion — distinct from an unconditional third-party corporate job offer. Sprints run <strong>100% remotely</strong> from our Delhi NCR digital studio (no physical {isRemote ? 'branch' : `${cityName} office`} required).
+                <strong>Scope Clarification:</strong> Mentored fellowship cohorts assign participants to a live production project with DBERT or verified hiring/channel partners upon successful milestone completion — distinct from an unconditional third-party corporate job offer. Sprints run <strong>100% remotely</strong> from our Delhi NCR digital studio (no physical {isRemote ? 'branch' : `${cityName} office`} required).
               </p>
               <div className="flex flex-wrap gap-3">
                 <Link

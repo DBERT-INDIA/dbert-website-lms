@@ -4,8 +4,16 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { getJwtSecret } from '@/lib/env';
 import { timingSafeEqualStr } from '@/lib/adminAuth';
+import { checkRateLimit, extractClientIp } from '@/lib/rateLimit';
 
 export async function POST(request: Request) {
+  const rl = checkRateLimit('admin-login', extractClientIp(request), 10, 15 * 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: 'Too many login attempts. Please wait and try again.' },
+      { status: 429, headers: { 'Retry-After': String(rl.retryAfterSec) } }
+    );
+  }
   try {
     const { username, password } = await request.json();
 
@@ -45,7 +53,7 @@ export async function POST(request: Request) {
       }
     }
 
-    const token = jwt.sign(tokenPayload, getJwtSecret(), { expiresIn: '12h' });
+    const token = jwt.sign(tokenPayload, getJwtSecret(), { algorithm: 'HS256', expiresIn: '12h' });
 
     const response = NextResponse.json({ success: true }, { status: 200 });
 

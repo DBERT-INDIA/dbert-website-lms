@@ -292,7 +292,7 @@ export default function WhatsAppWidget() {
               <div style={{ flex: 1, minWidth: 0 }}>
                 <h4 className={styles.title}>Ask DBERT Assistant</h4>
                 <p className={styles.sub}>
-                  {ctx.matched ? `${ctx.firstName} · ${ctx.domain}` : 'Live SSE Policy & Offer Status'}
+                  {ctx.matched ? `${ctx.firstName} · ${ctx.domain}` : 'Live Policy & Offer Status'}
                 </p>
                 {ctx.matched && (
                   <div className={styles.stageMeta}>
@@ -368,7 +368,7 @@ export default function WhatsAppWidget() {
             <button type="button" className={styles.send} onClick={handleWhatsApp}>
               <span>WhatsApp Admissions (+91 81929 11360) &rarr;</span>
             </button>
-            <div className={styles.note}>MSME UDYAM-UP-29-0109046 · Zero Tracking Disclosure</div>
+            <div className={styles.note}>MSME UDYAM-UP-29-0109046 · Privacy & Telemetry Notice</div>
           </div>
         </div>
       )}

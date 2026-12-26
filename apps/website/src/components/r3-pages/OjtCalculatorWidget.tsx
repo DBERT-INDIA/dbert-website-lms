@@ -14,7 +14,7 @@ export default function OjtCalculatorWidget() {
   return (
     <section className={s.panel} aria-labelledby="ojt-calc-title">
       <div className={s.panelHead}>
-        <span className={s.eyebrow}>P059 · On-the-Job Training (OJT) Planner</span>
+        <span className={s.eyebrow}>On-the-Job Training (OJT) Planner</span>
         <span className={s.badge}>Workload Illustration</span>
       </div>
 

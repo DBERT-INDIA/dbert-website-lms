@@ -1,13 +1,12 @@
 {
-  "version": "2026-12-16",
+  "version": "2026-12-25",
   "deposit": 499,
   "fellowship": 1999,
   "accelerate": 4999,
   "launchpad": 7999,
-  "balance": 1500,
   "tracksSummary": "11 canonical engineering specializations across DBERT Fellowship, Accelerate, Launchpad, and the standalone ₹499 LMS track.",
   "delivery": "Fellowship, Accelerate and Launchpad start with eight weeks of remote learning and placement assistance. Eligible learners may extend up to six months or request onsite participation after two months.",
-  "refund": "Refundable in cash within 7–10 business days (maximum 30 days) upon completing 2 months, 10 hrs/week, assigned tasks, and exit formalities — OR credited once toward the ₹1,999 Fellowship (leaving ₹1,500 balance; cannot also be refunded separately once credited). Applied Fellowship (₹1999), Accelerate (₹4999), and Launchpad (₹7999) carry a 7-day initial refund window before live sprint/repo/mentor access unlocks.",
+  "refund": "Refundable in cash within 7–10 business days (maximum 30 days) upon completing 2 months, 10 hrs/week, assigned tasks, and exit formalities — OR credited once toward the ₹1,999 Fellowship (paying only the remaining balance; cannot also be refunded separately once credited). Applied Fellowship (₹1999), Accelerate (₹4999), and Launchpad (₹7999) carry a 7-day initial refund window before live sprint/repo/mentor access unlocks.",
   "offers": [
     {
       "id": "deposit",

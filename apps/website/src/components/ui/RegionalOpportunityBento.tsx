@@ -66,7 +66,7 @@ export default function RegionalOpportunityBento({
               <div>
                 <div className={styles.metaRow}>
                   <span className={styles.cityTag}>{opp.cityTag}</span>
-                  <span className={styles.stipendTag}>{opp.stipend || '100% Guaranteed Internship'}</span>
+                  <span className={styles.stipendTag}>{opp.stipend || 'Live Repo Assignment'}</span>
                 </div>
                 <h3 className={styles.roleTitle}>{opp.title}</h3>
                 <p className={styles.roleDesc}>{opp.roleDescription}</p>

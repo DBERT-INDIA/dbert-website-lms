@@ -32,7 +32,7 @@ export default function FellowshipReviewWalkthrough() {
   return (
     <section className={s.panel} aria-labelledby="fellowship-pr-walkthrough-title">
       <div className={s.panelHead}>
-        <span className={s.eyebrow}>P053 · Inside a Fellowship PR Review</span>
+        <span className={s.eyebrow}>Inside a Fellowship PR Review</span>
         <span className={s.badge}>Adapted from Internshipportal PR #16</span>
       </div>
 

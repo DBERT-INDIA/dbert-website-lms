@@ -86,11 +86,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const role = GEO_ROLES[rSlug];
     const city = GEO_CITIES[cSlug];
     if (role && city) {
+      const indexable = isIndexableTierCity(cSlug);
       const title = buildGeoInternshipTitle(rSlug, cSlug);
       const description = buildGeoInternshipDescription(rSlug, cSlug);
       return {
         title,
         description,
+        robots: indexable ? undefined : { index: false, follow: true },
         alternates: {
         canonical: `https://dbert.in/internships/${slug}`,
         types: { 'text/markdown': `https://dbert.in/md/internships/${slug}` },
@@ -412,7 +414,7 @@ export default async function InternshipSlugDispatcher({ params }: PageProps) {
                 Upstream PR Gating Architecture
               </div>
               <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5, margin: 0 }}>
-                Fellows contribute code directly to official DBERT partner repositories (Alkame, Gayatri AI, Aivara Insight Lite, and DBERT Systems). Capstones require Turnitin originality scores &lt; 5% and senior architect approval.
+                Fellows contribute code directly to official DBERT partner repositories (Alkame, Gayatri AI, Aivara Insight Lite, and DBERT Systems). Capstones require Turnitin originality scores &lt; 3% and senior architect approval.
               </p>
             </div>
           </div>

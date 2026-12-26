@@ -31,10 +31,11 @@ const ROUTES = [
   { path: '/partnerships', label: 'partnerships' },
   { path: '/about/contact', label: 'contact' },
   { path: '/labs', label: 'labs' },
-  { path: '/dbert-online', label: 'dbert-online' },
-  { path: '/facts', label: 'facts' },
+  { path: '/dbert-online', label: 'dbert-online', allowAds: true },
+  { path: '/facts', label: 'facts', allowAds: true },
   { path: '/enroll/1999', label: 'enroll-1999', noAds: true },
-  { path: '/blog', label: 'blog' },
+  { path: '/payment-return', label: 'payment-return', noAds: true },
+  { path: '/blog', label: 'blog', allowAds: true },
 ];
 
 (async () => {
@@ -67,31 +68,47 @@ const ROUTES = [
           const doc = document.documentElement;
           const bodyBg = getComputedStyle(document.body).backgroundColor;
           const mode = doc.getAttribute('data-color-mode');
+          const hasAdMeta = Boolean(
+            document.querySelector('meta[name="google-adsense-account"][content="ca-pub-5714066818023852"]')
+          );
           const hasAdHead = Boolean(
             document.querySelector(
-              'head script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5714066818023852"]'
+              'script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]'
             )
           );
           const adInsCount = document.querySelectorAll('ins.adsbygoogle').length;
+          const bodyText = document.body?.innerText || '';
           return {
             mode,
             bodyBg,
             scrollWidth: doc.scrollWidth,
             innerWidth: window.innerWidth,
+            hasAdMeta,
             hasAdHead,
             adInsCount,
+            hasLeaked1500: /₹\s?1,500|\bINR\s?1,?500\b/i.test(bodyText),
+            hasExpiredDec21: /21 Dec 2026/i.test(bodyText),
+            hasP0Eyebrow: /\bP0\d{2}\s*·/.test(bodyText),
           };
         });
 
-        assert(metrics.mode === 'nightlight', `${route.path} default mode was ${metrics.mode}, expected nightlight`);
+        assert(metrics.mode === 'daylight', `${route.path} default mode was ${metrics.mode}, expected daylight`);
         assert(
           metrics.scrollWidth <= metrics.innerWidth,
           `${route.path} overflow at ${width}: ${metrics.scrollWidth} > ${metrics.innerWidth}`
         );
-        assert(metrics.hasAdHead, `${route.path} missing AdSense <script> in <head>`);
+        assert(metrics.hasAdMeta, `${route.path} missing AdSense account meta in <head>`);
+        if (route.allowAds) {
+          assert(metrics.hasAdHead, `${route.path} missing allowlisted AdSense script in <head>`);
+        } else {
+          assert(!metrics.hasAdHead, `${route.path} leaked AdSense script onto non-allowlisted route`);
+        }
         if (route.noAds) {
           assert(metrics.adInsCount === 0, `${route.path} rendered ${metrics.adInsCount} AdSenseSlot units`);
         }
+        assert(!metrics.hasLeaked1500, `${route.path} leaked ₹1,500 in public view`);
+        assert(!metrics.hasExpiredDec21, `${route.path} contains expired 21 Dec 2026 cohort deadline`);
+        assert(!metrics.hasP0Eyebrow, `${route.path} contains leaked P0XX eyebrow ID`);
 
         if (
           SHOT_DIR &&
@@ -112,14 +129,14 @@ const ROUTES = [
         }
       }
 
-      // Test ThemeToggle on /learners/fellowship (nightlight -> daylight -> nightlight)
+      // Test ThemeToggle on /learners/fellowship (daylight -> nightlight -> daylight)
       await p.goto(BASE + '/learners/fellowship', { waitUntil: 'domcontentloaded' });
       const toggleBtn = p.locator('header button[aria-label*="mode"]').first();
       if (await toggleBtn.isVisible()) {
         await toggleBtn.click();
-        assert((await p.evaluate(() => document.documentElement.getAttribute('data-color-mode'))) === 'daylight', 'toggle to daylight failed');
+        assert((await p.evaluate(() => document.documentElement.getAttribute('data-color-mode'))) === 'nightlight', 'toggle to nightlight failed');
         await toggleBtn.click();
-        assert((await p.evaluate(() => document.documentElement.getAttribute('data-color-mode'))) === 'nightlight', 'toggle back to nightlight failed');
+        assert((await p.evaluate(() => document.documentElement.getAttribute('data-color-mode'))) === 'daylight', 'toggle back to daylight failed');
       }
 
       console.log(`verified ${ROUTES.length} segment routes at ${width}px`);
@@ -153,7 +170,15 @@ const ROUTES = [
         path: '/learners/fellowship',
         check: async () => {
           await ip.locator('button', { hasText: '2. Mentor review question' }).first().click();
-          assert((await ip.locator('canvas').count()) >= 1, '/learners/fellowship missing 3D canvas');
+          // Lazy3DStage mounts R3F canvas when scrolled near viewport
+          await ip.evaluate(() => window.scrollTo(0, document.body.scrollHeight * 0.45));
+          await ip.waitForTimeout(600);
+          const hasCanvas = await ip.locator('canvas').count();
+          if (hasCanvas === 0) {
+            await ip.evaluate(() => window.scrollTo(0, document.body.scrollHeight * 0.7));
+            await ip.waitForTimeout(600);
+          }
+          assert((await ip.locator('canvas').count()) >= 1, '/learners/fellowship missing 3D canvas after scroll');
           if (SHOT_DIR) {
             await ip.locator('canvas').first().scrollIntoViewIfNeeded();
             await ip.waitForTimeout(300);

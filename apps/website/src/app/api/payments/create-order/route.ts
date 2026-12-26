@@ -1,46 +1,35 @@
 import { NextResponse } from 'next/server';
 import { razorpay } from '@/lib/razorpay';
 import db from '@/lib/db';
+import { verifyCandidatePaid499 } from '@/lib/verifyServer';
 
-// Server-Authoritative Pricing Catalogue (Finding DBERT-007)
-// Enforces canonical 3-program prices (Launchpad ₹7,999, Accelerate ₹4,999, Fellowship ₹1,999)
+// Server-Authoritative Pricing Catalogue (exact key allowlist — never substring match, never trust client amount)
 const PROGRAM_CATALOGUE: Record<string, number> = {
-  'incubation_caution_deposit': 49900,  // ₹499 (Fellowship Step-1 Deposit)
-  'caution_deposit': 49900,             // ₹499 (Fellowship Step-1 Deposit)
-  'incubation_balance_1500': 150000,    // ₹1500 (Fellowship Balance after ₹499)
-  'incubation_full_1999': 199900,       // ₹1999 (DBERT Fellowship)
-  'fellowship': 199900,                 // ₹1999 (DBERT Fellowship)
-  'accelerate': 499900,                 // ₹4999 (DBERT Accelerate)
-  'launchpad': 799900,                  // ₹7999 (DBERT Launchpad)
+  incubation_caution_deposit: 49900,
+  caution_deposit: 49900,
+  lms_deposit_499: 49900,
+  incubation_balance_1500: 150000,
+  upgrade_1500: 150000,
+  incubation_full_1999: 199900,
+  paid_program: 199900,
+  fellowship: 199900,
+  accelerate: 499900,
+  launchpad: 799900,
 };
 
-function resolveServerAuthoritativeAmount(programName: string, requestedAmount?: number): number {
-  const normKey = (programName || '').toLowerCase().replace(/[^a-z0-9_]/g, '_');
-  for (const [catKey, catPaise] of Object.entries(PROGRAM_CATALOGUE)) {
-    if (normKey.includes(catKey) || catKey.includes(normKey)) {
-      return catPaise;
-    }
+function resolveServerAuthoritativeAmount(programName: string): { key: string; paise: number } | null {
+  const normKey = (programName || '').trim().toLowerCase().replace(/[^a-z0-9_]+/g, '_').replace(/^_+|_+$/g, '');
+  if (normKey in PROGRAM_CATALOGUE) {
+    return { key: normKey, paise: PROGRAM_CATALOGUE[normKey] };
   }
-  // If specific recognized amount in whole rupees was submitted, validate against allowed tiers
-  if (
-    requestedAmount &&
-    (requestedAmount === 49900 ||
-      requestedAmount === 150000 ||
-      requestedAmount === 199900 ||
-      requestedAmount === 499900 ||
-      requestedAmount === 799900)
-  ) {
-    return requestedAmount;
-  }
-  // Default fallback to Fellowship caution deposit tier (49900 paise = ₹499)
-  return 49900;
+  return null;
 }
 
 export async function POST(request: Request) {
-  let serverAuthoritativePaise = 49900;
+  let serverAuthoritativePaise = 199900;
   try {
     const body = await request.json();
-    const { programName, domain, amount, name, email, phone } = body;
+    const { programName, domain, amount, name, email, phone, certId, internId } = body;
 
     if (!programName || !name || !email || !phone) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
@@ -61,16 +50,38 @@ export async function POST(request: Request) {
       );
     }
 
-    // Server-side authoritative price determination (Finding DBERT-007)
-    serverAuthoritativePaise = resolveServerAuthoritativeAmount(
-      programName,
-      Number.isInteger(Number(amount)) ? Number(amount) : undefined
-    );
+    const resolved = resolveServerAuthoritativeAmount(String(programName));
+    if (!resolved) {
+      return NextResponse.json(
+        { error: 'Unrecognized program tier. Please select a valid program from https://dbert.in/pricing.' },
+        { status: 400 }
+      );
+    }
+
+    const cleanEmail = String(email).trim().toLowerCase();
+    if (resolved.paise === 150000) {
+      const paid499 = await verifyCandidatePaid499({
+        email: cleanEmail,
+        certId: typeof certId === 'string' ? certId : undefined,
+        internId: typeof internId === 'string' ? internId : undefined,
+      });
+      if (!paid499) {
+        return NextResponse.json(
+          {
+            error: 'A verified ₹499 LMS deposit payment is required for this upgrade tier. Please proceed with direct ₹1,999 Applied Fellowship enrollment.',
+            redirectTo: '/enroll/1999',
+          },
+          { status: 403 }
+        );
+      }
+    }
+
+    serverAuthoritativePaise = resolved.paise;
 
     const orderOptions = {
       amount: serverAuthoritativePaise,
-      currency: "INR",
-      receipt: `rcpt_${Date.now()}`
+      currency: 'INR',
+      receipt: `rcpt_${Date.now()}`,
     };
 
     // Step 1 — create Razorpay order with server-calculated price
@@ -81,46 +92,53 @@ export async function POST(request: Request) {
     try {
       const enrollment = await db.enrollmentInquiry.create({
         data: {
-          name: name.trim(),
-          email: email.trim().toLowerCase(),
-          phone: phone.trim(),
-          programName: programName.trim(),
+          name: String(name).trim(),
+          email: cleanEmail,
+          phone: String(phone).trim(),
+          programName: resolved.key,
           domain: domain || null,
           amount: serverAuthoritativePaise,
           razorpayOrderId: order.id,
-          status: 'payment_pending'
-        }
+          status: 'payment_pending',
+        },
       });
       enrollmentId = enrollment.id;
     } catch (dbErr) {
       console.error('CRITICAL: Failed to persist enrollment intent for Razorpay order:', dbErr);
-      return NextResponse.json({
-        error: 'Unable to persist payment order intent. Please retry or use UPI fallback.',
-        orderId: order.id
-      }, { status: 500 });
+      return NextResponse.json(
+        {
+          error: 'Unable to persist payment order intent. Please retry or use UPI fallback.',
+          orderId: order.id,
+        },
+        { status: 500 }
+      );
     }
 
-    return NextResponse.json({
-      success: true,
-      orderId: order.id,
-      enrollmentId,
-      amount: serverAuthoritativePaise,
-      keyId: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID
-    }, { status: 201 });
-
+    return NextResponse.json(
+      {
+        success: true,
+        orderId: order.id,
+        enrollmentId,
+        amount: serverAuthoritativePaise,
+        keyId: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+      },
+      { status: 201 }
+    );
   } catch (err) {
     console.warn('[Razorpay Gateway Fallback Triggered]', err);
-    // Graceful UPI Fallback (Resolves Dead-End D2 & Silent Fail S2)
-    return NextResponse.json({
-      success: false,
-      fallback_upi: true,
-      vpa: 'Q652429146@ybl',
-      merchantName: 'DBERT Admissions',
-      amount: serverAuthoritativePaise / 100,
-      currency: 'INR',
-      qr_url: '/images/qrcode.jpeg',
-      redirect_url: '/enroll/1999',
-      message: 'Razorpay gateway temporarily unreachable. Seamlessly routed to 1-Tap UPI / QR payment gateway.'
-    }, { status: 200 });
+    return NextResponse.json(
+      {
+        success: false,
+        fallback_upi: true,
+        vpa: 'Q652429146@ybl',
+        merchantName: 'DBERT Admissions',
+        amount: serverAuthoritativePaise / 100,
+        currency: 'INR',
+        qr_url: '/images/qrcode.jpeg',
+        redirect_url: '/enroll/1999',
+        message: 'Razorpay gateway temporarily unreachable. Please complete payment via UPI / QR at /enroll/1999.',
+      },
+      { status: 503 }
+    );
   }
 }

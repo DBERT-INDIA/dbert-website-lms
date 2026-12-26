@@ -14,9 +14,9 @@ export const PRICING_CONFIG = {
   fellowshipFee: catalog.fellowship,
   programDurationLabel: '2 Months (8 Weeks)',
 
-  // Fellowship (₹1,999) & Security Deposit (₹499 -> ₹1,500 upgrade) track coordinates
+  // Fellowship (₹1,999) & Security Deposit (₹499 -> internal verified credit math only)
   cautionDeposit: catalog.deposit,
-  balancePayable: catalog.balance,
+  balancePayable: catalog.fellowship - catalog.deposit,
   totalProgramFee: catalog.fellowship,
   legacyVerificationRetired: true,
 
@@ -53,7 +53,7 @@ export const PRICING_CONFIG = {
   // Admissions & Support Concierge
   admissionsPhone: '+91 81929 11360',
   admissionsWhatsApp: '918192911360',
-  supportEmail: 'admissions@dbert.in',
+  supportEmail: 'support@dbert.in',
 } as const;
 
 /**

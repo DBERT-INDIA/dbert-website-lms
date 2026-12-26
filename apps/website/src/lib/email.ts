@@ -17,7 +17,8 @@ import {
   buildCohortDecisionTemplate,
   buildCohortApplicationReceivedTemplate,
   buildEnrollBalanceSubmittedTemplate,
-  buildVerifyUnlockSubmittedTemplate,
+  buildGrievanceTicketTemplate,
+  buildGrievanceInternalAlertTemplate,
   buildContactInquiryTemplate,
   buildConsultationBookingTemplate,
   buildDemoRequestTemplate,
@@ -28,7 +29,8 @@ export {
   buildCohortDecisionTemplate,
   buildCohortApplicationReceivedTemplate,
   buildEnrollBalanceSubmittedTemplate,
-  buildVerifyUnlockSubmittedTemplate,
+  buildGrievanceTicketTemplate,
+  buildGrievanceInternalAlertTemplate,
   buildContactInquiryTemplate,
   buildConsultationBookingTemplate,
   buildDemoRequestTemplate,
@@ -67,6 +69,15 @@ export async function dispatchWebsiteEmail(params: {
   dedupeKey?: string;
 }): Promise<EmailDispatchResult> {
   const now = new Date();
+  const recipient = (params.to || '').trim().toLowerCase();
+  if (recipient === 'nch-ca@gov.in' || recipient.endsWith('@nch-ca.gov.in')) {
+    return {
+      success: false,
+      log: '[Blocked Recipient] Automated email to nch-ca@gov.in is prohibited; resolve directly on consumerhelpline.gov.in.',
+      dispatchedAt: now,
+      provider: 'placeholder',
+    };
+  }
   const portalBase = (
     process.env.PORTAL_OUTBOX_URL ||
     process.env.INTERNAL_PORTAL_URL ||
@@ -165,12 +176,12 @@ export async function dispatchWebsiteEmail(params: {
     }
   }
 
-  // 3. Development / Staging Placeholder Mode
-  const logMessage = `[EMAIL PLACEHOLDER] Campaign '${params.template.campaign}' for ${params.to}. Subject: "${params.template.subject}" (Configure CRON_SECRET + PORTAL_OUTBOX_URL or CPANEL_EMAIL_API_URL)`;
-  console.log(logMessage);
+  // 3. Development / Staging Placeholder Mode (fail closed in production!)
+  const logMessage = `[EMAIL UNCONFIGURED] Campaign '${params.template.campaign}' for ${params.to}. Subject: "${params.template.subject}" (Configure CRON_SECRET + PORTAL_OUTBOX_URL or CPANEL_EMAIL_API_URL)`;
+  console.warn(logMessage);
 
   return {
-    success: true,
+    success: process.env.NODE_ENV !== 'production',
     log: logMessage,
     dispatchedAt: now,
     provider: 'placeholder',

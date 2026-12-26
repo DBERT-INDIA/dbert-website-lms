@@ -34,6 +34,11 @@ const rateBuckets = new Map<string, { count: number; resetAt: number }>();
 
 function checkRateLimit(bucketKey: string): boolean {
   const now = Date.now();
+  if (rateBuckets.size > 2000) {
+    for (const [k, v] of rateBuckets.entries()) {
+      if (now > v.resetAt) rateBuckets.delete(k);
+    }
+  }
   const entry = rateBuckets.get(bucketKey);
   if (!entry || now > entry.resetAt) {
     rateBuckets.set(bucketKey, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
@@ -132,7 +137,7 @@ export async function POST(req: NextRequest) {
       utmSource: utmSource ? String(utmSource).slice(0, 50) : undefined,
       utmMedium: utmMedium ? String(utmMedium).slice(0, 50) : undefined,
       utmCampaign: utmCampaign ? String(utmCampaign).slice(0, 50) : undefined,
-      refCode: refCode ? String(refCode).slice(0, 50) : undefined,
+      refCode: typeof refCode === 'string' && /^[A-Za-z0-9_-]{3,40}$/.test(refCode.trim()) ? refCode.trim() : undefined,
       device: ['Mobile', 'Tablet', 'Desktop'].includes(String(device)) ? String(device) : 'Desktop',
       screenRes: String(screenRes || '').slice(0, 20),
       eventType: cleanEventType,
