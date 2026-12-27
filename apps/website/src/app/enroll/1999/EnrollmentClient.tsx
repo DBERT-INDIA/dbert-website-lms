@@ -138,12 +138,14 @@ export default function EnrollmentClient() {
 
   // Lookup State
   const [lookupQuery, setLookupQuery] = useState(paramQuery);
-  const [lookupLoading, setLookupLoading] = useState(Boolean(paramQuery) && !isRejoin);
+  const [lookupLoading, setLookupLoading] = useState(Boolean(paramQuery));
   const [lookupAlert, setLookupAlert] = useState<{ type: 'success' | 'error'; text: string } | null>(
     isRejoin && (paramName || paramEmail)
       ? {
           type: 'success',
-          text: `✓ Portal profile prefilled for ${paramName || paramEmail}. Complete the ₹1,999 Fellowship enrollment below to join the new cohort.`
+          text: paramQuery
+            ? `Verifying cohort profile & deposit eligibility for ${paramName || paramEmail}...`
+            : `✓ Portal profile prefilled for ${paramName || paramEmail}. Complete the ₹1,999 Fellowship enrollment below to join the new cohort.`
         }
       : null
   );
@@ -266,41 +268,46 @@ export default function EnrollmentClient() {
       if (data.enrollmentStatus === 'REJECTED') {
         setApprovedRecord(null);
         setSubmissionResult(null);
-        setFullName(c.holderName || '');
-        if (c.email) setEmail(c.email);
-        if (c.phone) setPhone(c.phone);
-        if (c.college) setCollege(c.college);
+        setFullName(prev => c.holderName || prev);
+        if (c.email) setEmail(prev => (!prev || !c.email!.includes('***')) ? c.email! : prev);
+        if (c.phone) setPhone(prev => (!prev || !c.phone!.includes('*')) ? c.phone! : prev);
+        if (c.college) setCollege(prev => c.college || prev);
         if (c.domain) {
           const matchOpt = DOMAIN_OPTIONS.find(d => d.toLowerCase() === c.domain?.toLowerCase());
           setDomain(matchOpt || c.domain);
         }
-        setCertId(c.certId || '');
-        setInternId(c.internId || '');
+        setCertId(prev => c.certId || prev);
+        setInternId(prev => c.internId || prev);
         setIsAutofilled(true);
         const reason = data.rejectionReason || 'Previous UTR could not be reconciled on the UPI settlement ledger.';
         setLookupAlert({
           type: 'error',
-          text: `⚠️ Previous submission unverified: ${reason} Please complete the ${formattedPayable} program payment via QR code or 1-Tap UPI and enter your valid 12-digit UTR below.`
+          text: `⚠️ Previous submission unverified: ${reason} Please complete the ${formatINR(canUpgrade1500 ? PRICING_CONFIG.balancePayable : PRICING_CONFIG.totalProgramFee)} program payment via QR code or 1-Tap UPI and enter your valid 12-digit UTR below.`
         });
         return;
       }
 
-      // Unenrolled candidate: autofill form
+      // Unenrolled candidate: autofill form without clobbering unmasked query params
       setApprovedRecord(null);
-      setFullName(c.holderName || '');
-      if (c.email) setEmail(c.email);
-      if (c.phone) setPhone(c.phone);
-      if (c.college) setCollege(c.college);
+      setFullName(prev => c.holderName || prev);
+      if (c.email) setEmail(prev => (!prev || !c.email!.includes('***')) ? c.email! : prev);
+      if (c.phone) setPhone(prev => (!prev || !c.phone!.includes('*')) ? c.phone! : prev);
+      if (c.college) setCollege(prev => c.college || prev);
       if (c.domain) {
         const matchOpt = DOMAIN_OPTIONS.find(d => d.toLowerCase() === c.domain?.toLowerCase());
         setDomain(matchOpt || c.domain);
       }
-      setCertId(c.certId || '');
-      setInternId(c.internId || '');
+      setCertId(prev => c.certId || prev);
+      setInternId(prev => c.internId || prev);
       setIsAutofilled(true);
+      const resolvedFee = formatINR(canUpgrade1500 ? PRICING_CONFIG.balancePayable : PRICING_CONFIG.totalProgramFee);
       setLookupAlert({
         type: 'success',
-        text: `✓ Verified record loaded for ${c.holderName}${c.certId ? ` (${c.certId})` : ''}. Payable Amount: ${formatINR(canUpgrade1500 ? PRICING_CONFIG.balancePayable : PRICING_CONFIG.totalProgramFee)}.`
+        text: isRejoin
+          ? canUpgrade1500
+            ? `✓ Verified ₹499 deposit found for ${c.holderName}. Rejoin cohort with the ${resolvedFee} balance below.`
+            : `✓ Portal profile verified for ${c.holderName}. Complete the ${resolvedFee} Applied Fellowship enrollment below to rejoin the cohort.`
+          : `✓ Verified record loaded for ${c.holderName}${c.certId ? ` (${c.certId})` : ''}. Payable Amount: ${resolvedFee}.`
       });
     } else {
       setEligibleFor1500Upgrade(false);
@@ -344,9 +351,9 @@ export default function EnrollmentClient() {
     applyCandidateRef.current = applyCandidateRecord;
   });
 
-  // Autofill on initial mount if param is provided (skip lookup when prefilled via rejoin=1)
+  // Autofill and verify ₹499 deposit eligibility on mount even when rejoin=1 is present
   useEffect(() => {
-    if (!paramQuery || isRejoin) return;
+    if (!paramQuery) return;
     let ignore = false;
     fetch(`/api/enroll/lookup?q=${encodeURIComponent(paramQuery.trim())}`)
       .then(res => res.json())
@@ -372,7 +379,7 @@ export default function EnrollmentClient() {
     return () => {
       ignore = true;
     };
-  }, [paramQuery, isRejoin]);
+  }, [paramQuery]);
 
   // Countdown timer hook when approvedRecord is set
   useEffect(() => {

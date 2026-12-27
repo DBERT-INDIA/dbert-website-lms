@@ -159,22 +159,42 @@ export async function verifyCandidatePaid499(params: {
   const internId = (params.internId || '').trim().toLowerCase();
   if (!email && !certId && !internId) return false;
 
-  // 1. Check PG `enrollments` directly if pool is configured
+  // 1. Check PG `enrollments` and latest `intern_offer_letters` directly if pool is configured
   const pool = getPgPool();
   if (pool && email) {
     try {
       const r = await pool.query(
         `
-        SELECT 1 FROM dbert_internship.enrollments
-        WHERE LOWER(email) = $1
-          AND payment_status = 'Accepted'
-          AND COALESCE(amount, 0) >= 499
-          AND COALESCE(amount, 0) < 1999
+        SELECT 1 FROM dbert_internship.enrollments e
+        WHERE LOWER(e.email) = $1
+          AND e.payment_status = 'Accepted'
+          AND (
+            COALESCE(e.deposit_paid, 0) = 1
+            OR (COALESCE(e.amount_paid, 0) >= 499 AND COALESCE(e.amount_paid, 0) < 1999)
+          )
         LIMIT 1
         `,
         [email]
       );
       if (r.rows.length > 0) return true;
+
+      const o = await pool.query(
+        `
+        SELECT o.caution_deposit_status
+        FROM dbert_internship.intern_offer_letters o
+        JOIN dbert_internship.intern_accounts ia ON ia.id = o.intern_id
+        WHERE LOWER(ia.email) = $1
+        ORDER BY o.id DESC
+        LIMIT 1
+        `,
+        [email]
+      );
+      if (
+        o.rows.length > 0 &&
+        String(o.rows[0]?.caution_deposit_status || '').trim().toUpperCase() === 'VERIFIED'
+      ) {
+        return true;
+      }
     } catch (err) {
       console.warn('[verifyServer paid499 PG error]', err instanceof Error ? err.message : String(err));
     }
@@ -207,7 +227,7 @@ export async function verifyCandidatePaid499(params: {
     const items = readDbertJsonArray<any>(f499);
     const match = items.find((item) => {
       const st = String(item?.status || '').trim().toUpperCase();
-      const amt = Number(item?.amountPaid || item?.amountExpected || 0);
+      const amt = Number(item?.amountPaid || 0);
       if (!['VERIFIED', 'APPROVED', 'ACCEPTED'].includes(st) || amt < 499 || amt >= 1999) return false;
       const itemEmail = String(item?.email || '').trim().toLowerCase();
       return Boolean(email && itemEmail === email);
