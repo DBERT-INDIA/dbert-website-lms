@@ -381,7 +381,9 @@ class EmailDeliveryService:
         self.from_name = from_name or os.environ.get("FROM_NAME", DEFAULT_FROM_NAME)
         self.reply_to = reply_to or os.environ.get("REPLY_TO_EMAIL", DEFAULT_REPLY_TO)
         
-        self.cpanel_api_url = cpanel_api_url or os.environ.get("CPANEL_EMAIL_API_URL", "https://mailer.aivaratech.online/send")
+        # A caller may explicitly disable the HTTP fallback even when the host enables it.
+        self.cpanel_api_url = (os.environ.get("CPANEL_EMAIL_API_URL", "")
+                               if cpanel_api_url is None else cpanel_api_url).strip()
         self.cpanel_api_key = cpanel_api_key or os.environ.get("CPANEL_EMAIL_API_KEY", "")
         
         self.backup_host = backup_host or os.environ.get("SMTP_BACKUP_HOST", "")
@@ -424,11 +426,8 @@ class EmailDeliveryService:
         envelope_from = user or self.from_email
         with smtplib.SMTP(host, port, timeout=timeout) as s:
             s.ehlo()
-            try:
-                s.starttls(context=context)
-                s.ehlo()
-            except Exception:
-                pass
+            s.starttls(context=context)
+            s.ehlo()
             if user and passwd:
                 s.login(user, passwd)
             s.sendmail(envelope_from, [to_email], raw_msg)
@@ -475,6 +474,8 @@ class EmailDeliveryService:
         """Secondary fallback transport: cPanel mailer HTTPS microservice."""
         if not self.cpanel_api_url:
             raise RuntimeError("CPANEL_EMAIL_API_URL not configured for secondary fallback")
+        if not self.cpanel_api_url.lower().startswith("https://"):
+            raise RuntimeError("CPANEL_EMAIL_API_URL requires HTTPS")
         import requests
         
         html_part = text_part = ""
@@ -503,7 +504,8 @@ class EmailDeliveryService:
                 "from_email": self.from_email,
             },
             timeout=10,
-            verify=False,
+            verify=True,
+            allow_redirects=False,
         )
         if resp.status_code < 200 or resp.status_code >= 300:
             raise RuntimeError(f"Fallback cPanel API returned HTTP {resp.status_code}: {resp.text[:200]}")

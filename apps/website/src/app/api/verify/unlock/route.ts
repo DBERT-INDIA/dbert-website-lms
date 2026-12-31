@@ -149,7 +149,8 @@ export async function POST(request: NextRequest) {
     let lmsSynced = false;
     try {
       const syncEndpoint = process.env.INTERNAL_LMS_SYNC_URL || 'https://lms.dbert.in/api/internal/enrollment-sync';
-      const syncSecret = process.env.INTERNAL_SYNC_SECRET || 'dbert-secure-sync-token-2026';
+      const syncSecret = process.env.INTERNAL_SYNC_SECRET?.trim();
+      if (!syncSecret) throw new Error('Enrollment sync is not configured.');
 
       const syncRes = await fetch(syncEndpoint, {
         method: 'POST',

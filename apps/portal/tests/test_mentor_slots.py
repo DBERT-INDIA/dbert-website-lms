@@ -76,7 +76,10 @@ class TestMentorSlots(unittest.TestCase):
     def test_unauthenticated_redirect(self):
         res = self.client.get("/mentors/slots")
         self.assertEqual(res.status_code, 302)
-        self.assertTrue("/#signin" in res.headers.get("Location", ""))
+        self.assertEqual(res.headers["Location"], "/intern/login")
+        login = self.client.get(res.headers["Location"])
+        self.assertEqual(login.status_code, 302)
+        self.assertEqual(login.headers["Location"], "/#signin")
 
     def test_mentor_slots_page_loads_with_domain(self):
         token = create_session("aditi.slots@test.dbert.in", "intern")

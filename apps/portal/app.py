@@ -3073,8 +3073,18 @@ def run_startup_reconciliation(conn):
 
 
 def init_db():
+    from services.program_cohorts import init_program_cohorts
+
     with get_db() as conn:
         if getattr(conn, "dialect", "") == "postgres":
+            # Multiple workers can boot together. Hold a session lock across DDL commits.
+            lock_key = "hashtext(current_schema()), hashtext('dbert-platform-schema')"
+            conn.execute(f"SELECT pg_advisory_lock({lock_key})").fetchone()
+            try:
+                init_program_cohorts(conn)
+            finally:
+                conn.rollback()
+                conn.execute(f"SELECT pg_advisory_unlock({lock_key})").fetchone()
             return
         # Production: WAL allows concurrent readers during a write â€” much better under
         # multiple Gunicorn workers. Persistent DB-level setting; safe to re-assert.
@@ -4311,6 +4321,8 @@ def init_db():
                         VALUES (?, ?, ?)
                     """, (cid, day_num, json.dumps(ch["quiz"])))
 
+        init_program_cohorts(conn)
+
         # ── Live Server Dynamic Reconciliation & Backfill ──
         try:
             skip_recon = False
@@ -5195,7 +5207,7 @@ def get_current_intern():
     return current_intern()
 
 
-def require_confirmed_fellow(f=None, *, allow_expired: bool = False):
+def require_confirmed_fellow(f=None, *, allow_expired: bool = False, json_response: bool = False):
     """
     Phase 4 + Stage 5B Exit Gating Decorator:
     - Admin/Superadmin/Staff: bypass gating.
@@ -5222,7 +5234,7 @@ def require_confirmed_fellow(f=None, *, allow_expired: bool = False):
             # 2. Resolve current intern session
             user = get_current_intern()
             is_ajax = bool(
-                request.is_json
+                json_response or request.is_json
                 or (request.headers.get("Accept") and "application/json" in request.headers.get("Accept"))
                 or request.headers.get("X-Requested-With") == "XMLHttpRequest"
             )
@@ -5554,11 +5566,8 @@ def _send_smtp_single(host, port, user, passwd, from_addr, to_addr, raw_msg):
     else:
         with smtplib.SMTP(host, port, timeout=15) as s:
             s.ehlo()
-            try:
-                s.starttls(context=ctx)
-                s.ehlo()
-            except Exception:
-                pass
+            s.starttls(context=ctx)
+            s.ehlo()
             if user and passwd:
                 s.login(user, passwd)
             s.sendmail(from_addr, [to_addr], raw_msg)
@@ -5631,6 +5640,8 @@ def _cpanel_api_send(msg, to_email):
     non-2xx/network failure so send_email_async's try/except logs email_sent=NO."""
     if not CPANEL_EMAIL_API_URL:
         raise RuntimeError("CPANEL_EMAIL_API_URL not configured")
+    if not CPANEL_EMAIL_API_URL.lower().startswith("https://"):
+        raise RuntimeError("CPANEL_EMAIL_API_URL requires HTTPS")
     html_part = text_part = None
     for part in msg.walk():
         if part.get_content_type() == "text/html":
@@ -5651,6 +5662,8 @@ def _cpanel_api_send(msg, to_email):
             "from_email": FROM_EMAIL,
         },
         timeout=10,
+        verify=True,
+        allow_redirects=False,
     )
     if r.status_code < 200 or r.status_code >= 300:
         raise RuntimeError(f"cpanel_api mailer http_{r.status_code}: {r.text[:200]}")
@@ -6628,6 +6641,7 @@ def sitemap_xml():
     return Response(xml, mimetype="application/xml")
 
 
+@app.get("/intern/login")
 @app.route("/signin")
 def signin_page():
     """Redirect to index with hash — index.html handles the panel."""
@@ -9654,10 +9668,8 @@ def staff_login():
 
 @app.route("/staff/logout")
 def staff_logout():
-    session.pop("staff_id", None)
-    session.pop("staff_email", None)
-    session.pop("staff_name", None)
-    return redirect("/staff/login")
+    invalidate_session(get_session_token_from_request())
+    return _clear_session_cookie(redirect("/staff/login"))
 
 
 @app.route("/staff/dashboard", methods=["GET"])
@@ -11587,7 +11599,7 @@ def intern_mentor_slots():
 
 
 @app.route("/mentors/slots/<int:slot_id>/book", methods=["POST"])
-@require_confirmed_fellow
+@require_confirmed_fellow(json_response=True)
 def intern_book_slot(slot_id):
     intern = current_intern()
     if not intern:
@@ -12736,7 +12748,7 @@ def portal_view_certificate(cert_id):
     """View certificate verification page with public PII sanitization."""
     with get_db() as conn:
         cert_row = conn.execute("""
-            SELECT c.*, COALESCE(a.name, ap.name, 'Intern') AS name,
+            SELECT c.*, COALESCE(NULLIF(TRIM(a.name), ''), NULLIF(TRIM(ap.name), '')) AS recipient_name,
                    COALESCE(a.domain, ap.domain, 'Engineering') AS domain
             FROM intern_certificates c
             LEFT JOIN intern_accounts a ON (a.id = c.intern_id OR (c.email IS NOT NULL AND LOWER(a.email) = LOWER(c.email)))
@@ -23835,6 +23847,8 @@ def _security_headers(resp):
     # Anti-back-button leakage: ensure sensitive authenticated paths are never cached by the browser
     if any(request.path.startswith(p) for p in ("/portal", "/admin", "/staff", "/company", "/mentor", "/intern")):
         resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+        if request.path.startswith("/admin/screenshot/"):
+            resp.cache_control.private = True
         resp.headers["Pragma"] = "no-cache"
 
     # Phase 19: Long-lived caching for static assets (CSS, JS, fonts, images)
@@ -24857,7 +24871,7 @@ def company_careers_hub(company_slug):
 # Phase 49 — Internal Real-Time Enrollment & Balance Synchronization API
 # ════════════════════════════════════════════════════════════════════════════
 
-INTERNAL_SYNC_SECRET = os.environ.get("INTERNAL_SYNC_SECRET", "dbert-secure-sync-token-2026")
+INTERNAL_SYNC_SECRET = os.environ.get("INTERNAL_SYNC_SECRET", "").strip()
 
 @app.route("/api/internal/enrollment-sync", methods=["POST"])
 def internal_enrollment_sync():
@@ -24865,7 +24879,9 @@ def internal_enrollment_sync():
     Validates internal bearer secret, upserts intern_accounts and enrollments tables.
     """
     token = request.headers.get("X-DBERT-Internal-Secret") or ""
-    if not token or token != INTERNAL_SYNC_SECRET:
+    if not INTERNAL_SYNC_SECRET:
+        return jsonify({"status": "error", "message": "Enrollment sync is unavailable."}), 503
+    if not token or not hmac.compare_digest(token.encode("utf-8"), INTERNAL_SYNC_SECRET.encode("utf-8")):
         return jsonify({"status": "error", "message": "Unauthorized internal call."}), 401
 
     data = request.get_json(force=True, silent=True) or {}
@@ -25307,6 +25323,10 @@ def api_admin_whatsapp_candidates():
 from routes import register_blueprints
 
 register_blueprints(app)
+
+from services.program_cohorts import program_cohorts_blueprint
+
+app.register_blueprint(program_cohorts_blueprint(get_db, current_intern, require_admin, current_mentor, now_str))
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5001))
