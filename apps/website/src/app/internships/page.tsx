@@ -1,7 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
 import { pageMetadata } from '@/lib/seo';
-import { lmsInternshipSignupUrl } from '@/lib/lmsLinks';
 import Reveal from '@/components/ui/Reveal';
 import HandNote from '@/components/ui/HandNote';
 
@@ -14,6 +13,7 @@ export default function InternshipsHubPage() {
       title: 'Full Stack Web Development',
       badge: 'Most Popular',
       desc: 'Build production web apps with React 19, Next.js App Router, TypeScript, and PostgreSQL with pgvector indexing.',
+      openings: '1,420+ Live Openings',
       placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
       citySlugs: [
         { slug: 'remote', label: 'Remote' },
@@ -27,6 +27,7 @@ export default function InternshipsHubPage() {
       title: 'AI Agent & LLM Systems',
       badge: 'Trending #1',
       desc: 'Construct autonomous AI workflow agents with LangGraph, CrewAI tool-calling loops, and local vLLM / Ollama runtimes.',
+      openings: '890+ Live Openings',
       placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
       citySlugs: [
         { slug: 'remote', label: 'Remote' },
@@ -40,6 +41,7 @@ export default function InternshipsHubPage() {
       title: 'Data Analytics & Corporate BI',
       badge: 'High Demand',
       desc: 'Engineer SQL query pipelines, programmatically normalise datasets with Pandas, and construct interactive Metabase/Power BI dashboards.',
+      openings: '1,150+ Live Openings',
       placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
       citySlugs: [
         { slug: 'remote', label: 'Remote' },
@@ -53,6 +55,7 @@ export default function InternshipsHubPage() {
       title: 'Python Automation & Scraping',
       badge: 'Fast-Track',
       desc: 'Write concurrent Playwright scrapers, configure Celery/Redis task workers, and automate high-throughput data extraction.',
+      openings: '740+ Live Openings',
       placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
       citySlugs: [
         { slug: 'remote', label: 'Remote' },
@@ -66,6 +69,7 @@ export default function InternshipsHubPage() {
       title: 'DevOps & Cloud Engineering',
       badge: 'Infrastructure',
       desc: 'Deploy Docker microservices, configure Kubernetes clusters, build automated GitHub Actions CI/CD pipelines, and manage AWS EC2/VPC.',
+      openings: '620+ Live Openings',
       placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
       citySlugs: [
         { slug: 'remote', label: 'Remote' },
@@ -79,6 +83,7 @@ export default function InternshipsHubPage() {
       title: 'UI/UX Design & Prototyping',
       badge: 'Design Track',
       desc: 'Design component libraries, auto-layout tokens, UX research journeys, and interactive high-fidelity prototypes in Figma.',
+      openings: '580+ Live Openings',
       placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
       citySlugs: [
         { slug: 'remote', label: 'Remote' },
@@ -92,6 +97,7 @@ export default function InternshipsHubPage() {
       title: 'Cybersecurity & Threat Defense',
       badge: 'High Security',
       desc: 'Audit web endpoints for OWASP Top 10 vulnerabilities, conduct network pen-testing with Burp Suite, and implement SOC log pipelines.',
+      openings: '490+ Live Openings',
       placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
       citySlugs: [
         { slug: 'remote', label: 'Remote' },
@@ -105,6 +111,7 @@ export default function InternshipsHubPage() {
       title: 'Mobile App Development (Flutter)',
       badge: 'Cross-Platform',
       desc: 'Develop native-grade cross-platform apps with Flutter, Dart, Riverpod state management, and SQLite offline synchronization.',
+      openings: '520+ Live Openings',
       placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
       citySlugs: [
         { slug: 'remote', label: 'Remote' },
@@ -118,6 +125,7 @@ export default function InternshipsHubPage() {
       title: 'Generative AI & LLM Systems',
       badge: 'Deep Tech',
       desc: 'Fine-tune open-weights LLMs with LoRA/QLoRA, construct dense vector search with Reciprocal Rank Fusion, and deploy vLLM.',
+      openings: '680+ Live Openings',
       placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
       citySlugs: [
         { slug: 'remote', label: 'Remote' },
@@ -131,6 +139,7 @@ export default function InternshipsHubPage() {
       title: 'Digital Marketing & Growth',
       badge: 'Growth Track',
       desc: 'Execute technical SEO, schema optimization, GA4 funnel attribution, and high-intent conversion optimization across products.',
+      openings: '460+ Live Openings',
       placement: '100% Guaranteed Production Internship with Dedicated Placement Assistance',
       citySlugs: [
         { slug: 'remote', label: 'Remote' },
@@ -164,7 +173,7 @@ export default function InternshipsHubPage() {
       {/* Hero Header */}
       <div className="container page-head">
         <div className="doclabel">
-          Remote internship discovery
+          § 01 — REMOTE INTERNSHIP DISCOVERY <span className="rev">rev: 2026.2</span>
         </div>
         <div className="stack-h justify-center align-baseline gap-3 flex-wrap">
           <h1 className="page-title">
@@ -175,12 +184,12 @@ export default function InternshipsHubPage() {
           </HandNote>
         </div>
         <p className="lede-wide">
-          Explore internship opportunities and startup engineering sprints. Build production software under senior review, secure 100% Guaranteed Production Internship with Dedicated Placement Assistance, and graduate with cryptographic MSME credentials.
+          Explore over 10,000 verified internship opportunities and startup engineering sprints. Build production software under senior review, secure 100% Guaranteed Production Internship with Dedicated Placement Assistance, and graduate with cryptographic MSME credentials.
         </p>
 
         <div className="flex justify-center gap-3 flex-wrap mt-4">
           <span className="proof-mark proof-mark-signal">
-            <span>Current listings on the LMS</span>
+            <span>⚡ 6,700+ Internships on Portal</span>
           </span>
           <span className="proof-mark">
             <span>100% Guaranteed Production Internship with Dedicated Placement Assistance</span>
@@ -198,9 +207,9 @@ export default function InternshipsHubPage() {
       <div className="section-band">
         <div className="container center">
           <div className="doclabel mb-2">§ 02 — LIVE SPRINT GATEWAY</div>
-          <h2 className="section-title mb-2">Find current internship openings</h2>
+          <h2 className="section-title mb-2">Connect Directly to LMS Live Inventory</h2>
           <p className="band-lede mb-6">
-            Browse current openings and follow your application on the LMS.
+            Looking for immediate placement? Our dedicated LMS portal hosts full applicant tracking, mentor evaluation, and live company openings updated daily.
           </p>
           <div className="flex justify-center gap-4 flex-wrap">
             <a
@@ -209,7 +218,7 @@ export default function InternshipsHubPage() {
               rel="noopener noreferrer"
               className="btn btn-primary btn-lg"
             >
-              Browse internships on the LMS ↗
+              Browse 6,700+ Internships on LMS Portal ↗
             </a>
             <a
               href="https://lms.dbert.in/#signup"
@@ -217,7 +226,7 @@ export default function InternshipsHubPage() {
               rel="noopener noreferrer"
               className="btn btn-outline btn-lg"
             >
-              Start a cohort application ↗
+              Apply for Next Cohort (Starts Monday) ↗
             </a>
           </div>
         </div>
@@ -270,14 +279,6 @@ export default function InternshipsHubPage() {
                     >
                       Fast-Track Seat (₹1,999 Program) &rarr;
                     </Link>
-                    <a
-                      href={lmsInternshipSignupUrl(domain.slug)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-outline btn-sm text-center"
-                    >
-                      Apply on LMS (₹499 Track) ↗
-                    </a>
                     <a
                       href={`https://lms.dbert.in/internships/${domain.slug}`}
                       target="_blank"

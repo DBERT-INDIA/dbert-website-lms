@@ -174,7 +174,7 @@
       <div class="price-row"><span class="price">&#8377;{{ paid_amount | formatINR }}</span><span class="price-sub">2 Months (8 Weeks) &middot; one-time &middot; all taxes included</span></div>
       <p style="color:var(--tx-muted);font-size:13.5px;line-height:1.7;">No selection lottery, no waiting to be shortlisted &mdash; your seat is confirmed the moment you enrol.</p>
       {% if _prog_key == 'fellowship' %}
-      <p style="color:var(--tx-muted);font-size:12.5px;line-height:1.6;margin-top:6px;">Already paid the &#8377;499 caution deposit? Your deposit is credited in full &mdash; complete only the remaining <strong>&#8377;1,500 balance</strong> at <a href="https://dbert.in/enroll/1999?payment=balance" style="color:var(--gold);text-decoration:underline;">dbert.in/enroll/1999</a>.</p>
+      <p style="color:var(--tx-muted);font-size:12.5px;line-height:1.6;margin-top:6px;">Already paid the &#8377;499 caution deposit? Your deposit is credited in full &mdash; complete only the remaining <strong>&#8377;1,500 balance</strong> at <a href="https://dbert.in/enroll/1999" style="color:var(--gold);text-decoration:underline;">dbert.in/enroll/1999</a>.</p>
       {% endif %}
 
       <div style="margin-top:18px;">
@@ -505,7 +505,7 @@
             Your &#8377;499 caution deposit is already verified and credited in full. Complete the remaining &#8377;1,500 balance to confirm your full &#8377;1,999 program seat and official placement eligibility.
           </p>
           <div style="display:flex;flex-direction:column;gap:10px;">
-            <a id="ctaDepositBalanceBtn" class="btn-primary" href="https://dbert.in/enroll/1999?payment=balance" style="width:100%;text-align:center;text-decoration:none;justify-content:center;">
+            <a id="ctaDepositBalanceBtn" class="btn-primary" href="https://dbert.in/enroll/1999" style="width:100%;text-align:center;text-decoration:none;justify-content:center;">
               <i class="fas fa-arrow-right" style="margin-right:6px;"></i> Complete &#8377;1,500 Balance on dbert.in &rarr;
             </a>
             <a class="btn-primary" href="/portal" style="width:100%;background:transparent;border:1px solid var(--border);color:var(--tx-head);text-align:center;text-decoration:none;justify-content:center;">
@@ -556,9 +556,6 @@
 
         <label class="chk-row"><input type="checkbox" id="paidAgree"/><span>I confirm I've read and accepted the terms above, including that the &#8377;{{ paid_amount | formatINR }} fee is non-refundable and my placement is guaranteed on successful completion of the program.</span></label>
         <div class="err" id="paidErr"><i class="fas fa-circle-exclamation"></i><span></span></div>
-        {% if _prog_key == 'fellowship' %}
-        <button type="button" class="btn-primary hidden" id="payOnline" style="width:100%;">Pay &#8377;{{ paid_amount | formatINR }} online</button>
-        {% endif %}
         <button class="btn-primary" id="paidSubmit" data-act-click="submitPaid" style="width:100%;"><i class="fas fa-check-circle"></i> Confirm enrolment</button>
       </div>
     </div>
@@ -569,9 +566,6 @@
     </div>
   </div>
 
-  {% if _prog_key == 'fellowship' %}
-  <script nonce="{{ csp_nonce() }}" src="{{ url_for('static', filename='js/payment_gateway.js') }}"></script>
-  {% endif %}
   <script nonce="{{ csp_nonce() }}">
   dbertGA('paid_program_view', {});
   const PAID_AMOUNT = {{ paid_amount }};
@@ -687,9 +681,7 @@
       const depBtn = document.getElementById('ctaDepositBalanceBtn');
       if (depBtn) {
         const baseBalanceUrl = (me.rejoin_enroll_url || 'https://dbert.in/enroll/1999').replace('rejoin=1&', '').replace('?rejoin=1', '');
-        const balanceUrl = new URL(baseBalanceUrl);
-        balanceUrl.searchParams.set('payment', 'balance');
-        depBtn.href = balanceUrl.toString();
+        depBtn.href = baseBalanceUrl;
       }
       show('ctaDepositBalance');
       return;
@@ -700,33 +692,6 @@
     document.getElementById('paidRejectNote').classList.toggle('hidden', !isRejectedPaid);
     show('ctaForm');
     if(!_enrollShown){ dbertGA('paid_enroll_started',{}); _enrollShown=true; }
-  }
-
-  const onlineButton = document.getElementById('payOnline');
-  if (onlineButton && window.DBERTPayment) {
-    window.DBERTPayment.fetchConfig().then(config => {
-      onlineButton.classList.toggle('hidden', !config.enabled);
-    });
-    onlineButton.addEventListener('click', async () => {
-      const joiningDate = document.getElementById('paidJoining').value;
-      const error = document.getElementById('paidErr');
-      error.classList.remove('show');
-      if (!joiningDate || !document.getElementById('paidAgree').checked) {
-        error.querySelector('span').textContent = 'Choose your joining Monday and accept the terms to pay online.';
-        error.classList.add('show');
-        return;
-      }
-      onlineButton.disabled = true;
-      try {
-        await window.DBERTPayment.initiateRazorpayPayment({
-          productType: 'paid_program',
-          domain: new URLSearchParams(location.search).get('domain') || '',
-          joiningDate,
-        });
-      } finally {
-        onlineButton.disabled = false;
-      }
-    });
   }
 
   const openLmsRejoinBtn = document.getElementById('ctaTenureOpenLmsFormBtn');

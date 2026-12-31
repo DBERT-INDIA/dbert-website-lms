@@ -86,10 +86,10 @@
   50% { opacity: 0.4; transform: scale(0.85); }
 }
 
-.navActions .navCtaPill {
-  border-radius: 999px;
-  padding: 8px 18px;
-  gap: 8px;
+.navCtaPill {
+  border-radius: 999px !important;
+  padding: 8px 18px !important;
+  gap: 8px !important;
 }
 
 .ctaPulseDot {
@@ -357,7 +357,6 @@
   inset: 0;
   z-index: 200;
   pointer-events: none;
-  overflow: hidden;
 }
 
 .drawerScrim {
@@ -489,25 +488,9 @@
   color: var(--signal);
 }
 
-.searchLink {
-  display: grid;
-  place-items: center;
-  flex: 0 0 44px;
-  min-height: 44px;
-  border-radius: var(--r-sm);
-  color: var(--text-primary);
-}
-
-.searchLink:hover,
-.searchLink[aria-current='page'] {
-  color: var(--accent);
-  background: var(--accent-soft);
-}
-
-@media (max-width: 1179px) {
+@media (max-width: 1040px) {
   .navLinks,
-  .navActions .ghostAction,
-  .navActions .searchLink {
+  .navActions .ghostAction {
     display: none;
   }
 
@@ -516,7 +499,7 @@
   }
 }
 
-@media (min-width: 1180px) {
+@media (min-width: 1041px) {
   .drawer {
     display: none;
   }
@@ -582,9 +565,9 @@
   .statusChip { display: none; }
   .navLogo { gap: 8px; font-size: 1.05rem; }
   .navActions { gap: 8px; }
-  .navActions .navCtaPill {
+  .navActions > a {
     padding: 9px 12px;
-    min-height: 44px;
+    min-height: 40px;
     display: inline-flex;
     align-items: center;
     font-size: .78rem;
@@ -602,8 +585,9 @@
 
 @media (max-width: 360px) {
   .navContainer { padding: 0 12px; gap: 8px; }
-  .navActions .navCtaPill {
+  .navActions > a {
     padding: 8px 10px;
+    min-height: 38px;
     font-size: .74rem;
   }
 }

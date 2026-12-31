@@ -111,7 +111,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 6. Combine and deduplicate all routes (previous + current)
   const routes = [
     '',
-    ...historicalRoutes.filter((route) => !seoConfig[route]?.noindex),
+    '/fellows/verified',
+    ...historicalRoutes,
     ...Object.entries(seoConfig)
       .filter(([, entry]) => !entry.noindex)
       .map(([route]) => route),

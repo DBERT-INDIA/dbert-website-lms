@@ -3,8 +3,6 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { buildUpiUri, formatINR, PRICING_CONFIG } from '@/config/pricing.config';
-import { ENROLLMENT_TRACKS, enrollmentTrack } from '@/lib/enrollment-tracks';
 import HandNote from '@/components/ui/HandNote';
 import { 
   CheckCircle2, 
@@ -67,20 +65,18 @@ export default function ProgramDetailTemplate({
   programKey,
   domainSlug
 }: ProgramDetailTemplateProps) {
-  const quotedPrice = Number(price.replace(/[^0-9]/g, ''));
-  const resolvedProgramKey = programKey || (quotedPrice === PRICING_CONFIG.launchpadFee ? 'launchpad'
-    : quotedPrice === PRICING_CONFIG.accelerateFee ? 'accelerate' : 'fellowship');
+  const numericPrice = Number(price.replace(/[^0-9]/g, '')) || 1999;
+  const resolvedProgramKey: 'launchpad' | 'accelerate' | 'fellowship' =
+    programKey || (numericPrice === 7999 ? 'launchpad' : numericPrice === 4999 ? 'accelerate' : 'fellowship');
   const isFellowship = resolvedProgramKey === 'fellowship';
-  const numericPrice = PRICING_CONFIG.programs[resolvedProgramKey].fee;
-  const checkoutAmount = isFellowship ? PRICING_CONFIG.cautionDeposit : numericPrice;
-  const formattedCheckoutAmount = formatINR(checkoutAmount);
+  const checkoutAmount = isFellowship ? 499 : numericPrice;
+  const formattedCheckoutAmount = isFellowship ? '₹499' : price;
   const trackSlugParam = domainSlug ? `?domain=${encodeURIComponent(domainSlug)}` : '';
   const [step, setStep] = useState<'details' | 'payment'>('details');
-  const [formData, setFormData] = useState({ name: '', email: '', phone: '', college: '', utr: '', track: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '', college: '', utr: '' });
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [submissionId, setSubmissionId] = useState('');
-  const [claimStatus, setClaimStatus] = useState<'pending' | 'verified' | 'rejected'>('pending');
   const [errorMsg, setErrorMsg] = useState('');
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -92,10 +88,6 @@ export default function ProgramDetailTemplate({
     e.preventDefault();
     if (!formData.name.trim() || !formData.email.trim() || !formData.phone.trim()) {
       setErrorMsg('Please enter your full name, email, and 10-digit WhatsApp number.');
-      return;
-    }
-    if (!(enrollmentTrack(domainSlug) || formData.track)) {
-      setErrorMsg('Select your learning track.');
       return;
     }
     setErrorMsg('');
@@ -122,9 +114,9 @@ export default function ProgramDetailTemplate({
           email: formData.email.trim().toLowerCase(),
           phone: formData.phone.trim(),
           college: formData.college.trim(),
-          domain: enrollmentTrack(domainSlug) || formData.track,
+          domain: title,
+          courseTitle: title,
           programType: resolvedProgramKey,
-          ...(isFellowship && { paymentPlan: 'deposit' }),
           amountInr: checkoutAmount,
           utrNumber: cleanUtr
         })
@@ -136,7 +128,6 @@ export default function ProgramDetailTemplate({
       }
 
       setSubmissionId(data.submissionId || '');
-      setClaimStatus(data.claimStatus);
       setSuccess(true);
     } catch (err: any) {
       setErrorMsg(err.message || 'Network error while validating payment. Please try again.');
@@ -145,7 +136,7 @@ export default function ProgramDetailTemplate({
     }
   };
 
-  const upiDeepLink = buildUpiUri({ amount: checkoutAmount, note: `DBERT-${resolvedProgramKey.toUpperCase()}-${checkoutAmount}` });
+  const upiDeepLink = `upi://pay?pa=Q652429146@ybl&pn=DBERT%20Admissions&am=${checkoutAmount}&cu=INR&tn=${encodeURIComponent(`DBERT-${resolvedProgramKey.toUpperCase()}-${checkoutAmount}`)}`;
 
   return (
     <div className="container py-xl">
@@ -335,27 +326,19 @@ export default function ProgramDetailTemplate({
             {success ? (
               <div className={s.successBlock}>
                 <span className="icon-chip"><CircleCheck aria-hidden="true" /></span>
-                <h3 className={s.successTitle}>
-                  {claimStatus === 'verified' ? 'Payment verified'
-                    : claimStatus === 'rejected' ? 'Payment claim rejected' : 'Payment submitted for verification'}
-                </h3>
+                <h3 className={s.successTitle} style={{ color: '#10B981' }}>Seat Confirmed!</h3>
                 <p className={s.successCopy}>
-                  Receipt reference <code>{submissionId}</code>.{' '}
-                  {claimStatus === 'pending'
-                    ? 'Admissions will review the payment reference against the settlement ledger.'
-                    : claimStatus === 'rejected'
-                      ? 'Contact admissions with your receipt reference if you believe this claim should be verified.'
-                      : 'The payment has been matched to your enrollment.'}
+                  Your security deposit has been recorded (Ref: <code>{submissionId}</code>). Your LMS student account is active!
                 </p>
                 <div style={{ marginTop: '16px' }}>
                   <a 
-                    href="https://lms.dbert.in/portal/payment-claims"
+                    href="https://lms.dbert.in/portal" 
                     target="_blank" 
                     rel="noopener noreferrer"
                     className="btn btn-primary btn-sm"
                     style={{ width: '100%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px', textDecoration: 'none' }}
                   >
-                    <span>View payment status in LMS</span>
+                    <span>Enter My LMS Portal</span>
                     <ArrowRight size={14} />
                   </a>
                 </div>
@@ -410,20 +393,7 @@ export default function ProgramDetailTemplate({
                   onChange={handleInputChange}
                   className={s.input}
                 />
-                <label>
-                  Learning track
-                  <select
-                    value={enrollmentTrack(domainSlug) || formData.track}
-                    disabled={Boolean(enrollmentTrack(domainSlug))}
-                    onChange={(event) => setFormData({ ...formData, track: event.target.value })}
-                    className={s.input}
-                    required
-                  >
-                    <option value="">Choose a track</option>
-                    {ENROLLMENT_TRACKS.map((track) => <option key={track} value={track}>{track}</option>)}
-                  </select>
-                </label>
-
+                
                 <button type="submit" className={`btn btn-primary btn-sm ${s.submit}`} style={{ background: 'linear-gradient(135deg, #F59E0B, #D97706)', color: '#0F172A', fontWeight: 800 }}>
                   <span>Proceed to UPI QR ({formattedCheckoutAmount})</span>
                   <ArrowRight size={14} style={{ marginLeft: '6px' }} />
@@ -448,7 +418,7 @@ export default function ProgramDetailTemplate({
                   
                   <div style={{ width: '160px', height: '160px', margin: '0 auto', background: '#FFFFFF', borderRadius: '8px', padding: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <Image
-                      src={PRICING_CONFIG.qrCodePath}
+                      src="/images/qrcode.jpeg"
                       alt="DBERT UPI QR Code"
                       width={144}
                       height={144}
@@ -458,7 +428,7 @@ export default function ProgramDetailTemplate({
                   </div>
 
                   <div style={{ fontSize: '11px', color: '#CBD5E1', marginTop: '8px', fontFamily: 'monospace' }}>
-                    UPI ID: <strong>{PRICING_CONFIG.merchantVpa}</strong>
+                    UPI ID: <strong>Q652429146@ybl</strong>
                   </div>
                 </div>
 
@@ -496,7 +466,7 @@ export default function ProgramDetailTemplate({
                   style={{ background: 'linear-gradient(135deg, #10B981, #059669)', color: '#FFFFFF', fontWeight: 800, marginTop: '8px' }}
                 >
                   <Lock size={13} style={{ marginRight: '6px' }} />
-                  {loading ? 'Submitting...' : `Submit payment reference (${formattedCheckoutAmount})`}
+                  {loading ? 'Verifying...' : `Confirm Seat & Enroll (${formattedCheckoutAmount})`}
                 </button>
               </form>
             )}

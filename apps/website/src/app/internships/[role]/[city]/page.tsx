@@ -1,7 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { lmsInternshipSignupUrl } from '@/lib/lmsLinks';
 import { notFound } from 'next/navigation';
 import {
   GEO_CITIES,
@@ -77,6 +76,42 @@ export default async function ProgrammaticInternshipPage({ params }: PageProps) 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
+      {
+        '@type': 'JobPosting',
+        title: `${roleData.title} Intern (${cityName})`,
+        description: `<p>${roleData.desc}</p><p><strong>Required Skills:</strong> ${roleData.skills.join(', ')}</p><p><strong>Outcome:</strong> ${cityHeadline}</p><p><strong>Location:</strong> ${cityName}</p>`,
+        datePosted: '2026-11-01T00:00:00+05:30',
+        validThrough: '2027-06-30T23:59:59+05:30',
+        employmentType: 'INTERN',
+        hiringOrganization: {
+          '@type': 'Organization',
+          name: 'DBERT Technical Council',
+          sameAs: 'https://dbert.in',
+          logo: 'https://dbert.in/logo.svg'
+        },
+        ...(isRemote
+          ? {
+              jobLocationType: 'TELECOMMUTE',
+              applicantLocationRequirements: {
+                '@type': 'Country',
+                name: 'IN'
+              }
+            }
+          : {
+              jobLocation: {
+                '@type': 'Place',
+                address: {
+                  '@type': 'PostalAddress',
+                  streetAddress: cityData.street,
+                  addressLocality: cityData.locality,
+                  addressRegion: cityData.region,
+                  postalCode: cityData.postalCode,
+                  addressCountry: 'IN'
+                }
+              }
+            }),
+        directApply: true
+      },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
@@ -252,7 +287,7 @@ export default async function ProgrammaticInternshipPage({ params }: PageProps) 
                   Confirm Seat — ₹1,999 &rarr;
                 </Link>
                 <a
-                  href={lmsInternshipSignupUrl(role, city)}
+                  href={`https://lms.dbert.in/#signup?domain=${role}&next=/internships/${role}/${city}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-outline btn-sm"
@@ -344,7 +379,7 @@ export default async function ProgrammaticInternshipPage({ params }: PageProps) 
                   Choose your track: Confirm the ₹1,999 Fellowship seat directly or apply for the ₹499 Security Deposit Track on the DBERT LMS.
                 </p>
               </div>
-              <div className="stack-h gap-3 flex-wrap">
+              <div className="stack-h gap-3 flex-wrap" style={{ minWidth: 'max-content' }}>
                 <Link
                   href={`/enroll/1999?domain=${encodeURIComponent(roleData.title)}`}
                   className="btn btn-primary btn-lg"
@@ -352,20 +387,12 @@ export default async function ProgrammaticInternshipPage({ params }: PageProps) 
                   Confirm Fellowship Seat — ₹1,999 &rarr;
                 </Link>
                 <a
-                  href={lmsInternshipSignupUrl(role, city)}
+                  href={`https://lms.dbert.in/#signup?domain=${role}&next=/internships/${role}/${city}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-outline btn-lg"
                 >
                   Apply on LMS (₹499 Track) ↗
-                </a>
-                <a
-                  href={`https://lms.dbert.in/internships/${role}/${city}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-outline btn-sm"
-                >
-                  Browse openings in {cityName} on the LMS ↗
                 </a>
               </div>
             </div>

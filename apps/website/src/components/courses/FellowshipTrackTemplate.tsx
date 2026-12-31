@@ -1,6 +1,5 @@
 import React from 'react';
 import Link from 'next/link';
-import { lmsInternshipSignupUrl } from '@/lib/lmsLinks';
 import {
   CheckCircle2,
   Clock,
@@ -63,7 +62,7 @@ interface FellowshipTrackTemplateProps {
 export default function FellowshipTrackTemplate({ track }: FellowshipTrackTemplateProps) {
   const relatedTracks = getRelatedTracks(track);
   const verifiedAlumni = getTrackAlumni(track.slug);
-  const applyUrl = lmsInternshipSignupUrl(track.slug);
+  const applyUrl = `https://lms.dbert.in/#signup?domain=${track.slug}&next=/internships/${track.slug}`;
   const whatsappUrl = `https://wa.me/${PRICING_CONFIG.admissionsWhatsApp}?text=${encodeURIComponent(
     `Hi DBERT Admissions, I have a question about the ${track.name} Fellowship (${track.canonicalPath}).`
   )}`;
@@ -602,11 +601,10 @@ export default function FellowshipTrackTemplate({ track }: FellowshipTrackTempla
                   Confirm Your {track.name} Seat
                 </h2>
                 <p className="text-sm text-[var(--text-secondary)]">
-                  Two official tracks: ₹1,999 Fellowship direct or{' '}
-                  <a href={applyUrl} className="underline">₹499 Security Deposit Track via the LMS</a>.
+                  Two official tracks: ₹1,999 Fellowship direct or ₹499 Security Deposit Track via LMS ({applyUrl.replace('https://', '')}).
                 </p>
               </div>
-              <div className="stack-h gap-3 flex-wrap">
+              <div className="stack-h gap-3 flex-wrap" style={{ minWidth: 'max-content' }}>
                 <Link
                   href={`/enroll/1999?domain=${encodeURIComponent(track.name)}`}
                   className="btn btn-primary btn-lg"

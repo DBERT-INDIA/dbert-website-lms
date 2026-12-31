@@ -1,13 +1,12 @@
 'use client';
 
-import React, { useState, useEffect, useCallback, useSyncExternalStore } from 'react';
+import React, { useState, useEffect, useSyncExternalStore } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import s from './enroll.module.css';
 import { PRICING_CONFIG, formatINR } from '@/config/pricing.config';
 import { getNextCohortStandup } from '@/lib/cohortCalendar';
 import { trackEvent } from '@/lib/analytics';
-import { ENROLLMENT_TRACKS, enrollmentTrack } from '@/lib/enrollment-tracks';
 import AITrustBanner from '@/components/common/AITrustBanner';
 
 interface CandidateData {
@@ -34,7 +33,6 @@ interface SubmissionResponse {
   domain: string;
   utrNumber: string;
   amount: number;
-  claimStatus?: 'pending' | 'verified' | 'rejected';
 }
 
 interface ApprovedRecord {
@@ -52,8 +50,17 @@ interface ApprovedRecord {
   batchStartDisplay: string;
 }
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const balanceAmount = formatINR(PRICING_CONFIG.balancePayable);
+const DOMAIN_OPTIONS = [
+  'Data Analyst',
+  'Artificial Intelligence (AI) & Machine Learning (ML)',
+  'Full Stack Web Development',
+  'Python Automation & Scripting',
+  'Mobile App Development (Android/iOS)',
+  'Cybersecurity & Ethical Hacking',
+  'Cloud Computing & DevOps',
+  'Digital Marketing & Business Branding',
+  'Embedded Systems & IoT'
+];
 
 export default function EnrollmentClient() {
   const searchParams = useSearchParams();
@@ -70,7 +77,10 @@ export default function EnrollmentClient() {
   const paramQuery = searchParams.get('q') || paramCertId || paramEmail || '';
   const isLegacyRedirect = Boolean(paramCertId) && !isRejoin;
 
-  const resolvedInitialDomain = paramDomain ? enrollmentTrack(paramDomain) : 'Data Analyst';
+  const resolvedInitialDomain =
+    DOMAIN_OPTIONS.find(d => d.toLowerCase() === paramDomain.toLowerCase()) ||
+    paramDomain ||
+    'Data Analyst';
 
   // Lookup State
   const [lookupQuery, setLookupQuery] = useState(paramQuery);
@@ -79,10 +89,11 @@ export default function EnrollmentClient() {
     isRejoin && (paramName || paramEmail)
       ? {
           type: 'success',
-          text: `Your LMS profile is prefilled. Submit your ${balanceAmount} balance payment for review.`
+          text: `✓ Portal profile prefilled for ${paramName || paramEmail}. Complete the ₹1,500 balance payment below to join the new cohort.`
         }
       : null
   );
+  const [isAutofilled, setIsAutofilled] = useState(isRejoin && Boolean(paramName || paramEmail));
 
   // Approved Candidate State & Countdown
   const [approvedRecord, setApprovedRecord] = useState<ApprovedRecord | null>(null);
@@ -96,8 +107,8 @@ export default function EnrollmentClient() {
 
   // Form Fields
   const [fullName, setFullName] = useState(paramName);
-  const [email, setEmail] = useState(paramEmail.includes('***') ? '' : paramEmail);
-  const [phone, setPhone] = useState(paramPhone.includes('***') ? '' : paramPhone);
+  const [email, setEmail] = useState(paramEmail);
+  const [phone, setPhone] = useState(paramPhone);
   const [college, setCollege] = useState(paramCollege);
   const [domain, setDomain] = useState(resolvedInitialDomain);
   const [certId, setCertId] = useState(paramCertId);
@@ -123,10 +134,10 @@ export default function EnrollmentClient() {
     () => 'desktop' as const
   );
 
-  const applyCandidateRecord = useCallback((data: any, q: string) => {
+  const applyCandidateRecord = (data: any, q: string) => {
     if (data.found && data.candidate) {
       const c: CandidateData = data.candidate;
-      trackEvent('enrollment_candidate_lookup', { found: true, domain: c.domain || 'Unknown' });
+      trackEvent('enrollment_candidate_lookup', { found: true, domain: c.domain || 'Unknown', certId: c.certId });
 
       // Check if candidate already has an approved enrollment (skip when re-joining a new cohort)
       if (!isRejoin && (data.isApproved || data.enrollmentStatus === 'APPROVED')) {
@@ -137,20 +148,20 @@ export default function EnrollmentClient() {
         setApprovedRecord({
           submissionId: c.submissionId || 'DBERT-ENR-CONFIRMED',
           candidateName: c.holderName,
-          email: c.email || '',
+          email: c.email || q,
           phone: c.phone || '',
           college: c.college || '',
           domain: c.domain || 'Full Stack Web Development',
           certId: c.certId,
           internId: c.internId,
-          utrNumber: c.utrNumber || '',
+          utrNumber: c.utrNumber || 'VERIFIED-UPI',
           amountPaid: c.amountPaid || PRICING_CONFIG.balancePayable,
           batchStartDate: startDate,
           batchStartDisplay: displayDate
         });
         setLookupAlert({
           type: 'success',
-          text: `Enrollment approved. Batch commences ${displayDate}.`
+          text: `✓ Official Enrollment Approved for ${c.holderName}! Batch commences ${displayDate}.`
         });
         return;
       }
@@ -164,41 +175,60 @@ export default function EnrollmentClient() {
           certId: c.certId,
           domain: c.domain || 'Data Analyst',
           utrNumber: c.utrNumber || '',
-          amount: c.amountPaid || PRICING_CONFIG.balancePayable
+          amount: c.amountPaid || 1500
         });
         return;
       }
 
+      // Check if previous balance submission was rejected
+      if (data.enrollmentStatus === 'REJECTED') {
+        setApprovedRecord(null);
+        setSubmissionResult(null);
+        setFullName(c.holderName || '');
+        if (c.email) setEmail(c.email);
+        if (c.phone) setPhone(c.phone);
+        if (c.college) setCollege(c.college);
+        if (c.domain) {
+          const matchOpt = DOMAIN_OPTIONS.find(d => d.toLowerCase() === c.domain?.toLowerCase());
+          setDomain(matchOpt || c.domain);
+        }
+        setCertId(c.certId || '');
+        setInternId(c.internId || '');
+        setIsAutofilled(true);
+        const reason = data.rejectionReason || 'Previous UTR could not be reconciled on the UPI settlement ledger.';
+        setLookupAlert({
+          type: 'error',
+          text: `⚠️ Previous submission unverified: ${reason} Please complete the ₹1,500 balance via QR code or 1-Tap UPI and enter your valid 12-digit UTR below.`
+        });
+        return;
+      }
+
+      // Unenrolled candidate: autofill form
       setApprovedRecord(null);
-      setSubmissionResult(null);
       setFullName(c.holderName || '');
-      const returnedEmail = c.email?.includes('***') ? '' : c.email;
-      const lookupEmail = EMAIL_PATTERN.test(q) && !q.includes('***') ? q : '';
-      setEmail(returnedEmail || lookupEmail);
-      setPhone(c.phone && !c.phone.includes('***') ? c.phone : '');
-      setCollege(c.college || '');
+      if (c.email) setEmail(c.email);
+      if (c.phone) setPhone(c.phone);
+      if (c.college) setCollege(c.college);
       if (c.domain) {
-        setDomain(enrollmentTrack(c.domain));
+        const matchOpt = DOMAIN_OPTIONS.find(d => d.toLowerCase() === c.domain?.toLowerCase());
+        setDomain(matchOpt || c.domain);
       }
       setCertId(c.certId || '');
       setInternId(c.internId || '');
-      setLookupAlert(data.enrollmentStatus === 'REJECTED'
-        ? {
-            type: 'error',
-            text: 'The earlier payment claim was rejected. If you have a valid payment reference, enter it with your registration details.',
-          }
-        : {
-            type: 'success',
-            text: 'Candidate record found. Complete the remaining fields with your registration details.',
-          });
+      setIsAutofilled(true);
+      setLookupAlert({
+        type: 'success',
+        text: `✓ Verified record loaded for ${c.holderName} (${c.certId}). Program Fee: ₹1,999.`
+      });
     } else {
+      setIsAutofilled(false);
       setApprovedRecord(null);
       setLookupAlert({
         type: 'error',
         text: 'No matching candidate record found. You can still manually complete the form below.'
       });
     }
-  }, [isRejoin, setApprovedRecord, setLookupAlert, setFullName, setEmail]);
+  };
 
   // Lookup function
   const handleLookup = async (queryVal?: string) => {
@@ -253,7 +283,7 @@ export default function EnrollmentClient() {
     return () => {
       ignore = true;
     };
-  }, [paramQuery, isRejoin, applyCandidateRecord]);
+  }, [paramQuery]);
 
   // Countdown timer hook when approvedRecord is set
   useEffect(() => {
@@ -338,11 +368,11 @@ export default function EnrollmentClient() {
       setSubmitError('Please enter your full legal name.');
       return;
     }
-    if (!EMAIL_PATTERN.test(email.trim()) || email.includes('***')) {
+    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setSubmitError('Please enter a valid registered email address.');
       return;
     }
-    if (!/^[+\d() .-]+$/.test(phone.trim()) || phone.replace(/\D/g, '').length < 10) {
+    if (!phone.trim() || phone.trim().replace(/\D/g, '').length < 10) {
       setSubmitError('Please enter a valid 10-digit WhatsApp/contact number.');
       return;
     }
@@ -366,15 +396,16 @@ export default function EnrollmentClient() {
           certId: certId.trim(),
           internId: internId.trim(),
           utrNumber: utrNumber.trim(),
-          remarks: remarks.trim(),
-          rejoin: isRejoin
+          remarks: remarks.trim()
         })
       });
 
       const data = await res.json();
       if (data.success) {
         trackEvent('balance_utr_submitted', {
-          amount: data.amount,
+          submissionId: data.submissionId,
+          certId: certId.trim(),
+          amount: 1500,
           domain
         });
         setSubmissionResult({
@@ -384,8 +415,7 @@ export default function EnrollmentClient() {
           certId: certId.trim(),
           domain,
           utrNumber: utrNumber.trim().toUpperCase(),
-          amount: data.amount,
-          claimStatus: data.claimStatus
+          amount: 1500
         });
       } else {
         setSubmitError(data.error || 'Submission failed. Please verify your details and try again.');
@@ -401,18 +431,18 @@ export default function EnrollmentClient() {
   const generateWhatsAppProofUrl = () => {
     if (!submissionResult) return '#';
     const text = [
-      `*DBERT Incubation Balance Payment Claim*`,
+      `*Official DBERT Incubation Program Payment Proof (₹1,999)*`,
       ``,
-      `Hello DBERT Admissions, I am sharing payment proof for my incubation balance claim.`,
+      `Hello DBERT Admissions, I have completed the program enrollment payment of *₹1,999* for my technical internship & incubation program:`,
       ``,
-      ...(submissionResult.candidateName ? [`• *Candidate Name:* ${submissionResult.candidateName}`] : []),
+      `• *Candidate Name:* ${submissionResult.candidateName}`,
       `• *Certificate ID:* ${submissionResult.certId || 'N/A'}`,
       `• *Domain Track:* ${submissionResult.domain}`,
-      ...(submissionResult.utrNumber ? [`• *Transaction Reference:* ${submissionResult.utrNumber}`] : []),
+      `• *12-Digit UTR:* ${submissionResult.utrNumber}`,
       `• *Submission Ref:* ${submissionResult.submissionId}`,
-      `• *Claimed Amount:* ${formatINR(submissionResult.amount)}`,
+      `• *Amount Paid:* ₹1,999 (Incubation Program Fee Paid in Full)`,
       ``,
-      `I am attaching my payment transaction screenshot for review.`
+      `I am attaching my payment transaction screenshot below for instant verification & credential unlock.`
     ].join('\n');
 
     return `https://wa.me/${PRICING_CONFIG.admissionsWhatsApp}?text=${encodeURIComponent(text)}`;
@@ -422,9 +452,12 @@ export default function EnrollmentClient() {
   if (approvedRecord) {
     const whatsappApprovedUrl = `https://wa.me/${PRICING_CONFIG.admissionsWhatsApp}?text=${encodeURIComponent(
       `*DBERT Approved Incubation Enrollment Confirmation*\n\n` +
-      `Hello DBERT Admissions, I checked my enrollment (Ref: ${approvedRecord.submissionId}).\n\n` +
+      `Hello DBERT Admissions, I checked my enrollment for *${approvedRecord.candidateName}* (Ref: ${approvedRecord.submissionId}).\n\n` +
+      `• Candidate: ${approvedRecord.candidateName}\n` +
+      `• Registered Email: ${approvedRecord.email}\n` +
       `• Domain Track: ${approvedRecord.domain}\n` +
-      `• Batch Kickoff: ${approvedRecord.batchStartDisplay} (06:00 PM IST)\n\n` +
+      `• Batch Kickoff: ${approvedRecord.batchStartDisplay} (06:00 PM IST)\n` +
+      `• Verified UTR: ${approvedRecord.utrNumber}\n\n` +
       `I see my enrollment is officially approved with seat confirmed. Ready for induction sprints!`
     )}`;
 
@@ -441,10 +474,10 @@ export default function EnrollmentClient() {
           </div>
 
           <h1 className={s.approvedTitle}>
-            Your DBERT Technical Incubation enrollment is approved
+            Welcome to DBERT Technical Incubation, {approvedRecord.candidateName}!
           </h1>
           <p className={s.approvedSubtitle}>
-            Your balance payment has been verified and your seat is confirmed in the{' '}
+            Your ₹1,999 program payment has been verified and your seat is officially confirmed in the{' '}
             <strong style={{ color: '#F0F4F8' }}>{approvedRecord.domain}</strong> production engineering cohort.
           </p>
 
@@ -489,18 +522,14 @@ export default function EnrollmentClient() {
                 APPROVED & SEAT CONFIRMED
               </span>
             </div>
-            {approvedRecord.candidateName && (
-              <div className={s.receiptRow}>
-                <span className={s.receiptLabel}>Candidate Name</span>
-                <span className={s.receiptVal}>{approvedRecord.candidateName}</span>
-              </div>
-            )}
-            {approvedRecord.email && (
-              <div className={s.receiptRow}>
-                <span className={s.receiptLabel}>Registered Email</span>
-                <span className={s.receiptVal} style={{ color: '#38BDF8' }}>{approvedRecord.email}</span>
-              </div>
-            )}
+            <div className={s.receiptRow}>
+              <span className={s.receiptLabel}>Candidate Name</span>
+              <span className={s.receiptVal}>{approvedRecord.candidateName}</span>
+            </div>
+            <div className={s.receiptRow}>
+              <span className={s.receiptLabel}>Registered Email</span>
+              <span className={s.receiptVal} style={{ color: '#38BDF8' }}>{approvedRecord.email}</span>
+            </div>
             {approvedRecord.phone && (
               <div className={s.receiptRow}>
                 <span className={s.receiptLabel}>WhatsApp Phone</span>
@@ -514,33 +543,27 @@ export default function EnrollmentClient() {
             <div className={s.receiptRow}>
               <span className={s.receiptLabel}>Program Fee Settlement</span>
               <span className={s.receiptVal} style={{ color: '#10B981' }}>
-                Balance payment verified
+                ₹1,999 Paid in Full (Incubation Program Fee Reconciled)
               </span>
             </div>
-            {approvedRecord.utrNumber && (
-              <div className={s.receiptRow}>
-                <span className={s.receiptLabel}>Verified Transaction Reference</span>
-                <span className={s.receiptVal} style={{ fontFamily: 'monospace', color: '#E2B96F' }}>
-                  {approvedRecord.utrNumber}
-                </span>
-              </div>
-            )}
-            {approvedRecord.internId && (
-              <div className={s.receiptRow}>
-                <span className={s.receiptLabel}>Permanent Intern ID</span>
-                <span className={s.receiptVal} style={{ fontFamily: 'monospace', color: '#38BDF8' }}>
-                  {approvedRecord.internId}
-                </span>
-              </div>
-            )}
-            {approvedRecord.certId && (
-              <div className={s.receiptRow}>
-                <span className={s.receiptLabel}>Certificate Identifier</span>
-                <span className={s.receiptVal} style={{ fontFamily: 'monospace', color: '#38BDF8' }}>
-                  {approvedRecord.certId}
-                </span>
-              </div>
-            )}
+            <div className={s.receiptRow}>
+              <span className={s.receiptLabel}>Verified 12-Digit UTR</span>
+              <span className={s.receiptVal} style={{ fontFamily: 'monospace', color: '#E2B96F' }}>
+                {approvedRecord.utrNumber}
+              </span>
+            </div>
+            <div className={s.receiptRow}>
+              <span className={s.receiptLabel}>Permanent Intern ID</span>
+              <span className={s.receiptVal} style={{ fontFamily: 'monospace', color: '#38BDF8' }}>
+                {approvedRecord.internId || 'DBERT-2026-INT-1412'}
+              </span>
+            </div>
+            <div className={s.receiptRow}>
+              <span className={s.receiptLabel}>Certificate Identifier</span>
+              <span className={s.receiptVal} style={{ fontFamily: 'monospace', color: '#38BDF8' }}>
+                {approvedRecord.certId || 'CERT-DBERT-2026-FSD-156'}
+              </span>
+            </div>
             <div className={s.receiptRow}>
               <span className={s.receiptLabel}>Official Batch Kickoff</span>
               <span className={s.receiptVal} style={{ color: '#F0F4F8', fontWeight: 700 }}>
@@ -601,6 +624,7 @@ export default function EnrollmentClient() {
               className={s.btnResetCheck}
               onClick={() => {
                 setApprovedRecord(null);
+                setIsAutofilled(false);
                 setLookupQuery('');
               }}
             >
@@ -614,20 +638,13 @@ export default function EnrollmentClient() {
 
   // ── Render: Post-Submission Success State (Pending) ──────────────────────────
   if (submissionResult) {
-    const reviewStatus = submissionResult.claimStatus || 'pending';
-    const verified = reviewStatus === 'verified';
     return (
       <div className={s.container}>
         <div className={s.successCard}>
           <div className={s.successIcon}>✓</div>
-          <h1 className={s.successTitle}>
-            {verified ? 'Balance payment verified'
-              : reviewStatus === 'rejected' ? 'Balance payment claim rejected' : 'Balance payment claim received'}
-          </h1>
+          <h1 className={s.successTitle}>Balance Payment Submitted Successfully</h1>
           <p className={s.successDesc}>
-            {verified ? 'Admissions matched the payment to your enrollment.'
-              : reviewStatus === 'rejected' ? 'Contact admissions with your receipt reference if you believe this claim should be verified.'
-                : 'Admissions will match your transaction reference and amount against the settlement ledger.'}
+            Your ₹1,999 program payment submission has been securely recorded. The admissions council is validating your 12-digit UTR with bank records.
           </p>
 
           <div className={s.receiptDetails}>
@@ -635,12 +652,10 @@ export default function EnrollmentClient() {
               <span className={s.receiptLabel}>Submission Reference</span>
               <span className={s.receiptVal} style={{ color: '#E2B96F' }}>{submissionResult.submissionId}</span>
             </div>
-            {submissionResult.candidateName && (
-              <div className={s.receiptRow}>
-                <span className={s.receiptLabel}>Candidate Name</span>
-                <span className={s.receiptVal}>{submissionResult.candidateName}</span>
-              </div>
-            )}
+            <div className={s.receiptRow}>
+              <span className={s.receiptLabel}>Candidate Name</span>
+              <span className={s.receiptVal}>{submissionResult.candidateName}</span>
+            </div>
             {submissionResult.certId && (
               <div className={s.receiptRow}>
                 <span className={s.receiptLabel}>Certificate Identifier</span>
@@ -652,8 +667,8 @@ export default function EnrollmentClient() {
               <span className={s.receiptVal}>{submissionResult.domain}</span>
             </div>
             <div className={s.receiptRow}>
-              <span className={s.receiptLabel}>{verified ? 'Verified balance payment' : 'Claimed balance amount'}</span>
-              <span className={s.receiptVal}>{formatINR(submissionResult.amount)}</span>
+              <span className={s.receiptLabel}>Amount Paid (Balance)</span>
+              <span className={s.receiptVal} style={{ color: '#10B981' }}>₹1,999 Paid in Full</span>
             </div>
             <div className={s.receiptRow}>
               <span className={s.receiptLabel}>12-Digit UTR / Ref ID</span>
@@ -661,23 +676,19 @@ export default function EnrollmentClient() {
             </div>
             <div className={s.receiptRow}>
               <span className={s.receiptLabel}>Status</span>
-              <span className={s.receiptVal}>{verified ? 'Verified' : reviewStatus === 'rejected' ? 'Rejected' : 'Pending verification'}</span>
+              <span className={s.receiptVal} style={{ color: '#F59E0B' }}>PENDING VERIFICATION (2-4 hrs)</span>
             </div>
           </div>
 
-          <a href="https://lms.dbert.in/portal/payment-claims" className={s.backVerifyLink}>
-            View payment status in LMS
-          </a>
-
-          {!verified && <a
+          <a
             href={generateWhatsAppProofUrl()}
             target="_blank"
             rel="noopener noreferrer"
             className={s.whatsappProofBtn}
-            onClick={() => trackEvent('whatsapp_proof_routing_click', { source: 'balance_claim' })}
+            onClick={() => trackEvent('whatsapp_proof_routing_click', { certId: submissionResult?.certId, submissionId: submissionResult?.submissionId })}
           >
             <span>📲 Send Payment Screenshot via WhatsApp to Admissions</span>
-          </a>}
+          </a>
 
           <div>
             {submissionResult.certId ? (
@@ -690,35 +701,6 @@ export default function EnrollmentClient() {
               </Link>
             )}
           </div>
-        </div>
-      </div>
-    );
-  }
-
-  const balanceRequested = searchParams.get('payment') === 'balance' || isRejoin
-    || Boolean(paramCertId || paramInternId || paramQuery);
-  if (!balanceRequested) {
-    const balanceParams = new URLSearchParams(searchParams.toString());
-    balanceParams.set('payment', 'balance');
-    const fellowshipUrl = new URL('https://lms.dbert.in/program');
-    if (paramDomain && resolvedInitialDomain) fellowshipUrl.searchParams.set('domain', resolvedInitialDomain);
-    return (
-      <div className={s.container}>
-        <div className={s.headerCard}>
-          <h1 className={s.pageTitle}>Fellowship enrollment</h1>
-          <p className={s.pageSubtitle}>
-            New fellows can pay the full {formatINR(PRICING_CONFIG.fellowshipFee)} fee through their LMS account.
-          </p>
-          <a className={s.btnSubmit} href={fellowshipUrl.toString()}>
-            Enroll in the {formatINR(PRICING_CONFIG.fellowshipFee)} Fellowship
-          </a>
-        </div>
-        <div className={s.headerCard}>
-          <h2>Already paid the {formatINR(PRICING_CONFIG.cautionDeposit)} deposit?</h2>
-          <p>Once admissions confirms your deposit, you can submit your remaining balance for verification.</p>
-          <Link className={s.backVerifyLink} href={'/enroll/1999?' + balanceParams.toString()}>
-            Pay the {balanceAmount} balance
-          </Link>
         </div>
       </div>
     );
@@ -745,7 +727,7 @@ export default function EnrollmentClient() {
           fontSize: '13.5px',
           lineHeight: '1.6'
         }}>
-          <strong>Re-Joining New Cohort:</strong> Your LMS profile details have been prefilled below. Submit your {balanceAmount} balance payment for review after your {formatINR(PRICING_CONFIG.cautionDeposit)} caution deposit is confirmed.
+          <strong>Re-Joining New Cohort:</strong> Your LMS profile details have been prefilled below. Complete the ₹1,500 balance payment (with your ₹499 caution deposit credited) to activate your new 8-week sprint seat.
         </div>
       )}
 
@@ -772,7 +754,7 @@ export default function EnrollmentClient() {
         </div>
 
         <h1 className={s.pageTitle}>
-          Technical Incubation & Fellowship Balance Payment
+          Technical Incubation & Fellowship Enrollment (₹1,999 Program)
         </h1>
         <p className={s.pageSubtitle}>
           Complete your final admission enrollment to unlock official credentials, institutional LOR, production GitHub repository access, and placement sprint onboarding.
@@ -781,12 +763,8 @@ export default function EnrollmentClient() {
         {/* Financial Transparency Ledger */}
         <div className={s.ledgerBox}>
           <div className={s.ledgerItem}>
-            <span className={s.ledgerLabel}>Fellowship Program Total:</span>
-            <span className={s.ledgerValue}>{formatINR(PRICING_CONFIG.totalProgramFee)}</span>
-          </div>
-          <div className={s.ledgerItem}>
-            <span className={s.ledgerLabel}>Balance due after your confirmed caution deposit:</span>
-            <span className={`${s.ledgerValue} ${s.ledgerPayable}`}>{balanceAmount}</span>
+            <span className={s.ledgerLabel}>Technical Incubation Program Fee:</span>
+            <span className={`${s.ledgerValue} ${s.ledgerPayable}`}>₹1,999</span>
           </div>
           <div className={s.ledgerItem}>
             <span className={s.ledgerLabel}>Official DBERT Internship Tracks:</span>
@@ -808,7 +786,7 @@ export default function EnrollmentClient() {
           <input
             type="text"
             className={s.lookupInput}
-            placeholder="e.g. learner@example.com or your certificate ID"
+            placeholder="e.g. bhargavi13032007@gmail.com, CERT-DBERT-2026-DA-057"
             value={lookupQuery}
             onChange={(e) => setLookupQuery(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter') handleLookup(); }}
@@ -906,8 +884,7 @@ export default function EnrollmentClient() {
                 onChange={(e) => setDomain(e.target.value)}
                 required
               >
-                <option value="">Select your track</option>
-                {ENROLLMENT_TRACKS.map((opt) => (
+                {DOMAIN_OPTIONS.map((opt) => (
                   <option key={opt} value={opt}>
                     {opt}
                   </option>
@@ -931,7 +908,7 @@ export default function EnrollmentClient() {
             <div className={s.utrBox}>
               <div className={s.utrTitle}>Payment Confirmation · 12-Digit UPI UTR</div>
               <p className={s.utrDesc}>
-                Pay the {balanceAmount} balance using the QR code or UPI link. Enter your payment transaction reference below.
+                Complete the ₹1,999 program payment using the QR code or 1-tap launchers on the right, then enter the 12-digit UTR transaction reference number below.
               </p>
               <div className={s.formGroup} style={{ marginBottom: 0 }}>
                 <label className={s.formLabel}>
@@ -970,7 +947,7 @@ export default function EnrollmentClient() {
               className={s.btnSubmit}
               disabled={submitting}
             >
-              {submitting ? 'Recording Submission...' : `Submit ${balanceAmount} Balance Claim →`}
+              {submitting ? 'Recording Submission...' : 'Complete Enrollment & Verify Program Payment (₹1,999) →'}
             </button>
           </form>
         </div>
@@ -980,7 +957,7 @@ export default function EnrollmentClient() {
           <div className={s.sectionHeader}>
             <div className={`${s.sectionIcon} ${s.iconAmber}`}>02</div>
             <div>
-              <div className={s.sectionTitle}>Pay the {balanceAmount} Balance</div>
+              <div className={s.sectionTitle}>Incubation Enrollment Gateway (₹1,999)</div>
               <div className={s.sectionSubtitle}>Official DBERT UPI Merchant QR & Direct Deep-Launchers</div>
             </div>
           </div>
@@ -1022,35 +999,35 @@ export default function EnrollmentClient() {
 
             {/* Mobile 1-Tap UPI Launchers */}
             <div className={s.intentTitle}>
-              {deviceType === 'desktop' ? 'Mobile UPI Deep Launchers' : `1-Tap UPI Balance Payment (${balanceAmount})`}
+              {deviceType === 'desktop' ? 'Mobile UPI Deep Launchers' : '1-Tap Mobile UPI Payment (₹1,999 Pre-Filled)'}
             </div>
 
             <div className={s.intentGrid}>
               <a
                 href={gpayUri}
                 className={`${s.intentBtn} ${s.intentGpay}`}
-                onClick={() => trackEvent('upi_launcher_click', { provider: 'gpay', amount: PRICING_CONFIG.balancePayable })}
+                onClick={() => trackEvent('upi_launcher_click', { provider: 'gpay', amount: 1500 })}
               >
                 Google Pay
               </a>
               <a
                 href={phonepeUri}
                 className={`${s.intentBtn} ${s.intentPhonePe}`}
-                onClick={() => trackEvent('upi_launcher_click', { provider: 'phonepe', amount: PRICING_CONFIG.balancePayable })}
+                onClick={() => trackEvent('upi_launcher_click', { provider: 'phonepe', amount: 1500 })}
               >
                 PhonePe
               </a>
               <a
                 href={paytmUri}
                 className={`${s.intentBtn} ${s.intentPaytm}`}
-                onClick={() => trackEvent('upi_launcher_click', { provider: 'paytm', amount: PRICING_CONFIG.balancePayable })}
+                onClick={() => trackEvent('upi_launcher_click', { provider: 'paytm', amount: 1500 })}
               >
                 Paytm
               </a>
               <a
                 href={genericUpiUri}
                 className={`${s.intentBtn} ${s.intentGeneric}`}
-                onClick={() => trackEvent('upi_launcher_click', { provider: 'default_upi', amount: PRICING_CONFIG.balancePayable })}
+                onClick={() => trackEvent('upi_launcher_click', { provider: 'default_upi', amount: 1500 })}
               >
                 Default UPI
               </a>

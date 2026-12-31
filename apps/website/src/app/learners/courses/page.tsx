@@ -14,19 +14,20 @@ const publishedTracks = getPublishedTracks();
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'ItemList',
-  name: 'DBERT Production AI & Engineering Fellowship Tracks',
-  itemListElement: publishedTracks.map((track, index) => ({
-    '@type': 'ListItem',
-    position: index + 1,
-    item: {
-      '@type': 'Course',
-      name: track.name,
-      description: track.shortDescription,
-      url: new URL(track.canonicalPath, 'https://dbert.in').href,
-      provider: { '@type': 'Organization', name: 'DBERT', url: 'https://dbert.in' },
+  '@graph': [
+    {
+      '@type': 'ItemList',
+      name: 'DBERT Production AI & Engineering Fellowship Tracks',
+      itemListElement: publishedTracks.map((track, idx) => ({
+        '@type': 'Course',
+        position: idx + 1,
+        name: track.name,
+        description: track.shortDescription,
+        url: `https://dbert.in${track.canonicalPath}`,
+        provider: { '@type': 'Organization', name: 'DBERT', url: 'https://dbert.in' },
+      })),
     },
-  })),
+  ],
 };
 
 export default function CoursesHubPage() {
@@ -39,7 +40,7 @@ export default function CoursesHubPage() {
       <div className="wrap">
         <Reveal className="section-head">
           <div className="doclabel">
-            § 01 — COURSES <span className="rev">{publishedTracks.length} fellowship tracks</span>
+            § 01 — COURSES <span className="rev">11 fellowship tracks</span>
           </div>
           <div className="stack-h align-baseline gap-3 flex-wrap">
             <h1>AI and engineering fellowship tracks with verifiable credentials</h1>
@@ -48,7 +49,7 @@ export default function CoursesHubPage() {
             </HandNote>
           </div>
           <p className="body-copy">
-            {publishedTracks.length} focused technical tracks built around production engineering practices ({FELLOWSHIP_FEE.formattedTotal} total program fee · 2 months). Complete them through guided sprints, merge pull requests against real codebases, and verify your credentials on our registry. If you want the full sequence from beginner to fellowship, explore the{' '}
+            Eleven focused technical tracks built around production engineering practices ({FELLOWSHIP_FEE.formattedTotal} total program fee · 2 months). Complete them through guided sprints, merge pull requests against real codebases, and verify your credentials on our registry. If you want the full sequence from beginner to fellowship, explore the{' '}
             <Link href="/learners" className={s.backLink}>
               career ladder
             </Link>{' '}
@@ -115,22 +116,12 @@ export default function CoursesHubPage() {
                 Ready for hands-on production sprints with 100% Guaranteed Production Internship and Dedicated Placement Assistance across internal DBERT ventures or partner teams? Select your remote track or enroll directly for ₹1,999.
               </p>
             </div>
-            <div className="flex flex-wrap gap-3 shrink-0">
-              <Link
-                href="/enroll/1999"
-                className="btn btn-primary text-xs shrink-0"
-              >
-                Confirm Fellowship Seat — ₹1,999 &rarr;
-              </Link>
-              <a
-                href="https://lms.dbert.in/internships"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-outline text-xs shrink-0"
-              >
-                Browse LMS internships ↗
-              </a>
-            </div>
+            <Link
+              href="/enroll/1999"
+              className="btn btn-primary text-xs shrink-0"
+            >
+              Confirm Fellowship Seat — ₹1,999 &rarr;
+            </Link>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 pt-4 border-t border-line">

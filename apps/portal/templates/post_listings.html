@@ -911,7 +911,6 @@
     <div class="listings-hero-header">
       <div class="hero-text-col">
         <h1 class="listings-title">{{ page_h1 or label }}</h1>
-        <a href="/saved-opportunities">Saved opportunities</a>
         <p class="sub listings-sub">{{ page_sub or ('Live ' ~ label|lower ~ ' from verified companies on DBERT' ~ (' in ' ~ active_location if location_page else '.')) }}</p>
       </div>
       <div class="mobile-filter-bar">
@@ -1355,7 +1354,7 @@
         </section><!-- /.seo-silo-matrix -->
 
     <!-- DBERT AI Match Intelligence Modal -->
-    <div id="matchInsightsModal" class="match-modal-backdrop" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true" tabindex="-1" role="dialog" onclick="if(event.target===this) closeMatchModal();">
+    <div id="matchInsightsModal" class="match-modal-backdrop" aria-hidden="true" tabindex="-1" role="dialog" onclick="if(event.target===this) closeMatchModal();">
       <div class="match-modal-card" role="document">
         <div class="match-modal-header">
           <div style="display:flex; align-items:center; gap:12px;">

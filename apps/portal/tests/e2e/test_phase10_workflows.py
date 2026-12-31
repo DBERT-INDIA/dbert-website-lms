@@ -7,6 +7,22 @@ from werkzeug.serving import make_server
 
 
 @pytest.fixture(scope="module")
+def local_portal_database(tmp_path_factory):
+    """Give each seeded suite its own database, including outside Flask requests."""
+    from app import app as _app, init_db
+
+    database = str(tmp_path_factory.mktemp("portal") / "portal.db")
+    with pytest.MonkeyPatch.context() as sandbox:
+        sandbox.setitem(_app.config, "TESTING", True)
+        sandbox.setitem(_app.config, "DATABASE", database)
+        sandbox.delenv("DATABASE_URL", raising=False)
+        sandbox.setenv("DB_FILE", database)
+        with _app.app_context():
+            init_db()
+        yield database
+
+
+@pytest.fixture(scope="module")
 def live_server_url(local_portal_database):
     import app as app_module
     from tests.conftest import seed_intern

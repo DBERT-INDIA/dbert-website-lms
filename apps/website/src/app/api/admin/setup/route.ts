@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getDb } from '@/lib/db';
+import db from '@/lib/db';
 import bcrypt from 'bcryptjs';
 
 export async function POST(request: Request) {
@@ -17,7 +17,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Missing username or password' }, { status: 400 });
     }
 
-    const existingUser = await getDb().adminUser.findUnique({
+    const existingUser = await db.adminUser.findUnique({
       where: { username }
     });
 
@@ -27,7 +27,7 @@ export async function POST(request: Request) {
 
     const passwordHash = await bcrypt.hash(password, 10);
 
-    const user = await getDb().adminUser.create({
+    const user = await db.adminUser.create({
       data: {
         username,
         passwordHash

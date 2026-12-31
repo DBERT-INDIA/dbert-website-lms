@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import jwt from 'jsonwebtoken';
-import { getDb } from '@/lib/db';
+import db from '@/lib/db';
 import { getJwtSecret } from '@/lib/env';
 import { callCohortEmailApi, CohortDecisionType } from '@/lib/email';
 
@@ -39,7 +39,7 @@ export async function GET(request: Request) {
       where.domain = domain;
     }
 
-    let applications = await getDb().cohortApplication.findMany({
+    let applications = await db.cohortApplication.findMany({
       where,
       orderBy: { createdAt: 'desc' },
     });
@@ -81,7 +81,7 @@ export async function PATCH(request: Request) {
       }, { status: 400 });
     }
 
-    const application = await getDb().cohortApplication.findUnique({
+    const application = await db.cohortApplication.findUnique({
       where: { id },
     });
 
@@ -100,7 +100,7 @@ export async function PATCH(request: Request) {
     });
 
     // 2. Persist Decision & Email audit trail to database
-    const updated = await getDb().cohortApplication.update({
+    const updated = await db.cohortApplication.update({
       where: { id },
       data: {
         status: decision,

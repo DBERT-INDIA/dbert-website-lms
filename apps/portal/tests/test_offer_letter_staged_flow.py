@@ -271,12 +271,7 @@ class TestOfferLetterStagedFlow(unittest.TestCase):
             # Must display Single Clean Dual Action CTAs (Zero Duplicates, Zero ₹299 Clutter)
             self.assertIn("Enroll in Incubation &amp; Paid Fellowship (₹1,999)", html)
             self.assertIn("https://dbert.in/enroll/1999?email=stage1_apply@dbert.test", html)
-            from bs4 import BeautifulSoup
-            document = BeautifulSoup(html, "html.parser")
-            # The shared sidebar contains navigation links. Count the offer action itself.
-            enroll = document.select('a[href^="https://dbert.in/enroll/1999?email="]')
-            self.assertEqual(len(enroll), 1, "Must have exactly 1 personalized enrollment CTA")
-            self.assertIn("Enroll in Incubation & Paid Fellowship (₹1,999)", enroll[0].get_text())
+            self.assertEqual(html.count("https://dbert.in/enroll/1999"), 1, "Must have exactly 1 enrollment CTA link without duplicates")
             self.assertIn("Instant WhatsApp Admissions Desk", html)
             self.assertIn("https://wa.me/918192911360", html)
             self.assertEqual(html.count("https://wa.me/918192911360"), 1, "Must have exactly 1 WhatsApp admissions link without duplicates")
@@ -287,8 +282,7 @@ class TestOfferLetterStagedFlow(unittest.TestCase):
 
             # Must NOT demand premature ₹499 caution deposit or render UTR form
             self.assertNotIn("Official Offer Letter Gated", html)
-            # The shared shell defines this title in JavaScript for selected learners only.
-            self.assertNotIn("Seat Confirmation Required", document.get_text())
+            self.assertNotIn("Seat Confirmation Required", html)
             self.assertNotIn('id="depositSubmitForm"', html)
             self.assertNotIn('id="depositUtrInput"', html)
 

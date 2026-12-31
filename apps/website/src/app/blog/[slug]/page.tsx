@@ -280,9 +280,9 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
               <div style={{ color: '#38BDF8', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.35rem' }}>
                 For Aspiring Engineers &bull; ₹1,999 Incubation
               </div>
-              <h2 style={{ color: '#fff', fontSize: '1.05rem', margin: '0 0 0.5rem', fontWeight: 700 }}>
+              <h4 style={{ color: '#fff', fontSize: '1.05rem', margin: '0 0 0.5rem', fontWeight: 700 }}>
                 Certificate &rarr; ₹5,000 Stipend (5,000 Coins) &rarr; Placement
-              </h2>
+              </h4>
               <p style={{ color: '#94A3B8', fontSize: '0.8125rem', lineHeight: '1.5', margin: '0 0 1rem' }}>
                 Unlock ₹5,000 (5,000 Coins via UPI) after 2-month completion (10 hrs/wk, 2 certifications, 75 tasks &amp; approved capstone) + up to ₹18,000 Ambassador bonus and Round-1 hiring waivers.
               </p>
@@ -300,9 +300,9 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
               <div style={{ color: '#34D399', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.35rem' }}>
                 For Tech Recruiters &amp; Employers
               </div>
-              <h2 style={{ color: '#fff', fontSize: '1.05rem', margin: '0 0 0.5rem', fontWeight: 700 }}>
+              <h4 style={{ color: '#fff', fontSize: '1.05rem', margin: '0 0 0.5rem', fontWeight: 700 }}>
                 Hire Pre-Vetted Fellows
-              </h2>
+              </h4>
               <p style={{ color: '#94A3B8', fontSize: '0.8125rem', lineHeight: '1.5', margin: '0 0 1rem' }}>
                 Discover engineers with verified code rubrics, live deployment URLs, and zero recruiter markup fees.
               </p>

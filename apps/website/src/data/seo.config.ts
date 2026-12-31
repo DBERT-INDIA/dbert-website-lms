@@ -70,12 +70,6 @@ export const seoConfig: Record<string, SeoEntry> = {
     description:
       'Explore DBERT verified fellows, authentic LinkedIn credentials, and published engineering case studies from technical incubation. Inspect proof dossiers.',
   },
-  '/search': {
-    keyword: '',
-    title: 'Search DBERT',
-    description: 'Find DBERT courses, internships, products, and support pages.',
-    noindex: true,
-  },
   '/enroll/1999': {
     keyword: 'DBERT incubation enrollment',
     title: 'Incubation Program Enrollment',
@@ -170,9 +164,9 @@ export const seoConfig: Record<string, SeoEntry> = {
   },
   '/startups/portfolio/dhanvee': {
     keyword: 'Dhanvee DBERT fintech case study',
-    title: 'Dhanvee — P2P Lending and Fintech Case Study',
+    title: 'Dhanvee — People-First Fintech & Lending Beta Case Study',
     description:
-      'How DBERT co-developed Dhanvee’s peer-to-peer lending beta, built its AI credit simulator and connected four internship tracks across seven hiring hubs.',
+      'How DBERT co-developed Dhanvee (dhanvee.info / dhanvee.online), a people-first P2P lending beta with an AI credit simulator and 4-track hiring pipeline on DBERT LMS.',
   },
   '/startups/services': {
     keyword: 'startup incubation services India',
@@ -356,7 +350,7 @@ export const seoConfig: Record<string, SeoEntry> = {
     keyword: 'AI courses with certificate India',
     title: 'AI & Engineering Courses with Certificates',
     description:
-      'Explore AI and engineering courses in India with verifiable certificates. Filter the catalog by topic and technology to find your next practical track.',
+      'AI and engineering courses in India with verifiable certificates across 6 domains: AI Agents, Generative AI, Machine Learning, Automation, and Analytics.',
   },
   '/learners/courses/ai-agent-development': {
     keyword: 'AI agent development course',

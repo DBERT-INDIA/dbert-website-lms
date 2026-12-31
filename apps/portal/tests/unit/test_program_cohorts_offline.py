@@ -90,8 +90,10 @@ def test_course_entitlement_registration_roster_and_promotion(cohort_app):
     for identifier in (1, 2, 3, 3):
         assert client.post(LEARNER, headers=learner(identifier), data={"action": "join"}).location == LEARNER
     enrolled = client.get(LEARNER, headers=learner(1)).data
-    assert b"/courses/1/study" in enrolled
-    assert b"View my progress" in enrolled
+    assert b'href="/courses/1"' in enrolled
+    assert b"Leave cohort" in enrolled
+    assert b"/courses/1/study" not in enrolled
+    assert b"/program-cohorts/1/progress" not in enrolled
     waiting = client.get(LEARNER, headers=learner(2)).data
     assert b"You are on the waitlist" in waiting
     assert b"Third learner" not in waiting
@@ -100,7 +102,8 @@ def test_course_entitlement_registration_roster_and_promotion(cohort_app):
     assert client.get("/mentor/program-cohorts/1", headers={"X-Synthetic-Mentor": "2"}).status_code == 404
     mentor_roster = client.get("/mentor/program-cohorts/1", headers={"X-Synthetic-Mentor": "1"}).data
     assert b"Legacy learner" in mentor_roster
-    assert b"/program-cohorts/1/study" in mentor_roster
+    assert b"/program-cohorts/1/study" not in mentor_roster
+    assert b"/program-cohorts/1/staff/progress" not in mentor_roster
     assert b"example.test" not in mentor_roster
     assert b"Recent registration activity" not in mentor_roster
     assert b"Recent registration activity" in client.get(STAFF, headers=ADMIN).data

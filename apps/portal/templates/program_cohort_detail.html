@@ -4,7 +4,6 @@
   {% set page_title = cohort.title %}
   {% set page_robots = 'noindex, nofollow' %}
   {% include '_head.html' %}
-  <link rel="stylesheet" href="/static/css/product-tools.css">
   <link rel="stylesheet" href="/static/css/program-cohorts.css">
 </head>
 <body>
@@ -30,9 +29,8 @@
       {% if member and member.status in ['enrolled', 'completed'] %}
       <div class="cohort-actions">
         {% if eligible and cohort.course_available %}
-        <a class="cohort-button" href="/courses/{{ cohort.course_id }}/study">Open classroom</a>
+        <a class="cohort-button" href="/courses/{{ cohort.course_id }}">View course</a>
         {% endif %}
-        <a href="/program-cohorts/{{ cohort.id }}/progress">View my progress</a>
       </div>
       {% elif member and member.status == 'waitlisted' %}
       {% if accepting %}
@@ -61,8 +59,6 @@
       {% endif %}
     {% else %}
     <div class="cohort-actions">
-      <a class="cohort-button" href="/program-cohorts/{{ cohort.id }}/staff/progress">Manage cohort progress</a>
-      <a href="/program-cohorts/{{ cohort.id }}/study">View cohort study activity</a>
       {% if role == 'admin' %}
       <form method="post">
         {{ csrf_field() }}

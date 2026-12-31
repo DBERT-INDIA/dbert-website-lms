@@ -83,32 +83,23 @@
   margin-bottom: 28px;
 }
 
-.heroLinks {
-  display: flex;
-  align-items: center;
-  gap: 6px 18px;
-  flex-wrap: wrap;
-  padding-top: 8px;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.heroLinks a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--accent);
-  font-size: .88rem;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
 .heroTelemetry {
   display: flex;
   align-items: center;
+  gap: 18px;
   flex-wrap: wrap;
-  gap: 8px 18px;
-  margin-bottom: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-m);
+  font-size: 0.72rem;
+  color: var(--faint);
+  letter-spacing: 0.04em;
+}
+
+.heroTelemetryItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .trustChip {

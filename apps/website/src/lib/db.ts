@@ -3,21 +3,18 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { Pool } from "pg";
 import { getDatabaseUrl } from "@/lib/env";
 
-function createPrismaClient() {
+const prismaClientSingleton = () => {
   const pool = new Pool({ connectionString: getDatabaseUrl() });
   const adapter = new PrismaPg(pool);
   return new PrismaClient({ adapter });
-}
+};
 
 declare global {
-  var prismaGlobal: PrismaClient | undefined;
+  var prismaGlobal: undefined | ReturnType<typeof prismaClientSingleton>;
 }
 
-let db: PrismaClient | undefined;
+const db = globalThis.prismaGlobal ?? prismaClientSingleton();
 
-export function getDb(): PrismaClient {
-  if (db) return db;
-  db = globalThis.prismaGlobal ?? createPrismaClient();
-  if (process.env.NODE_ENV !== "production") globalThis.prismaGlobal = db;
-  return db;
-}
+export default db;
+
+if (process.env.NODE_ENV !== "production") globalThis.prismaGlobal = db;

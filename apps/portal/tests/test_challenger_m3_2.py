@@ -24,7 +24,6 @@ import sys
 import re
 from pathlib import Path
 import pytest
-from tests.browser_runtime import playwright_runtime
 
 portal_dir = Path(__file__).resolve().parent.parent
 if str(portal_dir) not in sys.path:
@@ -64,14 +63,13 @@ def setup_browser_routes(page, html, endpoint="/"):
 
 
 @pytest.fixture(scope="module")
-def browser_context(request):
-    with playwright_runtime(request) as p:
-        browser = p.chromium.launch(headless=True)
-        context = browser.new_context(service_workers="block")
-        context.route("**/*", lambda route: route.abort())
+def browser_context(browser):
+    context = browser.new_context(service_workers="block")
+    context.route("**/*", lambda route: route.abort())
+    try:
         yield context
+    finally:
         context.close()
-        browser.close()
 
 
 @pytest.fixture(scope="module")
